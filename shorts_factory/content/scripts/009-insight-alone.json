@@ -1,0 +1,39 @@
+{
+  "id": "009-insight-alone",
+  "quote_id": null,
+  "title": "혼자인 시간이 두렵지 않은 이유",
+  "summary": "혼자인 시간이 두렵지 않게 되는 짧은 이야기.",
+  "question": "혼자 있을 때 가장 좋아하는 일은 무엇인가요?",
+  "mood": "night",
+  "tags": [
+    "외로움",
+    "혼자"
+  ],
+  "beats": [
+    {
+      "role": "hook",
+      "text": "*혼자* 있는 시간이 두려운가요?",
+      "scene": "boat"
+    },
+    {
+      "role": "insight",
+      "text": "사람들 속에 있어도 *외로웠던* 날이 있습니다.",
+      "scene": "rain"
+    },
+    {
+      "role": "insight",
+      "text": "*나와 친하지* 않으면, 누구와 있어도 외롭습니다.",
+      "scene": "stargaze"
+    },
+    {
+      "role": "action",
+      "text": "오늘 저녁 *10분,* 휴대폰 없이 나와 마주 앉아 보세요.",
+      "scene": "desk"
+    },
+    {
+      "role": "close",
+      "text": "고요는 비어 있는 것이 아닙니다. *나로 채워지는* 시간입니다.",
+      "scene": "boat"
+    }
+  ]
+}

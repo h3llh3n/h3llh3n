@@ -1,0 +1,39 @@
+{
+  "id": "010-epictetus-5",
+  "quote_id": "epictetus-5",
+  "title": "쉽게 상처받지 않는 사람의 비밀",
+  "summary": "같은 일을 겪어도 덜 흔들리는 사람들의 생각법.",
+  "question": "최근 나를 흔든 말은 사실이었나요, 해석이었나요?",
+  "mood": "night",
+  "tags": [
+    "마음",
+    "감정"
+  ],
+  "beats": [
+    {
+      "role": "hook",
+      "text": "같은 말을 듣고도 왜 누구는 무너지고, *누구는 웃어넘길까요?*",
+      "scene": "rain"
+    },
+    {
+      "role": "quote",
+      "text": "사람을 괴롭히는 것은 일 자체가 아니라, 그 일에 대한 생각이다.",
+      "scene": "stargaze"
+    },
+    {
+      "role": "insight",
+      "text": "비가 오는 것은 사실입니다. 최악의 하루라는 것은 *해석입니다.*",
+      "scene": "rain"
+    },
+    {
+      "role": "action",
+      "text": "마음이 흔들릴 때 물어보세요. 이건 *사실일까,* 내 생각일까?",
+      "scene": "boat"
+    },
+    {
+      "role": "close",
+      "text": "그 짧은 틈에서, 우리는 *자유로워집니다.*",
+      "scene": "walk"
+    }
+  ]
+}

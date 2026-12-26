@@ -1,0 +1,44 @@
+{
+  "id": "006-tao-33",
+  "quote_id": "tao-33",
+  "title": "남과 비교하느라 지친 당신에게",
+  "summary": "남과의 비교를 멈추고 싶을 때 듣는 노자의 한 문장.",
+  "question": "어제보다 나아진 것 한 가지는 무엇인가요?",
+  "mood": "hope",
+  "tags": [
+    "비교",
+    "성장"
+  ],
+  "beats": [
+    {
+      "role": "hook",
+      "text": "남과 *비교하느라* 지친 적 있나요?",
+      "scene": "rain"
+    },
+    {
+      "role": "quote",
+      "text": "남을 이기는 사람은 힘이 세고, 자신을 이기는 사람은 강하다.",
+      "scene": "climb"
+    },
+    {
+      "role": "insight",
+      "text": "남을 이기면 하루가 기쁩니다. *나를 이기면* 인생이 바뀝니다.",
+      "scene": "stargaze"
+    },
+    {
+      "role": "insight",
+      "text": "비교할 사람은 단 한 명, *어제의 나입니다.*",
+      "scene": "walk"
+    },
+    {
+      "role": "action",
+      "text": "어제보다 *한 가지만* 더 잘해보세요. 아주 작아도 좋습니다.",
+      "scene": "desk"
+    },
+    {
+      "role": "close",
+      "text": "*강한 사람은* 그렇게 만들어집니다.",
+      "scene": "grow"
+    }
+  ]
+}

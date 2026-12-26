@@ -1,0 +1,44 @@
+{
+  "id": "011-marcus-5-20",
+  "quote_id": "marcus-5-20",
+  "title": "눈앞이 꽉 막혔을 때 기억할 말",
+  "summary": "벽을 만났을 때 떠올릴 마르쿠스 아우렐리우스의 문장.",
+  "question": "지나고 보니 도움이 된 실패가 있나요?",
+  "mood": "hope",
+  "tags": [
+    "극복",
+    "실패"
+  ],
+  "beats": [
+    {
+      "role": "hook",
+      "text": "지금 눈앞이 *꽉 막혀* 있나요?",
+      "scene": "rain"
+    },
+    {
+      "role": "quote",
+      "text": "길을 막는 것이 도리어 길을 돕는다.",
+      "scene": "climb"
+    },
+    {
+      "role": "insight",
+      "text": "거절은 준비를 가르치고, 실패는 *방향을* 알려줍니다.",
+      "scene": "boat"
+    },
+    {
+      "role": "insight",
+      "text": "그때 *그 벽이* 없었다면, 지금의 나도 없습니다.",
+      "scene": "grow"
+    },
+    {
+      "role": "action",
+      "text": "오늘 막힌 일 하나를 골라, 여기서 배울 점을 *한 줄* 적어보세요.",
+      "scene": "desk"
+    },
+    {
+      "role": "close",
+      "text": "벽은 때로, *계단의 옆모습입니다.*",
+      "scene": "climb"
+    }
+  ]
+}

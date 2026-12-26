@@ -1,0 +1,54 @@
+{
+  "id": "001-marcus-5-16",
+  "quote_id": "marcus-5-16",
+  "title": "조용히 무너지는 사람의 습관 5가지",
+  "summary": "무너짐은 갑자기 오지 않습니다. 매일의 작은 습관이 먼저 신호를 보냅니다.",
+  "question": "다섯 가지 중 오늘 멈추고 싶은 것은 몇 번째인가요?",
+  "mood": "night",
+  "tags": [
+    "마음관리",
+    "습관"
+  ],
+  "beats": [
+    {
+      "role": "hook",
+      "text": "사람은 어느 날 *갑자기* 무너지지 않습니다.",
+      "scene": "rain"
+    },
+    {
+      "role": "item",
+      "text": "첫째, 괜찮지 않은데 *괜찮다고* 말합니다.",
+      "scene": "walk"
+    },
+    {
+      "role": "item",
+      "text": "둘째, 쉬는 날에도 *쉬는 나를* 미워합니다.",
+      "scene": "desk"
+    },
+    {
+      "role": "item",
+      "text": "셋째, 잘한 일은 잊고 *실수만* 기억합니다.",
+      "scene": "stargaze"
+    },
+    {
+      "role": "item",
+      "text": "넷째, 도와달라는 말을 *약점으로* 여깁니다.",
+      "scene": "boat"
+    },
+    {
+      "role": "item",
+      "text": "다섯째, 모든 일을 *내 탓으로* 돌립니다.",
+      "scene": "rain"
+    },
+    {
+      "role": "quote",
+      "text": "영혼은 생각의 빛깔로 물든다.",
+      "scene": "stargaze"
+    },
+    {
+      "role": "close",
+      "text": "오늘 하나만 멈춰도, *마음의 색이* 바뀝니다.",
+      "scene": "grow"
+    }
+  ]
+}

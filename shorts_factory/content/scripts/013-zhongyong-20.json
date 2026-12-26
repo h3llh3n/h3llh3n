@@ -1,0 +1,44 @@
+{
+  "id": "013-zhongyong-20",
+  "quote_id": "zhongyong-20",
+  "title": "나만 느린 것 같아 불안할 때",
+  "summary": "남보다 느리다고 느끼는 당신에게 중용이 건네는 말.",
+  "question": "느리지만 계속하고 있는 일이 있나요?",
+  "mood": "hope",
+  "tags": [
+    "노력",
+    "끈기"
+  ],
+  "beats": [
+    {
+      "role": "hook",
+      "text": "*나만 느린* 것 같아 불안한가요?",
+      "scene": "rain"
+    },
+    {
+      "role": "quote",
+      "text": "남이 한 번에 해내면, 나는 백 번을 한다.",
+      "scene": "climb"
+    },
+    {
+      "role": "insight",
+      "text": "느린 것은 부족한 것이 아닙니다. *깊어지는 중입니다.*",
+      "scene": "grow"
+    },
+    {
+      "role": "insight",
+      "text": "백 번을 채운 사람에게는 *백 번만큼의* 이야기가 남습니다.",
+      "scene": "desk"
+    },
+    {
+      "role": "action",
+      "text": "오늘 한 번만 더 해보세요. 어제보다 딱 *한 번만 더.*",
+      "scene": "walk"
+    },
+    {
+      "role": "close",
+      "text": "*당신의 속도로,* 끝까지 가면 됩니다.",
+      "scene": "climb"
+    }
+  ]
+}

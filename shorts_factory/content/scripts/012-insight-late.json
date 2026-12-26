@@ -1,0 +1,39 @@
+{
+  "id": "012-insight-late",
+  "quote_id": null,
+  "title": "조금 늦게 알아서 아쉬운 인생의 진실",
+  "summary": "조금 늦게 알아도 괜찮은, 인생의 작은 깨달음.",
+  "question": "조금 더 일찍 알았다면 좋았을 것은 무엇인가요?",
+  "mood": "warm",
+  "tags": [
+    "깨달음",
+    "인생조언"
+  ],
+  "beats": [
+    {
+      "role": "hook",
+      "text": "*조금 더 일찍* 알았다면 좋았을 이야기입니다.",
+      "scene": "walk"
+    },
+    {
+      "role": "insight",
+      "text": "모두에게 *좋은 사람일* 필요는 없습니다. 모두가 나를 좋아할 수는 없으니까요.",
+      "scene": "rain"
+    },
+    {
+      "role": "insight",
+      "text": "*쉬는 것은* 멈추는 것이 아닙니다. 다시 걷기 위한 준비입니다.",
+      "scene": "stargaze"
+    },
+    {
+      "role": "insight",
+      "text": "늦었다고 생각한 날도, 돌아보면 *꽤 이른 날이었습니다.*",
+      "scene": "grow"
+    },
+    {
+      "role": "close",
+      "text": "그러니 *오늘을,* 너무 미워하지 마세요.",
+      "scene": "walk"
+    }
+  ]
+}

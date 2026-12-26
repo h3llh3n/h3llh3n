@@ -1,0 +1,44 @@
+{
+  "id": "002-tao-64",
+  "quote_id": "tao-64",
+  "title": "시작을 미루는 사람이 모르는 한 가지",
+  "summary": "너무 먼 목표 앞에서 멈춰 있다면, 발밑의 한 걸음만 보세요.",
+  "question": "오늘 5분 안에 끝낼 수 있는 일은 무엇인가요?",
+  "mood": "hope",
+  "tags": [
+    "시작",
+    "습관"
+  ],
+  "beats": [
+    {
+      "role": "hook",
+      "text": "아직도 *완벽한* 때를 기다리고 있나요?",
+      "scene": "stargaze"
+    },
+    {
+      "role": "quote",
+      "text": "천 리 길도 발밑의 한 걸음에서 시작된다.",
+      "scene": "walk"
+    },
+    {
+      "role": "insight",
+      "text": "우리가 지치는 건 길이 멀어서가 아닙니다. *끝만* 바라보기 때문입니다.",
+      "scene": "climb"
+    },
+    {
+      "role": "insight",
+      "text": "멀리 간 사람도 매 순간 *딱 한 걸음씩만* 걸었습니다.",
+      "scene": "grow"
+    },
+    {
+      "role": "action",
+      "text": "오늘은 *5분이면* 끝나는 일 하나만 해보세요.",
+      "scene": "desk"
+    },
+    {
+      "role": "close",
+      "text": "그 5분이, 당신의 *첫 걸음입니다.*",
+      "scene": "walk"
+    }
+  ]
+}

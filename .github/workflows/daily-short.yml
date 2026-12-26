@@ -1,0 +1,63 @@
+name: daily-short
+on:
+  schedule:
+    - cron: "43 9 * * *"        # 매일 18:43 KST
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: "YouTube 에 업로드 (끄면 영상만 만들어 Artifacts 에 저장)"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: daily-short
+jobs:
+  run:
+    # 저장소 변수 SHORTS_ENABLED=true 를 설정하기 전에는 예약 실행이 아무 일도 하지 않는다
+    if: github.event_name == 'workflow_dispatch' || vars.SHORTS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DO_UPLOAD: ${{ github.event_name == 'schedule' || inputs.upload }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libegl1 libgl1
+          pip install -q -r requirements.txt
+      - name: 영상 만들기
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+        run: python -m shorts_factory make ${{ env.DO_UPLOAD == 'true' && '--require-voice' || '' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: short
+          path: out/*.mp4
+          retention-days: 7
+      - name: 업로드 예약 기록 (중복 업로드 방지)
+        if: env.DO_UPLOAD == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python -m shorts_factory reserve
+          git add shorts_factory/state shorts_factory/content
+          git commit -qm "chore: reserve short"
+          git push
+      - name: YouTube 업로드
+        if: env.DO_UPLOAD == 'true'
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -m shorts_factory upload
+      - name: 결과 기록
+        if: always() && env.DO_UPLOAD == 'true'
+        run: |
+          git add shorts_factory/state
+          git diff --cached --quiet || { git commit -qm "chore: record short result"; git push; }

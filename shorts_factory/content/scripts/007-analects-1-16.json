@@ -1,0 +1,54 @@
+{
+  "id": "007-analects-1-16",
+  "quote_id": "analects-1-16",
+  "title": "나이 들수록 깊어지는 사람의 특징 5가지",
+  "summary": "나이는 저절로 들지만 깊이는 저절로 생기지 않습니다.",
+  "question": "주변에 닮고 싶은 어른이 있나요?",
+  "mood": "warm",
+  "tags": [
+    "어른",
+    "인간관계"
+  ],
+  "beats": [
+    {
+      "role": "hook",
+      "text": "나이는 저절로 들지만, *깊이는* 저절로 생기지 않습니다.",
+      "scene": "stargaze"
+    },
+    {
+      "role": "item",
+      "text": "첫째, 말하기보다 *끝까지* 듣습니다.",
+      "scene": "desk"
+    },
+    {
+      "role": "item",
+      "text": "둘째, 모르는 것을 *모른다고* 말합니다.",
+      "scene": "climb"
+    },
+    {
+      "role": "item",
+      "text": "셋째, 젊은 사람에게도 *먼저* 인사합니다.",
+      "scene": "walk"
+    },
+    {
+      "role": "item",
+      "text": "넷째, 도와준 일을 *생색내지* 않습니다.",
+      "scene": "rain"
+    },
+    {
+      "role": "item",
+      "text": "다섯째, 혼자 있는 시간을 *즐길 줄* 압니다.",
+      "scene": "boat"
+    },
+    {
+      "role": "quote",
+      "text": "남이 나를 알아주지 않음을 걱정하지 말고, 내가 남을 알지 못함을 걱정하라.",
+      "scene": "stargaze"
+    },
+    {
+      "role": "close",
+      "text": "깊은 사람 곁에는, *사람이* 머뭅니다.",
+      "scene": "grow"
+    }
+  ]
+}

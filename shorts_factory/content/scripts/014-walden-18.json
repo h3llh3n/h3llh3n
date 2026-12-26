@@ -1,0 +1,39 @@
+{
+  "id": "014-walden-18",
+  "quote_id": "walden-18",
+  "title": "인생이 늘 그대로인 것 같다면",
+  "summary": "내가 바뀌면 같은 풍경도 달라집니다. 소로의 『월든』에서.",
+  "question": "최근 내 안에서 달라진 것이 있나요?",
+  "mood": "warm",
+  "tags": [
+    "변화",
+    "관점"
+  ],
+  "beats": [
+    {
+      "role": "hook",
+      "text": "왜 내 인생은 *늘 그대로일까요?*",
+      "scene": "desk"
+    },
+    {
+      "role": "quote",
+      "text": "세상이 변하는 것이 아니라, 우리가 변한다.",
+      "scene": "stargaze"
+    },
+    {
+      "role": "insight",
+      "text": "같은 길도 *고개를 들고* 걸으면 전혀 다른 길이 됩니다.",
+      "scene": "walk"
+    },
+    {
+      "role": "action",
+      "text": "오늘은 늘 가던 길 대신, *한 골목만* 돌아가 보세요.",
+      "scene": "rain"
+    },
+    {
+      "role": "close",
+      "text": "변화는 멀리서 오지 않습니다. *내 안에서* 시작됩니다.",
+      "scene": "grow"
+    }
+  ]
+}

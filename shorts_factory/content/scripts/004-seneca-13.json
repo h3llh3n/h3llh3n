@@ -1,0 +1,44 @@
+{
+  "id": "004-seneca-13",
+  "quote_id": "seneca-13",
+  "title": "걱정이 많은 밤에 꺼내 읽는 말",
+  "summary": "잠 못 드는 밤, 2천 년 전 세네카가 건네는 한 문장.",
+  "question": "요즘 가장 자주 하는 걱정은 무엇인가요?",
+  "mood": "night",
+  "tags": [
+    "걱정",
+    "불안"
+  ],
+  "beats": [
+    {
+      "role": "hook",
+      "text": "오늘 밤도 *걱정* 때문에 잠이 오지 않나요?",
+      "scene": "desk"
+    },
+    {
+      "role": "quote",
+      "text": "우리는 현실보다 상상 속에서 더 자주 고통받는다.",
+      "scene": "rain"
+    },
+    {
+      "role": "insight",
+      "text": "*작년 이맘때* 했던 걱정을 떠올려 보세요. 몇 개나 기억나나요?",
+      "scene": "boat"
+    },
+    {
+      "role": "insight",
+      "text": "걱정은 내일의 비를 막지 못합니다. *오늘의 햇살만* 가릴 뿐입니다.",
+      "scene": "rain"
+    },
+    {
+      "role": "action",
+      "text": "걱정을 종이에 적고, 지금 할 수 있는 일에만 *동그라미를* 치세요.",
+      "scene": "desk"
+    },
+    {
+      "role": "close",
+      "text": "나머지는, *내일의 나에게* 맡겨도 괜찮습니다.",
+      "scene": "stargaze"
+    }
+  ]
+}

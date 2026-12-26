@@ -1,0 +1,44 @@
+{
+  "id": "008-seneca-brev",
+  "quote_id": "seneca-brev",
+  "title": "시간이 늘 부족한 진짜 이유",
+  "summary": "시간이 없다고 느낄 때 꺼내 보는 세네카의 한 문장.",
+  "question": "나를 위한 30분, 언제 비워두시겠어요?",
+  "mood": "night",
+  "tags": [
+    "시간관리",
+    "집중"
+  ],
+  "beats": [
+    {
+      "role": "hook",
+      "text": "*시간이 없다는* 말, 오늘 몇 번 했나요?",
+      "scene": "walk"
+    },
+    {
+      "role": "quote",
+      "text": "우리에게 시간이 부족한 것이 아니라, 많은 시간을 흘려보내는 것이다.",
+      "scene": "boat"
+    },
+    {
+      "role": "insight",
+      "text": "돈은 잃으면 바로 압니다. *시간은 잃어도* 알아채지 못합니다.",
+      "scene": "rain"
+    },
+    {
+      "role": "insight",
+      "text": "하루 30분이면 일 년에 *180시간이* 넘습니다.",
+      "scene": "grow"
+    },
+    {
+      "role": "action",
+      "text": "오늘 가장 먼저, 나를 위한 *30분을* 비워두세요.",
+      "scene": "desk"
+    },
+    {
+      "role": "close",
+      "text": "시간은 남는 것이 아니라, *지키는 것입니다.*",
+      "scene": "boat"
+    }
+  ]
+}

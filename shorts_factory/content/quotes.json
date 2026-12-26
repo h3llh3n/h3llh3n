@@ -1,0 +1,106 @@
+[
+  {
+    "id": "tao-64",
+    "ko": "천 리 길도 발밑의 한 걸음에서 시작된다.",
+    "source": "노자 『도덕경』",
+    "original": "千里之行 始於足下",
+    "ref": "64장",
+    "rights": "public_domain"
+  },
+  {
+    "id": "tao-33",
+    "ko": "남을 이기는 사람은 힘이 세고, 자신을 이기는 사람은 강하다.",
+    "source": "노자 『도덕경』",
+    "original": "勝人者有力 自勝者強",
+    "ref": "33장",
+    "rights": "public_domain"
+  },
+  {
+    "id": "tao-44",
+    "ko": "만족을 알면 욕되지 않고, 멈출 줄 알면 위태롭지 않다.",
+    "source": "노자 『도덕경』",
+    "original": "知足不辱 知止不殆",
+    "ref": "44장",
+    "rights": "public_domain"
+  },
+  {
+    "id": "seneca-13",
+    "ko": "우리는 현실보다 상상 속에서 더 자주 고통받는다.",
+    "source": "세네카 『루킬리우스에게 보내는 편지』",
+    "original": "saepius opinione quam re laboramus",
+    "ref": "편지 13",
+    "rights": "public_domain"
+  },
+  {
+    "id": "seneca-brev",
+    "ko": "우리에게 시간이 부족한 것이 아니라, 많은 시간을 흘려보내는 것이다.",
+    "source": "세네카 『인생의 짧음에 관하여』",
+    "original": "Non exiguum temporis habemus, sed multum perdidimus.",
+    "ref": "1장",
+    "rights": "public_domain"
+  },
+  {
+    "id": "epictetus-5",
+    "ko": "사람을 괴롭히는 것은 일 자체가 아니라, 그 일에 대한 생각이다.",
+    "source": "에픽테토스 『엥케이리디온』",
+    "original": "",
+    "ref": "5장",
+    "rights": "public_domain"
+  },
+  {
+    "id": "marcus-5-16",
+    "ko": "영혼은 생각의 빛깔로 물든다.",
+    "source": "마르쿠스 아우렐리우스 『명상록』",
+    "original": "the soul is dyed by the thoughts (G. Long 역)",
+    "ref": "5권 16",
+    "rights": "public_domain"
+  },
+  {
+    "id": "marcus-5-20",
+    "ko": "길을 막는 것이 도리어 길을 돕는다.",
+    "source": "마르쿠스 아우렐리우스 『명상록』",
+    "original": "that which is an obstacle on the road helps us on this road (G. Long 역)",
+    "ref": "5권 20",
+    "rights": "public_domain"
+  },
+  {
+    "id": "marcus-10-16",
+    "ko": "좋은 사람이 어떤 사람인지 더는 논하지 말고, 그런 사람이 되어라.",
+    "source": "마르쿠스 아우렐리우스 『명상록』",
+    "original": "",
+    "ref": "10권 16",
+    "rights": "public_domain"
+  },
+  {
+    "id": "analects-15",
+    "ko": "잘못하고도 고치지 않는 것, 그것이 진짜 잘못이다.",
+    "source": "공자 『논어』",
+    "original": "過而不改 是謂過矣",
+    "ref": "위령공편",
+    "rights": "public_domain"
+  },
+  {
+    "id": "analects-1-16",
+    "ko": "남이 나를 알아주지 않음을 걱정하지 말고, 내가 남을 알지 못함을 걱정하라.",
+    "source": "공자 『논어』",
+    "original": "不患人之不己知 患不知人也",
+    "ref": "학이편 16",
+    "rights": "public_domain"
+  },
+  {
+    "id": "zhongyong-20",
+    "ko": "남이 한 번에 해내면, 나는 백 번을 한다.",
+    "source": "『중용』",
+    "original": "人一能之 己百之",
+    "ref": "20장",
+    "rights": "public_domain"
+  },
+  {
+    "id": "walden-18",
+    "ko": "세상이 변하는 것이 아니라, 우리가 변한다.",
+    "source": "헨리 데이비드 소로 『월든』",
+    "original": "Things do not change; we change.",
+    "ref": "맺음말",
+    "rights": "public_domain"
+  }
+]
