@@ -21,4 +21,4 @@ Hellhen Shorts 는 운영자 본인의 YouTube 채널에 직접 만든 영상을
 이 도구는 YouTube API 서비스를 사용합니다. [YouTube 서비스 약관](https://www.youtube.com/t/terms)과 [Google 개인정보처리방침](https://policies.google.com/privacy)이 함께 적용됩니다.
 
 ## 문의
-[저장소 Issues](https://github.com/h3llh3n/h3llh3n/issues)
+Google 로그인 동의 화면에 표시되는 지원 이메일로 연락해 주세요.
