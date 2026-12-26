@@ -369,7 +369,7 @@ def score(shots, total, seed):
 
 
 def mix_audio(p, shots, voices, total, seed):
-    bed = score(shots, total, seed) * .55
+    bed = score(shots, total, seed) * .32
     voice, gate = np.zeros(len(bed), np.float32), np.zeros(len(bed), np.float32)
     if voices:
         ref = np.median([np.sqrt((v[np.abs(v) > .01] ** 2).mean()) for _, v in voices])
