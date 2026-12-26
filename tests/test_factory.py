@@ -10,6 +10,12 @@ import pytest
 from shorts_factory import __main__ as cli
 from shorts_factory import render, schema, tts, writer, youtube
 
+@pytest.fixture(autouse=True)
+def no_voice_keys(monkeypatch):
+    for k in ("GOOGLE_TTS_API_KEY", "ELEVENLABS_API_KEY", "ELEVENLABS_VOICE_ID"):
+        monkeypatch.delenv(k, raising=False)
+
+
 CFG, QUOTES = schema.load_config(), schema.load_quotes()
 SCRIPTS = schema.load_scripts(QUOTES)
 
@@ -125,3 +131,26 @@ def test_list_count_must_match_title():
     s.title = "조용히 무너지는 사람의 습관 6가지"
     with pytest.raises(ValueError):
         schema.check(s, QUOTES)
+
+
+def test_own_voice_preferred_and_decoded(monkeypatch, tmp_path):
+    import subprocess
+    mp3 = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", "sine=440:d=1", "-f", "mp3", "-"],
+                         stdout=subprocess.PIPE, check=True).stdout
+    seen = []
+
+    def post(url, **k):
+        seen.append((url, k))
+        r = Resp()
+        r.content = mp3
+        return r
+
+    monkeypatch.setattr(tts.requests, "post", post)
+    monkeypatch.setenv("GOOGLE_TTS_API_KEY", "g")
+    monkeypatch.setenv("ELEVENLABS_API_KEY", "e")
+    with pytest.raises(RuntimeError):   # 음성 ID 가 빠지면 Google 로 넘어가지 않는다
+        tts.synthesize("안녕", CFG)
+    monkeypatch.setenv("ELEVENLABS_VOICE_ID", "me")
+    x = tts.synthesize("안녕", CFG)
+    assert seen[0][0].endswith("/me") and seen[0][1]["headers"] == {"xi-api-key": "e"}
+    assert .95 < len(x) / tts.SR < 1.15

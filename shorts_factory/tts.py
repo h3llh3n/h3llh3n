@@ -1,13 +1,18 @@
-"""Google Cloud Text-to-Speech 내레이션. 키가 없으면 자막+음악만으로 만든다."""
+"""내레이션. ElevenLabs(내 목소리)가 설정돼 있으면 우선 쓰고, 없으면 Google TTS 를 쓴다.
+
+둘 다 없으면 자막+음악만으로 만든다.
+"""
 import base64
 import io
 import os
 import re
+import subprocess
 import wave
 
 import numpy as np
 import requests
 
+ELEVEN = "https://api.elevenlabs.io/v1/text-to-speech/"
 URL = "https://texttospeech.googleapis.com/v1/text:synthesize"
 SR = 44100
 
@@ -26,8 +31,32 @@ def _trim(x, level=.006):
     return x[max(0, loud[0] - 1500):loud[-1] + 3000] if len(loud) else x
 
 
+def provider():
+    key, voice = os.environ.get("ELEVENLABS_API_KEY"), os.environ.get("ELEVENLABS_VOICE_ID")
+    if key and voice:
+        return "elevenlabs"
+    if key or voice:                    # 반쪽 설정이면 엉뚱한 목소리로 올리지 말고 멈춘다
+        raise RuntimeError("ELEVENLABS_API_KEY 와 ELEVENLABS_VOICE_ID 를 둘 다 설정하세요")
+    return "google" if os.environ.get("GOOGLE_TTS_API_KEY") else None
+
+
+def _eleven(text, cfg):
+    r = requests.post(ELEVEN + os.environ["ELEVENLABS_VOICE_ID"], timeout=120,
+                      params={"output_format": "mp3_44100_128"},
+                      headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]},
+                      json={"text": text, "model_id": cfg["elevenlabs_model"]})
+    if not r.ok:
+        raise RuntimeError(f"ElevenLabs 실패 {r.status_code}: {r.text[:400]}")
+    pcm = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", "-", "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
+                         input=r.content, stdout=subprocess.PIPE, check=True).stdout
+    return _trim(np.frombuffer(pcm, np.float32))
+
+
 def synthesize(text, cfg):
-    """float32 mono 44.1kHz. 키가 없으면 None."""
+    """float32 mono 44.1kHz. 설정된 목소리가 없으면 None."""
+    who = provider()
+    if who == "elevenlabs":
+        return _eleven(text, cfg)
     key = os.environ.get("GOOGLE_TTS_API_KEY")
     if not key:
         return None

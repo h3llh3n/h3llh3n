@@ -1,6 +1,7 @@
 {
   "fps": 30,
   "voice": "ko-KR-Chirp3-HD-Charon",
+  "elevenlabs_model": "eleven_multilingual_v2",
   "speaking_rate": 0.95,
   "chars_per_second": 6.2,
   "beat_padding": 0.7,

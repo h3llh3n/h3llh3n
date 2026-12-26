@@ -20,7 +20,8 @@ Settings → Secrets and variables → Actions
 | 종류 | 이름 | 필수 |
 |---|---|---|
 | Secret | `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` | 업로드에 필수 |
-| Secret | `GOOGLE_TTS_API_KEY` | 업로드에 필수 |
+| Secret | `GOOGLE_TTS_API_KEY` | 업로드에 필수 (내 목소리를 쓰면 생략 가능) |
+| Secret | `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID` | 내 목소리를 쓸 때. 있으면 Google 목소리 대신 사용 |
 | Secret | `ANTHROPIC_API_KEY` | 준비된 대본 14개를 다 쓴 뒤부터 필수 |
 | Variable | `SHORTS_ENABLED` = `true` | 매일 자동 실행을 켤 때 |
 

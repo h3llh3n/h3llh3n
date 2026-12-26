@@ -24,6 +24,7 @@ def now():
 
 
 def cmd_make(a):
+    from . import tts
     from .render import render
     cfg, quotes = schema.load_config(), schema.load_quotes()
     scripts, state = schema.load_scripts(quotes), load_state()
@@ -36,8 +37,8 @@ def cmd_make(a):
                 raise SystemExit("남은 대본이 없습니다. ANTHROPIC_API_KEY 를 설정하거나 content/scripts 에 대본을 추가하세요.")
             from .writer import write
             s = write(quotes, scripts, cfg)
-    if a.require_voice and not os.environ.get("GOOGLE_TTS_API_KEY"):
-        raise SystemExit("GOOGLE_TTS_API_KEY 가 없습니다")
+    if a.require_voice and not tts.provider():
+        raise SystemExit("목소리 설정이 없습니다. GOOGLE_TTS_API_KEY 또는 ELEVENLABS_* 를 설정하세요")
     info = render(s, quotes, cfg, OUT / f"{s.id}.mp4")
     (OUT / "job.json").write_text(json.dumps({"id": s.id, "video": str(OUT / f"{s.id}.mp4"), **info}))
     print(f"{s.id}: {OUT / (s.id + '.mp4')} {info}")
