@@ -6,7 +6,9 @@
     "privacy": "private"
   },
   "002-tao-64": {
-    "status": "uploading",
-    "at": "2026-12-26T15:12:16+00:00"
+    "status": "published",
+    "at": "2026-12-26T15:12:19+00:00",
+    "video_id": "nlRofiUMm0U",
+    "privacy": "public"
   }
 }
