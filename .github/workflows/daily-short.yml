@@ -8,14 +8,44 @@ on:
         description: "YouTube 에 업로드 (끄면 영상만 만들어 Artifacts 에 저장)"
         type: boolean
         default: false
+      voice:
+        description: "긴 영상 음성만 만들기: 이야기 이름 (예: napoleon). 업로드하지 않는다"
+        type: string
+        default: ""
 permissions:
   contents: write
 concurrency:
   group: daily-short
 jobs:
+  voice:
+    if: github.event_name == 'workflow_dispatch' && inputs.voice != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libegl1 libgl1
+          pip install -q -r requirements.txt
+      - name: 음성 만들어 브랜치에 저장
+        env:
+          STORY: ${{ inputs.voice }}
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+        run: |
+          python -m longform voice "$STORY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add longform/voice
+          git diff --cached --quiet || { git commit -qm "chore: longform narration"; git push; }
   run:
     # 저장소 변수 SHORTS_ENABLED=true 를 설정하기 전에는 예약 실행이 아무 일도 하지 않는다
-    if: github.event_name == 'workflow_dispatch' || vars.SHORTS_ENABLED == 'true'
+    if: (github.event_name == 'workflow_dispatch' && inputs.voice == '') || (github.event_name == 'schedule' && vars.SHORTS_ENABLED == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
