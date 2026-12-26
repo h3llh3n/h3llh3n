@@ -7,6 +7,7 @@ import io
 import os
 import re
 import subprocess
+import time
 import wave
 
 import numpy as np
@@ -40,8 +41,17 @@ def provider():
     return "google" if os.environ.get("GOOGLE_TTS_API_KEY") else None
 
 
+def _post(url, **k):
+    """요청이 몰리거나(429) 서버가 잠깐 아프면(5xx) 쉬었다가 다시 시도한다."""
+    for wait in (10, 20, 40, 60, 60, None):
+        r = requests.post(url, **k)
+        if r.ok or wait is None or not (r.status_code == 429 or r.status_code >= 500):
+            return r
+        time.sleep(wait)
+
+
 def _eleven(text, cfg):
-    r = requests.post(ELEVEN + os.environ["ELEVENLABS_VOICE_ID"], timeout=120,
+    r = _post(ELEVEN + os.environ["ELEVENLABS_VOICE_ID"], timeout=120,
                       params={"output_format": "mp3_44100_128"},
                       headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]},
                       json={"text": text, "model_id": cfg["elevenlabs_model"]})
@@ -60,7 +70,7 @@ def synthesize(text, cfg):
     key = os.environ.get("GOOGLE_TTS_API_KEY")
     if not key:
         return None
-    r = requests.post(URL, headers={"X-Goog-Api-Key": key}, timeout=60, json={
+    r = _post(URL, headers={"X-Goog-Api-Key": key}, timeout=60, json={
         "input": {"text": text},
         "voice": {"languageCode": "ko-KR", "name": cfg["voice"]},
         "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": 24000,

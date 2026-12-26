@@ -215,3 +215,11 @@ def test_prepared_scripts_use_each_scene_once_per_video():
             writer.check_scenes(s.beats)
     with pytest.raises(ValueError):
         writer.check_scenes([SCRIPTS["002-tao-64"].beats[0]] * 2)
+
+
+def test_tts_waits_when_busy(monkeypatch):
+    codes, waits = [429, 503, 200, 400], []
+    monkeypatch.setattr(tts.requests, "post", lambda *a, **k: type("R", (), {"ok": codes[0] == 200, "status_code": codes.pop(0)}))
+    monkeypatch.setattr(tts.time, "sleep", waits.append)
+    assert tts._post("x").status_code == 200 and len(waits) == 2
+    assert tts._post("x").status_code == 400 and len(waits) == 2    # 설정 오류는 바로 알린다
