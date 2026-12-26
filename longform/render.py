@@ -67,6 +67,11 @@ def make_voices(story, lines):
             p.unlink()
 
 
+def chapters(story):
+    """YouTube 설명란에 넣는 장별 시각."""
+    return "\n".join(f"{int(s['start']) // 60}:{int(s['start']) % 60:02d} {s['chapter']}" for s in timeline(story)[0] if s.get("chapter"))
+
+
 def timeline(story):
     """장면마다 시작, 길이, 문장별 (시작, 길이)를 정한다."""
     t, shots, voices = 0.0, [], []
@@ -402,7 +407,7 @@ def render(story, out, a=0.0, b=None):
         with ProcessPoolExecutor(workers) as ex:
             segs = list(ex.map(_segment, [(shots, p, q, d / f"{i:03d}.mp4") for i, (p, q) in enumerate(zip(cuts, cuts[1:]))]))
         (d / "l.txt").write_text("".join(f"file '{p}'\n" for p in segs))
-        mix_audio(d / "a.wav", shots, voices, total, 7)
+        mix_audio(d / "a.wav", shots, voices, total, sum(story.NAME.encode()) if story.NAME != "napoleon" else 7)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(d / "l.txt"), "-ss", str(lo / FPS), "-i", str(d / "a.wav"),
                         "-c:v", "copy", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "160k",
                         "-movflags", "+faststart", "-shortest", str(out)], check=True)

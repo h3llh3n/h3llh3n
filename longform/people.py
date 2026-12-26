@@ -5,7 +5,9 @@ from functools import lru_cache
 import numpy as np
 import skia
 
+from . import people_world as world
 from .ink import INK, Pen, TAU, clamp, curve, fill, lerp, mix, oval
+from .people_world import banner, bow, brush, cup, spear, specs, sword    # noqa: F401 (대본에서 이름으로 부른다)
 
 SKIN = "#ecc6a0"
 BLUE, RED, WHITE, GOLD, GREY, GREEN = "#34507e", "#b8453a", "#f1ead8", "#d8a843", "#8f8c84", "#4f7058"
@@ -35,6 +37,7 @@ WHO = {
     "modern": dict(kind="hoodie", coat="#d08a4c", trim="#b06f38", legs="#48566e", hair="mop", hairc="#3a2c26", nose=13),
     "modern2": dict(kind="hoodie", coat="#6f9a94", trim="#557d78", legs="#6b5d56", hair="bob", hairc="#4a3026", nose=11, size=.95),
 }
+WHO |= world.WHO
 # 손 위치(어깨 기준): 가까운 팔, 먼 팔
 ARMS = {
     "down": ((-6, 128), (22, 126)), "back": ((-46, 92), (-30, 92)), "coat": ((38, 62), (26, 124)),
@@ -108,10 +111,14 @@ def _hat(p, o, seed):
         p.shape([(-48, -10), (-54, -44), (-30, -72), (2, -66), (22, -88), (40, -76), (46, -26), (0, -28)], RED, 3.8, smooth=True)
         for r, col in ((9, BLUE), (6, WHITE), (3, RED)):
             p.block(oval(-20, -34, r, r, n=12), col, 0, 0)
+    elif k:
+        world.hat(p, o)
 
 
 def _hair(p, o, front):
     k, col = o["hair"], o["hairc"]
+    if k == "queue":
+        return world.queue_hair(p, col, front)
     if not front:
         if k == "long":
             p.shape([(-42, -34), (-56, 10), (-54, 48), (-22, 54), (-4, 30), (-10, -20)], col, 3.6, smooth=True)
@@ -233,6 +240,11 @@ def _body(p, o, sway):
         p.shape([(-36, sh), (6, sh - 6), (36, sh + 2), (44, -230), (38, hp + 10), (-38, hp + 10), (-44, -230)], col, 3.8, smooth=True)
         p.shape([(-30, sh + 8), (0, sh - 14), (32, sh + 8), (4, sh + 24)], tr, 3.2, smooth=True)
         p.line([(-14, -222), (30, -222), (34, -196)], 2.8)
+    elif k == "plate":
+        world.plate_body(p, o, sway, sh, hp)
+    if o.get("studs"):
+        for i in range(18):
+            p.block(oval(-26 + (i % 3) * 13 + (i % 2) * 30, -286 + i // 3 * 38, 4, 4, n=8), o["studs"], 0, 0)
     if o.get("belts"):
         for a, b in (((-34, sh + 6), (32, -196)), ((32, sh + 6), (-32, -196))):
             p.line([a, b], 9, "#f1ead8", double=False)
@@ -310,7 +322,7 @@ def person(c, who, x, y, s=1.0, face=1, t=0.0, arms="down", legs="stand", mood="
             off = (off[0] + sw, off[1] - 6)
     wob = (math.sin(t * 2.6 + seed) * 3, math.sin(t * 3.4 + seed) * 4) if cur in ("point", "up", "both", "shrug", "give", "crown") else (0, 0)
     off = (off[0] + wob[0], off[1] + wob[1])
-    slv = o["coat"]
+    slv = world.STEEL if o["kind"] == "plate" else o["coat"]
     skin = o.get("skin", SKIN)
 
     def arm(root, h, c0, bend, pt=False):
@@ -349,7 +361,7 @@ def person(c, who, x, y, s=1.0, face=1, t=0.0, arms="down", legs="stand", mood="
     c.restore()
     if not behind and not raised:
         arm((-22, sh + 2), near, slv, 1)
-    if o.get("trim") == GOLD and o["kind"] == "tail":
+    if o.get("epaul") or o.get("trim") == GOLD and o["kind"] == "tail":
         for ex in (-32, 34):
             p.shape(oval(ex, sh - 8, 17, 8, n=12), GOLD, 2.6)
             p.hatch(ex - 14, sh - 4, ex + 14, sh + 8, 6, 2, 0, GOLD, 1)

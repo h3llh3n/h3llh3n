@@ -2,6 +2,11 @@
 NAME = "napoleon"
 TITLE = "모스크바까지 간 나폴레옹은 왜 무너졌을까 | 멈출 줄 안다는 것"
 CARD = "#5a3230"
+REGION = "유럽"
+ORDER = 1
+THUMB = dict(bg="moscow_fire", shift=(-60, -40), fx=[("fire", dict(at=((900, 770), (1260, 775), (1700, 770)), k=1.5))],
+             cast=[("napoleon", dict(x=1430, y=1330, s=2.75, face=-1, arms="coat", mood="worry"))],
+             lines=[("이겼는데,", "#fff6df"), ("왜 무너졌나", "#ffcf4a")], tag="나폴레옹 · 모스크바 1812")
 
 
 def P(who, x, y=930, s=1.35, **k):

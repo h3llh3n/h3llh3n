@@ -1,4 +1,4 @@
-"""python -m longform.publish <reserve|upload> <이야기>  긴 영상을 한 번만 공개로 올린다."""
+"""python -m longform.publish <check|reserve|upload> <이야기>  긴 영상을 한 번만 공개로 올린다."""
 import json
 import subprocess
 import sys
@@ -9,22 +9,19 @@ import requests
 from shorts_factory import youtube
 from shorts_factory.__main__ import now
 
-STATE = Path(__file__).parent / "published.json"
+from . import catalog, render
+
 THUMB = "https://www.googleapis.com/upload/youtube/v3/thumbnails/set"
 
 
-def load():
-    return json.loads(STATE.read_text("utf-8")) if STATE.exists() else {}
-
-
 def save(name, **entry):
-    STATE.write_text(json.dumps(load() | {name: entry | {"at": now()}}, ensure_ascii=False, indent=2) + "\n", "utf-8")
+    catalog.STATE.write_text(json.dumps(catalog.published() | {name: entry | {"at": now()}}, ensure_ascii=False, indent=2) + "\n", "utf-8")
 
 
 def metadata(name):
     text = Path(f"docs/longform-{name}-youtube.txt").read_text("utf-8")
     title, desc = text.split("[제목]\n")[1].split("\n\n[설명]\n")
-    title, desc = title.strip(), desc.strip()
+    title, desc = title.strip(), desc.strip().replace("{chapters}", render.chapters(catalog.load(name)))
     assert title and len(title) <= 100 and len(desc.encode()) <= 5000 and not set("<>") & set(title + desc)
     return {"snippet": {"title": title, "description": desc,
                         "tags": [w[1:] for w in desc.splitlines()[-1].split() if w.startswith("#")],
@@ -43,14 +40,18 @@ def check(video):
 def main():
     cmd, name = sys.argv[1:3]
     video, thumb, body = Path(f"out/{name}.mp4"), Path(f"out/{name}_thumb.jpg"), metadata(name)
+    if cmd == "check":
+        check(video)
+        print(body["snippet"]["description"])
+        return
     if cmd == "reserve":
-        if name in load():
-            raise SystemExit(f"{name} 은 이미 처리됨: {load()[name]}")
+        if name in catalog.published():
+            raise SystemExit(f"{name} 은 이미 처리됨: {catalog.published()[name]}")
         check(video)
         assert 0 < thumb.stat().st_size < 2_000_000
         save(name, status="uploading")
         return
-    if load().get(name, {}).get("status") != "uploading":
+    if catalog.published().get(name, {}).get("status") != "uploading":
         raise SystemExit("먼저 reserve 를 실행하세요")
     try:
         r = youtube.upload(video, body)
