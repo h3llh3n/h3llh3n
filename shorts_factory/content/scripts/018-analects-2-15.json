@@ -13,12 +13,12 @@
     {
       "role": "hook",
       "text": "책은 쌓이는데 *나는 왜* 그대로일까요?",
-      "scene": "desk"
+      "scene": "library"
     },
     {
       "role": "quote",
       "text": "배우기만 하고 생각하지 않으면 막막하고, 생각만 하고 배우지 않으면 위태롭다.",
-      "scene": "boat"
+      "scene": "forest"
     },
     {
       "role": "insight",

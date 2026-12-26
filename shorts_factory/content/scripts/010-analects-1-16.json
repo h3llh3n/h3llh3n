@@ -13,17 +13,17 @@
     {
       "role": "hook",
       "text": "나이는 저절로 들지만, *깊이는* 저절로 생기지 않습니다.",
-      "scene": "stargaze"
+      "scene": "train"
     },
     {
       "role": "item",
       "text": "첫째, 말하기보다 *끝까지* 듣습니다.",
-      "scene": "desk"
+      "scene": "talk"
     },
     {
       "role": "item",
       "text": "둘째, 모르는 것을 *모른다고* 말합니다.",
-      "scene": "climb"
+      "scene": "library"
     },
     {
       "role": "item",
@@ -33,17 +33,17 @@
     {
       "role": "item",
       "text": "넷째, 도와준 일을 *생색내지* 않습니다.",
-      "scene": "rain"
+      "scene": "snow"
     },
     {
       "role": "item",
       "text": "다섯째, 혼자 있는 시간을 *즐길 줄* 압니다.",
-      "scene": "boat"
+      "scene": "beach"
     },
     {
       "role": "quote",
       "text": "남이 나를 알아주지 않음을 걱정하지 말고, 내가 남을 알지 못함을 걱정하라.",
-      "scene": "stargaze"
+      "scene": "crowd"
     },
     {
       "role": "close",

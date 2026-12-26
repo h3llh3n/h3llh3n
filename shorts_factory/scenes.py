@@ -189,7 +189,8 @@ def walk_speed(s, speed=1.0):
     return 4 * STRIDE * CADENCE * speed * s
 
 
-def person(c, x, y, t, s=1.0, pose="walk", face=1, coat=COAT, rim="#ffd9a0", hold=None, speed=1.0, wind=1.0, feet=None):
+def person(c, x, y, t, s=1.0, pose="walk", face=1, coat=COAT, rim="#ffd9a0", hold=None, speed=1.0, wind=1.0, feet=None,
+           scarf=SCARF, hair=INK):
     """(x, y) 는 발바닥(앉은 자세는 엉덩이) 위치. feet 를 주면 발 위치를 직접 정한다(계단)."""
     c.save()
     c.translate(x, y)
@@ -220,7 +221,8 @@ def person(c, x, y, t, s=1.0, pose="walk", face=1, coat=COAT, rim="#ffd9a0", hol
     tail = [(lean - 4, sh + 4)]
     for i in range(1, 9):
         tail.append((lean - 4 - i * 12 * wind, sh + 4 + i * (3 + 9 * (1 - wind)) + math.sin(t * 5 - i * .75) * i * 1.8 * wind))
-    c.drawPath(poly(tail), stroke(mix(SCARF, INK, .18), 15))
+    if scarf:
+        c.drawPath(poly(tail), stroke(mix(scarf, INK, .18), 15))
 
     if pose == "walk":                  # 뒤쪽 팔
         _limb(c, lean, sh + 14, lean + math.cos(ph) * 30, sh + 74, 34, 34, 1, stroke(mix(coat, INK, .5), 16))
@@ -240,14 +242,15 @@ def person(c, x, y, t, s=1.0, pose="walk", face=1, coat=COAT, rim="#ffd9a0", hol
 
     hx, hy = lean + 5, sh - 34
     c.drawCircle(hx, hy, 29, fill(SKIN))
-    hair = skia.Path()
-    hair.addArc(skia.Rect(hx - 34, hy - 37, hx + 31, hy + 27), 128, 212)
-    hair.quadTo(hx + 2, hy - 10, hx - 9, hy + 9)
-    hair.close()
-    c.drawPath(hair, fill(INK))
+    cap = skia.Path()
+    cap.addArc(skia.Rect(hx - 34, hy - 37, hx + 31, hy + 27), 128, 212)
+    cap.quadTo(hx + 2, hy - 10, hx - 9, hy + 9)
+    cap.close()
+    c.drawPath(cap, fill(hair))
     blink = 1 if (t % 3.7) > .13 else .15
     c.drawOval(skia.Rect(hx + 13, hy - 1 - 5 * blink, hx + 19, hy - 1 + 5 * blink), fill(INK))
-    c.drawPath(poly([(lean - 17, sh + 1), (lean + 17, sh + 3)]), stroke(SCARF, 19))
+    if scarf:
+        c.drawPath(poly([(lean - 17, sh + 1), (lean + 17, sh + 3)]), stroke(scarf, 19))
 
     arm = stroke(mix(coat, "#ffffff", .08), 16)
     if hold == "umbrella":
@@ -275,6 +278,13 @@ def person(c, x, y, t, s=1.0, pose="walk", face=1, coat=COAT, rim="#ffd9a0", hol
         glow(c, lx + sw, ly + 28, 210, "#ffb347", .75 + .1 * math.sin(t * 9))
         c.drawRoundRect(skia.Rect(lx + sw - 13, ly + 10, lx + sw + 13, ly + 46), 6, 6, fill("#ffe3a1"))
         c.drawRoundRect(skia.Rect(lx + sw - 13, ly + 10, lx + sw + 13, ly + 46), 6, 6, stroke(INK, 4))
+    elif hold == "book":
+        for d in (-1, 1):
+            pg = poly([(lean + 44, sh + 58), (lean + 44 + d * 27, sh + 44), (lean + 44 + d * 27, sh + 66), (lean + 44, sh + 80)], True)
+            c.drawPath(pg, fill("#fff4d8" if d > 0 else "#e9d9b4"))
+        _limb(c, lean, sh + 14, lean + 32, sh + 74, 34, 32, 1, arm)
+    elif hold == "up":
+        c.drawPath(poly([(lean, sh + 14), (lean + 26, sh - 14), (lean + 40, sh - 50)]), arm)
     elif pose == "walk":
         _limb(c, lean, sh + 14, lean - math.cos(ph) * 30, sh + 74, 34, 34, 1, arm)
     elif pose == "sit":
@@ -599,4 +609,382 @@ def stargaze(c, t, dur):
     motes(c, t, 30, "#d9ff9a", seed=30, y0=1250, rise=12)
 
 
-SCENES = {f.__name__: f for f in (walk, grow, rain, climb, boat, desk, stargaze)}
+def beach(c, t, dur):
+    """새벽 바닷가: 휴식, 비움, 파도처럼 오가는 감정."""
+    sky(c, "#26325c", "#5b6a9a", "#f0a58a", "#ffd9a8")
+    glow(c, 730, 1170, 720, "#ffc68a", .85)
+    c.drawCircle(730, 1175, 104, fill("#fff1cf"))
+    for i in range(3):
+        cloud(c, (i * 470 + 60 + t * (8 + 3 * i)) % (W + 500) - 250, 820 + 80 * i, 1 + .2 * i, "#ffd2bd", .35)
+    birds(c, t, 250 + t * 30, 950 - t * 5, "#3a3558")
+    p = skia.Paint(Dither=True)
+    p.setShader(skia.GradientShader.MakeLinear([skia.Point(0, 1190), skia.Point(0, 1560)],
+                                               [rgb("#e0a08c").toColor(), rgb("#3f7f98").toColor()]))
+    c.drawRect(skia.Rect(0, 1190, W, 1700), p)
+    r = random.Random(2)
+    for i in range(60):                 # 윤슬
+        k = r.random()
+        y, w = 1200 + 270 * k * k, 16 + 70 * k
+        x = 730 + r.uniform(-1, 1) * (70 + 460 * k) + math.sin(t * .7 + i) * 14
+        c.drawLine(x - w / 2, y, x + w / 2, y, stroke("#fff0d2", 3 + 2 * k, .6 * abs(math.sin(t * 1.5 + i * 1.3))))
+    tide = 1500 + 42 * math.sin(t * .9)
+    edge = lambda x, o=0: tide + o + 16 * math.sin(x * .008 + t * .7) + 7 * math.sin(x * .021 - t)
+    c.drawPath(poly([(0, H)] + [(x, 1545 + 10 * math.sin(x * .006)) for x in range(0, W + 13, 12)] + [(W, H)], True), fill("#e7c39c"))
+    c.drawPath(poly([(0, H)] + [(x, max(1545, edge(x, 34))) for x in range(0, W + 13, 12)] + [(W, H)], True), fill("#cfa683"))
+    c.drawPath(poly([(0, 1480)] + [(x, edge(x)) for x in range(0, W + 13, 12)] + [(W, 1480)], True), fill("#5f9fb0", .9))
+    c.drawPath(poly([(x, edge(x)) for x in range(0, W + 13, 12)]), stroke("#fffaf0", 13, .9))
+    c.drawPath(poly([(x, edge(x, -26)) for x in range(0, W + 13, 12)]), stroke("#fffaf0", 5, .5))
+    for i in range(7):                  # 걸어온 발자국
+        c.drawOval(skia.Rect(330 - i * 62, 1712 + (i % 2) * 20 + i * 7, 356 - i * 62, 1722 + (i % 2) * 20 + i * 7), fill("#a9805f", .7))
+    c.drawOval(skia.Rect(350, 1700, 520, 1722), fill("#8d6a55", .45))
+    person(c, 420, 1710, t, 1.5, "stand", wind=1.0)
+
+
+def forest(c, t, dur):
+    """빛이 드는 숲길: 탐색, 선택, 스스로 길 찾기."""
+    sky(c, "#0f2b2b", "#23564c", "#8fbf83", "#e8efb0")
+    glow(c, 760, 1050, 720, "#f6ffc2", .8)
+    v = walk_speed(1.45, .75)
+    for depth, (n, w, col, sp, base) in enumerate(((13, 34, "#5f9a78", .18, 1440), (9, 58, "#2f6a57", .42, 1480))):
+        r = random.Random(depth + 3)
+        for i in range(n):
+            x = (i * 1500 / n + r.uniform(-30, 30) - t * v * sp) % 1500 - 200
+            c.drawRect(skia.Rect(x, 0, x + w * r.uniform(.7, 1.2), base), fill(col))
+        c.drawRect(skia.Rect(0, base - 6, W, H), fill(col))
+    c.save()                            # 빛줄기
+    c.rotate(24, 760, 600)
+    for i in range(5):
+        x = 420 + i * 170 + math.sin(t * .3 + i) * 20
+        p = skia.Paint(AntiAlias=True, BlendMode=skia.BlendMode.kScreen)
+        p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 22))
+        p.setColor4f(rgb("#f4ffb8", .13 + .06 * math.sin(t * .8 + i * 2)))
+        c.drawRect(skia.Rect(x, 100, x + 74, 1750), p)
+    c.restore()
+    g = (1560, 16, .004, 1.0)
+    hill(c, *g, "#1d4a3f", "#0c211f", t * v)
+    ground = lambda x: hill_y(x + t * v, *g)
+    grass(c, t, ground, "#2f6a4f", n=120, seed=6, h=38, scroll=t * v)
+    person(c, 440, ground(440) + 5, t, 1.45, "walk", speed=.75, wind=.7, rim="#f4ffb8")
+    sway = math.sin(t * .4) * 6         # 화면 양옆 앞쪽 나무 (주인공은 가리지 않는다)
+    c.drawRect(skia.Rect(-20, 0, 74 + sway, H), fill("#0a1c1b"))
+    c.drawRect(skia.Rect(W - 96 + sway, 0, W + 20, H), fill("#0a1c1b"))
+    for i in range(5):                  # 위를 덮은 잎
+        c.drawOval(skia.Rect(i * 260 - 160, -190 + 14 * math.sin(t * .6 + i), i * 260 + 260, 150 + 14 * math.sin(t * .6 + i)), fill("#0c2624"))
+    motes(c, t, 34, "#f4ffb8", seed=12, y0=850, rise=18)
+
+
+def train(c, t, dur):
+    """달리는 기차 창가: 시간, 지나간 일, 떠남."""
+    sky(c, "#2a2233", "#3a2f42", "#4a3a48")
+    win = skia.RRect.MakeRectXY(skia.Rect(110, 830, 970, 1370), 46, 46)
+    c.save()
+    c.clipRRect(win, True)
+    p = skia.Paint(Dither=True)
+    p.setShader(skia.GradientShader.MakeLinear([skia.Point(0, 830), skia.Point(0, 1370)],
+                                               [rgb("#4b4f8c").toColor(), rgb("#f09a7a").toColor(), rgb("#ffd59a").toColor()]))
+    c.drawRect(win.rect(), p)
+    glow(c, 730, 1130, 380, "#ffd59a", .8)
+    c.drawCircle(730, 1130, 58, fill("#fff3d0"))
+    hill(c, 1190, 34, .006, 1, "#a8627c", scroll=t * 40)
+    hill(c, 1250, 30, .007, 3, "#6d4668", scroll=t * 130)
+    for i in range(7):
+        x = (i * 230 - t * 300) % 1610 - 200
+        c.drawOval(skia.Rect(x, 1195, x + 90, 1330), fill("#4b3252"))
+    hill(c, 1325, 12, .01, 0, "#36243f", scroll=t * 420)
+    for i in range(2):                  # 휙 지나가는 전신주
+        x = (i * 900 - t * 1500) % 1800 - 300
+        c.drawRect(skia.Rect(x, 800, x + 16, 1400), fill("#1c1524", .85))
+        c.drawRect(skia.Rect(x - 50, 890, x + 66, 902), fill("#1c1524", .85))
+    c.drawPath(poly([(110, 1370), (430, 830), (520, 830), (200, 1370)], True), fill("#ffffff", .06))
+    c.restore()
+    c.drawRRect(win, stroke("#a87f62", 20))
+    c.drawRect(skia.Rect(70, 1376, 1010, 1404), fill("#a87f62"))
+    c.drawRect(skia.Rect(0, 800 - 6, W, 806), fill("#a87f62", .5))
+    for i in range(4):                  # 흔들리는 손잡이
+        c.save()
+        c.translate(150 + i * 260, 806)
+        c.rotate(math.sin(t * 2.3 + i * .4) * 7)
+        c.drawLine(0, 0, 0, 54, stroke("#d9b48a", 6))
+        c.drawCircle(0, 78, 24, stroke("#f0d9b0", 8))
+        c.restore()
+    jolt = math.sin(t * 11) * 1.6
+    c.drawRoundRect(skia.Rect(150, 1440 + jolt, 270, 1760), 34, 34, fill("#7c3f45"))
+    person(c, 330, 1650 + jolt, t, 1.7, "sit", wind=.1, rim="#ffd59a")
+    c.drawRoundRect(skia.Rect(170, 1652 + jolt, 480, 1735), 30, 30, fill("#94505a"))
+    c.drawRect(skia.Rect(0, 1790, W, H), fill("#1d1622"))
+    c.drawRoundRect(skia.Rect(690, 1560, 860, 1700), 16, 16, fill("#c98a4e"))   # 여행 가방
+    c.drawRoundRect(skia.Rect(745, 1530, 805, 1566), 12, 12, stroke("#7a4f2c", 8))
+    c.drawRect(skia.Rect(690, 1615, 860, 1628), fill("#7a4f2c"))
+    c.drawRect(skia.Rect(640, 1700, 920, 1735), fill("#94505a"))
+
+
+BOOKS = ("#a4574f", "#4f7a86", "#c99a5b", "#6b5a8e", "#7d9a6a", "#b8705a", "#3f5f7a")
+
+
+@lru_cache(None)
+def _shelf(seed, x0, x1, hmax):
+    r, x, out = random.Random(seed), x0, []
+    while x < x1 - 20:
+        w = r.uniform(20, 42)
+        out.append((x, min(w, x1 - x), r.uniform(.68, .94) * hmax, r.choice(BOOKS)))
+        x += w + 3
+    return out
+
+
+def library(c, t, dur):
+    """책이 떠오르는 도서관: 지식, 배움, 호기심."""
+    sky(c, "#1c1730", "#2f2440", "#3d2c40")
+    for row in range(6):
+        y = 700 + row * 165
+        for bay in range(3):
+            x0 = 20 + bay * 353
+            c.drawRect(skia.Rect(x0, y - 150, x0 + 333, y), fill("#241a2c"))
+            for x, w, h, col in _shelf(row * 10 + bay, x0 + 8, x0 + 325, 140):
+                c.drawRoundRect(skia.Rect(x, y - h, x + w, y), 3, 3, fill(mix(col, "#1c1730", .32)))
+                c.drawRect(skia.Rect(x + 4, y - h + 18, x + w - 4, y - h + 23), fill("#ffdf9c", .35))
+        c.drawRect(skia.Rect(0, y, W, y + 15), fill("#6e4a3c"))
+    for x in (0, 353, 706, 1060):
+        c.drawRect(skia.Rect(x, 535, x + 20, 1540), fill("#7d5646"))
+    c.drawRect(skia.Rect(0, 1540, W, H), fill("#3a2630"))
+    c.drawOval(skia.Rect(140, 1590, 940, 1720), fill("#8a4a4a", .65))
+    glow(c, 470, 1330, 620, "#ffbf6b", .6 + .03 * math.sin(t * 5))
+    c.drawLine(890, 1650, 780, 700, stroke("#b98a5c", 14))      # 사다리
+    c.drawLine(970, 1650, 860, 700, stroke("#b98a5c", 14))
+    for i in range(10):
+        k = i / 10 + .05
+        c.drawLine(lerp(890, 780, k), lerp(1650, 700, k), lerp(970, 860, k), lerp(1650, 700, k), stroke("#b98a5c", 9))
+    for i, (x, y, s) in enumerate(((640, 1130, 1.0), (240, 1010, .8), (520, 920, .65))):
+        k = ease((t - .5 - i * .7) / 1.4)
+        if k <= 0:
+            continue
+        yy = y + (1 - k) * 260 + math.sin(t * 1.4 + i * 2) * 14
+        glow(c, x, yy, 150 * s, "#ffe3a1", .7 * k)
+        flap = 26 + 12 * math.sin(t * 4 + i)
+        for d in (-1, 1):
+            pg = poly([(x, yy), (x + d * 70 * s, yy - flap * s), (x + d * 70 * s, yy + (62 - flap) * s), (x, yy + 58 * s)], True)
+            c.drawPath(pg, fill("#fff4d8" if d > 0 else "#efdfb8", k))
+    person(c, 420, 1655, t, 1.5, "stand", hold="book", wind=.1, rim="#ffbf6b")
+    motes(c, t, 40, "#ffdf9c", seed=18, y0=850, y1=1650, rise=30)
+
+
+def snow(c, t, dur):
+    """눈 내리는 밤거리: 외로움, 견디는 시간, 남는 발자국."""
+    sky(c, "#101a3a", "#26345f", "#5a6c9a", "#a9b6d4")
+    v = walk_speed(1.45, .62)
+    r = random.Random(17)
+    for i in range(9):                  # 불 켜진 집
+        w, h = 190, r.uniform(210, 370)
+        x = (i * 205 - t * v * .35) % 1845 - 260
+        col = r.choice(("#2b3560", "#343c69", "#3a3560"))
+        c.drawRect(skia.Rect(x, 1480 - h, x + w, 1500), fill(col))
+        c.drawPath(poly([(x - 14, 1480 - h), (x + w / 2, 1390 - h), (x + w + 14, 1480 - h)], True), fill("#dfe8f7"))
+        for wx in (x + 32, x + 112):
+            for wy in range(int(1480 - h) + 36, 1420, 86):
+                if r.random() < .75:
+                    c.drawRect(skia.Rect(wx, wy, wx + 42, wy + 48), fill("#ffd48a", .9))
+                    c.drawLine(wx + 21, wy, wx + 21, wy + 48, stroke(col, 4))
+    g = (1550, 12, .005, 0.0)
+    hill(c, *g, "#dbe5f5", "#7f90ba", t * v)
+    for i in range(3):                  # 가로등
+        x = (i * 620 + 420 - t * v) % 1860 - 300
+        y = hill_y(x + t * v, *g) + 8
+        c.drawLine(x, y, x, y - 480, stroke("#1d2444", 13))
+        c.drawLine(x, y - 480, x + 54, y - 480, stroke("#1d2444", 10))
+        glow(c, x + 56, y - 446, 270, "#ffd48a", .85)
+        c.drawOval(skia.Rect(x + 36, y - 474, x + 78, y - 436), fill("#fff0c4"))
+    for i in range(12):                 # 지나온 발자국이 땅과 함께 흘러간다
+        step = 2 * STRIDE * 1.45
+        x = 450 - (t * v % step) - i * step
+        y = hill_y(x + t * v, *g) + 12
+        c.drawOval(skia.Rect(x - 13, y - 4, x + 13, y + 5), fill("#8596bf", .8))
+    person(c, 450, hill_y(450 + t * v, *g) + 8, t, 1.45, "walk", speed=.62, coat="#4a4270", rim="#ffd48a")
+    r = random.Random(23)
+    for _ in range(150):
+        d = r.random()
+        x, y = r.uniform(0, W + 120), r.uniform(0, H)
+        yy = (y + t * (70 + 130 * d)) % (H + 40) - 20
+        xx = (x - t * (20 + v * .5 * d) + math.sin(t * 1.2 + y) * 18) % (W + 120) - 60
+        c.drawCircle(xx, yy, 2.5 + 5 * d, fill("#ffffff", .35 + .5 * d))
+
+
+def mirror(c, t, dur):
+    """거울 앞에서 나를 본다: 자존감, 자기 이해, 어제의 나."""
+    sky(c, "#231c38", "#3a2c50", "#5a4260")
+    for i in range(7):                  # 벽지 무늬
+        c.drawRect(skia.Rect(i * 170 - 10, 0, i * 170 + 60, 1560), fill("#ffffff", .025))
+    c.drawRect(skia.Rect(0, 1560, W, H), fill("#4a3040"))
+    c.drawRect(skia.Rect(0, 1548, W, 1566), fill("#7d5646"))
+    c.drawOval(skia.Rect(120, 1620, 960, 1760), fill("#7a4a62", .6))
+    k = ease((t - 1) / (dur * .6))
+    frame = skia.Rect(560, 960, 930, 1640)
+    glow(c, 745, 1300, 480, "#ffd48a", .25 + .5 * k)
+    c.drawOval(frame.makeOutset(22, 22), fill("#c4935a"))
+    c.save()
+    path = skia.Path()
+    path.addOval(frame)
+    c.clipPath(path, True)
+    p = skia.Paint()
+    p.setShader(skia.GradientShader.MakeLinear([skia.Point(0, 960), skia.Point(0, 1640)],
+                                               [rgb(mix("#4a4a78", "#f0a87a", k)).toColor(), rgb(mix("#2c2c4c", "#ffe0a4", k)).toColor()]))
+    c.drawRect(frame, p)
+    glow(c, 745, 1220, 300, "#fff0c4", .8 * k)
+    person(c, 760, 1612, t, 1.5, "stand", face=-1, coat=mix(COAT, "#7a5aa8", k), rim="#fff0c4", wind=.25 + .6 * k)
+    c.drawPath(poly([(560, 1500), (820, 960), (880, 960), (620, 1500)], True), fill("#ffffff", .10))
+    c.restore()
+    c.drawOval(frame, stroke("#8a5f3a", 7))
+    person(c, 330, 1690, t, 1.6, "stand", wind=.25, rim="#ffd48a")
+    motes(c, t, int(30 * k), "#ffe3a1", seed=25, y0=950, y1=1650, rise=20)
+
+
+def talk(c, t, dur):
+    """찻집에서 마주 앉은 두 사람: 관계, 경청, 대화."""
+    sky(c, "#33233a", "#54364a", "#7a4c4c")
+    win = skia.Rect(250, 860, 830, 1260)
+    p = skia.Paint()
+    p.setShader(skia.GradientShader.MakeLinear([skia.Point(0, 860), skia.Point(0, 1260)],
+                                               [rgb("#4c4a86").toColor(), rgb("#ffb27d").toColor()]))
+    c.drawRect(win, p)
+    c.save()
+    c.clipRect(win)
+    r = random.Random(40)
+    for i in range(9):
+        h = r.uniform(70, 190)
+        c.drawRect(skia.Rect(240 + i * 70, 1260 - h, 300 + i * 70, 1260), fill("#5a3f66"))
+    c.restore()
+    c.drawRect(win, stroke("#a8745a", 18))
+    c.drawLine(540, 860, 540, 1260, stroke("#a8745a", 10))
+    sw = math.sin(t * .9) * 4
+    c.drawLine(540, 0, 540 + sw, 1010, stroke("#231826", 5))
+    c.drawPath(poly([(490 + sw, 1066), (518 + sw, 1008), (562 + sw, 1008), (590 + sw, 1066)], True), fill("#ffdf9c"))
+    glow(c, 540 + sw, 1080, 560, "#ffc27a", .62)
+    c.drawRect(skia.Rect(0, 1720, W, H), fill("#3a2430"))
+    for x in (290, 790):                # 의자
+        c.drawRoundRect(skia.Rect(x - 80, 1560, x + 80, 1592), 14, 14, fill("#8a5a4a"))
+        for d in (-58, 58):
+            c.drawLine(x + d, 1590, x + d * 1.15, 1725, stroke("#6b4238", 12))
+    person(c, 290, 1562, t, 1.5, "sit", wind=.05, rim="#ffc27a")
+    person(c, 790, 1562, t + 1.7, 1.5, "sit", face=-1, coat="#4f7a6a", scarf=None, hair="#7a4a35", rim="#ffc27a")
+    c.drawRoundRect(skia.Rect(390, 1475, 690, 1497), 10, 10, fill("#b98058"))
+    c.drawLine(540, 1497, 540, 1715, stroke("#8a5a40", 18))
+    c.drawLine(470, 1718, 610, 1718, stroke("#8a5a40", 14))
+    for x in (450, 630):
+        c.drawRoundRect(skia.Rect(x - 22, 1434, x + 22, 1476), 8, 8, fill("#f3ead8"))
+        for i in range(2):
+            c.drawPath(poly([(x - 8 + i * 16 + math.sin(t * 2 + j * .5 + i) * j, 1426 - j * 7) for j in range(9)]), stroke("#ffffff", 4, .2))
+    turn = int(t / 1.6) % 2             # 번갈아 말하고 듣는다
+    q = (t % 1.6) / 1.6
+    a = ease(q / .15) * ease((1 - q) / .15)
+    bx, d = ((410, -1), (670, 1))[turn]
+    c.drawRoundRect(skia.Rect(bx - 74, 1185, bx + 74, 1275), 40, 40, fill("#fff8ea", .95 * a))
+    c.drawPath(poly([(bx + d * 20, 1262), (bx + d * 52, 1306), (bx + d * 54, 1254)], True), fill("#fff8ea", .95 * a))
+    for i in range(3):
+        c.drawCircle(bx - 32 + i * 32, 1230 - max(0, math.sin(t * 7 - i * .8)) * 9, 8, fill("#c9705a", a))
+
+
+def clock(c, t, dur):
+    """거대한 시계 앞을 걷는다: 시간, 우선순위, 늦었다는 마음."""
+    sky(c, "#141a3c", "#2f2f66", "#7a4f80", "#e39a7f")
+    stars(c, t, 80, 900, seed=61)
+    cx, cy, R = 610, 1140, 330
+
+    def gear(x, y, rr, teeth, ang, col):
+        path = skia.Path()
+        for i in range(teeth * 4):
+            a = ang + i * TAU / (teeth * 4)
+            q = rr if i % 4 in (0, 1) else rr * .84
+            (path.moveTo if i == 0 else path.lineTo)(x + math.cos(a) * q, y + math.sin(a) * q)
+        path.close()
+        c.drawPath(path, fill(col))
+        c.drawCircle(x, y, rr * .42, fill("#2a2450"))
+
+    gear(230, 1330, 170, 12, t * .35, "#5a4a80")
+    gear(1010, 1400, 150, 11, -t * .4, "#6a5288")
+    glow(c, cx, cy, 560, "#ffd9a0", .55)
+    c.drawCircle(cx, cy, R + 26, fill("#b98a5c"))
+    c.drawCircle(cx, cy, R, fill("#fbeccb"))
+    for i in range(60):
+        a, big = i * TAU / 60, i % 5 == 0
+        r0 = R - (52 if big else 30)
+        c.drawLine(cx + math.cos(a) * r0, cy + math.sin(a) * r0, cx + math.cos(a) * (R - 16), cy + math.sin(a) * (R - 16),
+                   stroke("#5a3d46", 11 if big else 4))
+    m = t * .55 - 1.2
+    for a, ln, w in ((m / 12 + 3.6, 175, 20), (m, 262, 12)):
+        c.drawLine(cx - math.cos(a) * 34, cy - math.sin(a) * 34, cx + math.cos(a) * ln, cy + math.sin(a) * ln, stroke("#3a2a3c", w))
+    sec = math.floor(t * 2) / 2 + ease((t * 2 % 1) / .3) / 2     # 똑딱이는 초침
+    a = sec * TAU / 12
+    c.drawLine(cx - math.cos(a) * 60, cy - math.sin(a) * 60, cx + math.cos(a) * 280, cy + math.sin(a) * 280, stroke(SCARF, 6))
+    c.drawCircle(cx, cy, 19, fill(SCARF))
+    v = walk_speed(1.4, .8)
+    g = (1575, 14, .004, 2.0)
+    hill(c, *g, "#3a2f5c", "#140f28", t * v)
+    grass(c, t, lambda x: hill_y(x + t * v, *g), "#2a2148", n=80, seed=9, h=30, scroll=t * v)
+    person(c, 400, hill_y(400 + t * v, *g) + 5, t, 1.4, "walk", speed=.8, coat="#4a3f78", rim="#ffd9a0")
+
+
+def crowd(c, t, dur):
+    """바쁘게 지나가는 사람들 속에 멈춰 선 나: 비교, 남의 시선, 나만의 속도."""
+    sky(c, "#262b45", "#4a5070", "#8a8298", "#d9b3a0")
+    r = random.Random(29)
+    for i in range(10):
+        h = r.uniform(300, 620)
+        c.drawRect(skia.Rect(i * 115 - 30, 1480 - h, i * 115 + 74, 1500), fill(mix("#3c4260", "#6a6580", r.random())))
+        for wy in range(int(1480 - h) + 30, 1420, 54):
+            for wx in (i * 115 - 12, i * 115 + 34):
+                if r.random() < .35:
+                    c.drawRect(skia.Rect(wx, wy, wx + 20, wy + 26), fill("#ffd9a0", .5))
+    c.drawRect(skia.Rect(0, 1480, W, H), fill("#4b4a63"))
+    for i in range(6):                  # 횡단보도
+        c.drawPath(poly([(i * 210 - 40, 1660), (i * 210 + 70, 1660), (i * 210 + 30, 1800), (i * 210 - 100, 1800)], True), fill("#8583a0", .45))
+
+    def passer(i, y, s, col):
+        rr = random.Random(100 + i)
+        d, sp = (1 if i % 2 else -1), rr.uniform(.95, 1.3)
+        x = (rr.uniform(0, 1500) + d * t * walk_speed(s, sp)) % 1500 - 210
+        person(c, x, y, t + rr.uniform(0, 5), s, "walk", face=d, coat=mix(col, "#8a88a0", rr.random() * .4),
+               scarf=None, hair=mix("#2b2a3c", "#6a6078", rr.random()), rim=col, speed=sp)
+
+    for i in range(7):
+        passer(i, 1560, 1.1, "#6c6a86")
+    glow(c, 520, 1450, 430, "#ffd9a0", .75)
+    c.drawOval(skia.Rect(400, 1648, 640, 1682), fill("#ffd9a0", .35))
+    person(c, 510, 1668, t, 1.55, "stand", wind=.9)
+    for i in range(7, 10):
+        passer(i, 2010, 1.75, "#34324a")
+
+
+def balloon(c, t, dur):
+    """쥐고 있던 풍선을 놓아준다: 내려놓기, 용서, 후회와 작별."""
+    sky(c, "#33427c", "#7a6aa8", "#f2a596", "#ffe0b0")
+    glow(c, 300, 1200, 700, "#ffe0b0", .75)
+    for i in range(4):
+        cloud(c, (i * 390 + t * (10 + 3 * i)) % (W + 500) - 250, 850 + (i % 2) * 130, 1.1 + .15 * i, "#ffe3d6", .5)
+    hill(c, 1360, 44, .0045, 2, "#a8768e", "#6d5078")
+    g = (1560, 30, .0033, 4.1)
+    y0 = hill_y(420, *g)
+    hx, hy = 420 + 45 * 1.5, y0 - 222 * 1.5
+    drop = dur * .28                    # 놓아주는 순간
+    cols = (SCARF, "#ffd48a", "#8fc3d8", "#c9a4e0", "#9ad0a0")
+    for i, col in enumerate(cols):
+        f = max(0, t - drop - i * .32)
+        ang = -.42 + i * .21
+        bx = hx + math.sin(ang) * 235 + math.sin(t * 1.3 + i) * 9 + f * (34 + 12 * i)
+        by = hy - math.cos(ang) * 235 + math.cos(t * 1.1 + i) * 6 - 62 * f - 16 * f * f
+        s = 1 / (1 + .09 * f)
+        knot = (bx, by + 66 * s)
+        path = skia.Path()
+        path.moveTo(*knot)
+        if f == 0:
+            path.quadTo((knot[0] + hx) / 2 + 8 * math.sin(t * 2 + i), (knot[1] + hy) / 2, hx, hy)
+        else:
+            path.quadTo(knot[0] + 22 * math.sin(t * 3 + i), knot[1] + 70 * s, knot[0] - 14 * s, knot[1] + 150 * s)
+        c.drawPath(path, stroke("#fff4e0", 3, .8))
+        c.drawPath(poly([(bx - 9 * s, by + 74 * s), (bx, by + 58 * s), (bx + 9 * s, by + 74 * s)], True), fill(col))
+        c.drawOval(skia.Rect(bx - 52 * s, by - 64 * s, bx + 52 * s, by + 64 * s), fill(col, .95))
+        c.drawOval(skia.Rect(bx - 30 * s, by - 42 * s, bx - 10 * s, by - 10 * s), fill("#ffffff", .45))
+    hill(c, *g, "#5f4672", "#251a3a")
+    grass(c, t, lambda x: hill_y(x, *g), "#4a365e", n=110, seed=13)
+    person(c, 420, y0 + 5, t, 1.5, "stand", hold="up", wind=.8, rim="#ffe0b0")
+
+
+SCENES = {f.__name__: f for f in (walk, grow, rain, climb, boat, desk, stargaze,
+                                  beach, forest, train, library, snow, mirror, talk, clock, crowd, balloon)}

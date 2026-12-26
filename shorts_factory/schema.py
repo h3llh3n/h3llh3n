@@ -9,7 +9,8 @@ from pydantic import BaseModel, Field, model_validator
 ROOT = Path(__file__).parent
 CONTENT = ROOT / "content"
 SCRIPTS = CONTENT / "scripts"
-SceneName = Literal["walk", "grow", "rain", "climb", "boat", "desk", "stargaze"]
+SceneName = Literal["walk", "grow", "rain", "climb", "boat", "desk", "stargaze", "beach", "forest",
+                    "train", "library", "snow", "mirror", "talk", "clock", "crowd", "balloon"]
 CITATION = re.compile(r"[「」『』《》“”\"]")
 
 

@@ -13,7 +13,7 @@
     {
       "role": "hook",
       "text": "*나만 느린* 것 같아 불안한가요?",
-      "scene": "rain"
+      "scene": "crowd"
     },
     {
       "role": "quote",
@@ -28,7 +28,7 @@
     {
       "role": "insight",
       "text": "백 번을 채운 사람에게는 *백 번만큼의* 이야기가 남습니다.",
-      "scene": "desk"
+      "scene": "library"
     },
     {
       "role": "action",
@@ -38,7 +38,7 @@
     {
       "role": "close",
       "text": "*당신의 속도로,* 끝까지 가면 됩니다.",
-      "scene": "climb"
+      "scene": "forest"
     }
   ]
 }

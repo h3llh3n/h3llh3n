@@ -13,12 +13,12 @@
     {
       "role": "hook",
       "text": "같은 말을 듣고도 왜 누구는 무너지고, *누구는 웃어넘길까요?*",
-      "scene": "rain"
+      "scene": "talk"
     },
     {
       "role": "quote",
       "text": "사람을 괴롭히는 것은 일 자체가 아니라, 그 일에 대한 생각이다.",
-      "scene": "stargaze"
+      "scene": "mirror"
     },
     {
       "role": "insight",
@@ -33,7 +33,7 @@
     {
       "role": "close",
       "text": "그 짧은 틈에서, 우리는 *자유로워집니다.*",
-      "scene": "walk"
+      "scene": "balloon"
     }
   ]
 }

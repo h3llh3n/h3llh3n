@@ -13,32 +13,32 @@
     {
       "role": "hook",
       "text": "손에 *너무 많은 것을* 쥐고 있지 않나요?",
-      "scene": "boat"
+      "scene": "balloon"
     },
     {
       "role": "item",
       "text": "첫째, *이미 지난 일.* 후회는 어제를 바꾸지 못합니다.",
-      "scene": "rain"
+      "scene": "train"
     },
     {
       "role": "item",
       "text": "둘째, *남의 속도.* 저마다 피는 계절이 다릅니다.",
-      "scene": "grow"
+      "scene": "crowd"
     },
     {
       "role": "item",
       "text": "셋째, *완벽한 준비.* 걷다 보면 길이 보입니다.",
-      "scene": "climb"
+      "scene": "forest"
     },
     {
       "role": "item",
       "text": "넷째, *모두의 인정.* 나를 아끼는 몇 사람이면 충분합니다.",
-      "scene": "stargaze"
+      "scene": "talk"
     },
     {
       "role": "quote",
       "text": "만족을 알면 욕되지 않고, 멈출 줄 알면 위태롭지 않다.",
-      "scene": "boat"
+      "scene": "beach"
     },
     {
       "role": "close",

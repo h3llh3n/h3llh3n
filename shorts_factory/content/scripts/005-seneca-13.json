@@ -13,17 +13,17 @@
     {
       "role": "hook",
       "text": "오늘 밤도 *걱정* 때문에 잠이 오지 않나요?",
-      "scene": "desk"
+      "scene": "stargaze"
     },
     {
       "role": "quote",
       "text": "우리는 현실보다 상상 속에서 더 자주 고통받는다.",
-      "scene": "rain"
+      "scene": "mirror"
     },
     {
       "role": "insight",
       "text": "*작년 이맘때* 했던 걱정을 떠올려 보세요. 몇 개나 기억나나요?",
-      "scene": "boat"
+      "scene": "train"
     },
     {
       "role": "insight",
@@ -38,7 +38,7 @@
     {
       "role": "close",
       "text": "나머지는, *내일의 나에게* 맡겨도 괜찮습니다.",
-      "scene": "stargaze"
+      "scene": "balloon"
     }
   ]
 }

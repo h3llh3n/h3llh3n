@@ -13,17 +13,17 @@
     {
       "role": "hook",
       "text": "*혼자* 있는 시간이 두려운가요?",
-      "scene": "boat"
+      "scene": "snow"
     },
     {
       "role": "insight",
       "text": "사람들 속에 있어도 *외로웠던* 날이 있습니다.",
-      "scene": "rain"
+      "scene": "crowd"
     },
     {
       "role": "insight",
       "text": "*나와 친하지* 않으면, 누구와 있어도 외롭습니다.",
-      "scene": "stargaze"
+      "scene": "mirror"
     },
     {
       "role": "action",
@@ -33,7 +33,7 @@
     {
       "role": "close",
       "text": "고요는 비어 있는 것이 아닙니다. *나로 채워지는* 시간입니다.",
-      "scene": "boat"
+      "scene": "beach"
     }
   ]
 }

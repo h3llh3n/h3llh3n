@@ -13,17 +13,17 @@
     {
       "role": "hook",
       "text": "빨리 크는 사람은 *선생님을* 따로 찾지 않습니다.",
-      "scene": "walk"
+      "scene": "crowd"
     },
     {
       "role": "item",
       "text": "첫째, 나이와 상관없이 *물어봅니다.*",
-      "scene": "stargaze"
+      "scene": "talk"
     },
     {
       "role": "item",
       "text": "둘째, 싫은 사람을 보며 *나를* 돌아봅니다.",
-      "scene": "rain"
+      "scene": "mirror"
     },
     {
       "role": "item",
@@ -43,7 +43,7 @@
     {
       "role": "close",
       "text": "배우려는 사람에게는, *온 세상이* 교실입니다.",
-      "scene": "stargaze"
+      "scene": "library"
     }
   ]
 }

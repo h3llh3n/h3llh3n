@@ -13,17 +13,17 @@
     {
       "role": "hook",
       "text": "*시간이 없다는* 말, 오늘 몇 번 했나요?",
-      "scene": "walk"
+      "scene": "clock"
     },
     {
       "role": "quote",
       "text": "우리에게 시간이 부족한 것이 아니라, 많은 시간을 흘려보내는 것이다.",
-      "scene": "boat"
+      "scene": "train"
     },
     {
       "role": "insight",
       "text": "돈은 잃으면 바로 압니다. *시간은 잃어도* 알아채지 못합니다.",
-      "scene": "rain"
+      "scene": "beach"
     },
     {
       "role": "insight",

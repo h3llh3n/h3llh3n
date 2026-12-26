@@ -131,7 +131,7 @@ def test_no_double_upload(monkeypatch, tmp_path):
 
 def test_writer_inserts_exact_quote(monkeypatch, tmp_path):
     B = lambda r, t, s: writer.DraftBeat(role=r, text=t, scene=s)
-    d = writer.Draft(title="제목입니다", summary="요약", question="질문?", mood="warm", tags=["a"], quote_scene="walk", beats=[
+    d = writer.Draft(title="제목입니다", summary="요약", question="질문?", mood="warm", tags=["a"], quote_scene="forest", beats=[
         B("hook", "질문입니다?", "rain"), B("insight", "깨달음입니다.", "boat"), B("action", "해보세요.", "desk"), B("close", "끝입니다.", "walk")])
     fake = SimpleNamespace(beta=SimpleNamespace(messages=SimpleNamespace(
         parse=lambda **k: SimpleNamespace(stop_reason="end_turn", parsed_output=d))))
@@ -200,3 +200,18 @@ def test_writer_retries_repeated_sentence(monkeypatch, tmp_path):
     assert writer.too_similar(old, SCRIPTS)
     monkeypatch.setattr(writer, "_draft", draft)
     assert writer.write(QUOTES, SCRIPTS, CFG) == "ok" and "비슷한" in calls[1]
+
+
+def test_scene_lists_agree():
+    from typing import get_args
+    from shorts_factory.scenes import SCENES
+    assert set(get_args(schema.SceneName)) == set(SCENES) == set(writer.SCENE_GUIDE)
+    assert all(k in writer.SYSTEM for k in SCENES)
+
+
+def test_prepared_scripts_use_each_scene_once_per_video():
+    for s in SCRIPTS.values():
+        if not s.id.startswith("001-"):      # 이미 올라간 영상
+            writer.check_scenes(s.beats)
+    with pytest.raises(ValueError):
+        writer.check_scenes([SCRIPTS["002-tao-64"].beats[0]] * 2)

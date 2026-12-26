@@ -18,12 +18,12 @@
     {
       "role": "item",
       "text": "첫째, 예전에 화났던 일에 *웃어넘깁니다.*",
-      "scene": "walk"
+      "scene": "talk"
     },
     {
       "role": "item",
       "text": "둘째, 모르는 것이 *더 많이* 보입니다.",
-      "scene": "stargaze"
+      "scene": "library"
     },
     {
       "role": "item",
@@ -33,7 +33,7 @@
     {
       "role": "item",
       "text": "넷째, 남의 성공을 *진심으로* 축하합니다.",
-      "scene": "boat"
+      "scene": "crowd"
     },
     {
       "role": "quote",
@@ -43,7 +43,7 @@
     {
       "role": "close",
       "text": "오늘의 반걸음도, *분명히* 쌓이고 있습니다.",
-      "scene": "walk"
+      "scene": "snow"
     }
   ]
 }

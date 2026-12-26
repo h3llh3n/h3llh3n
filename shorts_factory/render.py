@@ -95,7 +95,9 @@ def caption(c, shot, t):
     f, size, lines = fit(part, quote)
     lh = size * 1.42
     y0 = CAP_CENTER - lh * (len(lines) - 1) / 2 + size * .35
-    if quote:
+    if len(lines) > 3:
+        y0 = max(y0, 490)                   # 긴 인용문이 제목에 붙지 않게
+    if quote and len(lines) <= 2:         # 세 줄부터는 제목과 겹쳐서 생략
         c.drawString("“", W / 2 - 34, y0 - size * .62, font("GowunBatang-Bold.ttf", 150), fill("#ffd38a", ease(local / .4)))
     seen, chars = 0, len(part)
     for li, words in enumerate(lines):

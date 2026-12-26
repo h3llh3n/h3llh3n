@@ -13,7 +13,7 @@
     {
       "role": "hook",
       "text": "의지가 약해서가 아닙니다. *방법이* 문제입니다.",
-      "scene": "desk"
+      "scene": "mirror"
     },
     {
       "role": "item",
@@ -23,7 +23,7 @@
     {
       "role": "item",
       "text": "둘째, 언제 할지 *시간을* 정하지 않습니다.",
-      "scene": "walk"
+      "scene": "clock"
     },
     {
       "role": "item",
@@ -38,7 +38,7 @@
     {
       "role": "quote",
       "text": "좋은 사람이 어떤 사람인지 더는 논하지 말고, 그런 사람이 되어라.",
-      "scene": "climb"
+      "scene": "walk"
     },
     {
       "role": "close",

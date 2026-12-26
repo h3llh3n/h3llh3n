@@ -18,7 +18,7 @@
     {
       "role": "quote",
       "text": "먼 길은 가까운 데서, 높은 곳은 낮은 데서 시작된다.",
-      "scene": "climb"
+      "scene": "forest"
     },
     {
       "role": "insight",
@@ -33,7 +33,7 @@
     {
       "role": "action",
       "text": "오늘은 가장 쉬운 단계를, *가장 정성껏* 해보세요.",
-      "scene": "desk"
+      "scene": "library"
     },
     {
       "role": "close",

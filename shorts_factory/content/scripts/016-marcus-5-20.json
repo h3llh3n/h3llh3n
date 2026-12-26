@@ -18,7 +18,7 @@
     {
       "role": "quote",
       "text": "길을 막는 것이 도리어 길을 돕는다.",
-      "scene": "climb"
+      "scene": "forest"
     },
     {
       "role": "insight",
@@ -28,7 +28,7 @@
     {
       "role": "insight",
       "text": "그때 *그 벽이* 없었다면, 지금의 나도 없습니다.",
-      "scene": "grow"
+      "scene": "mirror"
     },
     {
       "role": "action",

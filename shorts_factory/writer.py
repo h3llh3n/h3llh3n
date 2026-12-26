@@ -10,6 +10,25 @@ from pydantic import BaseModel
 from .schema import SCRIPTS, Beat, SceneName, Script, check
 from typing import Literal
 
+SCENE_GUIDE = {
+    "walk": "노을 언덕을 걷기. 시작, 여정, 오늘",
+    "grow": "씨앗이 나무로 자람. 꾸준함, 변화, 성장",
+    "rain": "비가 그치고 빛이 듦. 고난, 실수, 회복",
+    "climb": "별을 향한 계단. 노력, 도전, 단계",
+    "boat": "밤바다의 등불 배. 방향, 막막함, 중심 잡기",
+    "desk": "밤 책상에서 읽고 쓰기. 실천, 기록, 계획",
+    "stargaze": "별자리 잇기. 성찰, 꿈, 밤의 생각",
+    "beach": "새벽 바닷가. 휴식, 비움, 혼자 있는 시간",
+    "forest": "빛이 드는 숲길. 탐색, 선택, 길 찾기",
+    "train": "노을 속 기차 창가. 지나간 일, 흐르는 시간, 추억",
+    "library": "책이 떠오르는 도서관. 지식, 독서, 호기심",
+    "snow": "눈 오는 밤거리와 발자국. 외로움, 버티기, 쌓이는 흔적",
+    "mirror": "거울 속의 나. 자존감, 자기 이해, 어제의 나",
+    "talk": "찻집에서 나누는 대화. 관계, 경청, 질문, 말",
+    "clock": "거대한 시계 앞. 시간, 우선순위, 늦었다는 마음",
+    "crowd": "지나가는 사람들 속의 나. 비교, 남의 시선, 나만의 속도",
+    "balloon": "풍선을 놓아줌. 내려놓기, 용서, 자유",
+}
 TOPICS = {
     "자기계발": "습관, 시간, 실행처럼 오늘 바꿀 수 있는 행동",
     "깨달음": "관계, 감정, 후회처럼 살면서 뒤늦게 알게 되는 것",
@@ -34,7 +53,8 @@ SYSTEM = """당신은 한국어 자기계발 쇼츠 채널의 작가입니다. 3
 - 제목은 25자 이내. 영상 내내 화면 위에 고정됩니다. 결과나 이유가 궁금해지게 쓰되, 본문이 지키지 못할 약속이나 특정 계층, 나이, 성별을 깎아내리는 말은 쓰지 않습니다.
 - question 은 시청자가 댓글로 자기 경험을 답할 수 있는 한 문장 질문.
 
-scene 선택지: walk(노을 언덕을 걷기: 시작, 여정), grow(씨앗이 나무로: 꾸준함), rain(비가 그치고 빛이 듦: 고난), climb(별을 향한 계단: 노력), boat(밤바다의 등불 배: 고독, 방향), desk(밤 책상의 독서: 배움, 실천), stargaze(별자리 잇기: 성찰). 연속된 beat 는 서로 다른 scene 을 쓰고, 인용 화면에 쓸 quote_scene 도 고르세요."""
+장면(scene) 고르기: 문장의 뜻이 그림으로 바로 보이는 장면을 고릅니다. 예를 들어 시간 이야기는 clock, 대화와 관계는 talk, 비교와 남의 시선은 crowd, 내려놓기는 balloon 입니다. 한 영상 안에서 같은 장면을 두 번 쓰지 않고, 인용 화면에 쓸 quote_scene 도 겹치지 않게 고르세요. 뜻이 비슷하게 맞는 장면이 여럿이면 최근에 덜 쓴 것을 고릅니다.
+""" + "\n".join(f"- {k}: {v}" for k, v in SCENE_GUIDE.items())
 
 
 class DraftBeat(BaseModel):
@@ -63,6 +83,12 @@ def too_similar(beats, scripts):
     return None
 
 
+def check_scenes(beats):
+    twice = [k for k, v in Counter(b.scene for b in beats).items() if v > 1]
+    if twice:
+        raise ValueError(f"한 영상에서 같은 장면을 두 번 썼습니다: {', '.join(twice)}")
+
+
 def write(quotes, scripts, cfg, tries=3):
     note = ""
     for left in range(tries - 1, -1, -1):
@@ -85,7 +111,9 @@ def _draft(quotes, scripts, cfg, note):
         f"인용구: {quote.ko}\n출처: {quote.source} {quote.ref}\n이 문장을 중심으로 대본을 써 주세요." if quote
         else "인용구 없이, 이 주제로 대본을 써 주세요.")
     ask += "\n\n이미 만든 영상(주제와 표현이 겹치지 않게):\n" + "\n".join(
-        f"- {s.title}: {s.beats[0].text}" for s in list(scripts.values())[-60:]) + note
+        f"- {s.title}: {s.beats[0].text}" for s in list(scripts.values())[-60:])
+    recent = Counter(b.scene for s in list(scripts.values())[-5:] for b in s.beats)
+    ask += "\n\n최근 5편의 장면 사용 횟수: " + ", ".join(f"{k} {recent[k]}" for k in SCENE_GUIDE) + note
 
     client = anthropic.Anthropic()
     r = client.beta.messages.parse(
@@ -103,6 +131,7 @@ def _draft(quotes, scripts, cfg, note):
     num = 1 + max((int(m[1]) for s in scripts if (m := re.match(r"(\d+)-", s))), default=0)
     s = check(Script(id=f"{num:03d}-{quote.id if quote else 'insight'}", quote_id=quote and quote.id, title=d.title,
                      summary=d.summary, question=d.question, mood=d.mood, tags=d.tags, beats=beats), quotes)
+    check_scenes(beats)
     if dup := too_similar(beats, scripts):
         raise ValueError(f"이미 만든 영상과 너무 비슷한 문장: {dup}")
     (SCRIPTS / f"{s.id}.json").write_text(json.dumps(s.model_dump(), ensure_ascii=False, indent=2), "utf-8")

@@ -13,7 +13,7 @@
     {
       "role": "hook",
       "text": "남과 *비교하느라* 지친 적 있나요?",
-      "scene": "rain"
+      "scene": "crowd"
     },
     {
       "role": "quote",
@@ -23,12 +23,12 @@
     {
       "role": "insight",
       "text": "남을 이기면 하루가 기쁩니다. *나를 이기면* 인생이 바뀝니다.",
-      "scene": "stargaze"
+      "scene": "beach"
     },
     {
       "role": "insight",
       "text": "비교할 사람은 단 한 명, *어제의 나입니다.*",
-      "scene": "walk"
+      "scene": "mirror"
     },
     {
       "role": "action",

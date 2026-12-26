@@ -13,7 +13,7 @@
     {
       "role": "hook",
       "text": "아직도 *완벽한* 때를 기다리고 있나요?",
-      "scene": "stargaze"
+      "scene": "clock"
     },
     {
       "role": "quote",
@@ -28,7 +28,7 @@
     {
       "role": "insight",
       "text": "멀리 간 사람도 매 순간 *딱 한 걸음씩만* 걸었습니다.",
-      "scene": "grow"
+      "scene": "snow"
     },
     {
       "role": "action",
@@ -38,7 +38,7 @@
     {
       "role": "close",
       "text": "그 5분이, 당신의 *첫 걸음입니다.*",
-      "scene": "walk"
+      "scene": "forest"
     }
   ]
 }

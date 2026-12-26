@@ -13,12 +13,12 @@
     {
       "role": "hook",
       "text": "왜 내 인생은 *늘 그대로일까요?*",
-      "scene": "desk"
+      "scene": "clock"
     },
     {
       "role": "quote",
       "text": "세상이 변하는 것이 아니라, 우리가 변한다.",
-      "scene": "stargaze"
+      "scene": "train"
     },
     {
       "role": "insight",
@@ -28,12 +28,12 @@
     {
       "role": "action",
       "text": "오늘은 늘 가던 길 대신, *한 골목만* 돌아가 보세요.",
-      "scene": "rain"
+      "scene": "snow"
     },
     {
       "role": "close",
       "text": "변화는 멀리서 오지 않습니다. *내 안에서* 시작됩니다.",
-      "scene": "grow"
+      "scene": "mirror"
     }
   ]
 }

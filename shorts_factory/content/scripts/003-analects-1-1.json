@@ -13,22 +13,22 @@
     {
       "role": "hook",
       "text": "머리가 나빠서 잊는 것이 *아닙니다.*",
-      "scene": "desk"
+      "scene": "mirror"
     },
     {
       "role": "item",
       "text": "첫째, 눈으로 *읽기만* 합니다.",
-      "scene": "walk"
+      "scene": "library"
     },
     {
       "role": "item",
       "text": "둘째, 한 번 보고 *다시 펴지* 않습니다.",
-      "scene": "rain"
+      "scene": "train"
     },
     {
       "role": "item",
       "text": "셋째, 남에게 *설명해 본 적이* 없습니다.",
-      "scene": "stargaze"
+      "scene": "talk"
     },
     {
       "role": "item",
