@@ -4,7 +4,7 @@
 1. [Google Cloud Console](https://console.cloud.google.com) 에서 프로젝트를 만듭니다.
 2. **YouTube Data API v3** 와 **Cloud Text-to-Speech API** 를 사용 설정합니다. TTS 는 결제 계정 연결이 필요합니다.
 3. API 키를 만들고, 사용 범위를 Text-to-Speech API 로 제한합니다 → `GOOGLE_TTS_API_KEY`
-4. OAuth 동의 화면을 만들고 게시 상태를 **프로덕션**으로 바꿉니다. "테스트" 상태면 로그인이 7일마다 만료됩니다.
+4. OAuth 동의 화면을 만들고, 브랜딩에 홈페이지(저장소 주소)와 개인정보처리방침([PRIVACY.md](PRIVACY.md) 의 GitHub 주소)을 입력한 뒤 게시 상태를 **프로덕션**으로 바꿉니다. "테스트" 상태면 로그인이 7일마다 만료됩니다.
 5. OAuth 클라이언트 ID 를 **데스크톱 앱** 유형으로 만들고 JSON 을 내려받습니다.
 
 ## 2. YouTube 로그인 (내 컴퓨터에서 한 번)
