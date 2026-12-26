@@ -169,24 +169,44 @@ def _limb(c, x0, y0, x1, y1, l1, l2, bend, paint):
     c.drawPath(poly([(x0, y0), (kx, ky), (x0 + math.cos(ang) * d, y0 + math.sin(ang) * d)]), paint)
 
 
-def person(c, x, y, t, s=1.0, pose="walk", face=1, coat=COAT, rim="#ffd9a0", hold=None, speed=1.0, wind=1.0):
-    """(x, y) 는 발바닥(앉은 자세는 엉덩이) 위치."""
+STRIDE, CADENCE = 37, .85               # 보폭의 절반, 초당 걸음 주기
+
+
+def gait(u):
+    """걸음 주기 u(0~1) 에서 발의 (x, 높이, 발목 각도).
+
+    앞 절반은 땅에 붙어 뒤로 밀려나고(몸이 앞으로 나감), 뒤 절반은 들려서 앞으로 나온다.
+    """
+    u %= 1
+    if u < .5:
+        return STRIDE * (1 - 4 * u), 0.0, 0.0
+    q = (u - .5) * 2
+    return STRIDE * (2 * ease(q) - 1), 22 * math.sin(math.pi * q), lerp(.6, -.25, q) * math.sin(math.pi * min(1, q + .15))
+
+
+def walk_speed(s, speed=1.0):
+    """발이 미끄러지지 않으려면 땅이 흘러야 하는 속도(px/s)."""
+    return 4 * STRIDE * CADENCE * speed * s
+
+
+def person(c, x, y, t, s=1.0, pose="walk", face=1, coat=COAT, rim="#ffd9a0", hold=None, speed=1.0, wind=1.0, feet=None):
+    """(x, y) 는 발바닥(앉은 자세는 엉덩이) 위치. feet 를 주면 발 위치를 직접 정한다(계단)."""
     c.save()
     c.translate(x, y)
     c.scale(s * face, s)
-    ph = t * TAU * .85 * speed
+    ph = t * TAU * CADENCE * speed
     bob = abs(math.sin(ph)) * 5 if pose == "walk" else math.sin(t * 1.8) * 2
-    hip = -88 - bob if pose != "sit" else -10
+    hip = -10 if pose == "sit" else -76 - bob if feet else -84 - bob
     sh = hip - 88                       # 어깨 높이
     lean = 5 if pose == "walk" else (4 if pose == "sit" else 0)
     leg = stroke(INK, 19)
 
     if pose == "walk":
-        for off in (math.pi, 0):
-            q = ph + off
-            fx, fy = math.cos(q) * 37, -max(0, math.sin(q)) * 24
-            _limb(c, 0, hip, fx, fy - 5, 47, 47, -1, leg)
-            c.drawPath(poly([(fx, fy - 5), (fx + 13, fy - 4)]), stroke(INK, 14))
+        ln = 50 if feet else 47
+        for i, off in enumerate((.5, 0)):      # 뒤쪽 다리 먼저
+            fx, up, a = feet[i] if feet else gait(ph / TAU + off)
+            _limb(c, 0, hip, fx, -up - 5, ln, ln, -1, leg)
+            c.drawPath(poly([(fx, -up - 5), (fx + 13 * math.cos(a), -up - 4 + 13 * math.sin(a))]), stroke(INK, 14))
     elif pose == "sit":
         for off in (0, 14):
             _limb(c, 0, hip, 72 + off, 40 - 5, 50, 52, -1, leg)
@@ -203,7 +223,7 @@ def person(c, x, y, t, s=1.0, pose="walk", face=1, coat=COAT, rim="#ffd9a0", hol
     c.drawPath(poly(tail), stroke(mix(SCARF, INK, .18), 15))
 
     if pose == "walk":                  # 뒤쪽 팔
-        _limb(c, lean, sh + 14, lean - math.cos(ph) * -30, sh + 74, 34, 34, 1, stroke(mix(coat, INK, .5), 16))
+        _limb(c, lean, sh + 14, lean + math.cos(ph) * 30, sh + 74, 34, 34, 1, stroke(mix(coat, INK, .5), 16))
 
     body = skia.Path()
     body.moveTo(lean - 21, sh + 2)
@@ -256,7 +276,7 @@ def person(c, x, y, t, s=1.0, pose="walk", face=1, coat=COAT, rim="#ffd9a0", hol
         c.drawRoundRect(skia.Rect(lx + sw - 13, ly + 10, lx + sw + 13, ly + 46), 6, 6, fill("#ffe3a1"))
         c.drawRoundRect(skia.Rect(lx + sw - 13, ly + 10, lx + sw + 13, ly + 46), 6, 6, stroke(INK, 4))
     elif pose == "walk":
-        _limb(c, lean, sh + 14, lean + math.cos(ph) * -30, sh + 74, 34, 34, 1, arm)
+        _limb(c, lean, sh + 14, lean - math.cos(ph) * 30, sh + 74, 34, 34, 1, arm)
     elif pose == "sit":
         _limb(c, lean, sh + 14, 44, hip - 8, 36, 36, 1, arm)
     else:
@@ -278,7 +298,7 @@ def walk(c, t, dur):
     birds(c, t, 230 + t * 34, 860 - t * 6)
     hill(c, 1200, 58, .0042, 1.2, "#c06a78", "#8a4a70", t * 14)
     hill(c, 1300, 64, .0050, 2.8, "#8a4a70", "#5a3560", t * 34)
-    sc, g = t * 118, (1475, 34, .0036, .4)
+    sc, g = t * walk_speed(1.5, .8), (1475, 34, .0036, .4)
     far = t * 70
     for i in range(7):                  # 중경의 나무
         x = (i * 263 + 90 - far) % 1840 - 300
@@ -289,7 +309,7 @@ def walk(c, t, dur):
     hill(c, *g, "#43294f", "#1d1430", sc)
     ground = lambda x: hill_y(x + sc, *g)
     grass(c, t, ground, "#33203f", scroll=sc)
-    person(c, 470, ground(470) + 5, t, 1.5)
+    person(c, 470, ground(470) + 5, t, 1.5, speed=.8)
     motes(c, t, 26, "#ffe2a8", y0=900)
 
 
@@ -358,9 +378,11 @@ def rain(c, t, dur):
     for i in range(5):
         cloud(c, (i * 300 - 60 + t * (15 + i * 4)) % (W + 560) - 280, 640 + (i % 3) * 95 - 60 * k,
               1.7, mix("#46566b", "#f4d9c4", k), .85 - .35 * k)
+    road = t * walk_speed(1.45, .7)      # 카메라가 주인공을 따라간다
     r = random.Random(11)
     for i in range(12):                 # 먼 도시
-        x, w, h = i * 95 - 20, r.uniform(66, 100), r.uniform(120, 330)
+        w, h = r.uniform(66, 100), r.uniform(120, 330)
+        x = (i * 105 - 20 - road * .16) % 1260 - 110
         c.drawRect(skia.Rect(x, 1370 - h, x + w, 1480), fill(mix("#2b3850", "#7d7f97", k * .7)))
         for wy in range(int(1370 - h) + 24, 1360, 40):
             for wx in (x + 16, x + w - 28):
@@ -370,7 +392,10 @@ def rain(c, t, dur):
     p.setShader(skia.GradientShader.MakeLinear([skia.Point(0, 1440), skia.Point(0, H)],
                                                [rgb(mix("#2a3547", "#6d6a7c", k)).toColor(), rgb("#151b29").toColor()]))
     c.drawRect(skia.Rect(0, 1440, W, H), p)
-    px = 400 + t * 9
+    for i in range(9):                  # 뒤로 흘러가는 물웅덩이
+        x, y, w = (i * 211 - road) % 1500 - 200, 1600 + (i * 97) % 260, 70 + (i * 53) % 80
+        c.drawOval(skia.Rect(x - w, y - w * .13, x + w, y + w * .13), fill(mix("#8fa8c4", "#ffd9a6", k), .2))
+    px = 430
     c.save()                            # 젖은 길에 비친 그림자
     c.translate(0, 2 * 1562)
     c.scale(1, -1)
@@ -389,6 +414,7 @@ def rain(c, t, dur):
     for _ in range(int(26 * amt)):
         x, y, ph = r.uniform(0, W), r.uniform(1590, 1880), r.random()
         q = (t * 1.3 + ph) % 1
+        x -= q / 1.3 * walk_speed(1.45, .7)
         c.drawOval(skia.Rect(x - 42 * q, y - 11 * q, x + 42 * q, y + 11 * q), stroke("#cfe0f2", 2.5, .5 * (1 - q)))
 
 
@@ -407,12 +433,12 @@ def climb(c, t, dur):
     c.drawPath(star, fill("#fff6d0"))
     for i in range(4):
         cloud(c, (i * 380 + 40 - t * (14 + 6 * i)) % (W + 560) - 280, 1330 + (i % 2) * 90, 1.5, "#8a6aa8", .4)
-    sw, st, rate = 132, 74, .85         # 디딤판 폭/높이, 초당 계단 수
+    sw, st, rate = 104, 54, 1.15         # 디딤판 폭/높이, 초당 계단 수
     adv = t * rate
     foot = 440
     frac = adv % 1
-    for i in range(-5, 8):
-        x = foot - 66 + (i - frac) * sw
+    for i in range(-6, 9):
+        x = foot - sw / 2 + (i - frac) * sw
         y = 1500 - (i - frac) * st
         idx = i + int(adv)
         p = skia.Paint(AntiAlias=True)
@@ -420,9 +446,15 @@ def climb(c, t, dur):
                                                    [rgb("#5a4a8a").toColor(), rgb("#17142f").toColor()]))
         c.drawRect(skia.Rect(x, y, x + sw + 1, H), p)
         c.drawRect(skia.Rect(x, y, x + sw + 1, y + 11), fill("#ffcf9a" if idx % 5 == 0 else "#9a86c8"))
-    # 계단을 밟는 순간마다 올라서는 높이 보정
-    y = 1500 - (ease((frac - .15) / .7) - frac) * st
-    person(c, foot, y + 3, t, 1.4, "walk", speed=rate / .85 / 2, coat="#4a3f70", rim="#ffe39a")
+    # 한 발은 디딤판에 고정되어 계단과 함께 내려가고, 다른 발은 두 칸 위로 올라간다
+    sc = 1.4
+    local = lambda rel, up, a: ((rel + .5) * sw / sc, ((rel + .5) * st) / sc + up, a)
+    planted = local(-frac, 0, 0)
+    q = ease(frac)
+    swing = local(-1 - frac + 2 * q, 30 * math.sin(math.pi * frac) + 8, .35 * (1 - 2 * frac) * math.sin(math.pi * frac))
+    swing = (swing[0], swing[1] - 8 * (1 - math.sin(math.pi * frac)), swing[2])
+    feet = (planted, swing) if int(adv) % 2 else (swing, planted)
+    person(c, foot - sw / 2, 1500 + st / 2 + 3, t, sc, "walk", speed=rate / CADENCE / 2, coat="#4a3f70", rim="#ffe39a", feet=feet)
     motes(c, t, 34, "#ffe9b0", seed=9, y0=700)
 
 

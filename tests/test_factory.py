@@ -154,3 +154,18 @@ def test_own_voice_preferred_and_decoded(monkeypatch, tmp_path):
     x = tts.synthesize("안녕", CFG)
     assert seen[0][0].endswith("/me") and seen[0][1]["headers"] == {"xi-api-key": "e"}
     assert .95 < len(x) / tts.SR < 1.15
+
+
+def test_no_moonwalk():
+    """땅에 붙은 발은 땅과 같은 속도로 뒤로, 들린 발은 앞으로 움직여야 한다."""
+    from shorts_factory import scenes as sc
+    d = 1e-4
+    for u in np.linspace(.01, .98, 50):
+        if abs(u - .5) < .01:
+            continue
+        (x0, up, _), (x1, _, _) = sc.gait(u), sc.gait(u + d)
+        v = (x1 - x0) / d * sc.CADENCE
+        if up == 0:
+            assert v == pytest.approx(-sc.walk_speed(1))
+        else:
+            assert v > 0
