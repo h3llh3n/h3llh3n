@@ -12,6 +12,10 @@ on:
         description: "긴 영상 음성만 만들기: 이야기 이름 (예: napoleon). 업로드하지 않는다"
         type: string
         default: ""
+      publish:
+        description: "긴 영상을 만들어 YouTube 에 공개로 올리기: 이야기 이름 (예: napoleon)"
+        type: string
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -43,9 +47,50 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add longform/voice
           git diff --cached --quiet || { git commit -qm "chore: longform narration"; git push; }
+  longform:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      STORY: ${{ inputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libegl1 libgl1
+          pip install -q -r requirements.txt
+      - name: 영상과 썸네일 만들기
+        run: |
+          mkdir -p out
+          python -m longform make "$STORY" & v=$!
+          python -m longform.thumb
+          wait $v
+      - name: 업로드 예약 기록 (중복 업로드 방지)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python -m longform.publish reserve "$STORY"
+          git add longform/published.json
+          git commit -qm "chore: reserve longform"
+          git push
+      - name: YouTube 업로드
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -m longform.publish upload "$STORY"
+      - name: 결과 기록
+        if: always()
+        run: |
+          git add longform/published.json
+          git diff --cached --quiet || { git commit -qm "chore: record longform result"; git push; }
   run:
     # 저장소 변수 SHORTS_ENABLED=true 를 설정하기 전에는 예약 실행이 아무 일도 하지 않는다
-    if: (github.event_name == 'workflow_dispatch' && inputs.voice == '') || (github.event_name == 'schedule' && vars.SHORTS_ENABLED == 'true')
+    if: (github.event_name == 'workflow_dispatch' && inputs.voice == '' && inputs.publish == '') || (github.event_name == 'schedule' && vars.SHORTS_ENABLED == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:

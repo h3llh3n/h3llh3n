@@ -27,3 +27,17 @@ def test_length_and_subtitles():
 def test_map_has_russia_and_france():
     w = maps.world()
     assert max(q[:, 0].max() for q in w["Russia"]) > 60 and "France" in w
+
+
+def test_publish_once(tmp_path, monkeypatch):
+    import pytest
+    from longform import publish as P
+    monkeypatch.setattr(P, "STATE", tmp_path / "s.json")
+    monkeypatch.setattr(P.sys, "argv", ["x", "upload", "napoleon"])
+    with pytest.raises(SystemExit):
+        P.main()                            # 예약 없이는 올리지 않는다
+    P.save("napoleon", status="published")
+    monkeypatch.setattr(P.sys, "argv", ["x", "reserve", "napoleon"])
+    with pytest.raises(SystemExit):
+        P.main()                            # 두 번 올리지 않는다
+    assert P.metadata("napoleon")["status"]["privacyStatus"] == "public"
