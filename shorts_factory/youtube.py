@@ -29,7 +29,7 @@ def metadata(script, quotes, cfg):
     body = [b.plain for b in script.beats if b.role not in ("quote", "close")]
     lines = [script.summary, "", *body, ""]
     if q:
-        lines += [f"“{q.ko}”", f"- {q.source} {q.ref}"] + ([f"원문: {q.original}"] if q.original else []) + [""]
+        lines += [f"“{q.ko}”", f"- {q.source} {q.ref}"] + [f"원문: {q.original}", "우리말 번역: 채널에서 직접 옮김"] + [""]
     lines += [script.question, ""]
     tags = list(dict.fromkeys(script.tags + cfg["base_tags"]))
     lines.append(" ".join("#" + t.replace(" ", "") for t in script.tags[:3] + ["쇼츠"]))

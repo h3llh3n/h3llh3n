@@ -22,18 +22,19 @@ Settings → Secrets and variables → Actions
 | Secret | `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` | 업로드에 필수 |
 | Secret | `GOOGLE_TTS_API_KEY` | 업로드에 필수 (내 목소리를 쓰면 생략 가능) |
 | Secret | `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID` | 내 목소리를 쓸 때. 있으면 Google 목소리 대신 사용 |
-| Secret | `ANTHROPIC_API_KEY` | 준비된 대본 14개를 다 쓴 뒤부터 필수 |
+| Secret | `ANTHROPIC_API_KEY` | 준비된 대본 20개를 다 쓴 뒤부터 필수 |
 | Variable | `SHORTS_ENABLED` = `true` | 매일 자동 실행을 켤 때 |
 
 예약 실행은 워크플로가 **기본 브랜치(main)** 에 있어야 작동합니다.
 
-## 4. 확인하고 공개로 전환
-1. Actions → daily-short → Run workflow 를 `upload` 끈 채 실행하고 Artifacts 의 영상을 봅니다.
-2. `upload` 를 켜고 한 번 실행합니다. 기본값이 **비공개**라 본인만 볼 수 있습니다.
-3. 괜찮으면 `shorts_factory/config.json` 의 `privacy` 를 `public` 으로 바꾸고 `SHORTS_ENABLED` 를 `true` 로 설정합니다.
+## 4. 켜기와 끄기
+- **켜기:** Settings → Secrets and variables → Actions → **Variables** 에 `SHORTS_ENABLED` = `true` 를 추가합니다. 매일 18:43 KST 무렵 1편이 **공개**로 올라갑니다.
+- **끄기:** 그 값을 `false` 로 바꿉니다.
+- **공개 상태:** `shorts_factory/config.json` 의 `privacy` (`public` / `unlisted` / `private`)
+- **미리 보기:** Actions → daily-short → Run workflow 를 `upload` 끈 채 실행하면 업로드 없이 Artifacts 에 저장됩니다.
 
 ## 내용 바꾸기
-- 책 문장 추가: `content/quotes.json`. 저작권이 있는 책은 `rights` 를 `short_quote` 로 하고 60자 이내 한 문장, 책 제목과 쪽수를 적습니다. 직접 책에서 확인한 문장만 넣으세요. 짧은 인용이라도 권리자가 문제 삼을 수 있습니다.
+- 책 문장 추가: `content/quotes.json`. 저작권이 끝난 고전만, 원문과 함께 넣습니다. 출판된 번역문을 옮기지 마세요. [COPYRIGHT.md](COPYRIGHT.md) 참고
 - 대본 추가: `content/scripts/` 에 JSON 을 추가합니다. 번호 순서대로 올라갑니다.
 - 목소리, 채널 이름 표시, 공개 상태: `config.json`
 - 업로드 시간: `.github/workflows/daily-short.yml` 의 `cron` (UTC)

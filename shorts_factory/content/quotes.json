@@ -43,7 +43,7 @@
     "id": "epictetus-5",
     "ko": "사람을 괴롭히는 것은 일 자체가 아니라, 그 일에 대한 생각이다.",
     "source": "에픽테토스 『엥케이리디온』",
-    "original": "",
+    "original": "ταράσσει τοὺς ἀνθρώπους οὐ τὰ πράγματα, ἀλλὰ τὰ περὶ τῶν πραγμάτων δόγματα",
     "ref": "5장",
     "rights": "public_domain"
   },
@@ -67,7 +67,7 @@
     "id": "marcus-10-16",
     "ko": "좋은 사람이 어떤 사람인지 더는 논하지 말고, 그런 사람이 되어라.",
     "source": "마르쿠스 아우렐리우스 『명상록』",
-    "original": "",
+    "original": "No longer talk at all about the kind of man that a good man ought to be, but be such. (G. Long 역)",
     "ref": "10권 16",
     "rights": "public_domain"
   },
@@ -101,6 +101,54 @@
     "source": "헨리 데이비드 소로 『월든』",
     "original": "Things do not change; we change.",
     "ref": "맺음말",
+    "rights": "public_domain"
+  },
+  {
+    "id": "analects-1-1",
+    "ko": "배우고 때때로 익히면, 이 또한 기쁘지 않은가.",
+    "source": "공자 『논어』",
+    "original": "學而時習之 不亦說乎",
+    "ref": "학이편 1",
+    "rights": "public_domain"
+  },
+  {
+    "id": "analects-2-17",
+    "ko": "아는 것을 안다 하고 모르는 것을 모른다 하는 것, 그것이 아는 것이다.",
+    "source": "공자 『논어』",
+    "original": "知之爲知之 不知爲不知 是知也",
+    "ref": "위정편 17",
+    "rights": "public_domain"
+  },
+  {
+    "id": "analects-2-15",
+    "ko": "배우기만 하고 생각하지 않으면 막막하고, 생각만 하고 배우지 않으면 위태롭다.",
+    "source": "공자 『논어』",
+    "original": "學而不思則罔 思而不學則殆",
+    "ref": "위정편 15",
+    "rights": "public_domain"
+  },
+  {
+    "id": "analects-7",
+    "ko": "세 사람이 길을 가면, 그 가운데 반드시 나의 스승이 있다.",
+    "source": "공자 『논어』",
+    "original": "三人行 必有我師焉",
+    "ref": "술이편",
+    "rights": "public_domain"
+  },
+  {
+    "id": "zhongyong-15",
+    "ko": "먼 길은 가까운 데서, 높은 곳은 낮은 데서 시작된다.",
+    "source": "『중용』",
+    "original": "行遠必自邇 登高必自卑",
+    "ref": "15장",
+    "rights": "public_domain"
+  },
+  {
+    "id": "xunzi-1",
+    "ko": "반걸음이 쌓이지 않으면, 천 리에 이를 수 없다.",
+    "source": "순자 『순자』",
+    "original": "不積蹞步 無以致千里",
+    "ref": "권학편",
     "rights": "public_domain"
   }
 ]

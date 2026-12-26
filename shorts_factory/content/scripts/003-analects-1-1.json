@@ -1,0 +1,49 @@
+{
+  "id": "003-analects-1-1",
+  "quote_id": "analects-1-1",
+  "title": "공부해도 금방 잊어버리는 이유 4가지",
+  "summary": "기억력이 나빠서가 아닙니다. 익히는 과정이 빠졌기 때문입니다.",
+  "question": "배운 것을 오래 기억하는 나만의 방법이 있나요?",
+  "mood": "warm",
+  "tags": [
+    "배움",
+    "공부법"
+  ],
+  "beats": [
+    {
+      "role": "hook",
+      "text": "머리가 나빠서 잊는 것이 *아닙니다.*",
+      "scene": "desk"
+    },
+    {
+      "role": "item",
+      "text": "첫째, 눈으로 *읽기만* 합니다.",
+      "scene": "walk"
+    },
+    {
+      "role": "item",
+      "text": "둘째, 한 번 보고 *다시 펴지* 않습니다.",
+      "scene": "rain"
+    },
+    {
+      "role": "item",
+      "text": "셋째, 남에게 *설명해 본 적이* 없습니다.",
+      "scene": "stargaze"
+    },
+    {
+      "role": "item",
+      "text": "넷째, 배운 것을 *써먹지* 않습니다.",
+      "scene": "climb"
+    },
+    {
+      "role": "quote",
+      "text": "배우고 때때로 익히면, 이 또한 기쁘지 않은가.",
+      "scene": "desk"
+    },
+    {
+      "role": "close",
+      "text": "배움은 읽을 때가 아니라, *다시 꺼낼 때* 내 것이 됩니다.",
+      "scene": "grow"
+    }
+  ]
+}

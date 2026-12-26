@@ -1,0 +1,49 @@
+{
+  "id": "012-analects-7",
+  "quote_id": "analects-7",
+  "title": "누구에게서든 배우는 사람의 습관 4가지",
+  "summary": "배울 점은 대단한 사람에게만 있지 않습니다.",
+  "question": "최근 뜻밖의 사람에게 배운 것이 있나요?",
+  "mood": "hope",
+  "tags": [
+    "배움",
+    "인간관계"
+  ],
+  "beats": [
+    {
+      "role": "hook",
+      "text": "빨리 크는 사람은 *선생님을* 따로 찾지 않습니다.",
+      "scene": "walk"
+    },
+    {
+      "role": "item",
+      "text": "첫째, 나이와 상관없이 *물어봅니다.*",
+      "scene": "stargaze"
+    },
+    {
+      "role": "item",
+      "text": "둘째, 싫은 사람을 보며 *나를* 돌아봅니다.",
+      "scene": "rain"
+    },
+    {
+      "role": "item",
+      "text": "셋째, 칭찬할 점을 *먼저* 찾습니다.",
+      "scene": "grow"
+    },
+    {
+      "role": "item",
+      "text": "넷째, 좋은 점은 *그날 바로* 따라 해 봅니다.",
+      "scene": "climb"
+    },
+    {
+      "role": "quote",
+      "text": "세 사람이 길을 가면, 그 가운데 반드시 나의 스승이 있다.",
+      "scene": "walk"
+    },
+    {
+      "role": "close",
+      "text": "배우려는 사람에게는, *온 세상이* 교실입니다.",
+      "scene": "stargaze"
+    }
+  ]
+}

@@ -10,22 +10,16 @@ ROOT = Path(__file__).parent
 CONTENT = ROOT / "content"
 SCRIPTS = CONTENT / "scripts"
 SceneName = Literal["walk", "grow", "rain", "climb", "boat", "desk", "stargaze"]
-SHORT_QUOTE_MAX = 60
+CITATION = re.compile(r"[「」『』《》“”\"]")
 
 
 class Quote(BaseModel):
     id: str
     ko: str
     source: str                     # 화면에 표시되는 출처
-    original: str = ""              # 설명란에 표시되는 원문
+    original: str = Field(min_length=2)  # 설명란에 표시되는 원문. 우리말은 원문에서 직접 옮긴다
     ref: str                        # 장/절/쪽
-    rights: Literal["public_domain", "short_quote"]
-
-    @model_validator(mode="after")
-    def _rights(self):
-        if self.rights == "short_quote" and len(self.ko) > SHORT_QUOTE_MAX:
-            raise ValueError(f"{self.id}: 저작권 있는 책은 {SHORT_QUOTE_MAX}자 이내 한 문장만 허용")
-        return self
+    rights: Literal["public_domain"]     # 수익용 채널이라 저작권이 끝난 고전만 허용한다
 
 
 class Beat(BaseModel):
@@ -73,6 +67,9 @@ def check(script, quotes):
     expected = [quotes[script.quote_id].ko] if script.quote_id else []
     if shown != expected:
         raise ValueError(f"{script.id}: 인용 문장이 quotes.json 과 다릅니다: {shown} != {expected}")
+    for text in [script.title, script.summary, script.question] + [b.text for b in script.beats if b.role != "quote"]:
+        if CITATION.search(text):
+            raise ValueError(f"{script.id}: 인용 화면이 아닌 곳에 책 제목이나 따옴표 인용이 있습니다: {text}")
     if script.beats[0].role != "hook":
         raise ValueError(f"{script.id}: 첫 장면은 hook 이어야 합니다")
     items = [b.plain for b in script.beats if b.role == "item"]

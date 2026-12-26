@@ -1,0 +1,44 @@
+{
+  "id": "018-analects-2-15",
+  "quote_id": "analects-2-15",
+  "title": "책을 많이 읽어도 그대로인 이유",
+  "summary": "읽은 양보다, 멈춰서 생각한 시간이 사람을 바꿉니다.",
+  "question": "읽고 나서 실제로 바꾼 행동이 하나라도 있나요?",
+  "mood": "warm",
+  "tags": [
+    "독서",
+    "배움"
+  ],
+  "beats": [
+    {
+      "role": "hook",
+      "text": "책은 쌓이는데 *나는 왜* 그대로일까요?",
+      "scene": "desk"
+    },
+    {
+      "role": "quote",
+      "text": "배우기만 하고 생각하지 않으면 막막하고, 생각만 하고 배우지 않으면 위태롭다.",
+      "scene": "boat"
+    },
+    {
+      "role": "insight",
+      "text": "음식은 삼키기만 해서는 힘이 되지 않습니다. *소화할 시간이* 필요합니다.",
+      "scene": "grow"
+    },
+    {
+      "role": "insight",
+      "text": "열 권을 지나치는 것보다, 한 줄 앞에 *오래 서 있는* 편이 낫습니다.",
+      "scene": "stargaze"
+    },
+    {
+      "role": "action",
+      "text": "오늘 읽은 것에서, *해볼 일 하나만* 적어 보세요.",
+      "scene": "desk"
+    },
+    {
+      "role": "close",
+      "text": "책장을 덮은 뒤부터, *진짜 독서가* 시작됩니다.",
+      "scene": "walk"
+    }
+  ]
+}

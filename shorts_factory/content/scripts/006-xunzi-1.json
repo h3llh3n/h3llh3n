@@ -1,0 +1,49 @@
+{
+  "id": "006-xunzi-1",
+  "quote_id": "xunzi-1",
+  "title": "제자리인 줄 알았는데 자라고 있다는 신호 4가지",
+  "summary": "성장은 대부분 조용히 일어납니다.",
+  "question": "나는 몇 번째 신호가 보이나요?",
+  "mood": "hope",
+  "tags": [
+    "성장",
+    "꾸준함"
+  ],
+  "beats": [
+    {
+      "role": "hook",
+      "text": "성장은 대부분 *소리 없이* 일어납니다.",
+      "scene": "grow"
+    },
+    {
+      "role": "item",
+      "text": "첫째, 예전에 화났던 일에 *웃어넘깁니다.*",
+      "scene": "walk"
+    },
+    {
+      "role": "item",
+      "text": "둘째, 모르는 것이 *더 많이* 보입니다.",
+      "scene": "stargaze"
+    },
+    {
+      "role": "item",
+      "text": "셋째, 실수한 뒤 *일어나는 시간이* 짧아집니다.",
+      "scene": "rain"
+    },
+    {
+      "role": "item",
+      "text": "넷째, 남의 성공을 *진심으로* 축하합니다.",
+      "scene": "boat"
+    },
+    {
+      "role": "quote",
+      "text": "반걸음이 쌓이지 않으면, 천 리에 이를 수 없다.",
+      "scene": "climb"
+    },
+    {
+      "role": "close",
+      "text": "오늘의 반걸음도, *분명히* 쌓이고 있습니다.",
+      "scene": "walk"
+    }
+  ]
+}

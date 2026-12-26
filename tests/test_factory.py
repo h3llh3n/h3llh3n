@@ -56,9 +56,25 @@ def test_altered_quote_rejected():
         schema.check(s, QUOTES)
 
 
-def test_long_copyrighted_quote_rejected():
+def test_copyrighted_book_rejected():
+    ok = dict(id="x", ko="문장", source="s", original="原文", ref="1")
+    schema.Quote(**ok, rights="public_domain")
     with pytest.raises(ValueError):
-        schema.Quote(id="x", ko="가" * 61, source="s", ref="1", rights="short_quote")
+        schema.Quote(**ok, rights="short_quote")
+
+
+def test_citation_outside_quote_rejected():
+    s = SCRIPTS["002-tao-64"].model_copy(deep=True)
+    s.beats[2].text = "『어떤 책』에서는 이렇게 말합니다."
+    with pytest.raises(ValueError):
+        schema.check(s, QUOTES)
+
+
+def test_scripts_do_not_repeat_each_other():
+    seen = {}
+    for s in SCRIPTS.values():
+        assert writer.too_similar(s.beats, seen) is None
+        seen[s.id] = s
 
 
 def test_tts_decodes_and_trims(monkeypatch):
@@ -122,7 +138,7 @@ def test_writer_inserts_exact_quote(monkeypatch, tmp_path):
     monkeypatch.setattr(writer.anthropic, "Anthropic", lambda: fake)
     monkeypatch.setattr(writer, "SCRIPTS", tmp_path)
     s = writer.write(QUOTES, SCRIPTS, CFG | {"insight_every": 99})
-    assert s.id.startswith("015-") and s.beats[1].text == QUOTES[s.quote_id].ko
+    assert s.id.startswith("021-") and s.beats[1].text == QUOTES[s.quote_id].ko
     assert (tmp_path / f"{s.id}.json").exists()
 
 
@@ -169,3 +185,18 @@ def test_no_moonwalk():
             assert v == pytest.approx(-sc.walk_speed(1))
         else:
             assert v > 0
+
+
+def test_writer_retries_repeated_sentence(monkeypatch, tmp_path):
+    old = SCRIPTS["002-tao-64"].beats
+    calls = []
+
+    def draft(quotes, scripts, cfg, note):
+        calls.append(note)
+        if len(calls) == 1:
+            raise ValueError("이미 만든 영상과 너무 비슷한 문장")
+        return "ok"
+
+    assert writer.too_similar(old, SCRIPTS)
+    monkeypatch.setattr(writer, "_draft", draft)
+    assert writer.write(QUOTES, SCRIPTS, CFG) == "ok" and "비슷한" in calls[1]

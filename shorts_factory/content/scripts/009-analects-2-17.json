@@ -1,0 +1,44 @@
+{
+  "id": "009-analects-2-17",
+  "quote_id": "analects-2-17",
+  "title": "안다고 착각할 때 벌어지는 일",
+  "summary": "모른다고 말하는 순간, 배움이 시작됩니다.",
+  "question": "최근에 모른다고 솔직하게 말해 본 적이 있나요?",
+  "mood": "night",
+  "tags": [
+    "지식",
+    "배움"
+  ],
+  "beats": [
+    {
+      "role": "hook",
+      "text": "회의에서 모르는데 *고개를 끄덕인* 적 있나요?",
+      "scene": "desk"
+    },
+    {
+      "role": "quote",
+      "text": "아는 것을 안다 하고 모르는 것을 모른다 하는 것, 그것이 아는 것이다.",
+      "scene": "stargaze"
+    },
+    {
+      "role": "insight",
+      "text": "익숙한 것과 아는 것은 다릅니다. *설명할 수 있어야* 아는 것입니다.",
+      "scene": "boat"
+    },
+    {
+      "role": "insight",
+      "text": "모른다는 말은 부끄러움이 아니라, *배움의 문을* 여는 손잡이입니다.",
+      "scene": "climb"
+    },
+    {
+      "role": "action",
+      "text": "오늘 아는 것 하나를, *쉬운 말로* 설명해 보세요.",
+      "scene": "desk"
+    },
+    {
+      "role": "close",
+      "text": "막히는 그곳이, 바로 *배울 자리입니다.*",
+      "scene": "walk"
+    }
+  ]
+}

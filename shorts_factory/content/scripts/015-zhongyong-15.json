@@ -1,0 +1,44 @@
+{
+  "id": "015-zhongyong-15",
+  "quote_id": "zhongyong-15",
+  "title": "기초가 지루한 당신이 놓치고 있는 것",
+  "summary": "눈에 띄지 않는 시간이 높이를 결정합니다.",
+  "question": "지금 다시 다지고 싶은 기초는 무엇인가요?",
+  "mood": "hope",
+  "tags": [
+    "성장",
+    "기본기"
+  ],
+  "beats": [
+    {
+      "role": "hook",
+      "text": "기본만 반복하는 날이 *헛되게* 느껴지나요?",
+      "scene": "desk"
+    },
+    {
+      "role": "quote",
+      "text": "먼 길은 가까운 데서, 높은 곳은 낮은 데서 시작된다.",
+      "scene": "climb"
+    },
+    {
+      "role": "insight",
+      "text": "나무는 자라기 전에, *보이지 않는 곳으로* 먼저 뿌리를 내립니다.",
+      "scene": "grow"
+    },
+    {
+      "role": "insight",
+      "text": "급히 올린 담은 *작은 바람에도* 흔들립니다.",
+      "scene": "rain"
+    },
+    {
+      "role": "action",
+      "text": "오늘은 가장 쉬운 단계를, *가장 정성껏* 해보세요.",
+      "scene": "desk"
+    },
+    {
+      "role": "close",
+      "text": "낮은 곳을 다진 사람이, *높은 곳에* 오래 섭니다.",
+      "scene": "climb"
+    }
+  ]
+}
