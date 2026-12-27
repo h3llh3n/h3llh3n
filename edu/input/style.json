@@ -1,0 +1,7 @@
+{
+  "channel": "It's So Easy",
+  "audience": "만 10~12세",
+  "character": {"name": "쏘쏘", "look": "동그란 안경을 쓴 부엉이, 노란 몸과 주황 날개", "role": "궁금한 것을 묻고 함께 알아보는 진행자"},
+  "colors": {"teal": "#12B5B0", "yellow": "#FFC72E", "orange": "#F2711C", "cream": "#FFF3D1", "navy": "#12324A"},
+  "tone": "친근한 존댓말. 짧은 문장. 겁을 주거나 놀리지 않는다."
+}
