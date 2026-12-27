@@ -20,6 +20,10 @@ on:
         description: "긴 영상을 만들기만 하고 올리지 않기: 이야기 이름. 결과는 Artifacts 에 저장"
         type: string
         default: ""
+      edu:
+        description: "It's So Easy 교육 영상: voice(음성만 만들기) 또는 publish(검사 통과 시 비공개 업로드)"
+        type: string
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -124,9 +128,57 @@ jobs:
         run: |
           git add longform/published.json
           git diff --cached --quiet || { git commit -qm "chore: record longform result"; .github/push.sh; }
+  edu:
+    if: github.event_name == 'workflow_dispatch' && (inputs.edu == 'voice' || inputs.edu == 'publish')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libpango1.0-dev libcairo2-dev pkg-config
+          pip install -q -r requirements.txt -r edu/requirements.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: 음성 만들기
+        if: inputs.edu == 'voice'
+        env:
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+        run: |
+          python -m edu.pipeline.run script voice
+          git add edu/voice
+          git diff --cached --quiet || { git commit -qm "chore: edu narration"; .github/push.sh; }
+      - name: 영상 만들고 검사하기
+        if: inputs.edu == 'publish'
+        run: |
+          python -m edu.pipeline.publish preflight
+          python -m edu.pipeline.run all
+      - name: 업로드 예약 기록 (중복 업로드 방지)
+        if: inputs.edu == 'publish'
+        run: |
+          python -m edu.pipeline.publish reserve
+          git add edu/published.json
+          git commit -qm "chore: reserve edu video"
+          .github/push.sh
+      - name: 비공개 업로드
+        if: inputs.edu == 'publish'
+        env:
+          YT_CLIENT_ID: ${{ secrets.EDU_YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.EDU_YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.EDU_YT_REFRESH_TOKEN }}
+        run: python -m edu.pipeline.publish upload
+      - name: 결과 기록
+        if: always() && inputs.edu == 'publish'
+        run: |
+          git add edu/published.json edu/build
+          git diff --cached --quiet || { git commit -qm "chore: record edu result"; .github/push.sh; }
   run:
     # 저장소 변수 SHORTS_ENABLED=true 를 설정하기 전에는 예약 실행이 아무 일도 하지 않는다
-    if: (github.event_name == 'workflow_dispatch' && inputs.voice == '' && inputs.publish == '' && inputs.preview == '') || (github.event_name == 'schedule' && vars.SHORTS_ENABLED == 'true')
+    if: (github.event_name == 'workflow_dispatch' && inputs.voice == '' && inputs.publish == '' && inputs.preview == '' && inputs.edu == '') || (github.event_name == 'schedule' && vars.SHORTS_ENABLED == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
