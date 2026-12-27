@@ -15,6 +15,16 @@ SWAY = {"Spain", "Germany", "Italy", "Switzerland", "Poland", "Croatia", "Sloven
 VIEWS = {   # 중심 경도, 위도, 1도당 픽셀
     "map_europe": (13, 52.5, 32), "map_west": (9, 47, 44), "map_corsica": (8.4, 43.2, 118), "map_empire": (13, 49.0, 36),
     "map_russia": (30.6, 55.2, 92), "map_med": (17.5, 38.6, 41), "map_atlantic": (3, 17, 10.4), "map_south": (9.2, 46.0, 92),
+    "map_levant": (38, 32.4, 72), "map_holy": (35.6, 32.3, 235), "map_crusade": (20, 41, 32),
+    "map_eastasia": (129.5, 36.2, 78), "map_korea": (127.8, 36.0, 118), "map_namhae": (127.7, 34.75, 330), "map_uldolmok": (126.55, 34.52, 900),
+    "map_colonies": (-76, 38.6, 66), "map_delaware": (-75.2, 40.4, 260), "map_ocean": (-38, 42, 19),
+    "map_france": (2.6, 47.6, 104),
+}
+TINT = {   # 지도별로 색을 달리할 나라
+    "map_levant": {"Egypt": "#dcb873", "Syria": "#d9a86a"}, "map_eastasia": {"South Korea": "#d9a86a", "North Korea": "#d9a86a", "Japan": "#b9c3c4"},
+    "map_korea": {"Japan": "#b9c3c4"}, "map_namhae": {"Japan": "#b9c3c4"},
+    "map_colonies": {"United States of America": "#dcc490"}, "map_ocean": {"United Kingdom": "#d9a08c", "United States of America": "#dcc490"},
+    "map_france": {"France": "#dcc490", "United Kingdom": "#d9a08c"},
 }
 
 
@@ -42,7 +52,7 @@ def paint(p, view):
             x, y = project(view, q[:, 0], q[:, 1])
             if x.max() < -150 or x.min() > W + 150 or y.max() < -110 or y.min() > H + 110:
                 continue
-            col = "#e6d6ac"
+            col = TINT.get(view, {}).get(name, "#e6d6ac")
             if view == "map_empire":
                 cx, cy = q[:, 0].mean(), q[:, 1].mean()
                 if name in EMPIRE and cy > 40:
@@ -103,6 +113,32 @@ def flag_image(kind):
                 c.drawOval(skia.Rect(x + dx - r * .6, y - 18 - r * .4, x + dx + r * .6, y + 6), fill(GOLD))
             c.drawRect(skia.Rect(x - 15, y + 4, x + 15, y + 9), fill(GOLD))
             c.drawOval(skia.Rect(x - 5, y + 6, x + 5, y + 22), fill(GOLD))
+    elif kind == "fleur":                   # 중세 프랑스 왕가
+        c.drawColor(skia.Color(52, 80, 126))
+        for x, y in ((75, 60), (225, 60), (150, 150)):
+            for dx, r in ((-18, 10), (0, 14), (18, 10)):
+                c.drawOval(skia.Rect(x + dx - r * .6, y - 30 - r * .5, x + dx + r * .6, y + 10), fill(GOLD))
+            c.drawRect(skia.Rect(x - 24, y + 6, x + 24, y + 13), fill(GOLD))
+            c.drawOval(skia.Rect(x - 7, y + 8, x + 7, y + 32), fill(GOLD))
+    elif kind == "england":
+        c.drawColor(skia.Color(239, 228, 200))
+        c.drawRect(skia.Rect(130, 0, 170, 200), fill(RED))
+        c.drawRect(skia.Rect(0, 80, 300, 120), fill(RED))
+    elif kind == "jerusalem":               # 예루살렘 왕국
+        c.drawColor(skia.Color(239, 228, 200))
+        for x, y, r in ((150, 100, 60), (85, 45, 17), (215, 45, 17), (85, 155, 17), (215, 155, 17)):
+            for w, h in ((r, r * .22), (r * .22, r)):
+                c.drawRect(skia.Rect(x - w, y - h, x + w, y + h), fill(GOLD))
+    elif kind == "ayyubid":                 # 노란 깃발
+        c.drawColor(skia.Color(216, 168, 67))
+        c.drawRect(skia.Rect(14, 14, 286, 186), stroke("#8a5a2a", 7))
+    elif kind == "usa":                     # 별 13개
+        for i in range(13):
+            c.drawRect(skia.Rect(0, 200 * i / 13, 300, 200 * (i + 1) / 13), fill(CREAM if i % 2 else RED))
+        c.drawRect(skia.Rect(0, 0, 130, 200 * 7 / 13), fill(BLUE))
+        for i in range(13):
+            a = i * math.tau / 13
+            c.drawCircle(65 + math.cos(a) * 36, 54 + math.sin(a) * 36, 6, fill(CREAM))
     elif kind == "britain":
         c.drawColor(skia.Color(52, 80, 126))
         for w, col in ((46, CREAM), (18, RED)):

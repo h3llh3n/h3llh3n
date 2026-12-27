@@ -1,22 +1,38 @@
-from longform import maps, people, render, sets
-from longform.stories import napoleon as N
+import pytest
+
+from longform import catalog, maps, people, render, sets
+from longform import publish as P
+
+STORIES = catalog.names()
 
 
-def test_story_uses_known_pieces():
-    for s in N.SHOTS:
-        assert s["bg"] == "card" or s["bg"] in sets.SETS or s["bg"] in maps.VIEWS
+@pytest.fixture(scope="module", params=STORIES)
+def story(request):
+    return catalog.load(request.param)
+
+
+def test_story_uses_known_pieces(story):
+    for s in story.SHOTS:
+        assert s["bg"] == "card" or s["bg"] in sets.SETS or s["bg"] in maps.VIEWS, s["bg"]
         n = len(s.get("say", []))
+        for f in s.get("fx", []):
+            assert f[0] in sets.FX
+        for g in s.get("flags", []):
+            maps.flag_image(g["kind"])
+        for k in ("pins", "flags", "words", "routes", "big"):
+            assert all(g.get("at", 0) < n for g in s.get(k, []))
         for a in s.get("cast", []):
-            assert a["who"] in people.WHO
+            assert a["who"] in people.WHO, a["who"]
             for st in [a] + [c for _, c in a.get("acts", [])]:
                 assert st.get("arms", "down") in people.ARMS and st.get("mood", "calm") in people.FACES
                 assert not st.get("prop") or hasattr(people, st["prop"])
             assert all(i < n for i, _ in a.get("acts", []))
 
 
-def test_length_and_subtitles():
-    shots, _, total = render.timeline(N)
-    assert 600 <= total <= 900
+def test_length_and_subtitles(story):
+    shots, voices, total = render.timeline(story)
+    # 음성이 없을 때의 추정은 실제보다 8% 쯤 길게 나온다. 10분 아래로 내려가지 않게 여유를 둔다
+    assert (600 if voices else 660) <= total <= 900
     for s in shots:
         for x in s.get("say", []):
             parts = render.split(x)
@@ -24,15 +40,35 @@ def test_length_and_subtitles():
             assert all(len(render._lines(p)) <= 2 for p in parts)
 
 
-def test_map_has_russia_and_france():
+def test_story_is_ready_to_publish(story, tmp_path):
+    from longform import thumb
+    assert story.NAME in STORIES and story.REGION in catalog.REGIONS
+    m = P.metadata(story.NAME)
+    assert m["snippet"]["title"] == story.TITLE and m["status"]["privacyStatus"] == "public"
+    d = m["snippet"]["description"]
+    assert "{" not in d and "\n0:00 " in d and 3 <= len(m["snippet"]["tags"]) <= 15
+    assert P.Path(f"docs/longform-{story.NAME}.md").exists()
+    thumb.make(story, tmp_path / "t.jpg")
+    assert 0 < (tmp_path / "t.jpg").stat().st_size < 2_000_000
+
+
+def test_regions_take_turns(monkeypatch):
+    fake = {"e1": "유럽", "e2": "유럽", "m1": "중동", "a1": "아시아", "a2": "아시아", "n1": "북미"}
+    monkeypatch.setattr(catalog, "names", lambda: sorted(fake))
+    monkeypatch.setattr(catalog, "load", lambda n: type("S", (), {"REGION": fake[n]}))
+    monkeypatch.setattr(catalog, "published", lambda: {"e1": {"at": "1"}})
+    assert catalog.waiting() == ["m1", "a1", "n1", "e2", "a2"]
+    monkeypatch.setattr(catalog, "published", lambda: {n: {"at": "1"} for n in fake})
+    assert catalog.waiting() == []
+
+
+def test_maps_have_needed_countries():
     w = maps.world()
-    assert max(q[:, 0].max() for q in w["Russia"]) > 60 and "France" in w
+    assert max(q[:, 0].max() for q in w["Russia"]) > 60 and "France" in w and len(w["South Korea"]) > 10
 
 
 def test_publish_once(tmp_path, monkeypatch):
-    import pytest
-    from longform import publish as P
-    monkeypatch.setattr(P, "STATE", tmp_path / "s.json")
+    monkeypatch.setattr(catalog, "STATE", tmp_path / "s.json")
     monkeypatch.setattr(P.sys, "argv", ["x", "upload", "napoleon"])
     with pytest.raises(SystemExit):
         P.main()                            # 예약 없이는 올리지 않는다
@@ -40,4 +76,3 @@ def test_publish_once(tmp_path, monkeypatch):
     monkeypatch.setattr(P.sys, "argv", ["x", "reserve", "napoleon"])
     with pytest.raises(SystemExit):
         P.main()                            # 두 번 올리지 않는다
-    assert P.metadata("napoleon")["status"]["privacyStatus"] == "public"

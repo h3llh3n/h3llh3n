@@ -602,3 +602,9 @@ def birds(c, t, dur, x=300, y=240, n=6, v=46):
 
 
 FX = {f.__name__: f for f in (snow, rain, smoke, fire, blast, waves, flicker, fog, birds)}
+
+
+from . import sets_world  # noqa: E402  (위의 도구를 쓰므로 마지막에 불러온다)
+
+SETS |= sets_world.SETS
+FRONT |= sets_world.FRONT

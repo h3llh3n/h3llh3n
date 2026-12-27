@@ -16,10 +16,14 @@ on:
         description: "긴 영상을 만들어 YouTube 에 공개로 올리기: 이야기 이름 (예: napoleon)"
         type: string
         default: ""
+      preview:
+        description: "긴 영상을 만들기만 하고 올리지 않기: 이야기 이름. 결과는 Artifacts 에 저장"
+        type: string
+        default: ""
 permissions:
   contents: write
 concurrency:
-  group: daily-short
+  group: daily-short${{ inputs.preview != '' && format('-preview-{0}', inputs.preview) || '' }}
 jobs:
   voice:
     if: github.event_name == 'workflow_dispatch' && inputs.voice != ''
@@ -48,11 +52,13 @@ jobs:
           git add longform/voice
           git diff --cached --quiet || { git commit -qm "chore: longform narration"; git push; }
   longform:
-    if: github.event_name == 'workflow_dispatch' && inputs.publish != ''
+    # 매일 쇼츠와 같은 시간에 긴 영상 1편. 저장소 변수 LONGFORM_ENABLED=false 로 긴 영상만 끌 수 있다
+    if: (github.event_name == 'workflow_dispatch' && (inputs.publish != '' || inputs.preview != '')) || (github.event_name == 'schedule' && vars.SHORTS_ENABLED == 'true' && vars.LONGFORM_ENABLED != 'false')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      STORY: ${{ inputs.publish }}
+      STORY: ${{ inputs.publish || inputs.preview }}
+      DO_UPLOAD: ${{ github.event_name == 'schedule' || inputs.publish != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -63,34 +69,64 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg libegl1 libgl1
           pip install -q -r requirements.txt
+      - name: 올릴 이야기 고르기
+        run: |
+          if [ -z "$STORY" ]; then
+            STORY=$(python -m longform next)
+            echo "STORY=$STORY" >> "$GITHUB_ENV"
+          fi
+          left=$(python -m longform list | grep -c '^대기' || true)
+          [ -n "$STORY" ] || echo "::warning::준비된 긴 영상 대본이 없어 오늘은 건너뜁니다"
+          echo "오늘: ${STORY:-없음}, 올리기 전 대기: $left 편" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: 음성 만들기
+        if: env.STORY != ''
+        env:
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+        run: |
+          python -m longform voice "$STORY"
+          python -m longform chapters "$STORY"
       - name: 영상과 썸네일 만들기
+        if: env.STORY != ''
         run: |
           mkdir -p out
           python -m longform make "$STORY" & v=$!
-          python -m longform.thumb
+          python -m longform thumb "$STORY"
           wait $v
+      - name: 길이와 소리 확인
+        if: env.STORY != ''
+        run: python -m longform.publish check "$STORY"
+      - uses: actions/upload-artifact@v4
+        if: env.STORY != '' && env.DO_UPLOAD != 'true'
+        with:
+          name: longform-${{ env.STORY }}
+          path: out/
+          retention-days: 7
       - name: 업로드 예약 기록 (중복 업로드 방지)
+        if: env.STORY != '' && env.DO_UPLOAD == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python -m longform.publish reserve "$STORY"
           git add longform/published.json
           git commit -qm "chore: reserve longform"
-          git push
+          .github/push.sh
       - name: YouTube 업로드
+        if: env.STORY != '' && env.DO_UPLOAD == 'true'
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: python -m longform.publish upload "$STORY"
       - name: 결과 기록
-        if: always()
+        if: always() && env.STORY != '' && env.DO_UPLOAD == 'true'
         run: |
           git add longform/published.json
-          git diff --cached --quiet || { git commit -qm "chore: record longform result"; git push; }
+          git diff --cached --quiet || { git commit -qm "chore: record longform result"; .github/push.sh; }
   run:
     # 저장소 변수 SHORTS_ENABLED=true 를 설정하기 전에는 예약 실행이 아무 일도 하지 않는다
-    if: (github.event_name == 'workflow_dispatch' && inputs.voice == '' && inputs.publish == '') || (github.event_name == 'schedule' && vars.SHORTS_ENABLED == 'true')
+    if: (github.event_name == 'workflow_dispatch' && inputs.voice == '' && inputs.publish == '' && inputs.preview == '') || (github.event_name == 'schedule' && vars.SHORTS_ENABLED == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -125,7 +161,7 @@ jobs:
           python -m shorts_factory reserve
           git add shorts_factory/state shorts_factory/content
           git commit -qm "chore: reserve short"
-          git push
+          .github/push.sh
       - name: YouTube 업로드
         if: env.DO_UPLOAD == 'true'
         env:
@@ -137,4 +173,4 @@ jobs:
         if: always() && env.DO_UPLOAD == 'true'
         run: |
           git add shorts_factory/state
-          git diff --cached --quiet || { git commit -qm "chore: record short result"; git push; }
+          git diff --cached --quiet || { git commit -qm "chore: record short result"; .github/push.sh; }

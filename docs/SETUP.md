@@ -33,6 +33,15 @@ Settings → Secrets and variables → Actions
 - **공개 상태:** `shorts_factory/config.json` 의 `privacy` (`public` / `unlisted` / `private`)
 - **미리 보기:** Actions → daily-short → Run workflow 를 `upload` 끈 채 실행하면 업로드 없이 Artifacts 에 저장됩니다.
 
+## 긴 영상 (10~15분)
+- 쇼츠와 같은 시간에 하루 1편이 시작됩니다. 만드는 데 10분쯤 걸려 쇼츠보다 조금 늦게 올라갑니다.
+- **순서:** 유럽 → 중동 → 아시아 → 북미. 대본이 없는 지역은 건너뛰고, 대본이 하나도 없으면 그날은 쉽니다.
+- **긴 영상만 끄기:** Variables 에 `LONGFORM_ENABLED` = `false` 를 추가합니다. `SHORTS_ENABLED` 를 끄면 둘 다 멈춥니다.
+- **미리 보기:** Actions → daily-short → Run workflow 의 `preview` 칸에 이야기 이름(예: `saladin`)을 넣으면 올리지 않고 Artifacts 에 저장합니다.
+- **대기 목록:** `python -m longform list`
+- **대본 추가:** `longform/stories/이름.py`, `docs/longform-이름.md`(근거), `docs/longform-이름-youtube.txt`(제목과 설명)를 만들고 `python -m pytest tests/test_longform.py` 를 통과시킵니다.
+- 결과는 `longform/published.json` 에 남습니다.
+
 ## 내용 바꾸기
 - 책 문장 추가: `content/quotes.json`. 저작권이 끝난 고전만, 원문과 함께 넣습니다. 출판된 번역문을 옮기지 마세요. [COPYRIGHT.md](COPYRIGHT.md) 참고
 - 대본 추가: `content/scripts/` 에 JSON 을 추가합니다. 번호 순서대로 올라갑니다.
