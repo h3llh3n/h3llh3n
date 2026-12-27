@@ -1,0 +1,141 @@
+"""python -m eng.make <이야기> [stills]   도트 애니메이션 만들기 (음성은 eng/voice 에 있어야 한다)"""
+import importlib
+import subprocess
+import sys
+import wave
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+import numpy as np
+
+from . import music, voice
+from .px import *
+
+OUT = Path("out/eng")
+LEAD, GAP, TAIL = .55, .32, .6
+
+
+class Lines:
+    """문장 시각. 장면 함수가 q(진행), s(지난 초), d(길이), i(지금 문장) 로 쓴다."""
+    def __init__(self, at, dur, t):
+        self.at, self.dur, self.t = at, dur, t
+        self.i = max(0, sum(a <= t + 1e-6 for a in at) - 1)
+
+    def s(self, i): return self.t - self.at[i]
+    def d(self, i): return (self.at[i + 1] if i + 1 < len(self.at) else self.at[i] + self.dur[i] + .3) - self.at[i]
+    def q(self, i, d=1.0): return max(0, min(1, self.s(i) / d))
+
+
+def plan(sid):
+    story, out, t0 = importlib.import_module(f"eng.stories.{sid}"), [], 0
+    for name, lines in story.SCENES:
+        t = LEAD if name != "title" else 1.2
+        at, dur = [], []
+        for x in lines:
+            n = len(voice.read(voice.path(x, sid))) / voice.tts.SR
+            at.append(t); dur.append(n)
+            t += n + GAP
+        end = round((t - GAP + (TAIL if name not in ("title", story.SCENES[-1][0]) else 1.6)) * FPS) / FPS
+        out.append({"name": name, "lines": lines, "at": at, "dur": dur, "start": t0, "len": end})
+        t0 += end
+    return story, out
+
+
+def wrap(s, w=372):
+    if mask(s, 11, 1).width <= w:
+        return [s]
+    ws = s.split(" ")
+    k = min(range(1, len(ws)), key=lambda k: abs(mask(" ".join(ws[:k]), 11, 1).width - mask(" ".join(ws[k:]), 11, 1).width))
+    return [" ".join(ws[:k]), " ".join(ws[k:])]
+
+
+def box(g, sc, L, t):
+    """대화창: 조사관 얼굴과 타자기처럼 나오는 자막"""
+    s, d = L.s(L.i), L.dur[L.i]
+    talk = 0 <= s <= d
+    g.rect(0, FLOOR, W, H - FLOOR, INK)
+    g.rect(6, FLOOR + 4, W - 12, H - FLOOR - 9, "#131b33", "#4a5f92"); g.rect(8, FLOOR + 6, W - 16, H - FLOOR - 13, None, "#26345c")
+    g.rect(12, FLOOR + 9, 42, 40, "#24365e")
+    person(g, 13, FLOOR + 9, t, talk)
+    g.rect(12, FLOOR + 9, 42, 40, None, "#4a5f92")
+    if s < 0:
+        return
+    x = sc["lines"][L.i]
+    n = int(len(x) * min(1, s / (d * .9)) + 1)
+    rows = wrap(x)
+    y = FLOOR + (23 if len(rows) == 1 else 14)
+    for r in rows:
+        g.text(r[:max(0, n)], 66, y, CREAM); n -= len(r) + 1
+        y += 18
+    if not talk and int(t * 4) % 2:
+        g.poly([(456, 256), (464, 256), (460, 260)], AMBER)
+
+
+FLOOR = 212
+
+
+def frame(art, story, sc, t, last):
+    g, L = G(), Lines(sc["at"], sc["dur"], t)
+    art.SCENES[sc["name"]](g, t, L)
+    if sc["name"] != "title":
+        g.text(f"{story.NO:03d}  {story.SUBJECT}", W - 10, 5, GRAY, 9, 1, "r", INK)
+        box(g, sc, L, t)
+    e = sc["len"] - t
+    if sc["start"] > 0: g.mosaic = max(g.mosaic, 1 - t / .28)
+    if e < .28 and not last: g.mosaic = max(g.mosaic, 1 - e / .28)
+    if last and e < 1: g.flash, g.flash_color = 1 - e, INK
+    return g.out(t)
+
+
+def render(a):
+    sid, k = a
+    story, scs = plan(sid)
+    art, sc = importlib.import_module(f"eng.stories.{sid}_art"), scs[k]
+    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264rgb", "-crf", "0", "-preset", "ultrafast", "-threads", "1", str(OUT / f"{sid}_{k:02d}.mkv")], stdin=subprocess.PIPE)
+    for f in range(round(sc["len"] * FPS)):
+        p.stdin.write(frame(art, story, sc, f / FPS, k == len(scs) - 1).tobytes())
+    p.stdin.close()
+    if p.wait():
+        raise RuntimeError(sc["name"])
+    return k
+
+
+def stills(sid, names=None):
+    story, scs = plan(sid)
+    art, ims = importlib.import_module(f"eng.stories.{sid}_art"), []
+    for sc in scs:
+        if names and sc["name"] not in names: continue
+        L = Lines(sc["at"], sc["dur"], 0)
+        ts = []
+        for i in range(len(sc["lines"])):
+            ts += [sc["at"][i] + sc["dur"][i] * .45, sc["at"][i] + sc["dur"][i] + .1]
+        row = [Image.fromarray(frame(art, story, sc, t, False)) for t in ts]
+        for a in range(0, len(row), 7):
+            im = Image.new("RGB", (W * 7, H))
+            for j, r in enumerate(row[a:a + 7]): im.paste(r, (j * W, 0))
+            ims.append(im)
+    return ims
+
+
+def main(sid):
+    OUT.mkdir(parents=True, exist_ok=True)
+    story, scs = plan(sid)
+    total = sum(s["len"] for s in scs)
+    art = importlib.import_module(f"eng.stories.{sid}_art")
+    with ProcessPoolExecutor(4) as ex:
+        m = ex.submit(music.mix, sid, scs, total, art.MOOD, str(OUT / f"{sid}.wav"))
+        list(ex.map(render, [(sid, k) for k in sorted(range(len(scs)), key=lambda k: -scs[k]["len"])]))
+        print(m.result())
+    (OUT / f"{sid}.txt").write_text("".join(f"file '{sid}_{k:02d}.mkv'\n" for k in range(len(scs))))
+    # 브라운관 같은 옅은 가로줄
+    lines = np.full((H * SCALE, W * SCALE, 4), 0, np.uint8); lines[3::4, :, 3] = 38
+    Image.fromarray(lines).save(OUT / "scan.png")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-i", str(OUT / f"{sid}.txt"), "-i", str(OUT / "scan.png"), "-i", str(OUT / f"{sid}.wav"),
+                    "-filter_complex", f"[0:v]scale={W * SCALE}:{H * SCALE}:flags=neighbor[a];[a][1:v]overlay,format=yuv420p[v]", "-map", "[v]", "-map", "2:a",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(OUT / f"{sid}.mp4")], check=True)
+    for p in OUT.glob(f"{sid}_*.mkv"): p.unlink()
+    print(f"{total:.1f}초", OUT / f"{sid}.mp4")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])
