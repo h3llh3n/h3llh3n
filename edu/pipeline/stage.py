@@ -151,7 +151,7 @@ class Stage(Scene):
         """items: [(그림, 이름, 색)] 세 개"""
         o = self.host([0, -1.0, 0], 2.7)
         self.title(title, ORANGE)
-        for i, ((m, name, color), p) in enumerate(zip(items, ([-4.7, .75, 0], [4.7, 1.5, 0], [4.7, -.85, 0]))):
+        for i, ((m, name, color), p) in enumerate(zip(items, ([-4.7, .75, 0], [4.7, 1.65, 0], [4.7, -1.0, 0]))):
             m.move_to([10 if i else -10, p[1], 0])
             self.add(m)
             self.at(i + 1, m.animate(rate_func=rf.ease_out_back).move_to(p), t=.7)

@@ -1,0 +1,801 @@
+[
+  {
+    "scene_id": "S01",
+    "start": 0.0,
+    "narration": "안녕하세요! 저는 쏘쏘예요. 오늘은 바닷가에 나왔어요. 작은 못은 물에 퐁당 빠지는데, 커다란 쇠배는 둥둥 떠 있네요! 무거운 배는 왜 물에 뜰까요? 세 가지 비밀을 찾아봐요!",
+    "visual_description": "못이 물속으로 떨어지고 커다란 배는 물결을 따라 흔들린다.",
+    "motion": [
+      "drop",
+      "bob",
+      "splash"
+    ],
+    "duration_sec": 16.1333,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R1",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "part": "intro",
+    "lines": [
+      {
+        "text": "안녕하세요! 저는 쏘쏘예요.",
+        "at": 0.7,
+        "dur": 2.693,
+        "voice": true
+      },
+      {
+        "text": "오늘은 바닷가에 나왔어요.",
+        "at": 3.673,
+        "dur": 1.59,
+        "voice": true
+      },
+      {
+        "text": "작은 못은 물에 퐁당 빠지는데,",
+        "at": 5.542,
+        "dur": 2.084,
+        "voice": true
+      },
+      {
+        "text": "커다란 쇠배는 둥둥 떠 있네요!",
+        "at": 7.906,
+        "dur": 2.691,
+        "voice": true
+      },
+      {
+        "text": "무거운 배는 왜 물에 뜰까요?",
+        "at": 10.877,
+        "dur": 2.154,
+        "voice": true
+      },
+      {
+        "text": "세 가지 비밀을 찾아봐요!",
+        "at": 13.311,
+        "dur": 2.061,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S02",
+    "start": 16.1333,
+    "narration": "첫 번째 비밀은 힘이에요. 물놀이할 때 몸이 가볍죠? 누가 나를 들어 준 걸까요? 바로 물이 밀어 올린 거예요. 이 힘을 부력이라고 해요.",
+    "visual_description": "물놀이하는 친구가 물에 둥실 떠오르고 아래에서 화살표가 올라온다.",
+    "motion": [
+      "float",
+      "lift",
+      "glow"
+    ],
+    "duration_sec": 11.8667,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R1",
+      "R2"
+    ],
+    "part": "question",
+    "lines": [
+      {
+        "text": "첫 번째 비밀은 힘이에요.",
+        "at": 0.7,
+        "dur": 2.493,
+        "voice": true
+      },
+      {
+        "text": "물놀이할 때 몸이 가볍죠?",
+        "at": 3.473,
+        "dur": 1.577,
+        "voice": true
+      },
+      {
+        "text": "누가 나를 들어 준 걸까요?",
+        "at": 5.33,
+        "dur": 1.668,
+        "voice": true
+      },
+      {
+        "text": "바로 물이 밀어 올린 거예요.",
+        "at": 7.278,
+        "dur": 1.668,
+        "voice": true
+      },
+      {
+        "text": "이 힘을 부력이라고 해요.",
+        "at": 9.227,
+        "dur": 1.884,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S03",
+    "start": 28.0,
+    "narration": "부력을 작은 손들이라고 해 봐요. 물속에 수많은 손이 있어요. 위쪽 손은 아래로 누르고, 아래쪽 손은 위로 밀어요. 깊은 쪽 손이 더 힘세요. 그래서 위로 둥실 떠밀려요!",
+    "visual_description": "상자 위아래에서 작은 손들이 민다. 아래쪽 손이 더 크고, 상자가 떠오른다.",
+    "motion": [
+      "push",
+      "grow",
+      "rise"
+    ],
+    "duration_sec": 16.6333,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R1",
+      "R2"
+    ],
+    "part": "metaphor",
+    "lines": [
+      {
+        "text": "부력을 작은 손들이라고 해 봐요.",
+        "at": 0.7,
+        "dur": 2.262,
+        "voice": true
+      },
+      {
+        "text": "물속에 수많은 손이 있어요.",
+        "at": 3.242,
+        "dur": 1.668,
+        "voice": true
+      },
+      {
+        "text": "위쪽 손은 아래로 누르고,",
+        "at": 5.191,
+        "dur": 2.221,
+        "voice": true
+      },
+      {
+        "text": "아래쪽 손은 위로 밀어요.",
+        "at": 7.692,
+        "dur": 2.725,
+        "voice": true
+      },
+      {
+        "text": "깊은 쪽 손이 더 힘세요.",
+        "at": 10.697,
+        "dur": 2.166,
+        "voice": true
+      },
+      {
+        "text": "그래서 위로 둥실 떠밀려요!",
+        "at": 13.142,
+        "dur": 2.748,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S04",
+    "start": 44.6333,
+    "narration": "부력은 얼마나 셀까요? 배가 들어가면 물이 밀려나요. 밀려난 물의 무게를 재 봐요. 그 무게가 바로 부력이에요. 물을 많이 밀어내면, 부력도 그만큼 커져요.",
+    "visual_description": "배가 물에 들어가자 넘친 물이 통에 담기고, 저울이 부력과 물의 무게를 잰다.",
+    "motion": [
+      "displace",
+      "pour",
+      "balance"
+    ],
+    "duration_sec": 14.2667,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R1",
+      "R2"
+    ],
+    "part": "explain",
+    "lines": [
+      {
+        "text": "부력은 얼마나 셀까요?",
+        "at": 0.7,
+        "dur": 2.046,
+        "voice": true
+      },
+      {
+        "text": "배가 들어가면 물이 밀려나요.",
+        "at": 3.026,
+        "dur": 2.532,
+        "voice": true
+      },
+      {
+        "text": "밀려난 물의 무게를 재 봐요.",
+        "at": 5.839,
+        "dur": 1.722,
+        "voice": true
+      },
+      {
+        "text": "그 무게가 바로 부력이에요.",
+        "at": 7.841,
+        "dur": 1.884,
+        "voice": true
+      },
+      {
+        "text": "물을 많이 밀어내면,",
+        "at": 10.005,
+        "dur": 1.433,
+        "voice": true
+      },
+      {
+        "text": "부력도 그만큼 커져요.",
+        "at": 11.719,
+        "dur": 1.804,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S05",
+    "start": 58.9,
+    "narration": "한 줄 퀴즈 나갑니다! 빈 냄비를 물에 눌러 봐요. 살짝 누를 때와 푹 누를 때, 언제 더 세게 밀려날까요? 정답은, 푹 누를 때예요! 물을 더 많이 밀어내거든요.",
+    "visual_description": "빈 냄비를 살짝, 그리고 푹 누르는 두 그림을 견준다.",
+    "motion": [
+      "press",
+      "think",
+      "bounce"
+    ],
+    "duration_sec": 19.0,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R1",
+      "R2"
+    ],
+    "part": "quiz",
+    "lines": [
+      {
+        "text": "한 줄 퀴즈 나갑니다!",
+        "at": 0.7,
+        "dur": 1.614,
+        "voice": true
+      },
+      {
+        "text": "빈 냄비를 물에 눌러 봐요.",
+        "at": 2.594,
+        "dur": 2.522,
+        "voice": true
+      },
+      {
+        "text": "살짝 누를 때와 푹 누를 때,",
+        "at": 5.396,
+        "dur": 3.048,
+        "voice": true
+      },
+      {
+        "text": "언제 더 세게 밀려날까요?",
+        "at": 8.725,
+        "dur": 2.357,
+        "voice": true
+      },
+      {
+        "text": "정답은, 푹 누를 때예요!",
+        "at": 13.282,
+        "dur": 2.975,
+        "voice": true
+      },
+      {
+        "text": "물을 더 많이 밀어내거든요.",
+        "at": 16.536,
+        "dur": 1.722,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S06",
+    "start": 77.9,
+    "narration": "이제 두 번째 비밀이에요. 무거우면 다 가라앉을까요? 커다란 통나무는 물에 떠요. 조그만 동전은 가라앉죠. 무게 말고 다른 게 있나 봐요. 바로 밀도예요!",
+    "visual_description": "통나무는 뜨고 동전은 가라앉으며 '무게?' 글자가 '밀도'로 바뀐다.",
+    "motion": [
+      "sink",
+      "compare",
+      "zoom"
+    ],
+    "duration_sec": 15.0,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R1",
+      "R2",
+      "R8"
+    ],
+    "part": "question",
+    "lines": [
+      {
+        "text": "이제 두 번째 비밀이에요.",
+        "at": 0.7,
+        "dur": 2.594,
+        "voice": true
+      },
+      {
+        "text": "무거우면 다 가라앉을까요?",
+        "at": 3.574,
+        "dur": 2.357,
+        "voice": true
+      },
+      {
+        "text": "커다란 통나무는 물에 떠요.",
+        "at": 6.211,
+        "dur": 1.867,
+        "voice": true
+      },
+      {
+        "text": "조그만 동전은 가라앉죠.",
+        "at": 8.359,
+        "dur": 2.075,
+        "voice": true
+      },
+      {
+        "text": "무게 말고 다른 게 있나 봐요.",
+        "at": 10.714,
+        "dur": 1.722,
+        "voice": true
+      },
+      {
+        "text": "바로 밀도예요!",
+        "at": 12.716,
+        "dur": 1.547,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S07",
+    "start": 92.9,
+    "narration": "같은 크기 서랍 두 개가 있어요. 한쪽은 양말이 헐렁헐렁, 한쪽은 양말이 꽉꽉 찼어요. 꽉 찬 서랍이 더 무겁겠죠? 밀도는 이 빽빽한 정도예요. 빽빽할수록 밀도가 커요.",
+    "visual_description": "같은 크기의 서랍 두 개가 열리고 양말이 다르게 채워진다.",
+    "motion": [
+      "open",
+      "fill",
+      "tilt"
+    ],
+    "duration_sec": 17.5333,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R7",
+      "R8"
+    ],
+    "part": "metaphor",
+    "lines": [
+      {
+        "text": "같은 크기 서랍 두 개가 있어요.",
+        "at": 0.7,
+        "dur": 1.722,
+        "voice": true
+      },
+      {
+        "text": "한쪽은 양말이 헐렁헐렁,",
+        "at": 2.702,
+        "dur": 2.208,
+        "voice": true
+      },
+      {
+        "text": "한쪽은 양말이 꽉꽉 찼어요.",
+        "at": 5.191,
+        "dur": 4.044,
+        "voice": true
+      },
+      {
+        "text": "꽉 찬 서랍이 더 무겁겠죠?",
+        "at": 9.515,
+        "dur": 2.091,
+        "voice": true
+      },
+      {
+        "text": "밀도는 이 빽빽한 정도예요.",
+        "at": 11.886,
+        "dur": 2.737,
+        "voice": true
+      },
+      {
+        "text": "빽빽할수록 밀도가 커요.",
+        "at": 14.903,
+        "dur": 1.884,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S08",
+    "start": 110.4333,
+    "narration": "밀도는 나눗셈으로 구해요. 질량을 부피로 나누면 돼요. 물의 밀도는 약 1이에요. 쇠의 밀도는 약 8이고요. 물보다 크면 가라앉고, 물보다 작으면 둥둥 떠요!",
+    "visual_description": "나눗셈식이 놓이고 물과 쇠의 막대가 자란 뒤, 물 1을 기준으로 위아래가 갈린다.",
+    "motion": [
+      "equation",
+      "bar_grow",
+      "sort"
+    ],
+    "duration_sec": 18.1333,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R1",
+      "R2",
+      "R7",
+      "R8"
+    ],
+    "part": "explain",
+    "lines": [
+      {
+        "text": "밀도는 나눗셈으로 구해요.",
+        "at": 0.7,
+        "dur": 2.616,
+        "voice": true
+      },
+      {
+        "text": "질량을 부피로 나누면 돼요.",
+        "at": 3.596,
+        "dur": 1.83,
+        "voice": true
+      },
+      {
+        "text": "물의 밀도는 약 1이에요.",
+        "at": 5.706,
+        "dur": 2.748,
+        "voice": true
+      },
+      {
+        "text": "쇠의 밀도는 약 8이고요.",
+        "at": 8.735,
+        "dur": 2.975,
+        "voice": true
+      },
+      {
+        "text": "물보다 크면 가라앉고,",
+        "at": 11.989,
+        "dur": 2.37,
+        "voice": true
+      },
+      {
+        "text": "물보다 작으면 둥둥 떠요!",
+        "at": 14.64,
+        "dur": 2.76,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S09",
+    "start": 128.5667,
+    "narration": "한 줄 퀴즈, 두 번째! 밀도가 0.5인 나무토막이 있어요. 물의 밀도는 1이고요. 나무토막은 뜰까요, 가라앉을까요? 정답은, 둥둥 떠요! 물보다 밀도가 작으니까요.",
+    "visual_description": "0.5 라고 적힌 나무토막이 물 위에서 기다리다가 떠오른다.",
+    "motion": [
+      "flip",
+      "think",
+      "bob"
+    ],
+    "duration_sec": 18.8333,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R1",
+      "R2",
+      "R8"
+    ],
+    "part": "quiz",
+    "lines": [
+      {
+        "text": "한 줄 퀴즈, 두 번째!",
+        "at": 0.7,
+        "dur": 2.099,
+        "voice": true
+      },
+      {
+        "text": "밀도가 0.5인 나무토막이 있어요.",
+        "at": 3.079,
+        "dur": 3.072,
+        "voice": true
+      },
+      {
+        "text": "물의 밀도는 1이고요.",
+        "at": 6.43,
+        "dur": 2.878,
+        "voice": true
+      },
+      {
+        "text": "나무토막은 뜰까요, 가라앉을까요?",
+        "at": 9.588,
+        "dur": 2.478,
+        "voice": true
+      },
+      {
+        "text": "정답은, 둥둥 떠요!",
+        "at": 14.267,
+        "dur": 1.722,
+        "voice": true
+      },
+      {
+        "text": "물보다 밀도가 작으니까요.",
+        "at": 16.269,
+        "dur": 1.83,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S10",
+    "start": 147.4,
+    "narration": "이제 마지막 비밀이에요. 쇠는 물보다 밀도가 커요. 그럼 쇠배는 가라앉아야 하죠? 그런데 배 속을 들여다보면, 텅 빈 곳이 아주 많아요. 그곳엔 공기가 가득해요!",
+    "visual_description": "배의 옆면이 열리며 빈 방들이 보이고 공기 방울이 찬다.",
+    "motion": [
+      "cutaway",
+      "reveal",
+      "fill"
+    ],
+    "duration_sec": 16.2333,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R3",
+      "R4",
+      "R5",
+      "R7",
+      "R8"
+    ],
+    "part": "question",
+    "lines": [
+      {
+        "text": "이제 마지막 비밀이에요.",
+        "at": 0.7,
+        "dur": 2.234,
+        "voice": true
+      },
+      {
+        "text": "쇠는 물보다 밀도가 커요.",
+        "at": 3.214,
+        "dur": 3.179,
+        "voice": true
+      },
+      {
+        "text": "그럼 쇠배는 가라앉아야 하죠?",
+        "at": 6.673,
+        "dur": 2.532,
+        "voice": true
+      },
+      {
+        "text": "그런데 배 속을 들여다보면,",
+        "at": 9.485,
+        "dur": 1.722,
+        "voice": true
+      },
+      {
+        "text": "텅 빈 곳이 아주 많아요.",
+        "at": 11.487,
+        "dur": 1.551,
+        "voice": true
+      },
+      {
+        "text": "그곳엔 공기가 가득해요!",
+        "at": 13.318,
+        "dur": 2.173,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S11",
+    "start": 163.6333,
+    "narration": "퀴즈 대회 팀을 떠올려 봐요. 쇠 선수는 혼자 8점이에요. 공기 선수는 거의 0점이죠. 공기 선수가 아주 많으면, 팀 평균은 1점보다 낮아져요. 배의 평균 밀도도 이와 같아요.",
+    "visual_description": "8점 쇠 선수 옆에 0점 공기 선수들이 줄을 서자 평균 점수판이 내려간다.",
+    "motion": [
+      "lineup",
+      "count",
+      "average"
+    ],
+    "duration_sec": 15.6667,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "part": "metaphor",
+    "lines": [
+      {
+        "text": "퀴즈 대회 팀을 떠올려 봐요.",
+        "at": 0.7,
+        "dur": 1.932,
+        "voice": true
+      },
+      {
+        "text": "쇠 선수는 혼자 8점이에요.",
+        "at": 2.912,
+        "dur": 2.587,
+        "voice": true
+      },
+      {
+        "text": "공기 선수는 거의 0점이죠.",
+        "at": 5.779,
+        "dur": 2.553,
+        "voice": true
+      },
+      {
+        "text": "공기 선수가 아주 많으면,",
+        "at": 8.612,
+        "dur": 1.639,
+        "voice": true
+      },
+      {
+        "text": "팀 평균은 1점보다 낮아져요.",
+        "at": 10.531,
+        "dur": 2.475,
+        "voice": true
+      },
+      {
+        "text": "배의 평균 밀도도 이와 같아요.",
+        "at": 13.287,
+        "dur": 1.643,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S12",
+    "start": 179.3,
+    "narration": "배는 쇠와 공기가 한 팀이에요. 합친 밀도가 물보다 작아요. 그래서 무거워도 뜰 수 있죠. 배에 구멍이 나면 어떨까요? 공기 자리에 물이 들어와요. 밀도가 커져 가라앉을 수 있어요.",
+    "visual_description": "쇠와 공기가 합쳐져 배가 되어 뜨고, 물이 새어 들자 천천히 내려간다.",
+    "motion": [
+      "merge",
+      "float",
+      "leak"
+    ],
+    "duration_sec": 17.1,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "part": "explain",
+    "lines": [
+      {
+        "text": "배는 쇠와 공기가 한 팀이에요.",
+        "at": 0.7,
+        "dur": 2.776,
+        "voice": true
+      },
+      {
+        "text": "합친 밀도가 물보다 작아요.",
+        "at": 3.756,
+        "dur": 1.884,
+        "voice": true
+      },
+      {
+        "text": "그래서 무거워도 뜰 수 있죠.",
+        "at": 5.921,
+        "dur": 2.538,
+        "voice": true
+      },
+      {
+        "text": "배에 구멍이 나면 어떨까요?",
+        "at": 8.738,
+        "dur": 2.559,
+        "voice": true
+      },
+      {
+        "text": "공기 자리에 물이 들어와요.",
+        "at": 11.577,
+        "dur": 2.227,
+        "voice": true
+      },
+      {
+        "text": "밀도가 커져 가라앉을 수 있어요.",
+        "at": 14.084,
+        "dur": 2.262,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S13",
+    "start": 196.4,
+    "narration": "마지막 한 줄 퀴즈! 쇠구슬과 쇠배가 있어요. 둘 다 쇠로 만들었어요. 배만 뜨는 까닭은 뭘까요? 정답은, 배 속의 공기예요! 평균 밀도를 낮춰 주거든요.",
+    "visual_description": "쇠구슬은 가라앉고 쇠배는 떠 있다. 정답에서 배 속 공기가 반짝인다.",
+    "motion": [
+      "roll",
+      "think",
+      "sparkle"
+    ],
+    "duration_sec": 17.0333,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R1",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "part": "quiz",
+    "lines": [
+      {
+        "text": "마지막 한 줄 퀴즈!",
+        "at": 0.7,
+        "dur": 2.208,
+        "voice": true
+      },
+      {
+        "text": "쇠구슬과 쇠배가 있어요.",
+        "at": 3.188,
+        "dur": 1.884,
+        "voice": true
+      },
+      {
+        "text": "둘 다 쇠로 만들었어요.",
+        "at": 5.353,
+        "dur": 1.452,
+        "voice": true
+      },
+      {
+        "text": "배만 뜨는 까닭은 뭘까요?",
+        "at": 7.085,
+        "dur": 1.752,
+        "voice": true
+      },
+      {
+        "text": "정답은, 배 속의 공기예요!",
+        "at": 11.037,
+        "dur": 2.262,
+        "voice": true
+      },
+      {
+        "text": "평균 밀도를 낮춰 주거든요.",
+        "at": 13.579,
+        "dur": 2.705,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S14",
+    "start": 213.4333,
+    "narration": "세 가지 비밀, 다시 볼까요? 부력은 물이 밀어 올리는 힘! 밀도는 빽빽한 정도예요. 배는 공기 덕분에 평균이 낮아요. 그래서 무거워도 둥둥 뜨죠! 쏘쏘와 또 쉽게 배워 봐요!",
+    "visual_description": "손, 서랍, 배가 차례로 나오고 색종이가 내린다.",
+    "motion": [
+      "carousel",
+      "confetti",
+      "wave"
+    ],
+    "duration_sec": 17.6667,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R7",
+      "R8"
+    ],
+    "part": "outro",
+    "lines": [
+      {
+        "text": "세 가지 비밀, 다시 볼까요?",
+        "at": 0.7,
+        "dur": 2.79,
+        "voice": true
+      },
+      {
+        "text": "부력은 물이 밀어 올리는 힘!",
+        "at": 3.77,
+        "dur": 2.046,
+        "voice": true
+      },
+      {
+        "text": "밀도는 빽빽한 정도예요.",
+        "at": 6.096,
+        "dur": 2.011,
+        "voice": true
+      },
+      {
+        "text": "배는 공기 덕분에 평균이 낮아요.",
+        "at": 8.387,
+        "dur": 2.797,
+        "voice": true
+      },
+      {
+        "text": "그래서 무거워도 둥둥 뜨죠!",
+        "at": 11.464,
+        "dur": 3.072,
+        "voice": true
+      },
+      {
+        "text": "쏘쏘와 또 쉽게 배워 봐요!",
+        "at": 14.817,
+        "dur": 2.1,
+        "voice": true
+      }
+    ]
+  }
+]

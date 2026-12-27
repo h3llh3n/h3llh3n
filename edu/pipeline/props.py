@@ -287,7 +287,7 @@ def pot(h=1.2):
 
 def log(w=2.6, label=None):
     g = VGroup(cut(RoundedRectangle(corner_radius=.3, width=2.6, height=.75), BROWN), paper(Ellipse(.42, .73), "#D8AE7C").move_to([1.1, 0, 0]), Ellipse(.2, .38, color=BROWN, stroke_width=4).move_to([1.1, 0, 0]))
-    return (g.add(txt(label, 46, WHITE).move_to([-.2, 0, 0])) if label else g).scale(w / 2.6)
+    return (g.add(txt(label, 36, WHITE).move_to([-.25, 0, 0])) if label else g).scale(w / 2.6)
 
 
 def sock(color=TEAL, h=.6):

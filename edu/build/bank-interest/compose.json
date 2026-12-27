@@ -1,0 +1,11 @@
+{
+  "seconds": 225.97,
+  "audio_seconds": 225.9,
+  "music": {
+    "main": "marimba",
+    "quiz": "detective",
+    "voice_db": -20.2,
+    "music_under_voice_db": -36.2,
+    "music_alone_db": -28.7
+  }
+}

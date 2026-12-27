@@ -74,7 +74,7 @@ class Video(Stage):
         self.play(k.animate.move_to(bs[0].get_center() + np.array([-.22, .75, 0])), run_time=.8)
         g = VGroup(k, bs[0])
         self.at(4, self.ride(g, bs[0][0:2], 6.0, 1.5), t=1.5)
-        self.at(5, LaggedStart(*[GrowFromCenter(paper(Star(5, outer_radius=.28, inner_radius=.13), YELLOW).move_to([x, .55, 0])) for x in (-.4, 1.4, 3.2)], lag_ratio=.2), self.hop(o, .4), t=1.0)
+        self.at(5, LaggedStart(*[GrowFromCenter(paper(Star(5, outer_radius=.28, inner_radius=.13), YELLOW).move_to([x, .3, 0])) for x in (-.4, 1.4, 3.2)], lag_ratio=.2), self.hop(o, .4), t=1.0)
 
     def s04(self):
         self.back("#CFE3F7", "#7FA9D6", "#A7C5E6")
@@ -93,10 +93,10 @@ class Video(Stage):
             c = coin(.3).move_to(big)
             self.at(i, FadeIn(h, shift=L), t=.45)
             self.play(c.animate.move_to(h.get_left() + .3 * L), run_time=.7)
-        s = safe(1.25).move_to([2.55, -1.55, 0])
+        s = safe(1.2).move_to([2.55, -1.3, 0])
         self.at(5, FadeIn(s, scale=.5), t=.6)
         self.at(6, big.animate.scale(.6).move_to(s), t=.7)
-        self.play(FadeIn(card("남겨 둔 돈", CREAM, 32).next_to(s, U, .12), scale=.6), run_time=.4)
+        self.play(FadeIn(card("남겨 둔 돈", CREAM, 32).next_to(s, D, .1), scale=.6), run_time=.4)
 
     def s05(self):
         self.back("#FFE9B8", "#F0B544", "#F6CC78")
@@ -115,7 +115,7 @@ class Video(Stage):
     def s06(self):
         self.back("#FBD9DF", "#E58FA0", "#EFB3BF")
         o = self.host([-5.3, -1.0, 0], 2.6)
-        self.title("비밀 2", RED)
+        ttl = self.title("비밀 2", RED)
         k, b = child(TEAL, h=2.0).move_to([-2.0, -.9, 0]), bank(2.8).move_to([3.6, -.5, 0])
         c = bill(w=1.7).move_to([-1.0, .85, 0])
         self.at(1, FadeIn(k), FadeIn(b), FadeIn(c), t=.45)
@@ -125,8 +125,8 @@ class Video(Stage):
         self.play(Rotate(f, .16, rate_func=lambda t: np.sin(t * TAU * 1.5)), run_time=1.0)
         cs = VGroup(*[coin(.27).move_to([3.0 - i * .4, -.4, 0]) for i in range(3)])
         self.at(3, FadeOut(f, scale=.4), LaggedStart(*[x.animate(path_arc=-1).move_to([-1.0 + i * .6, .4, 0]) for i, x in enumerate(cs)], lag_ratio=.2), t=1.1)
-        w = card("이자", RED, 120, WHITE).move_to([.9, 1.55, 0])
-        self.at(4, GrowFromCenter(w, rate_func=rf.ease_out_back), t=.6)
+        w = card("이자", RED, 120, WHITE).move_to([.5, 2.0, 0])
+        self.at(4, FadeOut(ttl), GrowFromCenter(w, rate_func=rf.ease_out_back), t=.6)
         self.play(Indicate(w, 1.12, color=None), run_time=.7)
 
     def s07(self):
@@ -138,7 +138,7 @@ class Video(Stage):
         g.move_to([-9.5, -.85, 0])
         self.add(g)
         self.at(1, self.ride(g, w, 9.3, 1.4), t=1.4)
-        own = child(VIO, h=1.6).move_to([4.6, -1.0, 0])
+        own = child(VIO, h=1.4).move_to([4.6, -1.15, 0])
         self.at(2, FadeIn(own), t=.3)
         s = candy(.3).move_to([.6, .5, 0])
         self.play(GrowFromCenter(s, rate_func=rf.ease_out_back), run_time=.35)
@@ -146,10 +146,10 @@ class Video(Stage):
         lab = card("별사탕 = 이자", RED, 48, WHITE).move_to([-.4, 2.75, 0])
         self.at(3, self.pop(lab), Indicate(s, 1.6, color=None), t=.9)
         cal = VGroup(*[calendar(f"{i}일", .85).move_to([-2.4 + i * 1.0, 1.55, 0]) for i in (1, 2, 3)])
-        more = VGroup(*[candy(.24, c).move_to([3.4 + .55 * i, .55, 0]) for i, c in enumerate((YELLOW, TEAL, ORANGE))])
+        more = VGroup(*[candy(.2, c).move_to([3.95 + .52 * i, .5, 0]) for i, c in enumerate((YELLOW, TEAL, ORANGE))])
         self.at(4, LaggedStart(*[AnimationGroup(FadeIn(a, shift=.3 * L), GrowFromCenter(b)) for a, b in zip(cal, more)], lag_ratio=.4), t=1.4)
         b2 = bike(ORANGE, 1.1).move_to([5.3, -1.45, 0])
-        more2 = VGroup(*[candy(.24, c).move_to([3.4 + .55 * i, 0.0, 0]) for i, c in enumerate((PINK, VIO, LEAF, RED)) if i])
+        more2 = VGroup(*[candy(.2, c).move_to([3.43 + .52 * i, 0.0, 0]) for i, c in enumerate((PINK, VIO, LEAF, RED)) if i])
         self.at(5, FadeIn(b2, shift=L), LaggedStart(*[GrowFromCenter(x) for x in more2], lag_ratio=.25), t=1.2)
 
     def s08(self):
@@ -175,7 +175,7 @@ class Video(Stage):
         self.back("#FFE9B8", "#F0B544", "#F6CC78")
         o = self.host([-5.4, -.95, 0], 2.6)
         self.title("한 줄 퀴즈", ORANGE, 3.05, 60)
-        k = lambda s, c, w: VGroup(cut(RoundedRectangle(corner_radius=.25, width=w, height=2.0), c), txt(s, 78, WHITE))
+        k = lambda s, c, w: VGroup(cut(RoundedRectangle(corner_radius=.25, width=w, height=2.0), c), txt(s, 62, WHITE))
         a, b, y = k("20,000원", BLUE, 4.0).move_to([-1.0, .35, 0]), k("5%", ORANGE, 2.4).move_to([3.0, .35, 0]), calendar("1년", 1.5).move_to([5.7, .35, 0])
         for i, ms in ((1, (a, y)), (2, (b,))):
             for m in ms:
@@ -220,7 +220,7 @@ class Video(Stage):
         self.at(3, FadeIn(own, shift=L), t=.4)
         self.play(LaggedStart(*[c.animate(path_arc=-.9).move_to([4.9 + i * .58, .5, 0]) for i, c in enumerate(cs[2:])], lag_ratio=.15), run_time=1.0)
         self.play(FadeIn(card("주인 3개", VIO, 36, WHITE).move_to([5.45, 1.25, 0]), scale=.6), run_time=.3)
-        self.at(4, cs[:2].animate.arrange(R_, buff=.12).move_to([1.1, .1, 0]), FadeIn(card("나눔터 2개", ORANGE, 36, WHITE).move_to([1.1, .72, 0]), scale=.6), t=.8)
+        self.at(4, cs[:2].animate.arrange(R_, buff=.12).move_to([1.1, .1, 0]), FadeIn(card("나눔터 2개", ORANGE, 36, WHITE).move_to([1.1, -2.3, 0]), scale=.6), t=.8)
         self.at(5, Rotate(b, .15, rate_func=lambda t: np.sin(t * TAU * 2)), self.hop(o, .4), t=1.1)
 
     def s12(self):

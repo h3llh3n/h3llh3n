@@ -3,7 +3,10 @@ import json
 
 import pytest
 
-from edu.pipeline import common, metadata, publish, scenes, script, similarity, voice
+from edu.pipeline import common, metadata, publish, schedule, scenes, script, similarity, voice
+
+
+DRAFTS = sorted((common.ROOT / "drafts").glob("*.json"))
 
 
 @pytest.fixture
@@ -21,8 +24,38 @@ def built():
     return common.load("script.json")
 
 
-def test_draft_passes(draft, val):
-    assert script.check(draft, val) == []
+@pytest.mark.parametrize("path", DRAFTS, ids=lambda p: p.stem)
+def test_draft_passes(path):
+    v = json.loads((common.ROOT / "build" / path.stem / "validation.json").read_text("utf-8"))
+    assert script.check(json.loads(path.read_text("utf-8")), v) == []
+
+
+@pytest.mark.parametrize("path", DRAFTS, ids=lambda p: p.stem)
+def test_every_scene_has_animation(path, monkeypatch):
+    pytest.importorskip("manim")
+    from edu.pipeline import render
+    monkeypatch.setattr(render, "STAGE", common.ROOT / "stages" / f"{path.stem}.py")
+    v = render.video_class()
+    assert all(s["scene_id"].lower() in vars(v) for s in json.loads(path.read_text("utf-8"))["segments"])
+
+
+def test_metaphors_are_not_reused(draft, val):
+    other = json.loads((common.ROOT / "drafts" / "bank-interest.json").read_text("utf-8"))
+    draft["metaphors"]["물가"] = other["metaphors"]["이자"]
+    assert any("같은 비유" in x for x in script.check(draft, val))
+
+
+def test_schedule(monkeypatch):
+    from datetime import date, datetime
+    names = [schedule.subject(date(2026, 12, 28 + i) if i < 4 else date(2027, 1, i - 3)) for i in range(8)]
+    assert names == ["경제", "과학", "철학", "국어", "수학", "AI", "메카트로닉스공학", "경제"]
+    assert schedule.check() == []
+    monkeypatch.setattr(schedule, "plan", lambda: {"2026-12-28 18:00": "a", "2026-12-29 08:00": "b"})
+    assert schedule.publish_at("a") == "2026-12-28T09:00:00Z" and schedule.publish_at("zzz") is None
+    now = datetime(2026, 12, 28, 10, tzinfo=schedule.KST)
+    assert schedule.empty(2, now) == [("2026-12-29 18:00", "과학")]
+    monkeypatch.setattr(schedule, "plan", lambda: {"2026-12-28 09:00": "a", "2026-12-29 08:00": "a"})
+    assert len(schedule.check()) == 2
 
 
 @pytest.mark.parametrize("change, word", [
@@ -51,11 +84,6 @@ def test_bad_scenes_stop(built):
     sc[0]["duration_sec"], sc[1]["reference_ids"], sc[2]["motion"] = 25, [], sc[3]["motion"]
     e = " ".join(scenes.check(sc))
     assert "S01" in e and "S02" in e and "모션" in e
-
-
-def test_every_scene_has_animation(built):
-    stage = pytest.importorskip("edu.pipeline.stage")
-    assert all(hasattr(stage.Stage, s["scene_id"].lower()) for s in built["segments"])
 
 
 def test_voice_and_caption_lengths_match(built):
@@ -92,11 +120,23 @@ def test_approval_is_tied_to_content(built, tmp_path, monkeypatch):
 def test_upload_blocked_without_approval(monkeypatch, tmp_path):
     monkeypatch.setattr(publish, "STATE", tmp_path / "p.json")
     monkeypatch.setattr(publish, "approval", lambda s: None)
-    assert any("확인하지 않음" in x for x in publish.reasons(final=False))
+    monkeypatch.setattr(publish.schedule, "publish_at", lambda v: None)
+    assert any("확인하지 않았" in x for x in publish.reasons(final=False))
     monkeypatch.setattr(publish, "approval", lambda s: {"at": "x"})
     assert publish.reasons(final=False) == []
     publish.record(status="uploading")
     assert any("이미 처리됨" in x for x in publish.reasons(final=False))
+
+
+def test_standing_instruction_needs_a_future_slot(monkeypatch, tmp_path):
+    monkeypatch.setattr(publish, "STATE", tmp_path / "p.json")
+    monkeypatch.setattr(publish, "approval", lambda s: None)
+    monkeypatch.setattr(publish.schedule, "publish_at", lambda v: "2099-01-01T00:00:00Z")
+    assert publish.reasons(final=False) == []
+    monkeypatch.setattr(publish, "standing", lambda: None)
+    assert publish.reasons(final=False)
+    monkeypatch.setattr(publish.schedule, "publish_at", lambda v: "2020-01-01T00:00:00Z")
+    assert any("시각" in x for x in publish.reasons(final=False))
 
 
 def test_upload_needs_reserve_and_right_channel(monkeypatch, tmp_path):

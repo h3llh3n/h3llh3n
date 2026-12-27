@@ -1,0 +1,27 @@
+{
+  "snippet": {
+    "title": "은행은 왜 내 돈에 이자를 줄까? | 예금, 이자, 대출",
+    "description": "은행에 돈을 맡기면 왜 이자가 붙을까요? 부엉이 쏘쏘와 함께 예금, 이자, 대출을 쉽게 알아봐요.\n초등 고학년(만 10~12세)을 위한 영상이에요.\n\n0:00 저금통과 은행\n0:17 예금\n1:21 이자\n2:22 대출\n3:27 정리\n\n참고자료 (사실 확인용)\n- 한국은행, 예금/대출 금리는 어떻게 결정되나요?\n  https://www.bok.or.kr/portal/bbs/B0000216/view.do?nttId=10072497&menuNo=200646\n- 한국은행, 경제이야기 따라잡기 15. 금융과 이자율\n  https://www.bok.or.kr/portal/bbs/B0000216/view.do?nttId=165591&menuNo=200646\n- 한국은행, 한은과 함께하는 경제이야기: 지급준비금\n  https://www.bok.or.kr/portal/bbs/B0000278/view.do?nttId=146827&menuNo=200978\n- 위키백과, 지급준비제도\n  https://ko.wikipedia.org/wiki/%EC%A7%80%EA%B8%89%EC%A4%80%EB%B9%84%EC%A0%9C%EB%8F%84\n- W. W. Norton, Principles of Economics: How Do Banks Create Money?\n  https://nerd.wwnorton.com/ebooks/epub/prineco4/EPUB/content/30.2.0-chapter30.xhtml\n- MyBankTracker, How Your Bank Uses Deposited Funds to Generate Revenue\n  https://www.mybanktracker.com/savings/faq/what-banks-do-with-money-in-savings-accounts-272745\n- Chime, How Do Banks Make Money?\n  https://www.chime.com/blog/how-do-banks-make-money/\n- The Math Index, Simple Interest Formula\n  https://themathindex.com/simple-interest/\n- Money Instructor, Simple Interest Formula\n  https://moneyinstructor.com/money/banking/simple-interest-explained/\n\n영상 속 이자율과 금액은 설명을 위해 만든 예시예요. 실제 이자는 상품과 시기, 세금에 따라 달라요.\n내레이션은 AI 음성이고, 대본은 AI 의 도움을 받아 썼어요. 그림과 음악은 직접 만들었어요. 글꼴: Jua (SIL OFL)\n\n#경제교육 #초등경제 #이자",
+    "tags": [
+      "경제교육",
+      "초등경제",
+      "이자",
+      "예금",
+      "대출",
+      "저축",
+      "쏘이지",
+      "It's So Easy",
+      "교육 애니메이션",
+      "초등 교육"
+    ],
+    "categoryId": "27",
+    "defaultLanguage": "ko",
+    "defaultAudioLanguage": "ko"
+  },
+  "status": {
+    "privacyStatus": "private",
+    "selfDeclaredMadeForKids": true,
+    "containsSyntheticMedia": false,
+    "publishAt": "2026-12-28T09:00:00Z"
+  }
+}

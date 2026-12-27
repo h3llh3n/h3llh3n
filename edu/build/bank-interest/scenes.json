@@ -1,0 +1,802 @@
+[
+  {
+    "scene_id": "S01",
+    "start": 0.0,
+    "narration": "안녕하세요! 저는 쏘쏘예요. 저금통에 만 원을 넣었어요. 일 년 뒤에도 그대로 만 원이죠. 은행에 맡기면 조금 늘어나요. 은행은 왜 돈을 더 줄까요? 세 가지 비밀을 찾아봐요!",
+    "visual_description": "저금통에는 동전이 그대로이고, 은행 쪽 동전 더미에는 작은 동전이 하나 더 얹힌다.",
+    "motion": [
+      "drop",
+      "compare",
+      "pop"
+    ],
+    "duration_sec": 17.4333,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R1",
+      "R2"
+    ],
+    "part": "intro",
+    "lines": [
+      {
+        "text": "안녕하세요! 저는 쏘쏘예요.",
+        "at": 0.7,
+        "dur": 2.64,
+        "voice": true
+      },
+      {
+        "text": "저금통에 만 원을 넣었어요.",
+        "at": 3.62,
+        "dur": 2.315,
+        "voice": true
+      },
+      {
+        "text": "일 년 뒤에도 그대로 만 원이죠.",
+        "at": 6.215,
+        "dur": 1.974,
+        "voice": true
+      },
+      {
+        "text": "은행에 맡기면 조금 늘어나요.",
+        "at": 8.469,
+        "dur": 2.816,
+        "voice": true
+      },
+      {
+        "text": "은행은 왜 돈을 더 줄까요?",
+        "at": 11.565,
+        "dur": 2.784,
+        "voice": true
+      },
+      {
+        "text": "세 가지 비밀을 찾아봐요!",
+        "at": 14.629,
+        "dur": 2.061,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S02",
+    "start": 17.4333,
+    "narration": "첫 번째 비밀은 예금이에요. 은행에 돈을 맡기는 거예요. 내 돈은 금고에만 있을까요? 가만히 잠만 자고 있을까요? 사실은 바쁘게 일하러 간답니다!",
+    "visual_description": "동전이 은행으로 들어가고 금고 문이 열리자 동전들이 달려 나간다.",
+    "motion": [
+      "slide",
+      "open",
+      "run"
+    ],
+    "duration_sec": 12.9,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R5",
+      "R6"
+    ],
+    "part": "question",
+    "lines": [
+      {
+        "text": "첫 번째 비밀은 예금이에요.",
+        "at": 0.7,
+        "dur": 2.315,
+        "voice": true
+      },
+      {
+        "text": "은행에 돈을 맡기는 거예요.",
+        "at": 3.295,
+        "dur": 2.262,
+        "voice": true
+      },
+      {
+        "text": "내 돈은 금고에만 있을까요?",
+        "at": 5.837,
+        "dur": 2.208,
+        "voice": true
+      },
+      {
+        "text": "가만히 잠만 자고 있을까요?",
+        "at": 8.325,
+        "dur": 1.753,
+        "voice": true
+      },
+      {
+        "text": "사실은 바쁘게 일하러 간답니다!",
+        "at": 10.358,
+        "dur": 1.776,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S03",
+    "start": 30.3333,
+    "narration": "자전거 나눔터를 떠올려 봐요. 안 타는 자전거를 맡겨요. 예금은 맡겨 둔 자전거예요. 필요한 친구가 와서 빌려 타요. 쉬던 자전거가 씽씽 달려요! 모두에게 쓸모가 생겼어요.",
+    "visual_description": "자전거 나눔터에 자전거가 들어와 서고, 친구가 빌려 타고 달려간다.",
+    "motion": [
+      "park",
+      "ride",
+      "wheel"
+    ],
+    "duration_sec": 16.0,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R5",
+      "R6"
+    ],
+    "part": "metaphor",
+    "lines": [
+      {
+        "text": "자전거 나눔터를 떠올려 봐요.",
+        "at": 0.7,
+        "dur": 2.208,
+        "voice": true
+      },
+      {
+        "text": "안 타는 자전거를 맡겨요.",
+        "at": 3.188,
+        "dur": 1.938,
+        "voice": true
+      },
+      {
+        "text": "예금은 맡겨 둔 자전거예요.",
+        "at": 5.407,
+        "dur": 2.424,
+        "voice": true
+      },
+      {
+        "text": "필요한 친구가 와서 빌려 타요.",
+        "at": 8.111,
+        "dur": 2.424,
+        "voice": true
+      },
+      {
+        "text": "쉬던 자전거가 씽씽 달려요!",
+        "at": 10.815,
+        "dur": 2.37,
+        "voice": true
+      },
+      {
+        "text": "모두에게 쓸모가 생겼어요.",
+        "at": 13.466,
+        "dur": 1.776,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S04",
+    "start": 46.3333,
+    "narration": "은행도 이렇게 일해요. 여러 사람의 돈을 모아요. 그 돈을 필요한 곳에 빌려줘요. 가게를 여는 사람도 있고, 집을 사는 사람도 있어요. 전부 빌려주지는 않아요. 찾으러 올 때를 위해 남겨 둬요.",
+    "visual_description": "여러 사람의 동전이 은행에 모였다가 가게와 집으로 흘러가고, 일부는 금고에 남는다.",
+    "motion": [
+      "gather",
+      "flow",
+      "split"
+    ],
+    "duration_sec": 16.0,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7"
+    ],
+    "part": "explain",
+    "lines": [
+      {
+        "text": "은행도 이렇게 일해요.",
+        "at": 0.7,
+        "dur": 1.74,
+        "voice": true
+      },
+      {
+        "text": "여러 사람의 돈을 모아요.",
+        "at": 2.72,
+        "dur": 2.284,
+        "voice": true
+      },
+      {
+        "text": "그 돈을 필요한 곳에 빌려줘요.",
+        "at": 5.284,
+        "dur": 1.776,
+        "voice": true
+      },
+      {
+        "text": "가게를 여는 사람도 있고,",
+        "at": 7.341,
+        "dur": 1.56,
+        "voice": true
+      },
+      {
+        "text": "집을 사는 사람도 있어요.",
+        "at": 9.181,
+        "dur": 2.133,
+        "voice": true
+      },
+      {
+        "text": "전부 빌려주지는 않아요.",
+        "at": 11.594,
+        "dur": 1.452,
+        "voice": true
+      },
+      {
+        "text": "찾으러 올 때를 위해 남겨 둬요.",
+        "at": 13.325,
+        "dur": 1.936,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S05",
+    "start": 62.3333,
+    "narration": "한 줄 퀴즈 나갑니다! 은행은 맡은 돈을 어떻게 할까요? 모두 금고에 둘까요, 아니면 일부를 빌려줄까요? 정답은, 일부를 빌려줘요! 남긴 돈은 찾을 때 내주고요.",
+    "visual_description": "금고와 화살표, 두 가지 보기가 나온다.",
+    "motion": [
+      "choice",
+      "think",
+      "reveal"
+    ],
+    "duration_sec": 19.2667,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R3",
+      "R4",
+      "R6",
+      "R7"
+    ],
+    "part": "quiz",
+    "lines": [
+      {
+        "text": "한 줄 퀴즈 나갑니다!",
+        "at": 0.7,
+        "dur": 2.012,
+        "voice": true
+      },
+      {
+        "text": "은행은 맡은 돈을 어떻게 할까요?",
+        "at": 2.992,
+        "dur": 2.827,
+        "voice": true
+      },
+      {
+        "text": "모두 금고에 둘까요,",
+        "at": 6.099,
+        "dur": 2.414,
+        "voice": true
+      },
+      {
+        "text": "아니면 일부를 빌려줄까요?",
+        "at": 8.794,
+        "dur": 2.385,
+        "voice": true
+      },
+      {
+        "text": "정답은, 일부를 빌려줘요!",
+        "at": 13.379,
+        "dur": 2.825,
+        "voice": true
+      },
+      {
+        "text": "남긴 돈은 찾을 때 내주고요.",
+        "at": 16.484,
+        "dur": 2.046,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S06",
+    "start": 81.6,
+    "narration": "이제 두 번째 비밀이에요. 내 돈을 은행이 빌려 썼어요. 공짜로 빌려도 괜찮을까요? 빌려 쓴 값을 내야겠죠. 그 값이 바로 이자예요!",
+    "visual_description": "은행이 동전을 빌려 가는 그림 위로 '공짜?' 표지가 흔들리고 '이자'가 빛난다.",
+    "motion": [
+      "swing",
+      "handover",
+      "glow"
+    ],
+    "duration_sec": 12.1667,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R1",
+      "R2"
+    ],
+    "part": "question",
+    "lines": [
+      {
+        "text": "이제 두 번째 비밀이에요.",
+        "at": 0.7,
+        "dur": 2.154,
+        "voice": true
+      },
+      {
+        "text": "내 돈을 은행이 빌려 썼어요.",
+        "at": 3.134,
+        "dur": 1.884,
+        "voice": true
+      },
+      {
+        "text": "공짜로 빌려도 괜찮을까요?",
+        "at": 5.299,
+        "dur": 2.453,
+        "voice": true
+      },
+      {
+        "text": "빌려 쓴 값을 내야겠죠.",
+        "at": 8.032,
+        "dur": 1.452,
+        "voice": true
+      },
+      {
+        "text": "그 값이 바로 이자예요!",
+        "at": 9.764,
+        "dur": 1.668,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S07",
+    "start": 93.7667,
+    "narration": "다시 나눔터로 가 볼까요? 자전거를 빌려 탄 친구가, 고맙다며 별사탕을 줘요. 이자는 이 별사탕과 같아요. 오래 빌리면 별사탕도 늘어요. 많이 맡겨도 더 받게 되죠.",
+    "visual_description": "자전거를 돌려준 친구가 별사탕을 건넨다. 달력이 늘면 별사탕도 늘어난다.",
+    "motion": [
+      "ride",
+      "twinkle",
+      "stack"
+    ],
+    "duration_sec": 13.9333,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R1",
+      "R2",
+      "R8",
+      "R9"
+    ],
+    "part": "metaphor",
+    "lines": [
+      {
+        "text": "다시 나눔터로 가 볼까요?",
+        "at": 0.7,
+        "dur": 1.516,
+        "voice": true
+      },
+      {
+        "text": "자전거를 빌려 탄 친구가,",
+        "at": 2.496,
+        "dur": 1.938,
+        "voice": true
+      },
+      {
+        "text": "고맙다며 별사탕을 줘요.",
+        "at": 4.714,
+        "dur": 1.856,
+        "voice": true
+      },
+      {
+        "text": "이자는 이 별사탕과 같아요.",
+        "at": 6.85,
+        "dur": 2.1,
+        "voice": true
+      },
+      {
+        "text": "오래 빌리면 별사탕도 늘어요.",
+        "at": 9.231,
+        "dur": 2.1,
+        "voice": true
+      },
+      {
+        "text": "많이 맡겨도 더 받게 되죠.",
+        "at": 11.611,
+        "dur": 1.56,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S08",
+    "start": 107.7,
+    "narration": "이자는 계산할 수도 있어요. 맡긴 돈에 이자율을 곱해요. 이자율은 이자의 비율이에요. 만 원을 1년 맡겨 볼까요? 이자율이 3퍼센트라면, 이자는 300원이 돼요. 쉽게 계산해 본 예시예요.",
+    "visual_description": "곱셈식 카드가 차례로 놓이고 숫자가 0원에서 300원까지 올라간다.",
+    "motion": [
+      "equation",
+      "count",
+      "build"
+    ],
+    "duration_sec": 19.2,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R1",
+      "R2",
+      "R8",
+      "R9"
+    ],
+    "part": "explain",
+    "lines": [
+      {
+        "text": "이자는 계산할 수도 있어요.",
+        "at": 0.7,
+        "dur": 2.654,
+        "voice": true
+      },
+      {
+        "text": "맡긴 돈에 이자율을 곱해요.",
+        "at": 3.634,
+        "dur": 2.833,
+        "voice": true
+      },
+      {
+        "text": "이자율은 이자의 비율이에요.",
+        "at": 6.747,
+        "dur": 2.046,
+        "voice": true
+      },
+      {
+        "text": "만 원을 1년 맡겨 볼까요?",
+        "at": 9.073,
+        "dur": 1.939,
+        "voice": true
+      },
+      {
+        "text": "이자율이 3퍼센트라면,",
+        "at": 11.292,
+        "dur": 2.237,
+        "voice": true
+      },
+      {
+        "text": "이자는 300원이 돼요.",
+        "at": 13.809,
+        "dur": 1.86,
+        "voice": true
+      },
+      {
+        "text": "쉽게 계산해 본 예시예요.",
+        "at": 15.949,
+        "dur": 2.504,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S09",
+    "start": 126.9,
+    "narration": "한 줄 퀴즈, 두 번째! 이만 원을 1년 맡겼어요. 이자율은 5퍼센트예요. 이자는 얼마일까요? 정답은 천 원이에요! 모두 이만 천 원이 되죠.",
+    "visual_description": "이만 원과 5퍼센트 카드가 뒤집히며 나온다.",
+    "motion": [
+      "flip",
+      "think",
+      "reveal"
+    ],
+    "duration_sec": 15.8,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R8",
+      "R9"
+    ],
+    "part": "quiz",
+    "lines": [
+      {
+        "text": "한 줄 퀴즈, 두 번째!",
+        "at": 0.7,
+        "dur": 2.1,
+        "voice": true
+      },
+      {
+        "text": "이만 원을 1년 맡겼어요.",
+        "at": 3.08,
+        "dur": 2.316,
+        "voice": true
+      },
+      {
+        "text": "이자율은 5퍼센트예요.",
+        "at": 5.677,
+        "dur": 2.097,
+        "voice": true
+      },
+      {
+        "text": "이자는 얼마일까요?",
+        "at": 8.054,
+        "dur": 1.29,
+        "voice": true
+      },
+      {
+        "text": "정답은 천 원이에요!",
+        "at": 11.544,
+        "dur": 1.668,
+        "voice": true
+      },
+      {
+        "text": "모두 이만 천 원이 되죠.",
+        "at": 13.493,
+        "dur": 1.56,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S10",
+    "start": 142.7,
+    "narration": "마지막 비밀을 찾아봐요. 은행은 이자를 어디서 구할까요? 은행에서 돈을 빌린 사람이, 은행에 이자를 내거든요. 돈을 빌리는 걸 대출이라고 해요.",
+    "visual_description": "쏘쏘가 돋보기로 은행을 들여다보고, 빌린 사람에게서 은행으로 동전 길이 이어진다.",
+    "motion": [
+      "search",
+      "zoom",
+      "path"
+    ],
+    "duration_sec": 13.6333,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R2",
+      "R8"
+    ],
+    "part": "question",
+    "lines": [
+      {
+        "text": "마지막 비밀을 찾아봐요.",
+        "at": 0.7,
+        "dur": 2.292,
+        "voice": true
+      },
+      {
+        "text": "은행은 이자를 어디서 구할까요?",
+        "at": 3.272,
+        "dur": 3.18,
+        "voice": true
+      },
+      {
+        "text": "은행에서 돈을 빌린 사람이,",
+        "at": 6.733,
+        "dur": 1.992,
+        "voice": true
+      },
+      {
+        "text": "은행에 이자를 내거든요.",
+        "at": 9.005,
+        "dur": 1.506,
+        "voice": true
+      },
+      {
+        "text": "돈을 빌리는 걸 대출이라고 해요.",
+        "at": 10.791,
+        "dur": 2.076,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S11",
+    "start": 156.3333,
+    "narration": "대출은 자전거를 빌리는 거예요. 빌린 친구는 별사탕 다섯 개를, 나눔터에 건네줘요. 나눔터는 세 개를 주인에게 줘요. 남은 두 개는 나눔터 몫이에요. 그걸로 나눔터를 꾸려 가죠.",
+    "visual_description": "별사탕 다섯 개가 나눔터로 가서 세 개는 주인에게, 두 개는 나눔터에 남는다.",
+    "motion": [
+      "ride",
+      "pass",
+      "divide"
+    ],
+    "duration_sec": 17.5667,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R1",
+      "R2",
+      "R5",
+      "R6",
+      "R7",
+      "R8"
+    ],
+    "part": "metaphor",
+    "lines": [
+      {
+        "text": "대출은 자전거를 빌리는 거예요.",
+        "at": 0.7,
+        "dur": 2.963,
+        "voice": true
+      },
+      {
+        "text": "빌린 친구는 별사탕 다섯 개를,",
+        "at": 3.943,
+        "dur": 3.017,
+        "voice": true
+      },
+      {
+        "text": "나눔터에 건네줘요.",
+        "at": 7.24,
+        "dur": 1.452,
+        "voice": true
+      },
+      {
+        "text": "나눔터는 세 개를 주인에게 줘요.",
+        "at": 8.973,
+        "dur": 2.208,
+        "voice": true
+      },
+      {
+        "text": "남은 두 개는 나눔터 몫이에요.",
+        "at": 11.46,
+        "dur": 2.91,
+        "voice": true
+      },
+      {
+        "text": "그걸로 나눔터를 꾸려 가죠.",
+        "at": 14.651,
+        "dur": 2.181,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S12",
+    "start": 173.9,
+    "narration": "은행도 똑같아요. 빌려줄 때 보통 이자를 더 받고, 맡긴 사람에게는 덜 줘요. 그 차이로 은행이 돈을 벌어요. 빌린 사람은 꼭 갚아야 해요. 빌린 돈에 이자까지 더해서요!",
+    "visual_description": "대출 이자 막대가 예금 이자 막대보다 길고 그 차이가 반짝인다.",
+    "motion": [
+      "bar_grow",
+      "gap",
+      "stack"
+    ],
+    "duration_sec": 14.8333,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R1",
+      "R2",
+      "R5",
+      "R6",
+      "R7",
+      "R8"
+    ],
+    "part": "explain",
+    "lines": [
+      {
+        "text": "은행도 똑같아요.",
+        "at": 0.7,
+        "dur": 1.318,
+        "voice": true
+      },
+      {
+        "text": "빌려줄 때 보통 이자를 더 받고,",
+        "at": 2.298,
+        "dur": 2.64,
+        "voice": true
+      },
+      {
+        "text": "맡긴 사람에게는 덜 줘요.",
+        "at": 5.218,
+        "dur": 1.722,
+        "voice": true
+      },
+      {
+        "text": "그 차이로 은행이 돈을 벌어요.",
+        "at": 7.22,
+        "dur": 1.776,
+        "voice": true
+      },
+      {
+        "text": "빌린 사람은 꼭 갚아야 해요.",
+        "at": 9.277,
+        "dur": 2.424,
+        "voice": true
+      },
+      {
+        "text": "빌린 돈에 이자까지 더해서요!",
+        "at": 11.981,
+        "dur": 2.1,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S13",
+    "start": 188.7333,
+    "narration": "마지막 한 줄 퀴즈! 예금과 대출이 있어요. 보통 어느 쪽 이자율이 높을까요? 정답은, 대출이에요! 그 차이가 은행의 수입이고요. 이제 은행 박사가 다 됐네요!",
+    "visual_description": "시소 양쪽에 예금과 대출이 앉고 대출 쪽 이자율이 높이 올라간다.",
+    "motion": [
+      "seesaw",
+      "think",
+      "tilt"
+    ],
+    "duration_sec": 18.9,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R1",
+      "R5",
+      "R6",
+      "R7"
+    ],
+    "part": "quiz",
+    "lines": [
+      {
+        "text": "마지막 한 줄 퀴즈!",
+        "at": 0.7,
+        "dur": 2.208,
+        "voice": true
+      },
+      {
+        "text": "예금과 대출이 있어요.",
+        "at": 3.188,
+        "dur": 2.481,
+        "voice": true
+      },
+      {
+        "text": "보통 어느 쪽 이자율이 높을까요?",
+        "at": 5.949,
+        "dur": 3.383,
+        "voice": true
+      },
+      {
+        "text": "정답은, 대출이에요!",
+        "at": 11.532,
+        "dur": 1.83,
+        "voice": true
+      },
+      {
+        "text": "그 차이가 은행의 수입이고요.",
+        "at": 13.642,
+        "dur": 1.938,
+        "voice": true
+      },
+      {
+        "text": "이제 은행 박사가 다 됐네요!",
+        "at": 15.86,
+        "dur": 2.304,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S14",
+    "start": 207.6333,
+    "narration": "세 가지 비밀을 모아 볼까요? 예금은 돈을 맡기는 거예요. 이자는 돈을 빌려 쓴 값이에요. 대출은 돈을 빌리는 거예요. 이제 은행이 조금 쉬워졌죠? 쏘쏘와 또 쉽게 배워 봐요!",
+    "visual_description": "자전거, 별사탕, 동전이 차례로 나오고 색종이가 내린다.",
+    "motion": [
+      "carousel",
+      "confetti",
+      "wave"
+    ],
+    "duration_sec": 18.2667,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R1",
+      "R2",
+      "R5",
+      "R6",
+      "R8"
+    ],
+    "part": "outro",
+    "lines": [
+      {
+        "text": "세 가지 비밀을 모아 볼까요?",
+        "at": 0.7,
+        "dur": 1.992,
+        "voice": true
+      },
+      {
+        "text": "예금은 돈을 맡기는 거예요.",
+        "at": 2.972,
+        "dur": 2.888,
+        "voice": true
+      },
+      {
+        "text": "이자는 돈을 빌려 쓴 값이에요.",
+        "at": 6.14,
+        "dur": 2.964,
+        "voice": true
+      },
+      {
+        "text": "대출은 돈을 빌리는 거예요.",
+        "at": 9.385,
+        "dur": 2.208,
+        "voice": true
+      },
+      {
+        "text": "이제 은행이 조금 쉬워졌죠?",
+        "at": 11.873,
+        "dur": 2.611,
+        "voice": true
+      },
+      {
+        "text": "쏘쏘와 또 쉽게 배워 봐요!",
+        "at": 14.764,
+        "dur": 2.748,
+        "voice": true
+      }
+    ]
+  }
+]

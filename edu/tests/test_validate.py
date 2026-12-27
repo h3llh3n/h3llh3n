@@ -9,7 +9,7 @@ from edu.pipeline import validate as V
 @pytest.fixture
 def box(tmp_path):
     d = tmp_path / "input"
-    shutil.copytree(V.ROOT / "input", d)
+    shutil.copytree(V.ROOT / "input" / "snack-price", d)
 
     def edit(name, fn):
         node = json.loads((d / name).read_text("utf-8"))
@@ -20,8 +20,9 @@ def box(tmp_path):
     return edit
 
 
-def test_real_input_passes_and_every_claim_is_checked():
-    r = V.validate(V.ROOT / "input")
+@pytest.mark.parametrize("folder", sorted(p for p in (V.ROOT / "input").iterdir() if p.is_dir()), ids=lambda p: p.name)
+def test_real_input_passes_and_every_claim_is_checked(folder):
+    r = V.validate(folder)
     assert r["ok"], r["errors"]
     assert all(c["status"] == "확인" and len(c["reference_ids"]) >= 2 for c in r["claims"].values())
 
@@ -60,7 +61,7 @@ def test_reference_count_schema_and_ids(box):
 
 def test_missing_file_and_unknown_claim(box):
     assert not box("references.json", lambda r: r[0]["used_for"].append("C9.F1"))["ok"]
-    (box.dir / "style.json").unlink()
+    (box.dir / "references.json").unlink()
     assert not V.validate(box.dir)["ok"]
 
 

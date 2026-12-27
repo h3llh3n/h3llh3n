@@ -36,7 +36,7 @@ class Video(Stage):
         self.add(dock)
         self.at(0, self.flap(o), t=1.5)
         s = ship(3.1).move_to([10.5, .1, 0])
-        n = nail(1.0).move_to([-2.3, 1.7, 0])
+        n = nail(1.0).move_to([-2.3, 1.7, 0]).set_z_index(4)
         self.add(s)
         self.at(1, s.animate(rate_func=rf.ease_out_sine).move_to([3.0, .1, 0]), t=1.9)
         self.at(2, FadeIn(n), t=.3)
@@ -52,7 +52,7 @@ class Video(Stage):
         self.sea(-.2, "#E3F5EC")
         o = self.host([-5.4, -.5, 0], 2.5)
         o.set_z_index(4)
-        self.title("비밀 1", BLUE)
+        ttl = self.title("비밀 1", BLUE)
         k = child(RED, h=2.1).rotate(-PI / 2 * .85).move_to([1.4, -1.6, 0])
         self.at(1, FadeIn(k), t=.4)
         self.play(k.animate(rate_func=rf.ease_out_sine).move_to([1.4, -.15, 0]), run_time=1.2)
@@ -62,7 +62,7 @@ class Video(Stage):
         ar = VGroup(*[arrow(True, ORANGE, 1.25).move_to([x, -2.9, 0]) for x in (.2, 1.4, 2.6)]).set_z_index(4)
         self.at(3, FadeOut(q), LaggedStart(*[a.animate.shift(1.35 * U) for a in ar], lag_ratio=.2), t=1.2)
         w = card("부력", BLUE, 120, WHITE).move_to([1.4, 1.6, 0])
-        self.at(4, GrowFromCenter(w, rate_func=rf.ease_out_back), t=.6)
+        self.at(4, FadeOut(ttl), GrowFromCenter(w, rate_func=rf.ease_out_back), t=.6)
         self.play(ar.animate(rate_func=there_and_back).shift(.3 * U), run_time=.8)
 
     def s03(self):
@@ -99,9 +99,9 @@ class Video(Stage):
         self.at(1, s.animate(rate_func=rf.ease_in_out_sine).move_to([-.6, .55, 0]), t=.7)
         self.play(LaggedStart(*[MoveAlongPath(d, ArcBetweenPoints(np.array([2.0, .5, 0]), np.array([4.1, -1.7, 0]), angle=-1.4)) for d in drops], lag_ratio=.12), c.animate.set_value(-1.2), run_time=1.1)
         self.remove(*drops)
-        w = card("밀려난 물의 무게", BLUE, 40, WHITE).move_to([4.1, .1, 0])
+        w = card("밀려난 물의 무게", BLUE, 40, WHITE).move_to([4.6, .1, 0])
         self.at(2, self.pop(w), t=.8)
-        eq = card("= 부력", ORANGE, 66, WHITE).move_to([4.1, 1.3, 0])
+        eq = card("= 부력", ORANGE, 66, WHITE).move_to([4.6, 1.35, 0])
         self.at(3, self.pop(eq), t=.8)
         self.at(4, s.animate.shift(.45 * D), c.animate.set_value(-.8), t=1.0)
         a = arrow(True, ORANGE, 1.0).move_to([-.6, -1.5, 0]).set_z_index(4)
@@ -116,8 +116,8 @@ class Video(Stage):
         self.tank(3.4, 3.6, 2.6, -.9, .62)
         a, b = pot(1.1).move_to([-1.2, 1.4, 0]), pot(1.1).move_to([3.4, 1.4, 0])
         self.at(1, FadeIn(a, shift=D), FadeIn(b, shift=D), t=.8)
-        self.at(2, a.animate.move_to([-1.2, -.35, 0]), FadeIn(card("살짝", CREAM, 40).move_to([-1.2, -2.5, 0])), t=.8)
-        self.play(b.animate.move_to([3.4, -.95, 0]), FadeIn(card("푹", CREAM, 40).move_to([3.4, -2.5, 0])), run_time=.8)
+        self.at(2, a.animate.move_to([-1.2, -.35, 0]), FadeIn(card("살짝", CREAM, 40).move_to([-1.2, -2.5, 0]).set_z_index(4)), t=.8)
+        self.play(b.animate.move_to([3.4, -.95, 0]), FadeIn(card("푹", CREAM, 40).move_to([3.4, -2.5, 0]).set_z_index(4)), run_time=.8)
         self.think(3, [6.2, 1.9, 0])
         x, y = arrow(True, ORANGE, .75).move_to([-1.2, -1.45, 0]).set_z_index(4), arrow(True, RED, 1.35).move_to([3.4, .75, 0]).set_z_index(4)
         self.at(4, FadeIn(x, shift=.3 * U), GrowFromCenter(y), self.hop(o, .8), t=.8)
@@ -133,13 +133,13 @@ class Video(Stage):
         lg = log(3.2).move_to([.3, 3.9, 0])
         self.at(2, FadeOut(w), lg.animate(rate_func=rf.ease_out_bounce).move_to([.3, -.28, 0]), t=1.2)
         self.bob(lg)
-        c = coin(.32).move_to([4.6, 3.0, 0])
+        c = coin(.32).move_to([4.6, 3.0, 0]).set_z_index(4)
         self.at(3, FadeIn(c), t=.2)
         self.play(c.animate(rate_func=rf.ease_in_quad).move_to([4.6, -.3, 0]), run_time=.45)
         self.play(c.animate(rate_func=linear).move_to([4.8, -2.35, 0]), run_time=.8)
         q = card("무게?", CREAM, 90).move_to([2.2, 1.65, 0])
-        self.at(4, self.pop(q), t=.7)
-        self.at(5, FadeOut(t), ReplacementTransform(q, card("밀도", ORANGE, 120, WHITE).move_to([2.2, 1.75, 0])), t=.7)
+        self.at(4, FadeOut(t), self.pop(q), t=.7)
+        self.at(5, ReplacementTransform(q, card("밀도", ORANGE, 120, WHITE).move_to([2.2, 1.75, 0])), t=.7)
 
     def s07(self):
         self.back("#F7E3EA", "#D79AAE", "#E6BCCA")
@@ -153,7 +153,7 @@ class Video(Stage):
         self.at(2, LaggedStart(*[m.animate(rate_func=rf.ease_in_quad).move_to([2.68 + (i % 6) * .4, -.88 + (i // 6) * .54, 0]) for i, m in enumerate(s2)], lag_ratio=.05), t=1.5)
         A, B = VGroup(a, s1), VGroup(b, s2)
         self.at(3, A.animate.shift(.35 * U), B.animate(rate_func=rf.ease_out_bounce).shift(.45 * D), t=1.0)
-        self.at(4, self.pop(card("빽빽한 정도 = 밀도", ORANGE, 54, WHITE).move_to([1.4, 2.7, 0])), t=.9)
+        self.at(4, self.pop(card("빽빽한 정도 = 밀도", ORANGE, 54, WHITE).move_to([1.4, 3.1, 0])), t=.9)
         self.at(5, FadeIn(card("밀도 작음", CREAM, 40).move_to([-.9, 1.55, 0])), FadeIn(card("밀도 큼", RED, 40, WHITE).move_to([3.7, 1.1, 0])), t=.8)
 
     def s08(self):
@@ -203,7 +203,7 @@ class Video(Stage):
         o = self.host([-5.5, -.9, 0], 2.4)
         o.set_z_index(4)
         self.title("비밀 3", VIO)
-        b = ball(.42, "#7C8A96", "쇠").move_to([-1.9, 1.6, 0])
+        b = ball(.42, "#7C8A96", "쇠").move_to([-1.9, 1.6, 0]).set_z_index(4)
         self.at(1, FadeIn(b), t=.3)
         self.play(b.animate(rate_func=rf.ease_in_quad).move_to([-1.9, -2.3, 0]), run_time=1.1)
         s = ship(3.4).move_to([2.6, 0, 0])
@@ -278,14 +278,14 @@ class Video(Stage):
         self.at(2, self.pop(t1, t2), t=.8)
         self.think(3, [6.2, 2.4, 0])
         s2 = ship(2.7, True).move_to([3.2, 0, 0])
-        self.at(4, FadeOut(s), FadeIn(s2), self.hop(o, .6), t=.5)
+        self.at(4, FadeOut(s), FadeOut(t2), FadeIn(s2), self.hop(o, .6), t=.5)
         self.play(FadeIn(card("공기!", TEAL, 76, WHITE).move_to([-1.0, 1.55, 0]), scale=.4), LaggedStart(*[Indicate(c, 1.12, color=YELLOW) for c in s2[-3:]], lag_ratio=.2), run_time=.9)
         self.at(5, s2.animate(rate_func=there_and_back).shift(.2 * U), t=1.3)
 
     def s14(self):
         self.back("#D6F1FA", SEA, "#8FD0E8")
         dr = drawer(1.9)
-        self.outro([(VGroup(*[hand(1.1) for _ in range(3)]).arrange(R_, buff=.12), "부력", BLUE), (VGroup(dr, *[sock(c, .42).move_to(dr.get_center() + [-.5 + i * .5, -.1, 0]) for i, c in enumerate((TEAL, ORANGE, RED))]).scale(.85), "밀도", ORANGE), (ship(1.35), "평균 밀도", VIO)])
+        self.outro([(VGroup(*[hand(1.1) for _ in range(3)]).arrange(R_, buff=.12), "부력", BLUE), (VGroup(dr, *[sock(c, .42).move_to(dr.get_center() + [-.5 + i * .5, -.1, 0]) for i, c in enumerate((TEAL, ORANGE, RED))]).scale(.85), "밀도", ORANGE), (ship(1.15), "평균 밀도", VIO)])
 
     def thumb_props(self):
         return [ship(2.5).rotate(.06).move_to([4.3, 2.35, 0]), nail(1.3).rotate(.5).move_to([1.75, -2.6, 0])]

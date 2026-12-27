@@ -4,13 +4,15 @@ python -m edu.pipeline.publish gate|preflight|reserve|upload
 """
 import json
 import sys
+from datetime import datetime, timedelta, timezone
 
 import requests
 
 from shorts_factory import youtube
 
+from . import schedule
 from .common import BUILD, CHANNEL_ID, ROOT, VIDEO, load, now, sha, stop
-from .similarity import approval
+from .similarity import approval, standing
 
 STATE = ROOT / "published.json"
 THUMB = "https://www.googleapis.com/upload/youtube/v3/thumbnails/set"
@@ -30,8 +32,12 @@ def reasons(final=True):
     if not val["ok"]:
         e.append("입력 검사 실패")
     e += [f"[검토 필요] {k}" for k, c in val["claims"].items() if c["status"] != "확인"]
-    if not approval(script):
-        e.append("비유와 예시를 사람이 아직 확인하지 않음")
+    at = schedule.publish_at(VIDEO)
+    if not approval(script) and not (standing() and at):
+        e.append("비유와 예시를 사람이 확인하지 않았고, 자동 업로드 일정에도 없음")
+    if at and datetime.fromisoformat(at) < datetime.now(timezone.utc) + timedelta(minutes=20):
+        e.append(f"공개 예약 시각이 지났거나 너무 가까움: {at}")
+    e += schedule.check()
     if VIDEO in state():
         e.append(f"이미 처리됨: {state()[VIDEO]['status']}")
     if final:
@@ -45,6 +51,8 @@ def reasons(final=True):
             e.append("검사한 영상과 올릴 영상이 다름")
         if load("metadata.json")["status"]["privacyStatus"] != "private":
             e.append("비공개 설정이 아님")
+        if load("metadata.json")["status"].get("publishAt") != at:
+            e.append("예약 시각이 일정과 다름")
     return e
 
 
@@ -57,7 +65,7 @@ def upload():
         record(status="failed", error=str(e)[:300])
         raise
     ch = r.get("snippet", {}).get("channelId")
-    entry = {"video_id": r["id"], "privacy": r.get("status", {}).get("privacyStatus"), "status": "published" if ch == CHANNEL_ID else "wrong_channel"}
+    entry = {"video_id": r["id"], "privacy": r.get("status", {}).get("privacyStatus"), "publish_at": r.get("status", {}).get("publishAt"), "status": "published" if ch == CHANNEL_ID else "wrong_channel"}
     record(**entry, thumbnail="pending")
     if ch != CHANNEL_ID:
         raise SystemExit("다른 채널에 비공개로 올라갔습니다. EDU_YT_REFRESH_TOKEN 을 It's So Easy 채널로 다시 만드세요")

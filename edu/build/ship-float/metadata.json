@@ -1,0 +1,26 @@
+{
+  "snippet": {
+    "title": "무거운 배는 왜 물에 뜰까? | 부력, 밀도, 평균 밀도",
+    "description": "작은 못은 가라앉는데 커다란 쇠배는 왜 뜰까요? 부엉이 쏘쏘와 함께 부력, 밀도, 평균 밀도를 쉽게 알아봐요.\n초등 고학년(만 10~12세)을 위한 영상이에요.\n\n0:00 못은 퐁당, 배는 둥둥\n0:16 부력\n1:17 밀도\n2:27 평균 밀도\n3:33 정리\n\n참고자료 (사실 확인용)\n- OpenStax College Physics 11.7 Archimedes' Principle\n  https://openstax.org/books/college-physics/pages/11-7-archimedes-principle\n- Physics LibreTexts 14.6 Archimedes' Principle and Buoyancy\n  https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book:_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/14:_Fluid_Mechanics/14.06:_Archimedes_Principle_and_Buoyancy\n- 사이언스타임즈, 배가 뜨는 원리\n  https://www.sciencetimes.co.kr/news/%EB%B0%B0%EA%B0%80-%EB%9C%A8%EB%8A%94-%EC%9B%90%EB%A6%AC/\n- Scientific American, Buoyant Science: How Metal Boats Float\n  https://www.scientificamerican.com/article/bring-science-home-how-metal-boats-float/\n- Physics Tribune, Why Does a Boat Float?\n  https://physicstribune.com/questions/why-does-a-boat-float/\n- Owlcation, Why Do Massive Steel Ships Float?\n  https://owlcation.com/stem/why-massive-steel-ships-float-the-science-of-buoyancy-explained\n- Physics Starter, Density Explained Simply\n  https://physicsstarter.com/fundamentals/density/\n- NeuroChispas, Density: Formula, Units and Why Objects Float\n  https://en.neurochispas.com/physics/density-formula-units-and-why-things-float/\n\n영상 속 숫자는 이해를 돕기 위해 어림한 값이에요. 밀도의 단위는 g/cm³예요. 물놀이는 꼭 어른과 함께 해요.\n내레이션은 AI 음성이고, 대본은 AI 의 도움을 받아 썼어요. 그림과 음악은 직접 만들었어요. 글꼴: Jua (SIL OFL)\n\n#과학교육 #초등과학 #부력",
+    "tags": [
+      "과학교육",
+      "초등과학",
+      "부력",
+      "밀도",
+      "배가 뜨는 원리",
+      "쏘이지",
+      "It's So Easy",
+      "교육 애니메이션",
+      "초등 교육"
+    ],
+    "categoryId": "27",
+    "defaultLanguage": "ko",
+    "defaultAudioLanguage": "ko"
+  },
+  "status": {
+    "privacyStatus": "private",
+    "selfDeclaredMadeForKids": true,
+    "containsSyntheticMedia": false,
+    "publishAt": "2026-12-28T23:00:00Z"
+  }
+}
