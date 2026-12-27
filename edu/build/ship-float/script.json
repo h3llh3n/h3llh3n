@@ -1,0 +1,444 @@
+{
+  "id": "ship-float",
+  "title": "무거운 배는 왜 물에 뜰까?",
+  "author": "AI 가 대화에서 작성",
+  "metaphors": {
+    "부력": "물속에서 받쳐 미는 수많은 작은 손",
+    "밀도": "같은 크기 서랍에 든 양말의 빽빽한 정도",
+    "평균 밀도": "쇠 선수와 공기 선수로 이뤄진 퀴즈 팀의 평균 점수"
+  },
+  "examples": [
+    "빈 냄비를 물에 살짝 누를 때와 푹 누를 때",
+    "밀도가 0.5인 나무토막",
+    "쇠구슬과 쇠배 비교"
+  ],
+  "info": {
+    "opening": "못은 퐁당, 배는 둥둥",
+    "summary": "작은 못은 가라앉는데 커다란 쇠배는 왜 뜰까요? 부엉이 쏘쏘와 함께 부력, 밀도, 평균 밀도를 쉽게 알아봐요.",
+    "note": "영상 속 숫자는 이해를 돕기 위해 어림한 값이에요. 밀도의 단위는 g/cm³예요. 물놀이는 꼭 어른과 함께 해요.",
+    "tags": [
+      "과학교육",
+      "초등과학",
+      "부력",
+      "밀도",
+      "배가 뜨는 원리"
+    ]
+  },
+  "thumb": [
+    "무거운 배는",
+    "왜 물에",
+    "뜰까?"
+  ],
+  "segments": [
+    {
+      "scene_id": "S01",
+      "concept_id": "C3",
+      "part": "intro",
+      "claims": [
+        "C3.definition",
+        "C3.F2"
+      ],
+      "motion": [
+        "drop",
+        "bob",
+        "splash"
+      ],
+      "visual_description": "못이 물속으로 떨어지고 커다란 배는 물결을 따라 흔들린다.",
+      "sentences": [
+        "안녕하세요! 저는 쏘쏘예요.",
+        "오늘은 바닷가에 나왔어요.",
+        "작은 못은 물에 퐁당 빠지는데,",
+        "커다란 쇠배는 둥둥 떠 있네요!",
+        "무거운 배는 왜 물에 뜰까요?",
+        "세 가지 비밀을 찾아봐요!"
+      ],
+      "reference_ids": [
+        "R1",
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S02",
+      "concept_id": "C1",
+      "part": "question",
+      "claims": [
+        "C1.definition"
+      ],
+      "motion": [
+        "float",
+        "lift",
+        "glow"
+      ],
+      "visual_description": "물놀이하는 친구가 물에 둥실 떠오르고 아래에서 화살표가 올라온다.",
+      "sentences": [
+        "첫 번째 비밀은 힘이에요.",
+        "물놀이할 때 몸이 가볍죠?",
+        "누가 나를 들어 준 걸까요?",
+        "바로 물이 밀어 올린 거예요.",
+        "이 힘을 부력이라고 해요."
+      ],
+      "reference_ids": [
+        "R1",
+        "R2"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S03",
+      "concept_id": "C1",
+      "part": "metaphor",
+      "claims": [
+        "C1.definition",
+        "C1.F1"
+      ],
+      "motion": [
+        "push",
+        "grow",
+        "rise"
+      ],
+      "visual_description": "상자 위아래에서 작은 손들이 민다. 아래쪽 손이 더 크고, 상자가 떠오른다.",
+      "sentences": [
+        "부력을 작은 손들이라고 해 봐요.",
+        "물속에 수많은 손이 있어요.",
+        "위쪽 손은 아래로 누르고,",
+        "아래쪽 손은 위로 밀어요.",
+        "깊은 쪽 손이 더 힘세요.",
+        "그래서 위로 둥실 떠밀려요!"
+      ],
+      "reference_ids": [
+        "R1",
+        "R2"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S04",
+      "concept_id": "C1",
+      "part": "explain",
+      "claims": [
+        "C1.formula",
+        "C1.F2"
+      ],
+      "motion": [
+        "displace",
+        "pour",
+        "balance"
+      ],
+      "visual_description": "배가 물에 들어가자 넘친 물이 통에 담기고, 저울이 부력과 물의 무게를 잰다.",
+      "sentences": [
+        "부력은 얼마나 셀까요?",
+        "배가 들어가면 물이 밀려나요.",
+        "밀려난 물의 무게를 재 봐요.",
+        "그 무게가 바로 부력이에요.",
+        "물을 많이 밀어내면,",
+        "부력도 그만큼 커져요."
+      ],
+      "reference_ids": [
+        "R1",
+        "R2"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S05",
+      "concept_id": "C1",
+      "part": "quiz",
+      "claims": [
+        "C1.F2"
+      ],
+      "motion": [
+        "press",
+        "think",
+        "bounce"
+      ],
+      "visual_description": "빈 냄비를 살짝, 그리고 푹 누르는 두 그림을 견준다.",
+      "sentences": [
+        "한 줄 퀴즈 나갑니다!",
+        "빈 냄비를 물에 눌러 봐요.",
+        "살짝 누를 때와 푹 누를 때,",
+        "언제 더 세게 밀려날까요?",
+        "정답은, 푹 누를 때예요!",
+        "물을 더 많이 밀어내거든요."
+      ],
+      "reference_ids": [
+        "R1",
+        "R2"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S06",
+      "concept_id": "C2",
+      "part": "question",
+      "claims": [
+        "C2.F2"
+      ],
+      "motion": [
+        "sink",
+        "compare",
+        "zoom"
+      ],
+      "visual_description": "통나무는 뜨고 동전은 가라앉으며 '무게?' 글자가 '밀도'로 바뀐다.",
+      "sentences": [
+        "이제 두 번째 비밀이에요.",
+        "무거우면 다 가라앉을까요?",
+        "커다란 통나무는 물에 떠요.",
+        "조그만 동전은 가라앉죠.",
+        "무게 말고 다른 게 있나 봐요.",
+        "바로 밀도예요!"
+      ],
+      "reference_ids": [
+        "R1",
+        "R2",
+        "R8"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S07",
+      "concept_id": "C2",
+      "part": "metaphor",
+      "claims": [
+        "C2.definition"
+      ],
+      "motion": [
+        "open",
+        "fill",
+        "tilt"
+      ],
+      "visual_description": "같은 크기의 서랍 두 개가 열리고 양말이 다르게 채워진다.",
+      "sentences": [
+        "같은 크기 서랍 두 개가 있어요.",
+        "한쪽은 양말이 헐렁헐렁,",
+        "한쪽은 양말이 꽉꽉 찼어요.",
+        "꽉 찬 서랍이 더 무겁겠죠?",
+        "밀도는 이 빽빽한 정도예요.",
+        "빽빽할수록 밀도가 커요."
+      ],
+      "reference_ids": [
+        "R7",
+        "R8"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S08",
+      "concept_id": "C2",
+      "part": "explain",
+      "claims": [
+        "C2.formula",
+        "C2.F1",
+        "C2.F2"
+      ],
+      "motion": [
+        "equation",
+        "bar_grow",
+        "sort"
+      ],
+      "visual_description": "나눗셈식이 놓이고 물과 쇠의 막대가 자란 뒤, 물 1을 기준으로 위아래가 갈린다.",
+      "sentences": [
+        "밀도는 나눗셈으로 구해요.",
+        "질량을 부피로 나누면 돼요.",
+        "물의 밀도는 약 1이에요.",
+        "쇠의 밀도는 약 8이고요.",
+        "물보다 크면 가라앉고,",
+        "물보다 작으면 둥둥 떠요!"
+      ],
+      "reference_ids": [
+        "R1",
+        "R2",
+        "R7",
+        "R8"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S09",
+      "concept_id": "C2",
+      "part": "quiz",
+      "claims": [
+        "C2.F2"
+      ],
+      "motion": [
+        "flip",
+        "think",
+        "bob"
+      ],
+      "visual_description": "0.5 라고 적힌 나무토막이 물 위에서 기다리다가 떠오른다.",
+      "sentences": [
+        "한 줄 퀴즈, 두 번째!",
+        "밀도가 0.5인 나무토막이 있어요.",
+        "물의 밀도는 1이고요.",
+        "나무토막은 뜰까요, 가라앉을까요?",
+        "정답은, 둥둥 떠요!",
+        "물보다 밀도가 작으니까요."
+      ],
+      "reference_ids": [
+        "R1",
+        "R2",
+        "R8"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S10",
+      "concept_id": "C3",
+      "part": "question",
+      "claims": [
+        "C3.definition",
+        "C2.F1"
+      ],
+      "motion": [
+        "cutaway",
+        "reveal",
+        "fill"
+      ],
+      "visual_description": "배의 옆면이 열리며 빈 방들이 보이고 공기 방울이 찬다.",
+      "sentences": [
+        "이제 마지막 비밀이에요.",
+        "쇠는 물보다 밀도가 커요.",
+        "그럼 쇠배는 가라앉아야 하죠?",
+        "그런데 배 속을 들여다보면,",
+        "텅 빈 곳이 아주 많아요.",
+        "그곳엔 공기가 가득해요!"
+      ],
+      "reference_ids": [
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S11",
+      "concept_id": "C3",
+      "part": "metaphor",
+      "claims": [
+        "C3.definition",
+        "C3.formula"
+      ],
+      "motion": [
+        "lineup",
+        "count",
+        "average"
+      ],
+      "visual_description": "8점 쇠 선수 옆에 0점 공기 선수들이 줄을 서자 평균 점수판이 내려간다.",
+      "sentences": [
+        "퀴즈 대회 팀을 떠올려 봐요.",
+        "쇠 선수는 혼자 8점이에요.",
+        "공기 선수는 거의 0점이죠.",
+        "공기 선수가 아주 많으면,",
+        "팀 평균은 1점보다 낮아져요.",
+        "배의 평균 밀도도 이와 같아요."
+      ],
+      "reference_ids": [
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S12",
+      "concept_id": "C3",
+      "part": "explain",
+      "claims": [
+        "C3.definition",
+        "C3.F1"
+      ],
+      "motion": [
+        "merge",
+        "float",
+        "leak"
+      ],
+      "visual_description": "쇠와 공기가 합쳐져 배가 되어 뜨고, 물이 새어 들자 천천히 내려간다.",
+      "sentences": [
+        "배는 쇠와 공기가 한 팀이에요.",
+        "합친 밀도가 물보다 작아요.",
+        "그래서 무거워도 뜰 수 있죠.",
+        "배에 구멍이 나면 어떨까요?",
+        "공기 자리에 물이 들어와요.",
+        "밀도가 커져 가라앉을 수 있어요."
+      ],
+      "reference_ids": [
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S13",
+      "concept_id": "C3",
+      "part": "quiz",
+      "claims": [
+        "C3.definition",
+        "C3.F2"
+      ],
+      "motion": [
+        "roll",
+        "think",
+        "sparkle"
+      ],
+      "visual_description": "쇠구슬은 가라앉고 쇠배는 떠 있다. 정답에서 배 속 공기가 반짝인다.",
+      "sentences": [
+        "마지막 한 줄 퀴즈!",
+        "쇠구슬과 쇠배가 있어요.",
+        "둘 다 쇠로 만들었어요.",
+        "배만 뜨는 까닭은 뭘까요?",
+        "정답은, 배 속의 공기예요!",
+        "평균 밀도를 낮춰 주거든요."
+      ],
+      "reference_ids": [
+        "R1",
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S14",
+      "concept_id": "C3",
+      "part": "outro",
+      "claims": [
+        "C1.definition",
+        "C2.definition",
+        "C3.definition"
+      ],
+      "motion": [
+        "carousel",
+        "confetti",
+        "wave"
+      ],
+      "visual_description": "손, 서랍, 배가 차례로 나오고 색종이가 내린다.",
+      "sentences": [
+        "세 가지 비밀, 다시 볼까요?",
+        "부력은 물이 밀어 올리는 힘!",
+        "밀도는 빽빽한 정도예요.",
+        "배는 공기 덕분에 평균이 낮아요.",
+        "그래서 무거워도 둥둥 뜨죠!",
+        "쏘쏘와 또 쉽게 배워 봐요!"
+      ],
+      "reference_ids": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8"
+      ],
+      "review": []
+    }
+  ],
+  "prompt_version": "edu-script-1"
+}

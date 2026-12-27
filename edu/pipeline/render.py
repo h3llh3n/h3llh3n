@@ -1,4 +1,5 @@
 """Step 4. Manim 으로 장면마다 mp4 를 만든다. 내용이 바뀌지 않은 장면은 다시 만들지 않는다."""
+import importlib.util
 import json
 import os
 import subprocess
@@ -6,20 +7,28 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from .common import BUILD, FONT, FPS, ROOT, load, save, sha, stop
+from .common import BUILD, FONT, FPS, ROOT, VIDEO, load, save, sha, stop
 
 OUT = BUILD / "scenes"
+STAGE = ROOT / "stages" / f"{VIDEO}.py"
 
 
 def key(s):
-    code = b"".join((Path(__file__).parent / n).read_bytes() for n in ("stage.py", "props.py"))
+    code = b"".join((Path(__file__).parent / n).read_bytes() for n in ("stage.py", "props.py")) + STAGE.read_bytes()
     return sha(code + FONT.read_bytes() + json.dumps([s, FPS], ensure_ascii=False, sort_keys=True).encode())[:16]
+
+
+def video_class():
+    spec = importlib.util.spec_from_file_location("edu_stage", STAGE)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.Video
 
 
 def one(i):
     """하위 프로세스에서 장면 하나를 만든다."""
     from manim import tempconfig
-    from .stage import Stage
+    Stage = video_class()
     s = load("scenes.json")[i]
     Stage.data = s
     low = os.environ.get("EDU_PREVIEW")

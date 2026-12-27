@@ -5,7 +5,7 @@ original_notes_hash.json 이 있으면 {"n": 5, "ngram_sha256": [...], "example_
 """
 import json
 
-from .common import BUILD, ROOT, VIDEO, load, norm, now, save, sha, sha_json, stop
+from .common import BUILD, INPUT, ROOT, VIDEO, load, norm, now, save, sha, sha_json, stop
 
 LIMIT = .05
 
@@ -35,7 +35,7 @@ def compare(script, h):
 
 
 def run():
-    script, p = load("script.json"), ROOT / "input" / "original_notes_hash.json"
+    script, p = load("script.json"), INPUT / "original_notes_hash.json"
     r = compare(script, json.loads(p.read_text("utf-8"))) if p.exists() else {"checked": False, "overlap": None, "hits": [], "same_examples": []}
     a = approval(script)
     ok = not r["checked"] or (r["overlap"] <= LIMIT and not r["same_examples"])

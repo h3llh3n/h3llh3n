@@ -7,7 +7,7 @@ import os
 import re
 import sys
 
-from .common import FONT, ROOT, VIDEO, load, save, stop
+from .common import FONT, INPUT, ROOT, VIDEO, load, save, stop
 
 PROMPT_VERSION = "edu-script-1"
 PARTS = ["question", "metaphor", "explain", "quiz"]
@@ -40,6 +40,11 @@ def check(d, val):
     m = d["metaphors"]
     if len(set(m.values())) != len(m):
         e.append("같은 비유를 두 용어에 씀")
+    for p in sorted((ROOT / "drafts").glob("*.json")):
+        o = json.loads(p.read_text("utf-8"))
+        if o["id"] != d["id"]:
+            e += [f"{o['id']} 영상과 같은 비유: {x}" for x in set(m.values()) & set(o["metaphors"].values())]
+            e += [f"{o['id']} 영상과 같은 예시: {x}" for x in set(d["examples"]) & set(o["examples"])]
     said = " ".join(x for s in seg if s["part"] == "metaphor" for x in s["sentences"])
     e += [f"비유 장면에 용어가 없음: {t}" for t in m if t not in said]
     lines = [x for s in seg for x in s["sentences"] if not "퀴즈" in x]
@@ -92,7 +97,7 @@ def run():
     if "--generate" in sys.argv:
         if not os.environ.get("ANTHROPIC_API_KEY"):
             raise SystemExit("ANTHROPIC_API_KEY 가 필요합니다")
-        d = generate(load("concepts.json", ROOT / "input"), load("style.json", ROOT / "input"))
+        d = generate(load("concepts.json", INPUT), load("style.json", ROOT / "input"))
         path.write_text(json.dumps(d, ensure_ascii=False, indent=2), "utf-8")
     d = json.loads(path.read_text("utf-8"))
     stop(check(d, val), "2 대본")

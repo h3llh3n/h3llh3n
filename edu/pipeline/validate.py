@@ -5,6 +5,7 @@ python -m edu.pipeline.validate [입력 폴더] [산출물 폴더]
 """
 import hashlib
 import json
+import os
 import re
 import sys
 from datetime import datetime, timezone
@@ -14,7 +15,8 @@ from urllib.parse import urlparse
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 
 ROOT = Path(__file__).resolve().parents[1]
-REQUIRED = {"concepts.json", "references.json", "style.json"}
+REQUIRED = {"concepts.json", "references.json"}
+STYLE = ROOT / "input" / "style.json"             # 모든 영상이 함께 쓴다
 OPTIONAL = {"original_notes_hash.json"}
 MAX_RUN = 200                                   # 이 길이 이상 이어진 글은 원본 대본으로 의심한다
 MIN_REFS = 2
@@ -90,7 +92,7 @@ def validate(folder):
     errors += [f"필수 입력 없음: {n}" for n in sorted(REQUIRED - present.keys())]
     if errors:
         return result(errors, [], {}, {})
-    for name, path in present.items():
+    for name, path in (present | {"style.json": STYLE}).items():
         raw = path.read_bytes()
         hashes[name] = hashlib.sha256(raw).hexdigest()
         try:
@@ -145,8 +147,8 @@ def result(errors, warnings, checked, hashes):
 
 
 def main():
-    folder = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "input"
-    out = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "build" / "snack-price"
+    folder = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "input" / (os.environ.get("EDU_VIDEO") or "snack-price")
+    out = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "build" / folder.name
     r = validate(folder)
     out.mkdir(parents=True, exist_ok=True)
     (out / "validation.json").write_text(json.dumps(r, ensure_ascii=False, indent=2) + "\n", "utf-8")

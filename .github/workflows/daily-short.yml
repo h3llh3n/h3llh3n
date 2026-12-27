@@ -24,6 +24,10 @@ on:
         description: "It's So Easy 교육 영상: voice(음성만 만들기) 또는 publish(검사 통과 시 비공개 업로드)"
         type: string
         default: ""
+      edu_video:
+        description: "교육 영상 이름 (voice 는 띄어쓰기로 여러 개 가능)"
+        type: string
+        default: snack-price
 permissions:
   contents: write
 concurrency:
@@ -132,6 +136,8 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && (inputs.edu == 'voice' || inputs.edu == 'publish')
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      EDU_VIDEO: ${{ inputs.edu_video }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -149,7 +155,7 @@ jobs:
         env:
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
         run: |
-          python -m edu.pipeline.run script voice
+          for v in $EDU_VIDEO; do EDU_VIDEO=$v python -m edu.pipeline.run validate script voice; done
           git add edu/voice
           git diff --cached --quiet || { git commit -qm "chore: edu narration"; .github/push.sh; }
       - name: 영상 만들고 검사하기

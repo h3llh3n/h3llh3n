@@ -1,0 +1,98 @@
+{
+  "step": 1,
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    "original_notes_hash.json 없음: 유사도 n-gram 검사는 '검사 안 함'으로 기록하고 사람이 확인해야 함"
+  ],
+  "claims": {
+    "C1.definition": {
+      "text": "예금은 은행에 돈을 맡기는 것이다. 은행은 여러 사람이 맡긴 돈을 모아 돈이 필요한 곳에 빌려준다.",
+      "reference_ids": [
+        "R5",
+        "R6"
+      ],
+      "status": "확인"
+    },
+    "C1.F1": {
+      "text": "은행은 맡은 돈으로 사람과 회사에 대출을 해 준다.",
+      "reference_ids": [
+        "R6",
+        "R7"
+      ],
+      "status": "확인"
+    },
+    "C1.F2": {
+      "text": "은행은 맡은 돈의 일부를 남겨 돈을 찾으러 올 때를 대비한다.",
+      "reference_ids": [
+        "R3",
+        "R4"
+      ],
+      "status": "확인"
+    },
+    "C2.definition": {
+      "text": "이자는 돈을 빌려 쓴 값이다. 예금 이자는 은행이 맡긴 사람의 돈을 쓴 값으로 준다.",
+      "reference_ids": [
+        "R1",
+        "R2"
+      ],
+      "status": "확인"
+    },
+    "C2.formula": {
+      "text": "이자 = 원금 × 이자율 × 기간(년)",
+      "reference_ids": [
+        "R8",
+        "R9"
+      ],
+      "status": "확인"
+    },
+    "C2.F1": {
+      "text": "이자율은 원금에 대한 이자의 비율이다.",
+      "reference_ids": [
+        "R1",
+        "R2"
+      ],
+      "status": "확인"
+    },
+    "C2.F2": {
+      "text": "다른 조건이 같으면 많이, 오래 맡길수록 이자가 커진다.",
+      "reference_ids": [
+        "R8",
+        "R9"
+      ],
+      "status": "확인"
+    },
+    "C3.definition": {
+      "text": "대출은 돈을 빌리는 것이다. 빌린 사람은 원금에 이자를 더해 갚는다.",
+      "reference_ids": [
+        "R2",
+        "R8"
+      ],
+      "status": "확인"
+    },
+    "C3.formula": {
+      "text": "은행이 버는 돈 ≈ 대출 이자 − 예금 이자",
+      "reference_ids": [
+        "R1",
+        "R5",
+        "R7"
+      ],
+      "status": "확인"
+    },
+    "C3.F1": {
+      "text": "보통 대출 이자율이 예금 이자율보다 높다.",
+      "reference_ids": [
+        "R1",
+        "R5",
+        "R6"
+      ],
+      "status": "확인"
+    }
+  },
+  "input_sha256": {
+    "concepts.json": "9cdc745cd54febc5ba132e44c32c0c98c9182a626841ad0cba8d83cb0e32f1f0",
+    "references.json": "8fe366048f6c8d2c9a92557999464fb472ba40263a9298e0212e0f1bfaee47ff",
+    "style.json": "246dac6d510de8ca64082a5a3f3b689b5f708be6b636821d3d2fabef8f462d82"
+  },
+  "at": "2026-12-27T19:40:32+00:00"
+}

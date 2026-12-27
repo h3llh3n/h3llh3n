@@ -1,11 +1,13 @@
 import hashlib
 import json
+import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VIDEO = "snack-price"
+VIDEO = os.environ.get("EDU_VIDEO") or "snack-price"      # 만들 영상
+INPUT = ROOT / "input" / VIDEO
 BUILD = ROOT / "build" / VIDEO
 FONT = ROOT / "assets" / "Jua.ttf"
 FPS = 30
