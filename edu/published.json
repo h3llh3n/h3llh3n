@@ -13,5 +13,9 @@
     "status": "published",
     "thumbnail": "ok",
     "at": "2026-12-27T19:57:38+00:00"
+  },
+  "ship-float": {
+    "status": "uploading",
+    "at": "2026-12-27T20:01:50+00:00"
   }
 }
