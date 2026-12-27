@@ -5,3 +5,5 @@ __pycache__/
 client_secret*.json
 .env
 edu/build/**/*.mp4
+edu/build/**/media/
+edu/build/**/*.wav
