@@ -112,5 +112,15 @@
       "C2.definition",
       "C2.F2"
     ]
+  },
+  {
+    "title": "국가데이터처, 소비자물가조사 보도자료 (2025-12-02)",
+    "url": "https://mods.go.kr/boardDownload.es?bid=5107&list_no=439507&seq=3",
+    "license": "저작권 있음(이용 조건 추가 확인 필요). 사실 확인에만 쓰고 문장, 그림, 예시는 쓰지 않음",
+    "used_for": [
+      "C2.definition",
+      "C2.F1",
+      "C2.F2"
+    ]
   }
 ]
