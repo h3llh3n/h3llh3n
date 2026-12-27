@@ -59,7 +59,8 @@
     "license": "미국 정부 저작물로 저작권 제한이 없는 것으로 추정(추가 확인 필요). 사실 확인에만 사용",
     "used_for": [
       "C2.definition",
-      "C2.F1"
+      "C2.F1",
+      "C2.F3"
     ]
   },
   {
@@ -67,7 +68,8 @@
     "url": "https://www.bls.gov/cpi/factsheets/calculating-percent-changes.htm",
     "license": "미국 정부 저작물로 저작권 제한이 없는 것으로 추정(추가 확인 필요). 사실 확인에만 사용",
     "used_for": [
-      "C2.formula"
+      "C2.formula",
+      "C2.F3"
     ]
   },
   {
@@ -79,32 +81,11 @@
     ]
   },
   {
-    "title": "미국 세인트루이스 연방준비은행, Adjusting for Inflation",
-    "url": "https://www.stlouisfed.org/publications/page-one-economics/2023/01/03/adjusting-for-inflation",
-    "license": "저작권 있음(이용 조건 추가 확인 필요). 사실 확인에만 쓰고 문장, 그림, 예시는 쓰지 않음",
-    "used_for": [
-      "C2.definition",
-      "C3.definition"
-    ]
-  },
-  {
     "title": "뉴스1, 소비자물가지수 개편 (2026-12-18)",
     "url": "https://www.news1.kr/economy/trend/6390675",
     "license": "저작권 있음(이용 조건 추가 확인 필요). 사실 확인에만 쓰고 문장, 그림, 예시는 쓰지 않음",
     "used_for": [
-      "C2.F1",
-      "C2.F2",
-      "C2.F3"
-    ]
-  },
-  {
-    "title": "MTN, 소비자물가지수 2025년 기준 개편 (2026-12-18)",
-    "url": "https://news.mtn.co.kr/article/2026121811135886667",
-    "license": "저작권 있음(이용 조건 추가 확인 필요). 사실 확인에만 쓰고 문장, 그림, 예시는 쓰지 않음",
-    "used_for": [
-      "C2.F1",
-      "C2.F2",
-      "C2.F3"
+      "C2.F2"
     ]
   },
   {
@@ -121,6 +102,15 @@
     "license": "저작권 있음(이용 조건 추가 확인 필요). 사실 확인에만 쓰고 문장, 그림, 예시는 쓰지 않음",
     "used_for": [
       "C1.F3"
+    ]
+  },
+  {
+    "title": "국가데이터처, 소비자물가지수 개요",
+    "url": "https://mods.go.kr/menu.es?mid=b70101010000",
+    "license": "저작권 있음(이용 조건 추가 확인 필요). 사실 확인에만 쓰고 문장, 그림, 예시는 쓰지 않음",
+    "used_for": [
+      "C2.definition",
+      "C2.F2"
     ]
   }
 ]

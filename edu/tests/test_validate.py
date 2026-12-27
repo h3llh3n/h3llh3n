@@ -67,3 +67,8 @@ def test_missing_file_and_unknown_claim(box):
 def test_single_source_needs_review(box):
     r = box("concepts.json", lambda c: c[0]["facts"].append("근거 없는 말"))
     assert r["ok"] and r["claims"]["C1.F4"]["status"] == V.REVIEW
+
+
+def test_long_link_is_fine_but_prose_in_link_stops(box):
+    assert box("references.json", lambda r: r[0].update(url="https://example.org/" + "a" * 250))["ok"]
+    assert not box("references.json", lambda r: r[0].update(url="https://example.org/ " + "가나 " * 100))["ok"]

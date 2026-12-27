@@ -100,7 +100,8 @@ def validate(folder):
             continue
         for where, text in strings(node):
             run = max((len(re.sub(r"\s+", " ", p).strip()) for p in re.split(r"\n\s*\n", text)), default=0)
-            if run >= MAX_RUN:
+            link = name == "references.json" and where.endswith(".url") and not re.search(r"\s", text)
+            if run >= MAX_RUN and not link:             # 띄어쓰기 없는 웹 주소는 글이 아니다
                 errors.append(f"{name} {where}: {run}자가 이어진 글. 원본 대본으로 의심되어 중단")
             if TIMECODE.search(text):
                 errors.append(f"{name} {where}: 자막 시간 표시가 있어 중단")
