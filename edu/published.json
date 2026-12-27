@@ -5,5 +5,9 @@
     "status": "published",
     "thumbnail": "403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n        \"domain\": \"you",
     "at": "2026-12-27T19:24:50+00:00"
+  },
+  "bank-interest": {
+    "status": "uploading",
+    "at": "2026-12-27T19:57:33+00:00"
   }
 }
