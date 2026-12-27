@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<defs><clipPath id="b"><circle cx="512" cy="512" r="452"/></clipPath></defs>
+<rect width="1024" height="1024" fill="#0B7F86"/>
+<circle cx="512" cy="512" r="492" fill="#FFC72E"/>
+<circle cx="512" cy="512" r="452" fill="#12B5B0"/>
+<g clip-path="url(#b)">
+  <circle cx="512" cy="222" r="215" fill="#3CCBC3"/>
+  <circle cx="512" cy="222" r="158" fill="#8BE6D6"/>
+  <!-- body and wings -->
+  <g stroke="#12324A" stroke-width="20" stroke-linejoin="round">
+    <path d="M262 1010C240 780 340 640 512 640S784 780 762 1010Z" fill="#FFC72E"/>
+    <path d="M300 730C196 760 160 880 190 1010H330C350 900 346 800 300 730Z" fill="#F28A1E"/>
+    <path d="M724 730C828 760 864 880 834 1010H694C674 900 678 800 724 730Z" fill="#F28A1E"/>
+  </g>
+  <path d="M376 1010C364 880 420 800 512 800S660 880 648 1010Z" fill="#FFF3D1"/>
+  <path d="M424 868q22 30 44 0q22 30 44 0q22 30 44 0q22 30 44 0M446 916q22 30 44 0q22 30 44 0q22 30 44 0" fill="none" stroke="#F28A1E" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<!-- round head -->
+<ellipse cx="512" cy="616" rx="282" ry="234" fill="#FFC72E" stroke="#12324A" stroke-width="20"/>
+<!-- face discs -->
+<circle cx="396" cy="622" r="146" fill="#FFF3D1"/><circle cx="628" cy="622" r="146" fill="#FFF3D1"/>
+<!-- feather brows ending in tufts -->
+<path d="M512 536C486 474 400 446 318 484C268 476 228 440 212 380C290 420 420 372 512 446C604 372 734 420 812 380C796 440 756 476 706 484C624 446 538 474 512 536Z" fill="#F28A1E" stroke="#12324A" stroke-width="18" stroke-linejoin="round"/>
+<ellipse cx="312" cy="752" rx="32" ry="19" fill="#FF9F6B"/><ellipse cx="712" cy="752" rx="32" ry="19" fill="#FF9F6B"/>
+<!-- glasses and eyes -->
+<g fill="#fff" stroke="#12324A" stroke-width="24"><circle cx="396" cy="622" r="102"/><circle cx="628" cy="622" r="102"/></g>
+<path d="M492 604Q512 588 532 604" fill="none" stroke="#12324A" stroke-width="24" stroke-linecap="round"/>
+<g fill="#12324A"><circle cx="410" cy="626" r="58"/><circle cx="614" cy="626" r="58"/></g>
+<g fill="#fff"><circle cx="430" cy="604" r="21"/><circle cx="634" cy="604" r="21"/><circle cx="392" cy="650" r="10"/><circle cx="596" cy="650" r="10"/></g>
+<!-- open, smiling beak -->
+<path d="M452 744Q464 822 512 822T572 744Z" fill="#C9401A" stroke="#12324A" stroke-width="14" stroke-linejoin="round"/>
+<path d="M456 722Q512 668 568 722Q548 756 512 774Q476 756 456 722Z" fill="#F2711C" stroke="#12324A" stroke-width="14" stroke-linejoin="round"/>
+<!-- bulb -->
+<g stroke="#FFF3D1" stroke-width="20" stroke-linecap="round"><path d="M372 222H342M682 222H652M402 124L380 104M622 124L644 104M512 92V74"/></g>
+<path d="M468 312C468 280 422 262 422 208A90 90 0 0 1 602 208C602 262 556 280 556 312Z" fill="#FFE36B" stroke="#12324A" stroke-width="18" stroke-linejoin="round"/>
+<path d="M480 300V248L512 218L544 248V300" fill="none" stroke="#F2711C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M462 196Q468 164 496 154" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+<path d="M470 314H554V342Q554 368 528 368H496Q470 368 470 342Z" fill="#F28A1E" stroke="#12324A" stroke-width="16" stroke-linejoin="round"/>
+<!-- atom -->
+<g transform="translate(782 262) scale(.92)">
+  <g fill="none" stroke="#12324A" stroke-width="27"><ellipse rx="86" ry="33"/><ellipse rx="86" ry="33" transform="rotate(60)"/><ellipse rx="86" ry="33" transform="rotate(120)"/></g>
+  <g fill="none" stroke="#FFF3D1" stroke-width="12"><ellipse rx="86" ry="33"/><ellipse rx="86" ry="33" transform="rotate(60)"/><ellipse rx="86" ry="33" transform="rotate(120)"/></g>
+  <circle r="21" fill="#F2711C" stroke="#12324A" stroke-width="9"/>
+  <g fill="#FFC72E" stroke="#12324A" stroke-width="8"><circle cx="86" r="15"/><circle cx="-43" cy="74" r="15"/><circle cx="-43" cy="-74" r="15"/></g>
+</g>
+</svg>
