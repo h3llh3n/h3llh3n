@@ -35,4 +35,4 @@ GitHub Actions 의 `daily-short.yml` 을 `edu: voice` 로 실행하면 음성을
 - 업로드는 `EDU_YT_*` 로그인만 쓰고 비공개, 아동용으로 올린다. 다른 채널이면 실패로 기록한다.
 - 개념과 대본 초안은 AI 가 썼다. 출처는 검색 결과 발췌로 확인했고 원문 페이지는 직접 열지 못했다.
 
-매일 2편을 만드는 순서는 [AUTHORING.md](AUTHORING.md) 에 있다. 일정은 `edu/schedule.json`, `python -m edu.pipeline.schedule` 로 본다.
+매일 1편을 만드는 순서는 [AUTHORING.md](AUTHORING.md) 에 있다. 일정은 `edu/schedule.json`, `python -m edu.pipeline.schedule` 로 본다.

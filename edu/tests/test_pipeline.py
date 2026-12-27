@@ -53,7 +53,9 @@ def test_schedule(monkeypatch):
     monkeypatch.setattr(schedule, "plan", lambda: {"2026-12-28 18:00": "a", "2026-12-29 08:00": "b"})
     assert schedule.publish_at("a") == "2026-12-28T09:00:00Z" and schedule.publish_at("zzz") is None
     now = datetime(2026, 12, 28, 10, tzinfo=schedule.KST)
-    assert schedule.empty(2, now) == [("2026-12-29 18:00", "과학")]
+    assert schedule.empty(3, now) == [("2026-12-30 08:00", "철학")]
+    monkeypatch.setattr(schedule, "plan", lambda: {"2026-12-29 18:00": "a"})
+    assert len(schedule.check()) == 1
     monkeypatch.setattr(schedule, "plan", lambda: {"2026-12-28 09:00": "a", "2026-12-29 08:00": "a"})
     assert len(schedule.check()) == 2
 
