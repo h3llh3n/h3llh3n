@@ -2,6 +2,7 @@
 python -m eng.voice audition           목소리 후보 샘플
 특정 성우를 흉내 내거나 복제하지 않고, Google 의 기본 목소리 중 낮고 차분한 것을 쓴다."""
 import hashlib
+import os
 import importlib
 import subprocess
 import sys
@@ -12,7 +13,7 @@ import numpy as np
 from shorts_factory import tts
 
 ROOT = Path(__file__).parent
-CFG = {"voice": "ko-KR-Chirp3-HD-Charon", "speaking_rate": .95}
+CFG = {"voice": "ko-KR-Chirp3-HD-" + os.environ.get("ENG_VOICE", "Enceladus"), "speaking_rate": .95}
 CANDIDATES = ["Charon", "Iapetus", "Algenib", "Orus", "Enceladus", "Schedar", "Umbriel", "Sadaltager"]
 SAMPLE = "범인은, 눈에 보이지 않는 곳에 있었습니다. 오늘의 사건. 금속은 왜 지치는가."
 
