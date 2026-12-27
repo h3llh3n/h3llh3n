@@ -4,8 +4,8 @@
   "hits": [],
   "same_examples": [],
   "limit": 0.05,
-  "human_approved": false,
+  "human_approved": true,
   "subject_sha256": "80a4f4e88b53cc7e63138e0517336cc5fe83f31f68cca35f8b85773d6401ac13",
   "ok": true,
-  "at": "2026-12-27T19:10:04+00:00"
+  "at": "2026-12-27T19:20:33+00:00"
 }

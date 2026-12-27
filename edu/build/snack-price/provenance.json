@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-27T19:10:04+00:00",
+  "at": "2026-12-27T19:20:33+00:00",
   "video": "snack-price",
   "input_sha256": {
     "concepts.json": "61518285567f0687554600b9f345b6a215d39048233631c23196e1358093d0e9",
@@ -299,10 +299,10 @@
     "hits": [],
     "same_examples": [],
     "limit": 0.05,
-    "human_approved": false,
+    "human_approved": true,
     "subject_sha256": "80a4f4e88b53cc7e63138e0517336cc5fe83f31f68cca35f8b85773d6401ac13",
     "ok": true,
-    "at": "2026-12-27T19:10:04+00:00"
+    "at": "2026-12-27T19:20:33+00:00"
   },
   "original_material_used": false,
   "final_sha256": "ad40800357ce2f937ea08c6594dcb28e22b743cd257ad97a00c6747f25da88dd"
