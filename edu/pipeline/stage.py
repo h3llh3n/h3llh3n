@@ -2,7 +2,7 @@
 import numpy as np
 from manim import (DOWN, LEFT, ORIGIN, PI, RIGHT, TAU, UP, AnimationGroup, Circle, Create, Ellipse, FadeIn, FadeOut, FadeTransform, GrowFromCenter,
                    Indicate, LaggedStart, Line, MoveAlongPath, Polygon, Rectangle, ReplacementTransform, Rotate, RoundedRectangle, Scene, Succession,
-                   VGroup, ValueTracker, VMobject, Wiggle, always_redraw, linear, rate_functions as rf, there_and_back)
+                   ArcBetweenPoints, DashedLine, Dot, VGroup, ValueTracker, VMobject, Wiggle, always_redraw, linear, rate_functions as rf, there_and_back)
 
 from .props import *
 
@@ -131,3 +131,65 @@ class Stage(Scene):
             r = paper(Rectangle(width=1.35, height=h), color).move_to([x, -1.75 + h / 2, 0])
             return VGroup(r, txt(f"{tr.get_value():.0f}", 72, NAVY).next_to(r, U, .15))
         return always_redraw(make)
+
+    # ---- 여러 영상이 함께 쓰는 것
+    def title(self, s, color=TEAL, y=3.0, size=56, x=0):
+        c = card(s, color, size, WHITE).move_to([x, y, 0])
+        self.play(FadeIn(c, shift=D), run_time=.6)
+        return c
+
+    def spin(self, m, speed):
+        m.add_updater(lambda x, dt: x.rotate(speed * dt))
+
+    def confetti(self):
+        rng = np.random.default_rng(5)
+        cf = VGroup(*[paper(Rectangle(width=.2, height=.12), (RED, YELLOW, TEAL, ORANGE, "#7B6BD6")[i % 5]).rotate(rng.uniform(0, 3)).move_to([rng.uniform(-7, 7), rng.uniform(4.2, 8), 0]) for i in range(70)])
+        cf.add_updater(lambda g, dt: [m.shift((2.2 + (i % 7) * .22) * dt * D).rotate(2.5 * dt) for i, m in enumerate(g)])
+        self.add(cf)
+
+    def outro(self, items, title="오늘의 세 가지 비밀"):
+        """items: [(그림, 이름, 색)] 세 개"""
+        o = self.host([0, -1.0, 0], 2.7)
+        self.title(title, ORANGE)
+        for i, ((m, name, color), p) in enumerate(zip(items, ([-4.7, .75, 0], [4.7, 1.5, 0], [4.7, -.85, 0]))):
+            m.move_to([10 if i else -10, p[1], 0])
+            self.add(m)
+            self.at(i + 1, m.animate(rate_func=rf.ease_out_back).move_to(p), t=.7)
+            self.play(FadeIn(card(name, color, 38, WHITE).next_to(m, D, .12), scale=.5), run_time=.35)
+        self.at(4, self.hop(o, .6), t=.8)
+        self.confetti()
+        self.at(5, self.flap(o, 3), t=2.2)
+
+    def water(self, y, color="#5BB8DC", top=.13, opacity=1.0, x0=-7.6, x1=7.6, bottom=-4.6, z=0, speed=1.6):
+        """출렁이는 물. y 는 숫자 또는 ValueTracker"""
+        clock = [0.0]
+        lv = y.get_value if hasattr(y, "get_value") else (lambda: y)
+
+        def shape():
+            xs = np.linspace(x0, x1, 40)
+            m = VMobject()
+            m.set_points_as_corners([[x0, bottom, 0], *[[x, lv() + top * np.sin(x * 1.3 + clock[0] * speed), 0] for x in xs], [x1, bottom, 0], [x0, bottom, 0]])
+            return paper(m, color).set_fill(color, opacity)
+        w = shape().set_z_index(z)
+
+        def up(m, dt):
+            clock[0] += dt
+            m.set_points(shape().points)
+        w.add_updater(up)
+        self.add(w)
+        return w
+
+    def bob(self, m, a=.12, speed=1.8):
+        """물결에 흔들흔들"""
+        clock = [0.0]
+
+        def up(x, dt):
+            q = clock[0]
+            clock[0] += dt
+            x.shift(a * (np.sin(clock[0] * speed) - np.sin(q * speed)) * U)
+        m.add_updater(up)
+        return m
+
+    def thumb_props(self):
+        """썸네일의 소품. 영상마다 바꾼다."""
+        return [snack(h=2.3).rotate(.14).move_to([1.75, -.1, 0]), arrow(True, RED, 1.9).move_to([1.7, 2.45, 0]), tag("1,300원", YELLOW, 58).rotate(.08).move_to([4.4, -3.1, 0])]
