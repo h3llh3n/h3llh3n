@@ -1,6 +1,6 @@
 {
   "voice": "ko-KR-Chirp3-HD-Leda",
   "ai_voice": true,
-  "sentences": 83,
+  "sentences": 80,
   "max_diff_sec": 0.05
 }

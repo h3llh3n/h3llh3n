@@ -5,7 +5,7 @@
     "license": "자체 제작"
   },
   {
-    "asset": "배경음악, 효과음 (shorts_factory/music.py, compose.py)",
+    "asset": "배경음악, 효과음 (edu/pipeline/bgm.py, compose.py)",
     "source": "코드로 직접 합성",
     "license": "자체 제작"
   },

@@ -13,7 +13,7 @@ def build(script):
             v = cached(x)
             d = len(v) / tts.SR if v is not None else tts.estimate(x, VOICE_CFG)
             lines.append({"text": x, "at": round(at, 3), "dur": round(d, 3), "voice": v is not None})
-            think = s["part"] == "quiz" and x.rstrip().endswith(("까요?", "하나!"))
+            think = "".join(s["sentences"][i + 1:i + 2]).startswith("정답")      # 정답 전에 생각할 시간
             at += d + (QUIZ_GAP if think else GAP)
         dur = round((lines[-1]["at"] + lines[-1]["dur"] + TAIL) * 30) / 30
         out.append({"scene_id": s["scene_id"], "start": round(t, 4), "narration": " ".join(s["sentences"]),

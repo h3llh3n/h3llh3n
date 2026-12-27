@@ -69,18 +69,17 @@ class Stage(Scene):
     def pop(self, *ms):
         return LaggedStart(*[GrowFromCenter(m, rate_func=rf.ease_out_back) for m in ms], lag_ratio=.25)
 
-    def count3(self, i, pos):
-        """셋, 둘, 하나"""
-        ln = self.data["lines"][i]
-        ring = paper(Circle(.85), CREAM, ORANGE, 14).move_to(pos)
-        self.until(ln["at"])
-        self.add(ring)
-        d = ln["dur"] / 3
-        for n in "321":
-            m = txt(n, 96, ORANGE).move_to(pos)
-            self.play(GrowFromCenter(m, rate_func=rf.ease_out_back), run_time=d * .6)
-            self.play(FadeOut(m, scale=1.4), run_time=d * .4)
-        self.play(FadeOut(ring), run_time=.2)
+    def think(self, i, pos):
+        """i번째 문장(질문)이 끝나고 정답 전까지 말없이 생각할 시간"""
+        ln, nxt = self.data["lines"][i], self.data["lines"][i + 1]["at"]
+        self.until(ln["at"] + ln["dur"] + .1)
+        g = VGroup(paper(Circle(.75), CREAM, ORANGE, 12), txt("?", 92, ORANGE)).move_to(pos)
+        self.play(GrowFromCenter(g, rate_func=rf.ease_out_back), run_time=.3)
+        n = 3
+        d = (nxt - self.renderer.time - .3) / n
+        for k in range(n):
+            self.play(Rotate(g[1], (.35, -.35, .35)[k], rate_func=there_and_back), g[0].animate(rate_func=there_and_back).scale(1.1), run_time=d)
+        self.play(FadeOut(g, scale=.4), run_time=.2)
 
     def curtain(self):
         """장면 사이를 색종이로 넘긴다. 방향과 모양은 장면마다 다르다."""
@@ -226,8 +225,8 @@ class Stage(Scene):
         self.at(2, LaggedStart(*[GrowFromCenter(kids[i], rate_func=rf.ease_out_back) for i in (0, 4, 5)], lag_ratio=.3), t=1.1)
         u, d = arrow(True, RED, 1.5).move_to([4.7, 1.2, 0]), arrow(False, TEAL, 1.5).move_to([5.9, 1.2, 0])
         self.at(3, self.pop(u, d), t=.8)
-        self.count3(4, [5.3, 2.9, 0])
-        self.at(5, FadeOut(d), u.animate.scale(1.5).move_to([5.3, 1.2, 0]), self.hop(o, .8), t=.8)
+        self.think(3, [5.3, 2.9, 0])
+        self.at(4, FadeOut(d), u.animate.scale(1.5).move_to([5.3, 1.2, 0]), self.hop(o, .8), t=.8)
 
     # ---- 물가
     def s06(self):
@@ -335,9 +334,9 @@ class Stage(Scene):
         self.play(b.animate.stretch(50, 0), run_time=.6)
         q = card("몇 % 올랐을까?", YELLOW, 50).move_to([1.35, -1.95, 0])
         self.at(3, self.pop(q), t=.7)
-        self.count3(4, [6.0, 2.6, 0])
+        self.think(3, [6.0, 2.6, 0])
         an = card("5% 올랐어요!", RED, 70, WHITE).move_to([1.35, -1.9, 0])
-        self.at(5, ReplacementTransform(q, an), self.hop(o, .8), t=.7)
+        self.at(4, ReplacementTransform(q, an), self.hop(o, .8), t=.7)
 
     # ---- 인플레이션
     def s10(self):
@@ -427,14 +426,14 @@ class Stage(Scene):
         self.play(FadeIn(p, shift=U), run_time=.4)
         q = card("인플레이션일까?", YELLOW, 50).move_to([4.5, 1.6, 0])
         self.at(2, self.pop(q), t=.7)
-        self.count3(3, [6.0, 2.8, 0])
+        self.think(2, [6.0, 2.8, 0])
         no = VGroup(RoundedRectangle(corner_radius=.2, width=4.1, height=1.5).set_stroke(RED, 14).set_fill(CREAM, 1), txt("아니에요!", 80, RED)).rotate(.14).move_to([4.1, 1.6, 0])
         no.scale(2.4)
-        self.at(4, FadeOut(q), no.animate(rate_func=rf.ease_in_quad).scale(1 / 2.4), t=.35)
+        self.at(3, FadeOut(q), no.animate(rate_func=rf.ease_in_quad).scale(1 / 2.4), t=.35)
         self.play(self.hop(o, .4), run_time=.4)
         rest = VGroup(its[0], its[2], its[3])
         ps = VGroup(*[arrow(True, RED, .75).next_to(m, U, .15) for m in rest])
-        self.at(5, FadeOut(cone), FadeOut(no), rest.animate.set_opacity(1), LaggedStart(*[FadeIn(x, shift=.4 * U) for x in ps], lag_ratio=.2), t=1.0)
+        self.at(4, FadeOut(cone), FadeOut(no), rest.animate.set_opacity(1), LaggedStart(*[FadeIn(x, shift=.4 * U) for x in ps], lag_ratio=.2), t=1.0)
 
     # ---- 마무리
     def s14(self):

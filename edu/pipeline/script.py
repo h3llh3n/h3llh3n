@@ -42,7 +42,7 @@ def check(d, val):
         e.append("같은 비유를 두 용어에 씀")
     said = " ".join(x for s in seg if s["part"] == "metaphor" for x in s["sentences"])
     e += [f"비유 장면에 용어가 없음: {t}" for t in m if t not in said]
-    lines = [x for s in seg for x in s["sentences"] if not re.search("하나!|퀴즈", x)]
+    lines = [x for s in seg for x in s["sentences"] if not "퀴즈" in x]
     e += [f"같은 문장 반복: {x}" for x in {x for x in lines if lines.count(x) > 1}]
     return e
 
