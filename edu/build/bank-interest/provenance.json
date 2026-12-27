@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-27T19:49:30+00:00",
+  "at": "2026-12-27T19:57:31+00:00",
   "video": "bank-interest",
   "input_sha256": {
     "concepts.json": "9cdc745cd54febc5ba132e44c32c0c98c9182a626841ad0cba8d83cb0e32f1f0",
@@ -222,8 +222,8 @@
     "standing_instruction": true,
     "subject_sha256": "606278785427efb4986ce3173b637ec5d03aa9b4773ea62c253766f89350ffb3",
     "ok": true,
-    "at": "2026-12-27T19:49:30+00:00"
+    "at": "2026-12-27T19:57:31+00:00"
   },
   "original_material_used": false,
-  "final_sha256": "95246af52987c4b79795d669df083cdf0f5d7ca43b9203b57633b9b2d452cbe7"
+  "final_sha256": "74b8c13cae36cccf44e36bc0ba59104c503291e86dc3b870d045491cb1bbae33"
 }
