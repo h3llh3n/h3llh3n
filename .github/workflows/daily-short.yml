@@ -154,6 +154,10 @@ jobs:
           git diff --cached --quiet || { git commit -qm "chore: edu narration"; .github/push.sh; }
       - name: 영상 만들고 검사하기
         if: inputs.edu == 'publish'
+        env:
+          YT_CLIENT_ID: ${{ secrets.EDU_YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.EDU_YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.EDU_YT_REFRESH_TOKEN }}
         run: |
           python -m edu.pipeline.publish preflight
           python -m edu.pipeline.run all

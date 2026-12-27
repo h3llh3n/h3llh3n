@@ -43,18 +43,17 @@ class Stage(Scene):
         """쏘쏘: 말할 때 부리가 움직이고 가끔 눈을 깜빡인다."""
         o = owl(h).move_to(pos)
         m, e = o.parts["mouth"], o.parts["eyes"]
-        clock = [0.0, 1.0, 1.0]
+        clock, h0, e0 = [0.0], m.height, e.height
 
         def live(g, dt):
             clock[0] += dt
             t = clock[0]
             say = any(x["at"] <= t <= x["at"] + x["dur"] for x in self.data["lines"])
             k = .45 + .55 * abs(np.sin(t * 11)) if say else .25
-            m.stretch(k / clock[1], 1, about_edge=U)
-            b = .08 if t % 3.1 < .12 else 1.0
-            e.stretch(b / clock[2], 1)
-            clock[1], clock[2] = k, b
+            m.stretch_to_fit_height(k * h0, about_edge=U)
+            e.stretch_to_fit_height((.08 if t % 3.1 < .12 else 1.0) * e0)
         o.add_updater(live)
+        o.set_z_index(1)
         self.add(o)
         return o
 
@@ -83,7 +82,33 @@ class Stage(Scene):
             self.play(FadeOut(m, scale=1.4), run_time=d * .4)
         self.play(FadeOut(ring), run_time=.2)
 
+    def curtain(self):
+        """장면 사이를 색종이로 넘긴다. 방향과 모양은 장면마다 다르다."""
+        n, end, clock = int(self.data["scene_id"][1:]), self.data["duration_sec"], [0.0]
+        pal = (TEAL, YELLOW, ORANGE, "#7B6BD6", RED)
+        ways = (L, U, R_, D)
+
+        def panel(k, start):
+            m = paper(Rectangle(width=14.8, height=8.6), pal[k % 5]).set_z_index(50)
+            way = np.array(ways[k % 4]) * np.array([15, 8.8, 0])
+
+            def move(x, dt=0):
+                t = clock[0]
+                q = min(1, t / .42) if start else max(0, (t - end + .36) / .33)
+                x.move_to(way * rf.ease_in_out_sine(q) if start else -way * (1 - rf.ease_in_out_sine(min(1, q))))
+            m.add_updater(move)
+            move(m)
+            return m
+        tick = VMobject()
+        tick.add_updater(lambda m, dt: clock.__setitem__(0, clock[0] + dt))
+        self.add(tick)
+        if n > 1:
+            self.add(panel(n, True))
+        if n < 14:
+            self.add(panel(n + 1, False))
+
     def construct(self):
+        self.curtain()
         getattr(self, self.data["scene_id"].lower())()
         self.until(self.data["duration_sec"])
 
@@ -97,8 +122,8 @@ class Stage(Scene):
         o = self.host([-8.4, -.75, 0], 3.1)
         self.play(o.animate(rate_func=rf.ease_out_bounce).move_to([-3.6, -.75, 0]), run_time=.65)
         self.at(0, self.flap(o), t=1.6)
-        bag = snack(h=1.75).move_to([2.4, .32, 0])
-        p1, p2 = tag("1,000원").move_to([3.4, -1.05, 0]), tag("1,300원", RED).move_to([3.4, -1.05, 0])
+        bag = snack(h=1.6).move_to([1.65, -.17, 0])
+        p1, p2 = tag("1,000원").move_to([3.75, -.2, 0]), tag("1,300원", RED).move_to([3.75, -.2, 0])
         self.at(1, self.pop(bag, p1), t=1)
         self.at(2, Wiggle(p1), t=.6)
         self.play(ReplacementTransform(p1, p2), self.hop(o, .7), run_time=.6)
@@ -111,18 +136,17 @@ class Stage(Scene):
     def s02(self):
         self.back("#FFE3A3", "#F6B95C", "#FACB7D")
         o = self.host([0, -.9, 0], 2.7)
-        self.play(FadeIn(card("비밀 1", TEAL, 56, WHITE).move_to([0, 2.7, 0]), shift=D), run_time=.6)
+        self.play(FadeIn(card("비밀 1", TEAL, 56, WHITE).move_to([0, 3.05, 0]), shift=D), run_time=.6)
         bag = VGroup(snack(h=1.9), tag("? 원").scale(.8).shift(1.35 * D)).move_to([-4.2, .2, 0])
         self.at(1, FadeIn(bag, shift=2 * R_), t=.7)
         boss = child(RED, NAVY, 2.4).move_to([4.2, -.4, 0])
         hat = cut(RoundedRectangle(corner_radius=.15, width=.95, height=.42), WHITE).move_to(boss.get_top() + .08 * U)
         self.at(2, FadeIn(VGroup(boss, hat), shift=2 * L), t=.7)
-        no = VGroup(Line([-.8, -.8, 0], [.8, .8, 0]), Line([-.8, .8, 0], [.8, -.8, 0])).set_stroke(ORANGE, 22).move_to([4.2, -.2, 0])
-        self.at(3, Create(no), o.animate.shift(.0 * U), t=.6)
+        self.at(3, boss.animate.set_opacity(.35), hat.animate.set_opacity(.35), Rotate(o, .12, rate_func=there_and_back), t=.7)
         a, b = card("수요", ORANGE, 84, WHITE).move_to([-10, 1.25, 0]), card("공급", TEAL, 84, WHITE).move_to([10, 1.25, 0])
         self.add(a, b)
-        self.at(4, a.animate(rate_func=rf.ease_out_back).move_to([-1.55, 1.3, 0]), b.animate(rate_func=rf.ease_out_back).move_to([1.55, 1.3, 0]),
-                FadeOut(no), FadeOut(boss), FadeOut(hat), t=1.0)
+        self.at(4, a.animate(rate_func=rf.ease_out_back).move_to([-1.55, 1.42, 0]), b.animate(rate_func=rf.ease_out_back).move_to([1.55, 1.42, 0]),
+                FadeOut(boss), FadeOut(hat), t=1.0)
         self.play(self.flap(o, 1), run_time=.6)
 
     def sky(self):
@@ -142,10 +166,10 @@ class Stage(Scene):
     def s03(self):
         self.sky()
         o = self.host([-5.2, -1.1, 0], 2.4)
-        b = balloon().scale(.92).move_to([.2, -.5, 0])
+        b = balloon().scale(.92).move_to([1.1, -.5, 0])
         f = b[3]
         self.play(FadeIn(b, shift=U), run_time=.6)
-        mt = self.meter(3.4)
+        mt = self.meter(4.3)
         self.at(1, FadeIn(mt), b.animate.shift(1.0 * U), t=1.2)
         lab = card("불꽃 = 수요", ORANGE, 44, WHITE).move_to([-3.3, 1.9, 0])
         self.at(2, self.pop(lab), Indicate(f, 1.5, color=YELLOW), t=.9)
@@ -155,7 +179,7 @@ class Stage(Scene):
         lab2 = card("모래주머니 = 공급", BROWN, 44, WHITE).move_to([-3.3, .9, 0])
         s = [sandbag(.62) for _ in range(4)]
         for k, m in enumerate(s):
-            m.move_to(b[2].get_center() + np.array([(-1.0, 1.0, -1.65, 1.65)[k], -.12, 0]))
+            m.move_to(b[2].get_center() + np.array([(-1.0, 1.0, -1.6, 1.6)[k], -.16, 0]))
         self.at(4, self.pop(lab2), self.pop(*s[:2]), t=.9)
         self.at(5, self.pop(*s[2:]), t=.6)
         self.play(VGroup(b, *s).animate(rate_func=rf.ease_in_out_sine).shift(1.35 * D), run_time=1)
@@ -209,7 +233,8 @@ class Stage(Scene):
     def s06(self):
         self.back("#E3DAF7", "#A998DE", "#C2B5EA")
         o = self.host([0, -.75, 0], 2.8)
-        self.play(FadeIn(card("비밀 2", "#7B6BD6", 56, WHITE).move_to([0, 3.0, 0]), shift=D), run_time=.6)
+        ttl = card("비밀 2", "#7B6BD6", 56, WHITE).move_to([0, 3.0, 0])
+        self.play(FadeIn(ttl, shift=D), run_time=.6)
         items = [snack(h=1.45), note(h=1.35), bus(h=1.1), scissors(h=1.5)]
         ph = ValueTracker(0)
         self.add(ph)
@@ -223,8 +248,8 @@ class Stage(Scene):
         self.at(4, self.hop(o, .3), t=.8)
         for m in items:
             m.clear_updaters()
-        w = card("물가", "#7B6BD6", 120, WHITE).move_to([0, 1.55, 0])
-        self.at(5, *[m.animate.move_to(w).scale(.1) for m in items], t=.55)
+        w = card("물가", "#7B6BD6", 120, WHITE).move_to([0, 1.75, 0])
+        self.at(5, FadeOut(ttl), *[m.animate.move_to(w).scale(.1) for m in items], t=.55)
         self.remove(*items)
         self.play(GrowFromCenter(w, rate_func=rf.ease_out_back), run_time=.6)
 
@@ -280,16 +305,19 @@ class Stage(Scene):
         n1 = txt("기준", 38).move_to([-1.6, -2.12, 0])
         self.play(a.animate.set_value(100), FadeIn(n1), run_time=1)
         bb = self.bar(b, 1.3, ORANGE)
+        self.until(self.data["lines"][2]["at"])
         self.add(bb)
+        small = txt("변화가 잘 보이게 크게 그렸어요", 26).move_to([4.75, -1.3, 0])
+        self.add(small)
         self.at(2, b.animate.set_value(103), FadeIn(txt("지금", 38).move_to([1.3, -2.12, 0])), t=1.4)
         up = VGroup(arrow(True, RED, 1.3), txt("3% 오름", 60, RED)).arrange(R_, buff=.25).move_to([4.7, .9, 0])
         self.at(3, self.pop(*up), t=.9)
         rng = np.random.default_rng(3)
         g = VGroup(*[paper(RoundedRectangle(corner_radius=.04, width=.36, height=.3), (ORANGE, TEAL, LEAF, YELLOW, PINK, "#6FA8DC")[rng.integers(6)]) for _ in range(20 * 21)])
-        g.arrange_in_grid(20, 21, buff=.075).scale_to_fit_height(4.25).move_to([1.4, .3, 0])
+        g.arrange_in_grid(20, 21, buff=.075).scale_to_fit_height(3.8).move_to([1.4, .2, 0])
         rows = [VGroup(*g[i * 21:(i + 1) * 21]) for i in range(20)]
         ba.clear_updaters(), bb.clear_updaters()
-        self.at(4, *[FadeOut(m) for m in self.mobjects if m in (ba, bb, base, n1, up)] , *[FadeOut(m) for m in self.mobjects if getattr(m, "text", "") == "지금"], FadeOut(up), t=.4)
+        self.at(4, *[FadeOut(m) for m in self.mobjects if m in (ba, bb, base, n1, up)] , *[FadeOut(m) for m in self.mobjects if getattr(m, "text", "") == "지금"], FadeOut(up), FadeOut(small), t=.4)
         self.play(LaggedStart(*[FadeIn(r, shift=.2 * R_) for r in rows], lag_ratio=.12), run_time=1.5)
         c = card("400가지 넘게!", ORANGE, 84, WHITE).move_to([1.4, .3, 0])
         self.at(5, GrowFromCenter(c, rate_func=rf.ease_out_back), t=.8)
@@ -297,18 +325,18 @@ class Stage(Scene):
     def s09(self):
         self.back("#CDEBD0", TEAL, "#5CCDC6")
         o = self.host([-5.3, -.9, 0], 2.7)
-        self.play(FadeIn(card("한 줄 퀴즈", ORANGE, 60, WHITE).move_to([0, 2.8, 0]), scale=.5), run_time=.6)
+        self.play(FadeIn(card("한 줄 퀴즈", ORANGE, 60, WHITE).move_to([0, 3.1, 0]), scale=.5), run_time=.6)
         k = lambda n, c: VGroup(cut(RoundedRectangle(corner_radius=.25, width=3.1, height=2.4), c), txt(n, 130, WHITE))
-        a, b = k("100", "#6FA8DC").move_to([-.9, .3, 0]), k("105", ORANGE).move_to([3.6, .3, 0])
+        a, b = k("100", "#6FA8DC").move_to([-.9, 0, 0]), k("105", ORANGE).move_to([3.6, 0, 0])
         self.at(1, FadeIn(a, shift=U), t=.7)
-        ar = card("1년 뒤", CREAM, 38).move_to([1.35, 1.75, 0])
+        ar = card("1년 뒤", CREAM, 38).move_to([1.35, 1.8, 0])
         self.at(2, self.pop(ar), t=.5)
         b.stretch(.02, 0)
         self.play(b.animate.stretch(50, 0), run_time=.6)
-        q = card("몇 % 올랐을까?", YELLOW, 50).move_to([1.35, -1.75, 0])
+        q = card("몇 % 올랐을까?", YELLOW, 50).move_to([1.35, -1.95, 0])
         self.at(3, self.pop(q), t=.7)
         self.count3(4, [6.0, 2.6, 0])
-        an = card("5% 올랐어요!", RED, 70, WHITE).move_to([1.35, -1.7, 0])
+        an = card("5% 올랐어요!", RED, 70, WHITE).move_to([1.35, -1.9, 0])
         self.at(5, ReplacementTransform(q, an), self.hop(o, .8), t=.7)
 
     # ---- 인플레이션
@@ -369,11 +397,11 @@ class Stage(Scene):
     def s12(self):
         self.back("#D9F0F7", "#8EC9DB", "#AFDBE8")
         o = self.host([-5.4, -1.1, 0], 2.5)
-        u = VGroup(arrow(True, RED, 2.0), txt("물가", 50)).arrange(D, buff=.2).move_to([-1.0, -.1, 0])
-        d = VGroup(arrow(False, "#3C7DC4", 2.0), txt("돈의 힘", 50)).arrange(D, buff=.2).move_to([3.0, -.1, 0])
+        u = VGroup(arrow(True, RED, 2.0), txt("물가", 50)).arrange(D, buff=.2).move_to([-1.9, -.1, 0])
+        d = VGroup(arrow(False, "#3C7DC4", 2.0), txt("돈의 힘", 50)).arrange(D, buff=.2).move_to([1.3, -.1, 0])
         self.play(FadeIn(u), FadeIn(d), run_time=.5)
         self.at(0, u[0].animate.shift(1.1 * U), d[0].animate(rate_func=there_and_back).shift(.35 * D), t=1.3)
-        row = VGroup(*[snack(h=1.0) for _ in range(4)]).arrange(R_, buff=.18).move_to([1.2, 2.55, 0])
+        row = VGroup(*[snack(h=1.0) for _ in range(4)]).arrange(R_, buff=.18).move_to([4.9, .2, 0])
         self.at(1, FadeIn(row), t=.35)
         self.play(FadeOut(row[3], shift=.5 * D), FadeOut(row[2], shift=.5 * D), run_time=.8)
         q = card("왜 생길까?", YELLOW, 60).move_to([.8, 2.75, 0])
@@ -391,16 +419,16 @@ class Stage(Scene):
         o = self.host([-5.4, -1.1, 0], 2.5)
         self.play(FadeIn(card("마지막 퀴즈", ORANGE, 60, WHITE).move_to([0, 2.9, 0]), scale=.5), run_time=.6)
         its = VGroup(note(h=1.4), snack(h=1.8), bus(h=1.1), scissors(h=1.5)).arrange(R_, buff=.75).move_to([1.4, -.9, 0])
-        cone = paper(Polygon([-1.0, 3.6, 0], [-.4, 3.6, 0], [1.3, -2.0, 0], [-1.6, -2.0, 0]), YELLOW).set_fill(opacity=.28)
+        cone = paper(Polygon([-.35, 2.35, 0], [.05, 2.35, 0], [1.3, -2.0, 0], [-1.6, -2.0, 0]), YELLOW).set_fill(opacity=.28)
         cone.shift((its[1].get_x() - cone.get_bottom()[0]) * R_ + .15 * R_)
         self.add(its)
         self.at(1, FadeIn(cone), its[1].animate.scale(1.25), *[its[i].animate.set_opacity(.35) for i in (0, 2, 3)], t=.7)
         p = tag("+300원", RED, 38).next_to(its[1], U, .15)
         self.play(FadeIn(p, shift=U), run_time=.4)
-        q = card("인플레이션일까?", YELLOW, 50).move_to([3.7, 1.55, 0])
+        q = card("인플레이션일까?", YELLOW, 50).move_to([4.5, 1.6, 0])
         self.at(2, self.pop(q), t=.7)
         self.count3(3, [6.0, 2.8, 0])
-        no = VGroup(RoundedRectangle(corner_radius=.2, width=4.1, height=1.5).set_stroke(RED, 14).set_fill(CREAM, 1), txt("아니에요!", 80, RED)).rotate(.14).move_to([3.5, 1.1, 0])
+        no = VGroup(RoundedRectangle(corner_radius=.2, width=4.1, height=1.5).set_stroke(RED, 14).set_fill(CREAM, 1), txt("아니에요!", 80, RED)).rotate(.14).move_to([4.1, 1.6, 0])
         no.scale(2.4)
         self.at(4, FadeOut(q), no.animate(rate_func=rf.ease_in_quad).scale(1 / 2.4), t=.35)
         self.play(self.hop(o, .4), run_time=.4)

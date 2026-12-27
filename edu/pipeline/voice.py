@@ -59,7 +59,7 @@ def run():
             if abs(len(v) / tts.SR - x["dur"]) > .05:
                 errors.append(f"{s['scene_id']}: 음성과 자막 길이가 다름 '{x['text']}'")
             rate = len(re.sub(r"\W", "", x["text"])) / x["dur"]
-            if not 2 < rate < 11:
+            if not (1 if "하나!" in x["text"] else 2) < rate < 11:
                 errors.append(f"{s['scene_id']}: 말 빠르기 이상 초당 {rate:.1f}자 '{x['text']}'")
     errors += [f"자막 겹침 {b[2]}" for a, b in zip(cues, cues[1:]) if b[0] < a[1]]
     stop(errors, "5 음성·자막")

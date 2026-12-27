@@ -85,7 +85,7 @@ def fire(h=1.0):
 
 def sandbag(h=.6):
     b = cut(RoundedRectangle(corner_radius=.2, width=.75, height=.7), BROWN, .04)
-    return VGroup(b, paper(Triangle(), BROWN).scale(.2).rotate(PI).shift(.36 * UP), txt("공급", 20, CREAM)).scale(h / .8)
+    return VGroup(b, paper(Triangle(), BROWN).scale(.2).rotate(PI).shift(.12 * UP), txt("공급", 20, CREAM)).scale(h / .8)
 
 
 def balloon():
@@ -95,7 +95,7 @@ def balloon():
     env.add(paper(Polygon([-.72, -1.02, 0], [.72, -1.02, 0], [.36, -1.5, 0], [-.36, -1.5, 0]), RED))
     env.shift(.9 * UP)
     ropes = VGroup(*[Line([x * .36, -.6, 0], [x * .45, -1.45, 0], color=NAVY, stroke_width=4) for x in (-1, 1)])
-    basket = VGroup(cut(RoundedRectangle(corner_radius=.1, width=1.05, height=.65), BROWN, .05), txt("가격", 26, CREAM)).shift(1.75 * DOWN)
+    basket = VGroup(paper(RoundedRectangle(corner_radius=.05, width=4.1, height=.11), NAVY).shift(.2 * UP), cut(RoundedRectangle(corner_radius=.1, width=1.05, height=.65), BROWN, .05), txt("가격", 26, CREAM)).shift(1.75 * DOWN)
     return VGroup(env, ropes, basket, fire(.62).move_to([0, -1.08, 0]))
 
 
@@ -138,7 +138,7 @@ def gear(color, label, r=.95, n=10):
         for a, q in ((-.30, r), (-.18, r * 1.2), (.18, r * 1.2), (.30, r)):
             t = TAU * (i + a) / n
             pts.append([q * np.cos(t), q * np.sin(t), 0])
-    return VGroup(cut(Polygon(*pts), color), paper(Circle(r * .74), CREAM), txt(label, 30))
+    return VGroup(cut(Polygon(*pts), color), paper(Circle(r * .74), CREAM), txt(label, 27))
 
 
 def arrow(up=True, color=RED, h=1.8):

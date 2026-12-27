@@ -1,0 +1,119 @@
+import copy
+import json
+
+import pytest
+
+from edu.pipeline import common, metadata, publish, scenes, script, similarity, voice
+
+
+@pytest.fixture
+def draft():
+    return json.loads((common.ROOT / "drafts" / "snack-price.json").read_text("utf-8"))
+
+
+@pytest.fixture
+def val():
+    return common.load("validation.json")
+
+
+@pytest.fixture
+def built():
+    return common.load("script.json")
+
+
+def test_draft_passes(draft, val):
+    assert script.check(draft, val) == []
+
+
+@pytest.mark.parametrize("change, word", [
+    (lambda d: d["segments"][0]["sentences"].append("가" * 26), "26자"),
+    (lambda d: d["segments"].pop(2), "구성"),
+    (lambda d: d["segments"][3]["claims"].append("C9.F1"), "없는 근거"),
+    (lambda d: d["segments"][3].update(claims=[]), "근거 없음"),
+    (lambda d: d["metaphors"].update(물가=d["metaphors"]["수요"]), "같은 비유"),
+    (lambda d: d["segments"][0]["sentences"].append("漢字예요"), "글꼴"),
+    (lambda d: d["segments"][0]["sentences"].append(d["segments"][1]["sentences"][1]), "반복"),
+])
+def test_bad_draft_stops(draft, val, change, word):
+    change(draft)
+    assert any(word in x for x in script.check(draft, val))
+
+
+def test_scenes_meet_spec(built):
+    sc = scenes.build(built)
+    assert scenes.check(sc) == []
+    for s in sc:
+        assert {"scene_id", "narration", "visual_description", "motion", "duration_sec", "concept_id", "reference_ids"} <= set(s)
+
+
+def test_bad_scenes_stop(built):
+    sc = scenes.build(built)
+    sc[0]["duration_sec"], sc[1]["reference_ids"], sc[2]["motion"] = 25, [], sc[3]["motion"]
+    e = " ".join(scenes.check(sc))
+    assert "S01" in e and "S02" in e and "모션" in e
+
+
+def test_every_scene_has_animation(built):
+    stage = pytest.importorskip("edu.pipeline.stage")
+    assert all(hasattr(stage.Stage, s["scene_id"].lower()) for s in built["segments"])
+
+
+def test_voice_and_caption_lengths_match(built):
+    for s in scenes.build(built):
+        for x in s["lines"]:
+            assert abs(len(voice.cached(x["text"])) / common_sr() - x["dur"]) < .05
+
+
+def common_sr():
+    from shorts_factory import tts
+    return tts.SR
+
+
+def test_similarity_hash_gate(built):
+    x = built["segments"][0]["sentences"][0]
+    w = x.split()
+    r = similarity.compare(built, {"n": 3, "ngram_sha256": [common.sha(common.norm("".join(w[:3])))],
+                                   "example_sha256": [common.sha(common.norm(built["examples"][0]))]})
+    assert r["hits"][0][1] == x and r["same_examples"] == [built["examples"][0]]
+    assert similarity.compare(built, {"n": 3, "ngram_sha256": []})["overlap"] == 0
+
+
+def test_approval_is_tied_to_content(built, tmp_path, monkeypatch):
+    monkeypatch.setattr(similarity, "ROOT", tmp_path)
+    (tmp_path / "approvals").mkdir()
+    assert similarity.approval(built) is None
+    (tmp_path / "approvals" / "snack-price.json").write_text(json.dumps({"subject_sha256": similarity.subject(built), "at": "x"}))
+    assert similarity.approval(built)
+    changed = copy.deepcopy(built)
+    changed["segments"][0]["sentences"][0] = "바뀐 문장"
+    assert similarity.approval(changed) is None
+
+
+def test_upload_blocked_without_approval(monkeypatch, tmp_path):
+    monkeypatch.setattr(publish, "STATE", tmp_path / "p.json")
+    monkeypatch.setattr(publish, "approval", lambda s: None)
+    assert any("확인하지 않음" in x for x in publish.reasons(final=False))
+    monkeypatch.setattr(publish, "approval", lambda s: {"at": "x"})
+    assert publish.reasons(final=False) == []
+    publish.record(status="uploading")
+    assert any("이미 처리됨" in x for x in publish.reasons(final=False))
+
+
+def test_upload_needs_reserve_and_right_channel(monkeypatch, tmp_path):
+    monkeypatch.setattr(publish, "STATE", tmp_path / "p.json")
+    monkeypatch.setattr(publish.youtube, "upload", lambda *a: {"id": "x", "snippet": {"channelId": "other"}, "status": {"privacyStatus": "private"}})
+    with pytest.raises(SystemExit):
+        publish.upload()
+    publish.record(status="uploading")
+    with pytest.raises(SystemExit, match="다른 채널"):
+        publish.upload()
+    assert publish.state()["snack-price"]["status"] == "wrong_channel"
+
+
+def test_metadata(monkeypatch):
+    out = {}
+    monkeypatch.setattr(metadata, "save", lambda n, m: out.update(m))
+    metadata.run()
+    d = out["snippet"]["description"]
+    assert out["status"]["privacyStatus"] == "private" and out["status"]["selfDeclaredMadeForKids"] is True
+    assert "AI 음성" in d and "참고자료" in d and "0:00" in d

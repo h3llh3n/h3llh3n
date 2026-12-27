@@ -3,7 +3,7 @@ import importlib
 import subprocess
 import sys
 
-ORDER = ["validate", "script", "scenes", "subtitle", "render", "compose", "similarity", "metadata", "provenance"]
+ORDER = ["validate", "script", "scenes", "subtitle", "render", "compose", "similarity", "metadata", "provenance", "thumb"]
 
 
 def step(name):

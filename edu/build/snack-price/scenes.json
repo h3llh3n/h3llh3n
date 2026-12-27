@@ -1,0 +1,795 @@
+[
+  {
+    "scene_id": "S01",
+    "start": 0.0,
+    "narration": "안녕하세요! 저는 쏘쏘예요. 오늘은 과자를 사러 왔어요. 어? 지난번보다 비싸졌네요! 과자 봉지는 똑같은데 말이죠. 왜 과자 값은 자꾸 오를까요? 세 가지 비밀을 찾아봐요!",
+    "visual_description": "종이 가게 앞에 쏘쏘가 통통 튀어 들어온다. 과자 봉지의 가격표가 흔들리며 바뀐다.",
+    "motion": [
+      "bounce",
+      "shake",
+      "pop"
+    ],
+    "duration_sec": 18.1333,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "part": "intro",
+    "lines": [
+      {
+        "text": "안녕하세요! 저는 쏘쏘예요.",
+        "at": 0.7,
+        "dur": 2.693,
+        "voice": true
+      },
+      {
+        "text": "오늘은 과자를 사러 왔어요.",
+        "at": 3.673,
+        "dur": 3.116,
+        "voice": true
+      },
+      {
+        "text": "어? 지난번보다 비싸졌네요!",
+        "at": 7.069,
+        "dur": 3.113,
+        "voice": true
+      },
+      {
+        "text": "과자 봉지는 똑같은데 말이죠.",
+        "at": 10.461,
+        "dur": 2.435,
+        "voice": true
+      },
+      {
+        "text": "왜 과자 값은 자꾸 오를까요?",
+        "at": 13.176,
+        "dur": 2.421,
+        "voice": true
+      },
+      {
+        "text": "세 가지 비밀을 찾아봐요!",
+        "at": 15.877,
+        "dur": 1.512,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S02",
+    "start": 18.1333,
+    "narration": "첫 번째 비밀을 찾아볼까요? 과자 값은 누가 정할까요? 가게 주인이 마음대로 정할까요? 사실은 두 힘이 함께 움직여요. 바로 수요와 공급이에요.",
+    "visual_description": "주인 모자와 물음표가 나오고, 양쪽에서 '수요'와 '공급' 카드가 밀려와 가격표 앞에서 만난다.",
+    "motion": [
+      "slide",
+      "merge"
+    ],
+    "duration_sec": 13.1,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R1",
+      "R2"
+    ],
+    "part": "question",
+    "lines": [
+      {
+        "text": "첫 번째 비밀을 찾아볼까요?",
+        "at": 0.7,
+        "dur": 2.771,
+        "voice": true
+      },
+      {
+        "text": "과자 값은 누가 정할까요?",
+        "at": 3.751,
+        "dur": 2.046,
+        "voice": true
+      },
+      {
+        "text": "가게 주인이 마음대로 정할까요?",
+        "at": 6.077,
+        "dur": 2.046,
+        "voice": true
+      },
+      {
+        "text": "사실은 두 힘이 함께 움직여요.",
+        "at": 8.403,
+        "dur": 2.1,
+        "voice": true
+      },
+      {
+        "text": "바로 수요와 공급이에요.",
+        "at": 10.784,
+        "dur": 1.56,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S03",
+    "start": 31.2333,
+    "narration": "가격을 열기구라고 해 봐요. 높이 뜰수록 비싼 거예요. 수요는 열기구의 불꽃이에요. 사려는 사람이 늘면 불이 커져요. 공급은 매달린 모래주머니예요. 파는 과자가 많으면 무거워져요.",
+    "visual_description": "과자 무늬 열기구. 불꽃이 커지면 떠오르고 모래주머니가 달리면 내려온다.",
+    "motion": [
+      "float",
+      "grow",
+      "drop"
+    ],
+    "duration_sec": 14.7667,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R1",
+      "R2"
+    ],
+    "part": "metaphor",
+    "lines": [
+      {
+        "text": "가격을 열기구라고 해 봐요.",
+        "at": 0.7,
+        "dur": 1.506,
+        "voice": true
+      },
+      {
+        "text": "높이 뜰수록 비싼 거예요.",
+        "at": 2.486,
+        "dur": 1.722,
+        "voice": true
+      },
+      {
+        "text": "수요는 열기구의 불꽃이에요.",
+        "at": 4.489,
+        "dur": 2.1,
+        "voice": true
+      },
+      {
+        "text": "사려는 사람이 늘면 불이 커져요.",
+        "at": 6.869,
+        "dur": 2.37,
+        "voice": true
+      },
+      {
+        "text": "공급은 매달린 모래주머니예요.",
+        "at": 9.519,
+        "dur": 2.046,
+        "voice": true
+      },
+      {
+        "text": "파는 과자가 많으면 무거워져요.",
+        "at": 11.846,
+        "dur": 2.175,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S04",
+    "start": 46.0,
+    "narration": "다른 것은 그대로라고 해 봐요. 사려는 사람이 늘면 어떨까요? 불꽃이 커져 가격이 올라가요. 파는 과자가 줄면 어떨까요? 주머니가 줄어 또 올라가요. 재료 값이 오를 때도 비슷해요. 덜 만들게 될 수 있거든요.",
+    "visual_description": "높이 눈금 옆에서 열기구가 두 번 오른다. 한 번은 불꽃, 한 번은 주머니가 떨어져서.",
+    "motion": [
+      "rise",
+      "detach",
+      "arrow"
+    ],
+    "duration_sec": 18.1333,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R1",
+      "R2",
+      "R11"
+    ],
+    "part": "explain",
+    "lines": [
+      {
+        "text": "다른 것은 그대로라고 해 봐요.",
+        "at": 0.7,
+        "dur": 2.208,
+        "voice": true
+      },
+      {
+        "text": "사려는 사람이 늘면 어떨까요?",
+        "at": 3.188,
+        "dur": 1.776,
+        "voice": true
+      },
+      {
+        "text": "불꽃이 커져 가격이 올라가요.",
+        "at": 5.245,
+        "dur": 2.309,
+        "voice": true
+      },
+      {
+        "text": "파는 과자가 줄면 어떨까요?",
+        "at": 7.833,
+        "dur": 2.057,
+        "voice": true
+      },
+      {
+        "text": "주머니가 줄어 또 올라가요.",
+        "at": 10.17,
+        "dur": 1.647,
+        "voice": true
+      },
+      {
+        "text": "재료 값이 오를 때도 비슷해요.",
+        "at": 12.097,
+        "dur": 2.424,
+        "voice": true
+      },
+      {
+        "text": "덜 만들게 될 수 있거든요.",
+        "at": 14.801,
+        "dur": 2.574,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S05",
+    "start": 64.1333,
+    "narration": "한 줄 퀴즈 나갑니다! 과자 수는 그대로인데, 사려는 친구가 두 배가 됐어요. 가격은 오를까요, 내릴까요? 셋, 둘, 하나! 정답은, 오르는 쪽이에요!",
+    "visual_description": "과자 세 봉지 앞에 친구가 세 명에서 여섯 명으로 늘어난다. 숫자를 센 뒤 정답 화살표.",
+    "motion": [
+      "multiply",
+      "countdown",
+      "reveal"
+    ],
+    "duration_sec": 16.5667,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R1",
+      "R2"
+    ],
+    "part": "quiz",
+    "lines": [
+      {
+        "text": "한 줄 퀴즈 나갑니다!",
+        "at": 0.7,
+        "dur": 1.614,
+        "voice": true
+      },
+      {
+        "text": "과자 수는 그대로인데,",
+        "at": 2.594,
+        "dur": 1.556,
+        "voice": true
+      },
+      {
+        "text": "사려는 친구가 두 배가 됐어요.",
+        "at": 4.431,
+        "dur": 2.64,
+        "voice": true
+      },
+      {
+        "text": "가격은 오를까요, 내릴까요?",
+        "at": 7.351,
+        "dur": 1.722,
+        "voice": true
+      },
+      {
+        "text": "셋, 둘, 하나!",
+        "at": 10.023,
+        "dur": 2.909,
+        "voice": true
+      },
+      {
+        "text": "정답은, 오르는 쪽이에요!",
+        "at": 13.883,
+        "dur": 1.938,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S06",
+    "start": 80.7,
+    "narration": "이제 두 번째 비밀이에요. 과자만 비싸진 걸까요? 공책 값, 버스 요금도 있어요. 머리 자르는 값도 있죠. 이걸 한데 모아 보는 말이 있어요. 바로 물가예요.",
+    "visual_description": "과자, 공책, 버스, 가위가 쏘쏘 주위를 돌다가 '물가' 주머니로 모인다.",
+    "motion": [
+      "orbit",
+      "zoom",
+      "gather"
+    ],
+    "duration_sec": 15.6,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R6",
+      "R12",
+      "R13"
+    ],
+    "part": "question",
+    "lines": [
+      {
+        "text": "이제 두 번째 비밀이에요.",
+        "at": 0.7,
+        "dur": 2.594,
+        "voice": true
+      },
+      {
+        "text": "과자만 비싸진 걸까요?",
+        "at": 3.574,
+        "dur": 1.439,
+        "voice": true
+      },
+      {
+        "text": "공책 값, 버스 요금도 있어요.",
+        "at": 5.293,
+        "dur": 1.992,
+        "voice": true
+      },
+      {
+        "text": "머리 자르는 값도 있죠.",
+        "at": 7.565,
+        "dur": 2.297,
+        "voice": true
+      },
+      {
+        "text": "이걸 한데 모아 보는 말이 있어요.",
+        "at": 10.142,
+        "dur": 3.014,
+        "voice": true
+      },
+      {
+        "text": "바로 물가예요.",
+        "at": 13.436,
+        "dur": 1.398,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S07",
+    "start": 96.3,
+    "narration": "커다란 합창단을 떠올려 봐요. 가수 한 명이 가격 하나예요. 과자 가수, 공책 가수도 있죠. 물가는 합창단 전체의 소리예요. 한 명만 커지면 조금 변해요. 여럿이 커지면 확 커지죠!",
+    "visual_description": "가격표 얼굴을 한 합창단. 한 명이 크게 부를 때와 모두 크게 부를 때 소리 물결이 달라진다.",
+    "motion": [
+      "wave",
+      "stagger",
+      "scale"
+    ],
+    "duration_sec": 16.5667,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R6",
+      "R12",
+      "R13"
+    ],
+    "part": "metaphor",
+    "lines": [
+      {
+        "text": "커다란 합창단을 떠올려 봐요.",
+        "at": 0.7,
+        "dur": 1.83,
+        "voice": true
+      },
+      {
+        "text": "가수 한 명이 가격 하나예요.",
+        "at": 2.81,
+        "dur": 1.722,
+        "voice": true
+      },
+      {
+        "text": "과자 가수, 공책 가수도 있죠.",
+        "at": 4.813,
+        "dur": 3.046,
+        "voice": true
+      },
+      {
+        "text": "물가는 합창단 전체의 소리예요.",
+        "at": 8.139,
+        "dur": 2.856,
+        "voice": true
+      },
+      {
+        "text": "한 명만 커지면 조금 변해요.",
+        "at": 11.275,
+        "dur": 1.971,
+        "voice": true
+      },
+      {
+        "text": "여럿이 커지면 확 커지죠!",
+        "at": 13.526,
+        "dur": 2.284,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S08",
+    "start": 112.8667,
+    "narration": "물가는 숫자로도 나타내요. 기준이 되는 때를 100으로 놓아요. 100이 103이 되면 어떨까요? 물가가 3퍼센트 오른 거예요. 우리나라는 여러 품목을 살펴봐요. 무려 400가지가 넘는답니다!",
+    "visual_description": "막대가 100에서 103으로 자라고 숫자가 올라간다. 작은 품목 카드가 격자로 깔린다.",
+    "motion": [
+      "count",
+      "bar_grow",
+      "grid"
+    ],
+    "duration_sec": 16.7,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R6",
+      "R7",
+      "R8",
+      "R9",
+      "R12",
+      "R13"
+    ],
+    "part": "explain",
+    "lines": [
+      {
+        "text": "물가는 숫자로도 나타내요.",
+        "at": 0.7,
+        "dur": 2.825,
+        "voice": true
+      },
+      {
+        "text": "기준이 되는 때를 100으로 놓아요.",
+        "at": 3.805,
+        "dur": 2.316,
+        "voice": true
+      },
+      {
+        "text": "100이 103이 되면 어떨까요?",
+        "at": 6.402,
+        "dur": 1.722,
+        "voice": true
+      },
+      {
+        "text": "물가가 3퍼센트 오른 거예요.",
+        "at": 8.404,
+        "dur": 2.316,
+        "voice": true
+      },
+      {
+        "text": "우리나라는 여러 품목을 살펴봐요.",
+        "at": 11.0,
+        "dur": 2.477,
+        "voice": true
+      },
+      {
+        "text": "무려 400가지가 넘는답니다!",
+        "at": 13.757,
+        "dur": 2.208,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S09",
+    "start": 129.5667,
+    "narration": "한 줄 퀴즈, 두 번째! 물가 숫자가 100이었어요. 일 년 뒤에 105가 됐어요. 몇 퍼센트 오른 걸까요? 셋, 둘, 하나! 정답은 5퍼센트예요!",
+    "visual_description": "달력이 넘어가며 100 카드가 105로 뒤집힌다.",
+    "motion": [
+      "flip",
+      "countdown",
+      "reveal"
+    ],
+    "duration_sec": 18.3333,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R7",
+      "R8"
+    ],
+    "part": "quiz",
+    "lines": [
+      {
+        "text": "한 줄 퀴즈, 두 번째!",
+        "at": 0.7,
+        "dur": 2.1,
+        "voice": true
+      },
+      {
+        "text": "물가 숫자가 100이었어요.",
+        "at": 3.08,
+        "dur": 2.666,
+        "voice": true
+      },
+      {
+        "text": "일 년 뒤에 105가 됐어요.",
+        "at": 6.026,
+        "dur": 2.045,
+        "voice": true
+      },
+      {
+        "text": "몇 퍼센트 오른 걸까요?",
+        "at": 8.351,
+        "dur": 2.208,
+        "voice": true
+      },
+      {
+        "text": "셋, 둘, 하나!",
+        "at": 11.509,
+        "dur": 2.909,
+        "voice": true
+      },
+      {
+        "text": "정답은 5퍼센트예요!",
+        "at": 15.368,
+        "dur": 2.208,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S10",
+    "start": 147.9,
+    "narration": "이제 마지막 비밀이에요. 물가가 한 번만 오르고 말까요? 여러 가격이 계속 오르기도 해요. 이걸 인플레이션이라고 불러요. 그럼 내 용돈은 어떻게 될까요?",
+    "visual_description": "가격표들이 언덕길을 줄지어 오르고, 길이 '인플레이션' 글자로 바뀐다.",
+    "motion": [
+      "path",
+      "climb",
+      "morph"
+    ],
+    "duration_sec": 14.7333,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "part": "question",
+    "lines": [
+      {
+        "text": "이제 마지막 비밀이에요.",
+        "at": 0.7,
+        "dur": 2.262,
+        "voice": true
+      },
+      {
+        "text": "물가가 한 번만 오르고 말까요?",
+        "at": 3.242,
+        "dur": 2.099,
+        "voice": true
+      },
+      {
+        "text": "여러 가격이 계속 오르기도 해요.",
+        "at": 5.621,
+        "dur": 2.611,
+        "voice": true
+      },
+      {
+        "text": "이걸 인플레이션이라고 불러요.",
+        "at": 8.513,
+        "dur": 2.617,
+        "voice": true
+      },
+      {
+        "text": "그럼 내 용돈은 어떻게 될까요?",
+        "at": 11.41,
+        "dur": 2.572,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S11",
+    "start": 162.6333,
+    "narration": "돈을 숟가락이라고 해 봐요. 이 숟가락으로 젤리를 떠요. 인플레이션이 오면 작아져요. 숟가락은 그대로 한 개인데, 담기는 젤리는 줄어들어요. 용돈도 이 숟가락과 같아요.",
+    "visual_description": "동전 무늬 숟가락이 젤리를 뜬다. 숟가락이 작아질수록 그릇에 담기는 젤리가 줄어든다.",
+    "motion": [
+      "shrink",
+      "scoop",
+      "pour"
+    ],
+    "duration_sec": 16.4667,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R3",
+      "R4"
+    ],
+    "part": "metaphor",
+    "lines": [
+      {
+        "text": "돈을 숟가락이라고 해 봐요.",
+        "at": 0.7,
+        "dur": 1.56,
+        "voice": true
+      },
+      {
+        "text": "이 숟가락으로 젤리를 떠요.",
+        "at": 2.54,
+        "dur": 2.478,
+        "voice": true
+      },
+      {
+        "text": "인플레이션이 오면 작아져요.",
+        "at": 5.299,
+        "dur": 2.509,
+        "voice": true
+      },
+      {
+        "text": "숟가락은 그대로 한 개인데,",
+        "at": 8.087,
+        "dur": 2.478,
+        "voice": true
+      },
+      {
+        "text": "담기는 젤리는 줄어들어요.",
+        "at": 10.846,
+        "dur": 2.37,
+        "voice": true
+      },
+      {
+        "text": "용돈도 이 숟가락과 같아요.",
+        "at": 13.496,
+        "dur": 2.208,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S12",
+    "start": 179.1,
+    "narration": "물가가 오르면 돈의 힘이 줄어요. 같은 돈으로 덜 사게 되죠. 왜 이런 일이 생길까요? 사려는 힘이 커질 때, 만드는 비용이 오를 때, 돈이 너무 빨리 늘 때도 생겨요.",
+    "visual_description": "물가 화살표가 오르고 돈의 힘 화살표가 내려간다. 세 원인 톱니바퀴가 차례로 맞물려 돈다.",
+    "motion": [
+      "balance",
+      "rotate",
+      "pulse"
+    ],
+    "duration_sec": 13.6,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R3",
+      "R4",
+      "R10"
+    ],
+    "part": "explain",
+    "lines": [
+      {
+        "text": "물가가 오르면 돈의 힘이 줄어요.",
+        "at": 0.7,
+        "dur": 2.316,
+        "voice": true
+      },
+      {
+        "text": "같은 돈으로 덜 사게 되죠.",
+        "at": 3.296,
+        "dur": 1.768,
+        "voice": true
+      },
+      {
+        "text": "왜 이런 일이 생길까요?",
+        "at": 5.344,
+        "dur": 1.695,
+        "voice": true
+      },
+      {
+        "text": "사려는 힘이 커질 때,",
+        "at": 7.319,
+        "dur": 1.452,
+        "voice": true
+      },
+      {
+        "text": "만드는 비용이 오를 때,",
+        "at": 9.051,
+        "dur": 1.452,
+        "voice": true
+      },
+      {
+        "text": "돈이 너무 빨리 늘 때도 생겨요.",
+        "at": 10.783,
+        "dur": 2.079,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S13",
+    "start": 192.7,
+    "narration": "마지막 한 줄 퀴즈! 과자 하나만 비싸졌어요. 이것도 인플레이션일까요? 셋, 둘, 하나! 정답은, 아니에요! 여러 가격이 함께 올라야 해요.",
+    "visual_description": "여러 상품 중 과자 하나만 조명을 받는다. '아니에요' 도장이 찍힌다.",
+    "motion": [
+      "spotlight",
+      "countdown",
+      "stamp"
+    ],
+    "duration_sec": 17.6667,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R4",
+      "R5"
+    ],
+    "part": "quiz",
+    "lines": [
+      {
+        "text": "마지막 한 줄 퀴즈!",
+        "at": 0.7,
+        "dur": 2.046,
+        "voice": true
+      },
+      {
+        "text": "과자 하나만 비싸졌어요.",
+        "at": 3.026,
+        "dur": 1.709,
+        "voice": true
+      },
+      {
+        "text": "이것도 인플레이션일까요?",
+        "at": 5.015,
+        "dur": 2.196,
+        "voice": true
+      },
+      {
+        "text": "셋, 둘, 하나!",
+        "at": 8.161,
+        "dur": 2.909,
+        "voice": true
+      },
+      {
+        "text": "정답은, 아니에요!",
+        "at": 12.02,
+        "dur": 2.49,
+        "voice": true
+      },
+      {
+        "text": "여러 가격이 함께 올라야 해요.",
+        "at": 14.79,
+        "dur": 2.138,
+        "voice": true
+      }
+    ]
+  },
+  {
+    "scene_id": "S14",
+    "start": 210.3667,
+    "narration": "세 가지 비밀, 기억나나요? 가격은 열기구처럼 오르내려요. 물가는 다 함께 부르는 노래예요. 인플레이션은 작아지는 숟가락! 이제 과자 값이 달라 보이죠? 쏘쏘와 또 쉽게 배워 봐요!",
+    "visual_description": "열기구, 합창단, 숟가락이 차례로 지나가고 색종이가 내린다. 쏘쏘가 날개를 흔든다.",
+    "motion": [
+      "carousel",
+      "confetti",
+      "wave"
+    ],
+    "duration_sec": 16.6667,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R12",
+      "R13"
+    ],
+    "part": "outro",
+    "lines": [
+      {
+        "text": "세 가지 비밀, 기억나나요?",
+        "at": 0.7,
+        "dur": 2.763,
+        "voice": true
+      },
+      {
+        "text": "가격은 열기구처럼 오르내려요.",
+        "at": 3.743,
+        "dur": 1.938,
+        "voice": true
+      },
+      {
+        "text": "물가는 다 함께 부르는 노래예요.",
+        "at": 5.961,
+        "dur": 1.992,
+        "voice": true
+      },
+      {
+        "text": "인플레이션은 작아지는 숟가락!",
+        "at": 8.233,
+        "dur": 2.334,
+        "voice": true
+      },
+      {
+        "text": "이제 과자 값이 달라 보이죠?",
+        "at": 10.848,
+        "dur": 2.046,
+        "voice": true
+      },
+      {
+        "text": "쏘쏘와 또 쉽게 배워 봐요!",
+        "at": 13.174,
+        "dur": 2.748,
+        "voice": true
+      }
+    ]
+  }
+]

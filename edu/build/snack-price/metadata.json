@@ -1,0 +1,24 @@
+{
+  "snippet": {
+    "title": "왜 과자 값은 자꾸 오를까? | 수요와 공급, 물가, 인플레이션",
+    "description": "과자 값은 왜 자꾸 오를까요? 부엉이 쏘쏘와 함께 수요와 공급, 물가, 인플레이션을 쉽게 알아봐요.\n초등 고학년(만 10~12세)을 위한 영상이에요.\n\n0:00 과자 값의 비밀\n0:18 수요와 공급\n1:20 물가\n2:27 인플레이션\n3:30 정리\n\n참고자료 (사실 확인용)\n- 한국은행 21일간의 경제여행 15. 가격은 누가 결정하고 왜 변하나요?\n  https://www.bok.or.kr/portal/bbs/B0000216/view.do?nttId=165571&type=CHILD&menuNo=200646\n- Khan Academy, Market equilibrium, disequilibrium and changes in equilibrium\n  https://www.khanacademy.org/economics-finance-domain/ap-macroeconomics/basic-economics-concepts-macro/market-equilibrium-disequilibrium-and-changes-in-equilibrium/a/lesson-summary-market-equilibrium-disequilibrium-and-changes-in-equilibrium\n- 한국은행 경제교육 16. 물가와 인플레이션\n  https://www.bok.or.kr/portal/bbs/B0000216/view.do?nttId=165634&type=CHILD&menuNo=200646\n- 한국은행 21일간의 경제여행 20. 인플레이션이란 무엇인가요?\n  https://www.bok.or.kr/portal/bbs/B0000216/view.do?type=CHILD&nttId=165576&menuNo=200646\n- 미국 연방준비제도, What is inflation and how does the Federal Reserve measure it?\n  https://www.federalreserve.gov/faqs/5CD8134B130A43E998A945450E041BF0.htm\n- 미국 노동통계국, Consumer Price Index Frequently Asked Questions\n  https://www.bls.gov/cpi/questions-and-answers.htm\n- 미국 노동통계국, Calculating percent changes\n  https://www.bls.gov/cpi/factsheets/calculating-percent-changes.htm\n- 미국 노동통계국, Math calculations to better utilize CPI data\n  https://www.bls.gov/cpi/factsheets/cpi-math-calculations.pdf\n- 뉴스1, 소비자물가지수 개편 (2026-12-18)\n  https://www.news1.kr/economy/trend/6390675\n- KDI 경제교육·정보센터, 경제개념: 인플레이션\n  https://eiec.kdi.re.kr/material/conceptList.do?depth01=00002000010000100010&idx=146\n- 미국 연방준비은행 경제교육, Tools for Teaching the Arkansas High School Economics\n  https://www.federalreserveeducation.org/resources/curriculum/curriculum--arkansas-toolkit.pdf\n- 국가데이터처, 소비자물가지수 개요\n  https://mods.go.kr/menu.es?mid=b70101010000\n- 국가데이터처, 소비자물가조사 보도자료 (2025-12-02)\n  https://mods.go.kr/boardDownload.es?bid=5107&list_no=439507&seq=3\n\n영상 속 과자 가격과 숫자 문제는 설명을 위해 만든 예시예요.\n내레이션은 AI 음성이고, 대본은 AI 의 도움을 받아 썼어요. 그림과 음악은 직접 만들었어요. 글꼴: Jua (SIL OFL)\n\n#경제교육 #초등경제 #인플레이션",
+    "tags": [
+      "초등 경제",
+      "어린이 경제교육",
+      "수요와 공급",
+      "물가",
+      "인플레이션",
+      "쏘이지",
+      "It's So Easy",
+      "교육 애니메이션"
+    ],
+    "categoryId": "27",
+    "defaultLanguage": "ko",
+    "defaultAudioLanguage": "ko"
+  },
+  "status": {
+    "privacyStatus": "private",
+    "selfDeclaredMadeForKids": true,
+    "containsSyntheticMedia": false
+  }
+}
