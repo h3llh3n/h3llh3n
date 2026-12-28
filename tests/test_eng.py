@@ -3,9 +3,9 @@ import json
 import pytest
 
 from eng import publish, voice
-from eng.stories import comet, pioneer
+from eng.stories import comet, ozone, pioneer
 
-STORIES = [comet, pioneer]
+STORIES = [comet, pioneer, ozone]
 
 
 @pytest.mark.parametrize("s", STORIES)

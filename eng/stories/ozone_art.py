@@ -280,7 +280,7 @@ def hole(g, t, L):
         space(g, t, 1); u = (L.s(4) % 2.4) / 2.4
         globe(g, t, CX, 106, 98, 1.05 * sin(u * pi))
         ms = ("8월", "9월", "10월", "11월", "12월"); g.tag(ms[min(4, int(u * 5))], 80, 40, AMBER, INK, 14, 1)
-        g.text("남극의 봄", 80, 74, CREAM, 11, 1, "c")
+        g.text("남극의 봄" if .2 <= u < .8 else "겨울 끝" if u < .2 else "여름", 80, 74, CREAM, 11, 1, "c")
         g.shake = .15
 
 
@@ -695,7 +695,7 @@ def flight(g, t, L):
     if L.i == 0:
         g.sky((0, "#24365e"), (.5, "#8a6f8f"), (.8, "#f0b37a")); g.poly([(0, 172), (60, 128), (110, 160), (180, 112), (250, 162), (330, 124), (400, 164), (W, 132), (W, 180), (0, 180)], "#3b4a66")
         g.rect(0, 172, W, 44, "#2a2c38"); [g.rect((i * 60 - t * 160) % (W + 60) - 30, 192, 30, 3, CREAM) for i in range(9)]
-        s = L.s(0); er2(g, 60 + s * 70, 156 - max(0, s - 1.4) ** 2 * 14, 1.1)
+        s = L.s(0); q = s / L.d(0); er2(g, 60 + q * 320, 156 - 100 * max(0, q - .3) ** 1.6 / .7 ** 1.6, 1.1)
         g.tag("1987년 9월 16일", 100, 20, AMBER, q=s / .3)
     elif L.i == 1:
         g.sky((0, "#050816"), (.6, "#1f3f80"), (1, "#8fc0e0")); q = L.q(1, L.d(1))
@@ -704,7 +704,7 @@ def flight(g, t, L):
             x = (i * 53 - t * 40) % (W + 300)
             if x < 330 - q * 160: o3(g, x, 40 + i * 31 % 80, 5, i + t)
         x0 = 340 - q * 170; g.dash(x0, 0, x0, FL, UV, shift=t * 20); g.tag("구멍", min(430, x0 + 50), 130, UV, WHITE)
-        er2(g, 90 + 110 * q, 78 + sin(t * 2) * 3, 1.2); g.text("약 18 km", 70, 110, CREAM, 11, 1, "c", INK); g.text("여객기", 420, 172, CREAM, 9, 1, "c", INK)
+        er2(g, 90 + 110 * q, 78 + sin(t * 2) * 3, 1.2); g.tag("약 18 km", 70, 134, INK, CREAM); g.text("여객기", 420, 172, CREAM, 9, 1, "c", INK)
     elif L.i == 2:
         lab(g, "#0d2440", "#15345a", t); er2(g, CX - 10, 62, 1.7, "#7fb2de")
         for i, (s, x, c) in enumerate((("오존", 130, RED), ("일산화염소", 350, GREEN))):
