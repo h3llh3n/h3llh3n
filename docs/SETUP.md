@@ -39,6 +39,7 @@ Settings → Secrets and variables → Actions
 - **긴 영상만 끄기:** Variables 에 `LONGFORM_ENABLED` = `false` 를 추가합니다. `SHORTS_ENABLED` 를 끄면 둘 다 멈춥니다.
 - **미리 보기:** Actions → daily-short → Run workflow 의 `preview` 칸에 이야기 이름(예: `saladin`)을 넣으면 올리지 않고 Artifacts 에 저장합니다.
 - **대기 목록:** `python -m longform list`
+- **대본 쓰는 기준:** [LONGFORM_AUTHORING.md](LONGFORM_AUTHORING.md). 매주 한 번 이 기준으로 7편을 채웁니다.
 - **대본 추가:** `longform/stories/이름.py`, `docs/longform-이름.md`(근거), `docs/longform-이름-youtube.txt`(제목과 설명)를 만들고 `python -m pytest tests/test_longform.py` 를 통과시킵니다.
 - 결과는 `longform/published.json` 에 남습니다.
 

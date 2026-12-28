@@ -1,4 +1,4 @@
-"""python -m longform <next|list|voice|make|thumb|chapters> [이야기]"""
+"""python -m longform <next|list|voice|make|thumb|chapters|stills> [이야기]"""
 import json
 import sys
 
@@ -28,6 +28,9 @@ def main():
         print(json.dumps(render.render(story, f"out/{name}.mp4", a, b), ensure_ascii=False))
     elif cmd == "thumb":
         thumb.make(story, f"out/{name}_thumb.jpg")
+    elif cmd == "stills":
+        from . import stills
+        print(*stills.make(story, f"out/{name}_stills"), sep="\n")
     elif cmd == "chapters":
         total = render.timeline(story)[2]
         print(render.chapters(story))
