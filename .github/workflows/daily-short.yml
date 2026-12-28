@@ -31,7 +31,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: daily-short${{ inputs.edu != '' && '-edu' || inputs.preview != '' && format('-preview-{0}', inputs.preview) || '' }}
+  group: daily-short${{ startsWith(inputs.edu, 'eng') && '-eng' || inputs.edu != '' && '-edu' || inputs.preview != '' && format('-preview-{0}', inputs.preview) || '' }}
 jobs:
   voice:
     if: github.event_name == 'workflow_dispatch' && inputs.voice != ''
