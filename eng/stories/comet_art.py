@@ -32,7 +32,7 @@ def lab(g, c="#0f1a2e", line="#182843", t=0):
 
 def clue(g, L, i, n, s, c=AMBER):
     """단서 번호가 쾅 찍히고 왼쪽 위로 올라간다"""
-    a, q = L.s(i), ease((L.s(i) - 1.5) / .5)
+    a, q = L.s(i), ease((L.t - L.at[i + 1] + .3) / .3)
     if a < 0:
         return
     if a < .18:
@@ -44,8 +44,8 @@ def clue(g, L, i, n, s, c=AMBER):
 
 
 def formula(g, s, x, y, q, c=CREAM, k=2):
-    n = int(len(s) * min(1, q) + .01)
-    g.text(s[:n], x - g.width(s, 14, k) / 2, y, c, 14, k, edge=INK)
+    f, n = 12 if "σ" in s else 14, int(len(s) * max(0, min(1, q)) + .01)        # 14 글꼴에는 σ 가 없다
+    g.text(s[:n], x - g.width(s, f, k) / 2, y, c, f, k, edge=INK)
 
 
 # ---------------------------------------------------------------- 1
@@ -103,7 +103,7 @@ def open_(g, t, L):
                 g.tag(s, 388, 60 + i * 60, CREAM, q=(a - .2) / .2)
                 g.line([(x + 10, y), (322, 70 + i * 60)], CREAM)
                 if a < .15: g.shake = .7
-        g.text("개략도", 8, 8, GRAY, 9)
+        g.text("개략도", 8, 198, GRAY, 9)
     elif L.i == 4:
         g.rect(0, 0, W, H, INK)
         n = int(56 * L.q(4, 1.8) + .5)
@@ -215,7 +215,7 @@ def stress(g, t, L):
         if L.i == 1:
             q = L.q(1, 1.2)
             formula(g, "응력 = 힘 ÷ 면적", CX, 48, q)
-            formula(g, "σ = F / A", CX, 86, q - .3, AMBER, 3)
+            formula(g, "σ = F / A", CX, 90, L.q(1, 1) * (L.s(1) > .5) if L.s(1) < 1 else 1, AMBER, 3)
             for i in range(9):
                 x = CX - 100 + i * 25
                 g.arrow(x, 146, x, 146 + 24 * ease(L.s(1) - .8) + sin(t * 6 + i) * 2, RED, 3)
@@ -268,7 +268,7 @@ def stress(g, t, L):
             g.text(f"{57 * L.q(4, 1.6):.0f} kPa", 350, 78, AMBER, 14, 2, "c", INK)
         else:
             g.text(f"{5.8 * ease(q):.1f}톤", 350, 74, RED, 14, 3, "c", INK)
-            g.text("을 미는 힘", 350, 124, CREAM, 11, 1, "c")
+            g.text("만큼의 힘", 350, 124, CREAM, 11, 1, "c")
             g.shake = .3 * (q > .95 and L.s(5) < 2.2)
     clue(g, L, 0, 1, "응력")
 
@@ -432,10 +432,11 @@ def fatigue(g, t, L):
             if q >= 1: g.tag("버틴다", CX, 140, GREEN, q=(L.s(1) - 1.2) / .2)
     elif L.i == 2:
         g.rect(0, 0, W, H, INK)
-        for i in range(9):
-            a = (L.s(2) * 1.1 + i * .111) % 1
-            g.text("반복", CX, 104 - 74 * a - 8, mix(RED, INK, a), 14, 1 + int((1 - a) * 3), "c")
-            g.text("반복", CX, 104 + 74 * a - 8, mix(RED, INK, a), 14, 1 + int((1 - a) * 3), "c")
+        for i in range(28):
+            x, y = 34 + i % 7 * 68, 30 + i // 7 * 44
+            on = (int(L.s(2) * 16) - i) % 28 < 9
+            g.text("반복", x, y, RED if on else "#3a1820", 14, 1, "c")
+        g.text("반복", CX, 74, CREAM, 14, 4, "c", RED)
         g.shake = .3
     elif L.i == 3:
         lab(g, "#21161c", "#2d1d26", t)
@@ -472,9 +473,9 @@ def fatigue(g, t, L):
         x = 20 + (ph) * 440
         comet(g, W - 20 - (W - 40) * ph, base - h * (base - top) - 8, .55, puff=h * 9, win=False)
         r = 20 + 13 * h
-        g.rect(26, 26, 92, 84, INK, CREAM)
-        g.oval(72, 68, r, r, mix(TEAL, RED, h), CREAM, 2); g.oval(72, 68, r - 5, r - 5, "#1d3a4f")
-        g.text("동체 단면", 72, 114, INK, 9, at="c")
+        g.rect(26, 46, 92, 84, INK, CREAM)
+        g.oval(72, 88, r, r, mix(TEAL, RED, h), CREAM, 2); g.oval(72, 88, r - 5, r - 5, "#1d3a4f")
+        g.text("동체 단면", 72, 134, INK, 9, at="c")
         if L.i == 5:
             g.text("들숨" if h > .5 else "날숨", CX, 28, WHITE, 14, 2, "c", INK)
         if L.i == 6:
@@ -527,8 +528,8 @@ def crack(g, t, L):
                 g.arrow(W - 34, y, W - 34 + a, y, AMBER, 3)
                 g.arrow(34, y + 20, 34 - a, y + 20, AMBER, 3)
         if L.i == 2:
-            g.text(f"반복 {int(1200 * L.q(2, L.d(2))):,}번", 440, 14, WHITE, 11, 1, "r", INK)
-            g.text("횟수는 예시", 440, 30, CREAM, 9, 1, "r", INK)
+            g.text(f"반복 {int(1200 * L.q(2, L.d(2))):,}번", 440, 176, WHITE, 11, 1, "r", INK)
+            g.text("횟수는 예시", 440, 192, CREAM, 9, 1, "r", INK)
         if L.i == 0:
             g.light(CX + sin(t * 1.6) * 90, 105 + cos(t * 1.2) * 26, 86, .08)
         else:
@@ -625,7 +626,7 @@ def curve(g, t, L):
         g.dash(X(6), Y(.46), X(8), Y(.46), AMBER, shift=t * 14)
         g.text("강철", X(7.6), Y(.46) - 18, SKY, 11, 1, "c", INK)
         if L.i == 3 and L.s(3) > 1.8:
-            g.rect(X(2) + 2, Y(.46), 338, Y(0) - Y(.46), None); g.tag("피로 한도", 200, Y(.46) + 12, AMBER, q=(L.s(3) - 1.8) / .2)
+            g.tag("피로 한도", 200, Y(.46) + 12, AMBER, q=(L.s(3) - 1.8) / .2)
             for x in range(82, 420, 12): g.rect(x, Y(.46) + 2 + (x + int(t * 10)) % 8, 1, 3, AMBER)
     if L.i >= 4:
         q4 = L.q(4, 2.2)
@@ -640,7 +641,7 @@ def curve(g, t, L):
         for i, s in enumerate(("작은 힘   × 1", "작은 힘   × 1,000", "작은 힘   × 1,000,000")):
             if L.s(5) > .7 + i * .4: g.text(s, CX - 52, y + 36 + i * 16, "#555555", 9)
         if L.s(5) > 2.1: g.text("합계: 파손", CX, y + 98, RED, 14, 1, "c")
-    if L.i in (3, 4, 5): g.text("모양을 보여 주는 그림", 416, 14, GRAY, 9, at="r")
+    if L.i in (3, 4, 5): g.text("모양을 보여 주는 그림", 416, 26, GRAY, 9, at="r")
 
 
 # ---------------------------------------------------------------- 10
@@ -667,6 +668,7 @@ def tank(g, t, L):
                 sparks(g, x, 104, s, 80, 4, 210, life=1.6, grav=30); g.oval(x, 104, s * 170, s * 170, None, mix(AMBER, INK, s)) if s < .9 else None
                 g.flash, g.shake = max(0, .8 - s * 3), max(0, 1 - s)
                 g.flash_color = AMBER
+                g.text("펑!", x, 84, AMBER, 14, 3, "c", RED)
             else:
                 g.oval(x, 104, 42, 42, "#2f7fb0", CREAM, 3); g.line([(x + 30, 126), (x + 40, 138)], INK, 3)
                 for i in range(10): g.rect(x + 38 + (t * 20 + i * 3) % 16, 138 + (t * 60 + i * 9) % 54, 2, 4, SKY)
@@ -693,7 +695,7 @@ def tank(g, t, L):
     g.rrect(CX - 118 + 18, y - 9, 11, 16, 2, "#142a4a", AMBER)
     if dn > .4: bubbles(g, t, 60, 420, lv + 4, 186)
     if L.i >= 2:
-        gauge(g, 410, 34, 22, .5 + .45 * sw)
+        gauge(g, 410, 38, 19, .5 + .45 * sw)
         for x in (CX - 60, CX, CX + 60):
             n = sw * 12
             g.arrow(x, y - 24 - (0 if n > 0 else 14), x, y - 24 - (14 if n > 0 else 0), RED if n > 0 else SKY, 3)
@@ -783,7 +785,7 @@ def truth(g, t, L):
         if a > 0:
             g.text("출발점:", CX - 74, 152, INK, 11); g.text("단정할 수 없음"[:int(a * 9)], CX - 30, 152, RED, 11)
             g.rect(CX - 32, 168, min(100, a * 70), 2, RED)
-        person(g, 60, 172 - 40, t); g.rect(0, FL, W, 60, INK)
+        person(g, 34, FL - 80, t, k=2)
 
 
 # ---------------------------------------------------------------- 12
@@ -796,8 +798,8 @@ def trick(g, t, L):
         for s in (-1, 1): g.arrow(140 + s * 66, 108, 140 + s * (76 + 12 * abs(sw)), 108, AMBER, 5)
         gauge(g, 140, 28, 18, .5 + .3 * sw)
         n = int(18000 * L.q(1, 2.6)) if L.i else 0
-        g.text(f"{n:,}", 340, 74, GREEN if n >= 18000 else AMBER, 14, 3, "c", INK); g.text("번 견딤", 340, 126, CREAM, 14, 1, "c")
-        if L.i == 0: g.text("?", 440, 20, RED, 14, 3, "c", INK)
+        if L.i: g.text(f"{n:,}", 340, 74, GREEN if n >= 18000 else AMBER, 14, 3, "c", INK); g.text("번 견딤", 340, 126, CREAM, 14, 1, "c")
+        if L.i == 0: g.text("?", 340, 66, RED, 14, 5, "c", INK)
         if n >= 18000: g.tag("합격?", 340, 156, GREEN)
     elif L.i == 2:
         g.rect(0, 0, W, H, INK)
