@@ -17,14 +17,14 @@
 | 번호 | 분야 | 이야기 | 상태 |
 |---|---|---|---|
 | 001 | 재료역학 | `comet` 금속은 왜 지치는가 (5분 34초) | 완성, 올리지 않음 |
-| 002 | 물리학 | 정하지 않음 | 다음 차례 |
-| 003 | 화학 | 정하지 않음 | |
+| 002 | 물리학 | `pioneer` 우주선은 왜 느려졌는가 (5분 49초) | 완성, 올리지 않음 |
+| 003 | 화학 | 정하지 않음 | 다음 차례 |
 
 재료역학은 001 로 만들었으므로 화학 다음은 신소재공학으로 넘어간다.
 
 ## 순서
 1. 웹 검색으로 사실을 확인한다. 항목마다 자료 2개 이상이 좋다. `mit.edu`, `youtube.com` 은 뺀다. 확인한 것, 일반 지식, 직접 계산한 것을 `docs/eng-<이름>.md` 에 나눠 적는다. (본보기: `docs/eng-comet.md`)
-2. `eng/stories/<이름>.py` 에 대본(14장면, 80문장 안팎, 5~6분), `<이름>_art.py` 에 장면 그림을 쓴다. 본보기는 `comet`. 그림 도구는 `eng/px.py`, 음악과 효과음은 `eng/music.py`.
+2. `eng/stories/<이름>.py` 에 대본(14장면, 80문장 안팎, 5~6분), `<이름>_art.py` 에 장면 그림을 쓴다. 본보기는 `comet`. 그림 도구는 `eng/px.py`, 음악과 효과음은 `eng/music.py`. 효과음이 나는 때는 `_art.py` 의 `EVENTS` 에 적는다.
 3. 푸시한 뒤 Actions 로 음성을 만들고 `git pull` 한다.
    `gh api -X POST repos/h3llh3n/h3llh3n/actions/workflows/daily-short.yml/dispatches -f ref=<작업 브랜치> -F 'inputs[upload]=false' -f 'inputs[edu]=eng-voice' -f 'inputs[edu_video]=<이름>'`
 4. `python -m eng.sheet <이름> <저장할 앞이름>` 으로 모든 문장의 화면을 직접 보고 겹침, 잘림, 깨진 글자를 고친다. (σ 는 11픽셀 글꼴에만 있다)

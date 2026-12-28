@@ -94,7 +94,7 @@ def open_(g, t, L):
         q = L.q(2, 1.3)
         lab(g, "#0d2440", "#15345a", t); b = np.asarray(g.im).copy()
         probe(g, 232, 108, 1.75, "#7fb2de")
-        g.dash(150, 188, 350, 188, SKY); g.text("PIONEER 10", CX, 12, AMBER, 14, 2, "c", INK)
+        g.text("PIONEER", 72, 128, AMBER, 14, 2, "c", INK); g.text("10", 72, 160, AMBER, 14, 2, "c", INK)
         for i, (s, x, y, a, c) in enumerate((("접시 안테나", 118, 62, 206, 84), ("원자력 전지", 372, 40, 288, 42), ("측정 장비", 398, 112, 346, 124))):
             if L.s(2) > 1.3 + i * .35:
                 g.line([(x, y + 7), (a, c)], CREAM); g.tag(s, x, y, INK, CREAM)
@@ -102,7 +102,7 @@ def open_(g, t, L):
         g.im.paste(Image.fromarray(a)); g.rect(cut, 0, 2, FL, WHITE)
     elif L.i == 3:
         lab(g, t=t)
-        g.text("계산한 자리", 330, 44, SKY, 11, 1, "c"); g.text("실제 자리", 226, 152, AMBER, 11, 1, "c")
+        g.text("계산한 자리", 334, 124, SKY, 11, 1, "c"); g.text("실제 자리", 226, 152, AMBER, 11, 1, "c")
         q = L.q(3, 1.6)
         g.dash(20, 104, 460, 104, "#4a5f92", shift=-t * 12)
         for i in range(10): g.rect(30 + i * 44, 100, 1, 9, "#4a5f92")
@@ -188,7 +188,7 @@ def solar(g, t, q, two=1):
         g.line(pts, c, 2)
         x, y = pts[-1]
         g.oval(x, y, 3 + int(t * 5) % 3, 3 + int(t * 5) % 3, None, WHITE); g.rect(x - 1, y - 1, 3, 3, WHITE)
-        g.tag(s, x, y + 9, c, INK, 9)
+        g.tag(s, max(24, min(W - 24, x)), y + 9, c, INK, 9)
     g.text("개략도", 8, 198, GRAY, 9)
 
 
@@ -253,11 +253,11 @@ def inertia(g, t, L):
     elif L.i == 3:
         lab(g, t=t)
         for x, s, n, c in ((140, "땅 위의 공기", 230, SKY), (340, "우주", 2, SKY)):
-            g.rect(x - 66, 40, 132, 122, NAVY if n > 9 else INK, GRAY)
+            g.rect(x - 66, 48, 132, 116, NAVY if n > 9 else INK, GRAY)
             rng = np.random.default_rng(4)
             for i in range(n):
-                a, b = abs((rng.uniform(0, 126) + t * rng.uniform(-60, 60)) % 252 - 126), abs((rng.uniform(0, 116) + t * rng.uniform(-60, 60)) % 232 - 116)
-                g.rect(x - 64 + a, 42 + b, 3, 3, c)
+                a, b = abs((rng.uniform(0, 126) + t * rng.uniform(-60, 60)) % 252 - 126), abs((rng.uniform(0, 110) + t * rng.uniform(-60, 60)) % 220 - 110)
+                g.rect(x - 64 + a, 50 + b, 3, 3, c)
             g.text(s, x, 172, CREAM, 11, 1, "c")
         g.text("알갱이 수는 예시", 8, 198, GRAY, 9)
     elif L.i == 4:
@@ -328,7 +328,7 @@ def gravity(g, t, L):
         if L.i == 5:
             a = L.s(5)
             g.rect(CX - 110, 144, 220, 1, INK)
-            g.text("설명할 수 없는 힘", CX - 86, 158, RED, 11)
+            g.text("설명할 수 없는 힘", CX - 78, 158, RED, 11)
             g.text("?", CX - 104, 150, RED, 14, 2)
             if a > 1.2: g.rect(CX - 116, 148, 232, 32, None, RED if int(t * 5) % 2 else CREAM)
             g.shake = max(0, .7 - abs(a - 1.2) * 3)
@@ -345,7 +345,7 @@ def doppler(g, t, L):
             if te < s:
                 r = (s - te) * 170
                 if r < 330: g.oval(30 + te * 105, 128, r, r, None, mix("#5b4a78", WHITE, max(.1, .7 - r / 420)))
-        g.rect(x - 34, 112, 58, 34, WHITE, INK); g.rect(x + 24, 122, 16, 24, WHITE, INK); g.rect(x + 27, 125, 9, 9, SKY); g.rect(x - 14, 118, 6, 18, RED); g.rect(x - 20, 124, 18, 6, RED)
+        g.rect(x - 34, 112, 58, 34, WHITE, INK); g.rect(x + 24, 122, 16, 24, WHITE, INK); g.rect(x + 27, 125, 9, 9, SKY); g.rect(x - 14, 118, 6, 18, "#2a8c3f"); g.rect(x - 20, 124, 18, 6, "#2a8c3f")
         g.rect(x - 2, 106, 10, 6, RED if int(t * 8) % 2 else BLUE)
         for a in (-20, 24): g.oval(x + a, 148, 8, 8, INK, GRAY)
         px = 300
@@ -376,15 +376,15 @@ def doppler(g, t, L):
             gauge(g, 180, 164, 24, .55 + .04 * sin(t * 4)); g.text("멀어지는 빠르기", 212, 158, CREAM, 11)
     else:
         lab(g, "#0a1a1a", "#10302e", t)
-        g.rect(40, 34, 400, 84, INK, TEAL)
+        g.rect(40, 50, 400, 72, INK, TEAL)
         d = 0 if L.i == 4 else min(pi * .9, max(0, L.s(5) - .6) * .9)
         for o, c in ((0, SKY),) + (((1, AMBER),) if L.i == 5 else ()):
-            g.line([(44 + i, 76 + sin(i * (.12 + .012 * o * min(1, d)) - t * 7) * 28) for i in range(0, 392, 2)], c, 2)
+            g.line([(44 + i, 86 + sin(i * (.12 + .012 * o * min(1, d)) - t * 7) * 26) for i in range(0, 392, 2)], c, 2)
         if L.i == 4:
             n = int(2293000000 * ease(L.q(4, 2.4)))
             g.text(f"{n:,}", CX, 132, AMBER, 14, 2, "c", INK); g.text("1초에 진동하는 횟수 (약)", CX, 170, CREAM, 11, 1, "c")
         else:
-            g.text("예상", 60, 40, SKY); g.text("실제", 96, 40, AMBER)
+            g.text("파랑: 예상", 436, 130, SKY, 11, 1, "r"); g.text("노랑: 실제", 436, 146, AMBER, 11, 1, "r")
             a = L.s(5) - 2.6
             if a > 0: g.text("+2.7번", CX, 128, RED, 14, 3 if a > .1 else 4, "c", INK); g.shake = max(0, .9 - a * 2); g.flash = max(0, .4 - a * 2)
             g.text("1초에", CX - 90, 150, CREAM, 11, 1, "r") if a > .2 else None
@@ -399,7 +399,7 @@ def tiny(g, t, L):
         q = ease(L.q(0, 1.2))
         g.rect(86, 190 - 150 * q, 90, 150 * q, TEAL); g.text("지구 중력", 131, 194, CREAM, 11, 1, "c")
         g.rect(330, 188, 2, 2, RED); g.text("이상한 가속도", 331, 194, CREAM, 11, 1, "c")
-        if L.s(0) > 1.2: g.oval(331, 188, 10 + int(t * 6) % 5, 10 + int(t * 6) % 5, None, RED, 2)
+        if L.s(0) > 1.2: g.arrow(331, 140 + sin(t * 6) * 4, 331, 180 + sin(t * 6) * 4, RED, 4)
         n = int(1.1e10 ** min(1, L.q(0, 3) + .0001))
         g.text("1", 331, 48, CREAM, 14, 1, "c"); g.rect(258, 66, 146, 2, CREAM); g.text(f"{n:,}", 331, 74, RED, 14, 1, "c")
         g.text("약 110억분의 1", 331, 100, AMBER, 11, 1, "c") if L.q(0, 3) >= 1 else None
@@ -419,8 +419,8 @@ def tiny(g, t, L):
         for i in range(40):
             z = i * 53 % 200
             g.rect((i * 97 - t * 500) % (W + 80) - 80, z + 4, 50, 1, "#5f77b0")
-        probe(g, CX - 10, 104, 1.2)
-        g.text(f"{1980 + int(L.s(2) * 5)}년", CX, 20, CREAM, 14, 2, "c", INK)
+        probe(g, CX - 10, 122, 1.1)
+        g.text(f"{1980 + int(L.s(2) * 5)}년", CX, 18, CREAM, 14, 2, "c", INK)
     elif L.i == 3:
         lab(g, t=t)
         q = L.q(3, 2.8)
@@ -454,8 +454,8 @@ def tiny(g, t, L):
             (g.line(pts, RED, 3) if i else [g.rect(x, y, 3, 2, SKY) for x, y in pts[::2]])
             x, y = pts[-1]
             g.oval(x, y, 5, 5, RED if i else None, WHITE)
-        g.oval(434, 56, 12, 12, None, GREEN, 2); g.oval(434, 56, 5, 5, None, GREEN, 2)
-        g.tag("예상한 곳", 392, 26, SKY, q=(q - .8) * 8); g.tag("실제로 닿은 곳", 380, 152, RED, WHITE, q=(q - .9) * 12)
+        g.oval(420, 60, 14, 14, None, GREEN, 2); g.oval(420, 60, 8, 8, None, GREEN, 2)
+        g.tag("예상한 곳", 360, 30, SKY, q=(q - .8) * 8); g.tag("실제로 닿은 곳", 380, 152, RED, WHITE, q=(q - .9) * 12)
         g.text("차이는 과장한 그림", 8, 198, GRAY, 9)
 
 
@@ -509,7 +509,7 @@ def suspects(g, t, L):
         formula(g, "F = G M m / r²", 300, 74, L.q(3, 1), CREAM, 2)
         if a > 1.2:
             g.line([(206, 126), (240, 60), (262, 112), (306, 56), (336, 118), (396, 62)], RED, 3)
-            stamp(g, "틀렸을까?", 300, 138, a - 1.6, RED, 1); g.glitch = .25 * (int(t * 6) % 3 == 0)
+            stamp(g, "틀렸을까?", 300, 138, a - 1.6, RED, 1); g.glitch = .12 * (a < 1.7)
     elif L.i <= 5:
         space(g, 0, 0)
         cx, cy = CX, 104
@@ -527,7 +527,7 @@ def suspects(g, t, L):
                     b = k * pi / 36; z = 1 - .13 * L.q(4, 4)
                     g.rect(cx + cos(b) * r * z, cy + sin(b) * r * .5 * z, 2, 1, RED)
             g.oval(x, y, 8, 8, c, WHITE); g.text(s, x, y + 11, CREAM, 9, 1, "c", INK)
-        if L.i == 5: stamp(g, "흔적 없음", CX, 82, L.s(5) - 1.0, GREEN, 2)
+        if L.i == 5: stamp(g, "흔적 없음", CX, 166, L.s(5) - 1.0, GREEN, 2)
         g.text("궤도 변화는 과장한 그림", 8, 198, GRAY, 9)
     else:
         space(g, t, 3)
@@ -557,7 +557,9 @@ def light(g, t, L):
         x = 230 - 18 * ease(min(1, max(0, u - .5) / .6))
         g.rect(x - 34, y - 26, 60, 52, STEEL, WHITE); g.rect(x + 26, y - 10, 8, 20, AMBER)
         if u > .5:
-            photon(g, x + 40 + (u - .5) * 190, y, 0, AMBER, 34, t, 3, 5); g.arrow(x - 40, y, x - 84, y, RED, 5)
+            for k in range(3):
+                if (u - .5) * 130 > k * 44: photon(g, x + 40 + (u - .5) * 130 - k * 44, y, 0, AMBER, 34, t, 3, 5)
+            g.arrow(x - 40, y, x - 84, y, RED, 5)
             g.flash = max(0, .25 - (u - .5)); g.flash_color = AMBER
         g.tag("빛", 380, 150, AMBER); g.tag("반동", 130, 150, RED, WHITE, q=(s - .6) / .2)
     elif L.i == 3:
@@ -573,7 +575,7 @@ def light(g, t, L):
         g.rect(196, 130, 44, 14, GRAY, INK); g.rect(240, 124, 12, 26, STEEL, INK); g.rect(192, 128, 12, 18, SKIN)
         for i in range(5): g.poly([(254, 136), (W, 60 + i * 12), (W, 212 - i * 12)], mix("#0c0a1c", "#ffe08a", .1 + i * .07))
         for i in range(5): photon(g, 262 + (t * 160 + i * 42) % 190, 116 + i * 10, (i - 2) * .12, WHITE, 18, t, 1, 2)
-        g.arrow(186, 160, 172, 160, RED, 3); g.tag("아주 약한 반동", 180, 176, RED, WHITE, q=(L.s(4) - 1) / .2)
+        g.arrow(250, 164, 226, 164, RED, 3); g.tag("아주 약한 반동", 238, 176, RED, WHITE, q=(L.s(4) - 1) / .2)
         g.rect(0, FL, W, 60, INK)
     elif L.i >= 5:
         formula(g, "힘 = 일률 ÷ 빛의 속력", CX, 44, L.q(5, 1.2), CREAM, 1)
@@ -648,7 +650,7 @@ def rtg(g, t, L):
         for i in range(3): g.line([(226 + i * 14 + sin(j * .5 + t * 4) * 3, 104 - j * 2) for j in range(18)], HEAT[4], 2)
         for s in (-1, 1): glow(394, 106 + s * 52, 17, 17, 1)
         g.rect(388, 60, 2, 90, HEAT[3]); glow(380, 106, 16, 14, .5); g.arc(400, 106, 44, 130, 230, HEAT[2], 5)
-        for x, s in ((96, "사람"), (246, "뜨거운 차"), (394, "우주선")): g.tag(s, x, 14, INK, CREAM)
+        for x, s in ((96, "사람"), (246, "뜨거운 차"), (382, "우주선")): g.tag(s, x, 17, INK, CREAM)
         g.rect(0, (t * 70) % 212, W, 1, WHITE); g.rect(0, FL, W, 60, INK); g.text("열을 색으로 나타낸 개략 그림", 472, 198, WHITE, 9, 1, "r", INK)
 
 
@@ -751,7 +753,7 @@ def tapes(g, t, L):
         g.poly([(80, 96), (112, 86), (144, 96), (138, 136), (112, 152), (86, 136)], TEAL, CREAM); g.text("보관", 112, 110, INK, 11, 1, "c")
         g.text("인물은 상상한 그림", 8, 198, GRAY, 9, edge=INK)
     else:
-        g.rect(0, 0, W, H, INK); g.rrect(50, 12, 380, 192, 10, "#59677c"); g.rect(62, 22, 356, 170, "#04140f")
+        g.rect(0, 0, W, H, INK); g.rrect(50, 18, 380, 188, 10, "#59677c"); g.rect(62, 24, 356, 170, "#04140f")
         q = L.q(4, L.d(4) * .7)
         rng = np.random.default_rng(int(t * 8))
         for i in range(13):
@@ -774,7 +776,7 @@ def proof(g, t, L):
         rng = np.random.default_rng(5); life = rng.permutation(100)
         n = 100 * .5 ** (yr / 88)
         for i in range(100):
-            x, y = 60 + i % 10 * 15, 46 + i // 10 * 15
+            x, y = 60 + i % 10 * 15, 58 + i // 10 * 15
             on = life[i] < n
             g.oval(x, y, 5, 5, ORANGE if on else "#22304e", "#ffe08a" if on else None)
             if on and rng.random() < .1: g.rect(x + sin(t * 9 + i) * 8, y - 6, 2, 2, WHITE)
@@ -784,14 +786,14 @@ def proof(g, t, L):
         q = L.q(2, 4)
         for i, k in enumerate((1, .8, .62)):
             if L.s(2) < i * 1.1: continue
-            y = 54 + i * 52
+            y = 68 + i * 50
             g.text(("처음", "세월이 흐른 뒤", "더 흐른 뒤")[i], 40, y - 6, CREAM)
             g.oval(190, y, 18 * k, 18 * k, mix("#5a2030", RED, k), AMBER)
-            g.text("→", 222, y - 7, GRAY, 11); probe(g, 390, y, .55, hot=k)
+            g.text("→", 222, y - 7, GRAY, 11); probe(g, 390, y, .48, hot=k)
             g.arrow(366, y, 366 - 100 * k, y, RED, max(2, int(7 * k)))
-        g.text("열", 190, 24, RED, 11, 1, "c"); g.text("붙잡는 힘", 316, 24, RED, 11, 1, "c"); g.text("크기는 예시", 8, 198, GRAY, 9)
+        g.text("열", 190, 32, RED, 11, 1, "c"); g.text("붙잡는 힘", 316, 32, RED, 11, 1, "c"); g.text("크기는 예시", 8, 198, GRAY, 9)
     elif L.i == 3:
-        g.rect(70, 178, 350, 2, CREAM); g.rect(69, 30, 2, 150, CREAM); g.text("이상한 가속도", 28, 14 if False else 200 - 186, AMBER, 11); g.text("시간", 424, 172, AMBER, 11)
+        g.rect(70, 178, 350, 2, CREAM); g.rect(69, 52, 2, 128, CREAM); g.text("세로: 이상한 가속도", 136, 28, AMBER, 11); g.text("시간", 424, 172, AMBER, 11)
         rng = np.random.default_rng(8); q = L.q(3, 2.6)
         f = lambda u: 60 + 62 * (1 - .5 ** (u * 1.5))
         for i in range(26):
@@ -803,9 +805,9 @@ def proof(g, t, L):
         q = L.q(4, 4)
         probe(g, 118, 108, 1.4, hot=.5 + .4 * q)
         for i in range(0, 200, 14):
-            if i / 200 < q: g.rect(60 + i, 34, 1, 150, "#2b6f7a")
+            if i / 200 < q: g.rect(60 + i, 48, 1, 134, "#2b6f7a")
         for i in range(0, 150, 14):
-            if i / 150 < q: g.rect(60, 34 + i, 190, 1, "#2b6f7a")
+            if i / 150 < q: g.rect(60, 48 + min(i, 134), 190, 1, "#2b6f7a")
         g.tag("2012년  열 계산", 154, 188, INK, CREAM)
         a = L.s(4)
         for i, (s, c, d) in enumerate((("관측한 힘", SKY, 1.6), ("계산한 반동", RED, 2.6))):
@@ -814,11 +816,11 @@ def proof(g, t, L):
         if a > 4: g.tag("들어맞는다", 372, 156, GREEN, INK, 14, 1, (a - 4) / .2); g.flash = max(0, .35 - (a - 4) * 2)
     elif L.i == 5:
         a = L.s(5)
-        paper(g, CX - 140, 24, 280, 160)
-        g.text("이상한 가속도", CX - 120, 44, INK, 11); g.text("열의 반동", CX - 120, 80, INK, 11)
-        g.rect(CX - 20, 44, 140, 12, "#5a86b8"); g.rect(CX - 20, 80, 140 * ease((a - .4) / 1), 12, RED); g.text("−", CX - 134, 80, INK, 11)
-        g.rect(CX - 124, 108, 248, 1, INK); g.text("남은 것", CX - 120, 126, INK, 11)
-        stamp(g, "없음", CX + 50, 122, a - 2.6, "#2a8c3f", 2)
+        paper(g, CX - 140, 48, 280, 154)
+        g.text("이상한 가속도", CX - 120, 64, INK, 11); g.text("열의 반동", CX - 120, 96, INK, 11)
+        g.rect(CX - 20, 64, 140, 12, "#5a86b8"); g.rect(CX - 20, 96, 140 * ease((a - .4) / 1), 12, RED); g.text("−", CX - 134, 96, INK, 11)
+        g.rect(CX - 124, 122, 248, 1, INK); g.text("남은 것", CX - 120, 146, INK, 11)
+        stamp(g, "없음", CX + 50, 142, a - 2.6, "#2a8c3f", 2)
     elif L.i == 6:
         a = L.s(6)
         g.oval(80, 100, 26, 24, RED); g.oval(72, 92, 8, 6, "#ff9aa2"); g.line([(80, 78), (87, 64)], "#6b4a2a", 3); g.oval(97, 66, 9, 4, GREEN)
@@ -832,7 +834,7 @@ def close(g, t, L):
     if L.i <= 3:
         lab(g, "#101626", "#182138", t)
         g.text("사건 정리", CX, 14, AMBER, 14, 1, "c")
-        for i, (n, s, f, c) in enumerate((("관성", "속도 변화는 힘", "힘 = 질량 × 가속도", AMBER), ("도플러 효과", "진동수로 속도를", "멀어지면 낮아진다", TEAL), ("빛의 운동량", "빛도 물체를 민다", "F = P / c", RED))):
+        for i, (n, s, f, c) in enumerate((("관성", "속도가 변하면 힘", "힘 = 질량 × 가속도", AMBER), ("도플러 효과", "진동수로 속도를", "멀어지면 낮아진다", TEAL), ("빛의 운동량", "빛도 물체를 민다", "F = P / c", RED))):
             q = back(L.s(i + 1) / .4)
             if q <= 0: continue
             x, y = 92 + i * 148, 44 + (1 - q) * 160
@@ -843,7 +845,7 @@ def close(g, t, L):
             if i == 0:
                 u = (t * 40) % 80 - 40; [g.oval(x - 40 + k * 20, cy, 6, 6, None, "#4a5f92") for k in range(5)]; g.oval(x + u, cy, 8, 8, AMBER)
             elif i == 1:
-                [g.arc(x + 30, cy, 14 + k * 11 + (t * 8) % 11, 140, 220, c, 2) for k in range(6)]; g.oval(x + 34, cy, 5, 5, WHITE)
+                [g.arc(x + 30, cy, 14 + k * 11 + (t * 8) % 11, 160, 200, c, 2) for k in range(6)]; g.oval(x + 34, cy, 5, 5, WHITE)
             else:
                 photon(g, x - 44 + (t * 50) % 40, cy, 0, AMBER, 26, t); g.oval(x + 32 + (t * 4) % 8, cy, 11, 11, STEEL, WHITE)
             g.text(s, x, y + 104, CREAM, 11, 1, "c"); g.text(f, x, y + 124, c, 11, 1, "c")
