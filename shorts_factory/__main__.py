@@ -5,7 +5,7 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import schema, youtube
+from . import schema, slot, youtube
 
 STATE = schema.ROOT / "state" / "published.json"
 OUT = Path("out")
@@ -53,7 +53,7 @@ def cmd_reserve(a):
     state, j = load_state(), job()
     if j["id"] in state:
         raise SystemExit(f"{j['id']} 는 이미 처리됨: {state[j['id']]}")
-    state[j["id"]] = {"status": "uploading", "at": now()}
+    state[j["id"]] = {"status": "uploading", "at": now(), **slot.note()}
     save_state(state)
 
 
@@ -62,17 +62,22 @@ def cmd_upload(a):
     if state.get(j["id"], {}).get("status") != "uploading":
         raise SystemExit("먼저 reserve 를 실행하세요")
     s = schema.load_scripts(quotes)[j["id"]]
+    body = slot.apply(youtube.metadata(s, quotes, cfg))
     try:
-        r = youtube.upload(j["video"], youtube.metadata(s, quotes, cfg))
+        r = youtube.upload(j["video"], body)
     except Exception as e:
-        state[s.id] = {"status": "failed", "at": now(), "error": str(e)[:300]}
+        state[s.id] = {"status": "failed", "at": now(), "error": str(e)[:300], **slot.note()}
         save_state(state)
         raise
     got = r.get("status", {}).get("privacyStatus")
-    state[s.id] = {"status": "published", "at": now(), "video_id": r["id"], "privacy": got}
+    state[s.id] = {"status": "published", "at": now(), "video_id": r["id"], "privacy": got, **slot.note()}
     save_state(state)
     print(f"https://youtube.com/shorts/{r['id']} ({got})")
-    if got != cfg["privacy"]:
+    if body["status"].get("publishAt"):
+        print(f"예약 공개: {r['status'].get('publishAt')}")
+        if not r["status"].get("publishAt"):
+            print("::warning::예약 공개 시각이 저장되지 않았습니다. YouTube 스튜디오에서 확인하세요.")
+    elif got != cfg["privacy"]:
         print(f"::warning::요청한 공개 상태는 {cfg['privacy']} 인데 {got} 로 올라갔습니다. API 프로젝트 심사 상태를 확인하세요.")
 
 

@@ -21,6 +21,7 @@ Settings → Secrets and variables → Actions
 |---|---|---|
 | Secret | `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` | 업로드에 필수 |
 | Secret | `GOOGLE_TTS_API_KEY` | 업로드에 필수 (내 목소리를 쓰면 생략 가능) |
+| Secret | `MY_VOICE` | 본인 음색 값. 있으면 Google 음성에 본인 음색을 입힘. 공개 저장소에 올리지 말 것 |
 | Secret | `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID` | 내 목소리를 쓸 때. 있으면 Google 목소리 대신 사용 |
 | Secret | `ANTHROPIC_API_KEY` | 준비된 대본 20개를 다 쓴 뒤부터 필수 |
 | Variable | `SHORTS_ENABLED` = `true` | 매일 자동 실행을 켤 때 |
@@ -28,17 +29,18 @@ Settings → Secrets and variables → Actions
 예약 실행은 워크플로가 **기본 브랜치(main)** 에 있어야 작동합니다.
 
 ## 4. 켜기와 끄기
-- **켜기:** Settings → Secrets and variables → Actions → **Variables** 에 `SHORTS_ENABLED` = `true` 를 추가합니다. 매일 18:43 KST 무렵 1편이 **공개**로 올라갑니다.
+- **켜기:** Settings → Secrets and variables → Actions → **Variables** 에 `SHORTS_ENABLED` = `true` 를 추가합니다. 새벽에 미리 만들어 비공개로 올려 두고, 매일 18:43 KST 에 YouTube 가 자동으로 **공개**합니다.
 - **끄기:** 그 값을 `false` 로 바꿉니다.
 - **공개 상태:** `shorts_factory/config.json` 의 `privacy` (`public` / `unlisted` / `private`)
 - **미리 보기:** Actions → daily-short → Run workflow 를 `upload` 끈 채 실행하면 업로드 없이 Artifacts 에 저장됩니다.
 
 ## 긴 영상 (10~15분)
-- 쇼츠와 같은 시간에 하루 1편이 시작됩니다. 만드는 데 10분쯤 걸려 쇼츠보다 조금 늦게 올라갑니다.
+- 하루 1편이 쇼츠와 같은 18:43 KST 에 공개됩니다. 새벽에 미리 올려 두므로 그 전에 YouTube 스튜디오에서 먼저 볼 수 있습니다.
 - **순서:** 유럽 → 중동 → 아시아 → 북미. 대본이 없는 지역은 건너뛰고, 대본이 하나도 없으면 그날은 쉽니다.
 - **긴 영상만 끄기:** Variables 에 `LONGFORM_ENABLED` = `false` 를 추가합니다. `SHORTS_ENABLED` 를 끄면 둘 다 멈춥니다.
 - **미리 보기:** Actions → daily-short → Run workflow 의 `preview` 칸에 이야기 이름(예: `saladin`)을 넣으면 올리지 않고 Artifacts 에 저장합니다.
 - **대기 목록:** `python -m longform list`
+- **대본 쓰는 기준:** [LONGFORM_AUTHORING.md](LONGFORM_AUTHORING.md). 매주 한 번 이 기준으로 7편을 채웁니다.
 - **대본 추가:** `longform/stories/이름.py`, `docs/longform-이름.md`(근거), `docs/longform-이름-youtube.txt`(제목과 설명)를 만들고 `python -m pytest tests/test_longform.py` 를 통과시킵니다.
 - 결과는 `longform/published.json` 에 남습니다.
 
@@ -46,7 +48,7 @@ Settings → Secrets and variables → Actions
 - 책 문장 추가: `content/quotes.json`. 저작권이 끝난 고전만, 원문과 함께 넣습니다. 출판된 번역문을 옮기지 마세요. [COPYRIGHT.md](COPYRIGHT.md) 참고
 - 대본 추가: `content/scripts/` 에 JSON 을 추가합니다. 번호 순서대로 올라갑니다.
 - 목소리, 채널 이름 표시, 공개 상태: `config.json`
-- 업로드 시간: `.github/workflows/daily-short.yml` 의 `cron` (UTC)
+- 공개 시각: `shorts_factory/slot.py` 의 `HOUR`, `MINUTE` (UTC). 만드는 시각은 `.github/workflows/daily-short.yml` 의 `cron`
 
 ## 문제가 생기면
 `state/published.json` 에 결과가 남습니다. 중복 업로드를 막기 위해 `failed` 나 `uploading` 으로 남은 영상은 자동으로 재시도하지 않습니다. YouTube 스튜디오에 영상이 없는 것을 확인한 뒤 해당 항목을 지우면 다시 올라갑니다.

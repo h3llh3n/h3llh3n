@@ -1,9 +1,16 @@
 name: daily-short
 on:
   schedule:
-    - cron: "43 9 * * *"        # 매일 18:43 KST
+    # 예약 실행은 몇 시간 늦을 수 있어 새벽에 미리 만들고, YouTube 가 18:43 KST 에 공개한다 (shorts_factory/slot.py)
+    # 두 번째는 첫 번째가 빠졌을 때를 위한 것. 이미 준비됐으면 아무 일도 하지 않는다
+    - cron: "17 17 * * *"       # 02:17 KST
+    - cron: "17 21 * * *"       # 06:17 KST
   workflow_dispatch:
     inputs:
+      daily:
+        description: "예약 실행과 똑같이: 다음 18:43 에 공개될 쇼츠와 긴 영상을 준비한다"
+        type: boolean
+        default: false
       upload:
         description: "YouTube 에 업로드 (끄면 영상만 만들어 Artifacts 에 저장)"
         type: boolean
@@ -47,12 +54,17 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg libegl1 libgl1
           pip install -q -r requirements.txt
+      - name: 내 목소리 준비
+        env:
+          MY_VOICE: ${{ secrets.MY_VOICE }}
+        run: .github/my_voice.sh
       - name: 음성 만들어 브랜치에 저장
         env:
           STORY: ${{ inputs.voice }}
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          MY_VOICE: ${{ secrets.MY_VOICE }}
         run: |
           python -m longform voice "$STORY"
           git config user.name "github-actions[bot]"
@@ -61,14 +73,16 @@ jobs:
           git diff --cached --quiet || { git commit -qm "chore: longform narration"; git push; }
   longform:
     # 매일 쇼츠와 같은 시간에 긴 영상 1편. 저장소 변수 LONGFORM_ENABLED=false 로 긴 영상만 끌 수 있다
-    if: (github.event_name == 'workflow_dispatch' && (inputs.publish != '' || inputs.preview != '')) || (github.event_name == 'schedule' && vars.SHORTS_ENABLED == 'true' && vars.LONGFORM_ENABLED != 'false')
+    if: (github.event_name == 'workflow_dispatch' && (inputs.publish != '' || inputs.preview != '' || inputs.daily)) || (github.event_name == 'schedule' && vars.SHORTS_ENABLED == 'true' && vars.LONGFORM_ENABLED != 'false')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
       STORY: ${{ inputs.publish || inputs.preview }}
-      DO_UPLOAD: ${{ github.event_name == 'schedule' || inputs.publish != '' }}
+      DO_UPLOAD: ${{ github.event_name == 'schedule' || inputs.daily || inputs.publish != '' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}    # 기다리던 실행도 최신 기록을 보게
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
@@ -77,11 +91,18 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg libegl1 libgl1
           pip install -q -r requirements.txt
+      - name: 내 목소리 준비
+        env:
+          MY_VOICE: ${{ secrets.MY_VOICE }}
+        run: .github/my_voice.sh
       - name: 올릴 이야기 고르기
         run: |
           if [ -z "$STORY" ]; then
+            at=$(python -m shorts_factory.slot longform)
+            if [ -z "$at" ]; then echo "다음 공개 시각의 긴 영상이 이미 준비됐습니다"; exit 0; fi
             STORY=$(python -m longform next)
             echo "STORY=$STORY" >> "$GITHUB_ENV"
+            echo "PUBLISH_AT=$at" >> "$GITHUB_ENV"
           fi
           left=$(python -m longform list | grep -c '^대기' || true)
           [ -n "$STORY" ] || echo "::warning::준비된 긴 영상 대본이 없어 오늘은 건너뜁니다"
@@ -92,6 +113,7 @@ jobs:
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          MY_VOICE: ${{ secrets.MY_VOICE }}
         run: |
           python -m longform voice "$STORY"
           python -m longform chapters "$STORY"
@@ -245,9 +267,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      DO_UPLOAD: ${{ github.event_name == 'schedule' || inputs.upload }}
+      DO_UPLOAD: ${{ github.event_name == 'schedule' || inputs.daily || inputs.upload }}
+      DAILY: ${{ github.event_name == 'schedule' || inputs.daily }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}    # 기다리던 실행도 최신 기록을 보게
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
@@ -256,20 +281,34 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg libegl1 libgl1
           pip install -q -r requirements.txt
+      - name: 내 목소리 준비
+        env:
+          MY_VOICE: ${{ secrets.MY_VOICE }}
+        run: .github/my_voice.sh
+      - name: 공개 시각 정하기
+        run: |
+          if [ "$DAILY" = true ]; then
+            at=$(python -m shorts_factory.slot shorts)
+            echo "PUBLISH_AT=$at" >> "$GITHUB_ENV"
+            [ -n "$at" ] || { echo "다음 공개 시각의 쇼츠가 이미 준비됐습니다"; echo "SKIP=true" >> "$GITHUB_ENV"; }
+          fi
       - name: 영상 만들기
+        if: env.SKIP != 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          MY_VOICE: ${{ secrets.MY_VOICE }}
         run: python -m shorts_factory make ${{ env.DO_UPLOAD == 'true' && '--require-voice' || '' }}
       - uses: actions/upload-artifact@v4
+        if: env.SKIP != 'true'
         with:
           name: short
           path: out/*.mp4
           retention-days: 7
       - name: 업로드 예약 기록 (중복 업로드 방지)
-        if: env.DO_UPLOAD == 'true'
+        if: env.SKIP != 'true' && env.DO_UPLOAD == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -278,14 +317,14 @@ jobs:
           git commit -qm "chore: reserve short"
           .github/push.sh
       - name: YouTube 업로드
-        if: env.DO_UPLOAD == 'true'
+        if: env.SKIP != 'true' && env.DO_UPLOAD == 'true'
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: python -m shorts_factory upload
       - name: 결과 기록
-        if: always() && env.DO_UPLOAD == 'true'
+        if: always() && env.SKIP != 'true' && env.DO_UPLOAD == 'true'
         run: |
           git add shorts_factory/state
           git diff --cached --quiet || { git commit -qm "chore: record short result"; .github/push.sh; }
