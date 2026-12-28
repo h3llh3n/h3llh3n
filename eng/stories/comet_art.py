@@ -44,7 +44,7 @@ def clue(g, L, i, n, s, c=AMBER):
 
 
 def formula(g, s, x, y, q, c=CREAM, k=2):
-    f, n = 12 if "σ" in s else 14, int(len(s) * max(0, min(1, q)) + .01)        # 14 글꼴에는 σ 가 없다
+    f, n = 11 if "σ" in s else 14, int(len(s) * max(0, min(1, q)) + .01)        # 14 글꼴에는 σ 가 없다
     g.text(s[:n], x - g.width(s, f, k) / 2, y, c, f, k, edge=INK)
 
 

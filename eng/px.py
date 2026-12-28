@@ -96,7 +96,8 @@ class G:
         self.d.arc((int(x - r), int(y - r), int(x + r), int(y + r)), a, b, rgb(c), w)
 
     def rrect(self, x, y, w, h, r, c, o=None, ow=1):
-        self.d.rounded_rectangle((int(x), int(y), int(x + w), int(y + h)), int(r), rgb(c) if c else None, rgb(o) if o else None, ow)
+        if w >= 1 and h >= 1:
+            self.d.rounded_rectangle((int(x), int(y), int(x + w), int(y + h)), int(r), rgb(c) if c else None, rgb(o) if o else None, ow)
 
     def width(self, s, size=11, k=1):
         return mask(s, size, k).width

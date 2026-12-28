@@ -127,7 +127,7 @@ def mix(sid, scs, total, mood, path):
     v, fx, gate, m = np.zeros(n, np.float32), np.zeros(n, np.float32), np.zeros(n, np.float32), np.zeros((2, n), np.float32)
 
     def put(b, x, t):
-        i = max(0, int(t * SR)); x = x[:n - i]; b[..., i:i + x.shape[-1]] += x
+        i = max(0, int(t * SR)); x = x[..., :n - i]; b[..., i:i + x.shape[-1]] += x
     for k, s in enumerate(scs):
         for x, a, d in zip(s["lines"], s["at"], s["dur"]):
             w = voice.read(voice.path(x, sid)); w = w * .13 / np.sqrt((w[np.abs(w) > .01] ** 2).mean())
