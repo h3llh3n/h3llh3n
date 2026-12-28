@@ -18,8 +18,10 @@
     "privacy": "public"
   },
   "004-tao-44": {
-    "status": "uploading",
-    "at": "2026-12-28T06:41:24+00:00",
+    "status": "published",
+    "at": "2026-12-28T06:41:29+00:00",
+    "video_id": "tnATOjpKrpc",
+    "privacy": "private",
     "publish_at": "2026-12-28T09:43:00Z"
   }
 }
