@@ -20,7 +20,13 @@
     "at": "2026-12-28T18:46:12+00:00"
   },
   "ozone": {
-    "status": "uploading",
-    "at": "2026-12-28T23:49:29+00:00"
+    "video_id": "mUUJflLYYbU",
+    "channel": "공대 사건 파일",
+    "channel_id": "UCCcWyL84X62iUyXSGq2K4UQ",
+    "privacy": "private",
+    "publish_at": "2026-12-30T23:00:00Z",
+    "status": "uploaded",
+    "thumbnail": "ok",
+    "at": "2026-12-28T23:49:38+00:00"
   }
 }
