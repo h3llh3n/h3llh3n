@@ -50,3 +50,16 @@ def test_first_upload_checks_channel(tmp_path, monkeypatch, title, ok):
             publish.upload("pioneer")
         assert publish.channel() == "" and publish.state()["pioneer"]["status"] == "wrong_channel"
     assert sent[0]["status"]["privacyStatus"] == "private" and sent[0]["status"]["publishAt"] == "2098-12-31T23:00:00Z"
+
+
+def test_new_story_needs_owner_voice(monkeypatch):
+    for k in ("MY_VOICE", "ELEVENLABS_API_KEY", "ELEVENLABS_VOICE_ID"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("GOOGLE_TTS_API_KEY", "x")
+    monkeypatch.setattr(voice.tts, "synthesize", lambda *a: pytest.fail("만들면 안 됨"))
+    with pytest.raises(SystemExit):
+        voice.main("new-story")
+    monkeypatch.setenv("MY_VOICE", "x")
+    with pytest.raises(SystemExit):              # 이미 올린 영상
+        voice.main("comet")
+    assert voice.path("a", "new-story").name != voice.path("a", "comet").name

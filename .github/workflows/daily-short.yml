@@ -184,7 +184,9 @@ jobs:
         if: inputs.edu == 'eng-voice'
         env:
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          MY_VOICE: ${{ secrets.MY_VOICE }}
         run: |
+          sh .github/my_voice.sh
           for v in $EDU_VIDEO; do python -m eng.voice $v; done
           git add eng/voice
           git diff --cached --quiet || { git commit -qm "chore: engineering narration"; .github/push.sh; }
