@@ -13,7 +13,6 @@ def test_ready(s):
     assert all(voice.path(x, s.ID).exists() for _, lines in s.SCENES for x in lines)
     m = publish.metadata(s.ID)
     assert len(m["snippet"]["title"]) <= 100 and len(m["snippet"]["description"].encode()) <= 5000
-    assert m["status"]["privacyStatus"] == "private"
     assert m["snippet"]["description"].split("\n")[2].startswith("0:00 ")
     assert set(s.INFO["chapters"]) <= {n for n, _ in s.SCENES}
 
@@ -21,9 +20,33 @@ def test_ready(s):
 def test_blocks(tmp_path, monkeypatch):
     monkeypatch.setattr(publish, "STATE", tmp_path / "p.json")
     monkeypatch.setattr(publish, "CHANNEL", tmp_path / "c.json")
-    (tmp_path / "c.json").write_text(json.dumps({"channel_id": ""}))
+    monkeypatch.setattr(publish, "PLAN", tmp_path / "s.json")
+    (tmp_path / "c.json").write_text(json.dumps({"name": "공대 사건 파일", "channel_id": ""}))
+    (tmp_path / "s.json").write_text(json.dumps({"comet": "now", "pioneer": "2020-01-01T08:00:00+09:00"}))
+    assert any("너무 가까움" in e for e in publish.reasons("pioneer"))
     assert any("채널 ID" in e for e in publish.reasons("comet"))
     publish.record("comet", status="uploaded")
     assert any("이미 처리됨" in e for e in publish.reasons("comet"))
     with pytest.raises(SystemExit):              # 예약 기록 없이는 올리지 않는다
         publish.upload("comet")
+
+
+@pytest.mark.parametrize("title,ok", [("공대 사건 파일", True), ("다른 채널", False)])
+def test_first_upload_checks_channel(tmp_path, monkeypatch, title, ok):
+    for n, v in {"STATE": {"pioneer": {"status": "uploading"}}, "CHANNEL": {"name": "공대 사건 파일", "channel_id": ""}, "PLAN": {"comet": "now", "pioneer": "2099-01-01T08:00:00+09:00"}}.items():
+        (tmp_path / n).write_text(json.dumps(v))
+        monkeypatch.setattr(publish, n, tmp_path / n)
+    sent = []
+    cid = "UC" + "a" * 22
+    monkeypatch.setattr(publish.youtube, "upload", lambda f, m: sent.append(m) or {"id": "x", "snippet": {"channelId": cid, "channelTitle": title}, "status": m["status"]})
+    monkeypatch.setattr(publish.youtube, "access_token", lambda: "t")
+    monkeypatch.setattr(publish, "thumbnail", lambda sid: tmp_path / "STATE")
+    monkeypatch.setattr(publish.requests, "post", lambda *a, **k: type("R", (), {"ok": True})())
+    if ok:
+        publish.upload("pioneer")
+        assert publish.channel() == cid and publish.status("comet")["privacyStatus"] == "public"
+    else:
+        with pytest.raises(SystemExit):
+            publish.upload("pioneer")
+        assert publish.channel() == "" and publish.state()["pioneer"]["status"] == "wrong_channel"
+    assert sent[0]["status"]["privacyStatus"] == "private" and sent[0]["status"]["publishAt"] == "2098-12-31T23:00:00Z"
