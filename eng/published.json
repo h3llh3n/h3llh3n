@@ -18,5 +18,9 @@
     "status": "uploaded",
     "thumbnail": "ok",
     "at": "2026-12-28T18:46:12+00:00"
+  },
+  "ozone": {
+    "status": "uploading",
+    "at": "2026-12-28T23:49:29+00:00"
   }
 }
