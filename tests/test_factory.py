@@ -242,3 +242,33 @@ def test_publish_slot(monkeypatch):
     assert slot.apply(body) == body             # 이미 지난 시각이면 바로 공개
     monkeypatch.delenv("PUBLISH_AT")
     assert slot.apply(body) == body and slot.note() == {}
+
+
+def test_my_voice(monkeypatch):
+    import base64, io, wave
+    from shorts_factory import my_voice, tts
+    monkeypatch.delenv("MY_VOICE", raising=False)
+    monkeypatch.delenv("ELEVENLABS_API_KEY", raising=False)
+    monkeypatch.delenv("ELEVENLABS_VOICE_ID", raising=False)
+    monkeypatch.setenv("GOOGLE_TTS_API_KEY", "k")
+    v = np.arange(256, dtype=np.float32)
+    assert (my_voice.decode(my_voice.encode(v)) == v).all() and my_voice.base().shape == (256,)
+    with pytest.raises(RuntimeError):
+        my_voice.decode(my_voice.encode(v)[:-8])
+    x = np.sin(np.arange(44100) * .05).astype(np.float32)
+    assert np.abs(my_voice.resample(my_voice.resample(x, 44100, 22050), 22050, 44100) - x)[500:-500].max() < .02
+    b = io.BytesIO()
+    with wave.open(b, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000)
+        w.writeframes((np.sin(np.arange(24000) * .05) * 9000).astype(np.int16).tobytes())
+    asked, used = [], []
+    class R:
+        ok = True
+        def json(self): return {"audioContent": base64.b64encode(b.getvalue()).decode()}
+    monkeypatch.setattr(tts, "_post", lambda *a, **k: asked.append(k["json"]["voice"]["name"]) or R())
+    monkeypatch.setattr(my_voice, "apply", lambda x, sr: used.append(sr) or x)
+    cfg = {"voice": "ko-KR-Chirp3-HD-Leda", "speaking_rate": 1}
+    tts.synthesize("안녕", cfg)
+    monkeypatch.setenv("MY_VOICE", "x")
+    tts.synthesize("안녕", cfg)
+    assert asked == ["ko-KR-Chirp3-HD-Leda", my_voice.BASE] and used == [44100]

@@ -46,12 +46,17 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg libegl1 libgl1
           pip install -q -r requirements.txt
+      - name: 내 목소리 준비
+        env:
+          MY_VOICE: ${{ secrets.MY_VOICE }}
+        run: .github/my_voice.sh
       - name: 음성 만들어 브랜치에 저장
         env:
           STORY: ${{ inputs.voice }}
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          MY_VOICE: ${{ secrets.MY_VOICE }}
         run: |
           python -m longform voice "$STORY"
           git config user.name "github-actions[bot]"
@@ -78,6 +83,10 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg libegl1 libgl1
           pip install -q -r requirements.txt
+      - name: 내 목소리 준비
+        env:
+          MY_VOICE: ${{ secrets.MY_VOICE }}
+        run: .github/my_voice.sh
       - name: 올릴 이야기 고르기
         run: |
           if [ -z "$STORY" ]; then
@@ -96,6 +105,7 @@ jobs:
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          MY_VOICE: ${{ secrets.MY_VOICE }}
         run: |
           python -m longform voice "$STORY"
           python -m longform chapters "$STORY"
@@ -156,6 +166,10 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg libegl1 libgl1
           pip install -q -r requirements.txt
+      - name: 내 목소리 준비
+        env:
+          MY_VOICE: ${{ secrets.MY_VOICE }}
+        run: .github/my_voice.sh
       - name: 공개 시각 정하기
         run: |
           if [ "$DAILY" = true ]; then
@@ -170,6 +184,7 @@ jobs:
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          MY_VOICE: ${{ secrets.MY_VOICE }}
         run: python -m shorts_factory make ${{ env.DO_UPLOAD == 'true' && '--require-voice' || '' }}
       - uses: actions/upload-artifact@v4
         if: env.SKIP != 'true'
