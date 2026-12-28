@@ -48,7 +48,7 @@ jobs:
           pip install -q -r requirements.txt
       - name: 내 목소리 준비
         env:
-          MY_VOICE: dQDRvvLlxL3UPnI+iiMxP/E5hz5S4Bw+noCyvgrvhz/GHRa/0jyJPv8S/r5ayk6/DiSjPhwlnT69goM9O7aKvJaKHD+ASNA+BDb4Pgywf75xAqw+CR52PqUSdL3scN++BFsSPiD2ab7UDLY+Fu+jPpbOOz+Wt6S+Ckx1v+jXiL6ZTqq+tjC3Pg/dKT+8vi6+i/QZv+RC+T2bSIm8t88Zv3/JzD0fx5O9F1s9P7tQqL4RKBW/gAc1P58x0b7bZ5Q+pKuZvjQN577EAlO/KepFPz+uIDw6i3W/h+R4PrQscr9eQ7Y9AuGEvfdf6L4Uwlw6oFUuPkTzlj/iz44+IpsNP1GMP75Oeh0/YYpVv8E6870SzxQ+MCA/vtDT9L+GmSA/J6GDPnCopzyS9+89FoKsPudHub3ZyAG+EpDsPjciA76OSma/3Ifxvq7Gu7ybSXG+xb94vo92472VO1u+irmkv6dSz76KEKa/psPJvuHEFb9VApW+f40iPSmYtb0mNoE/uAoCv8xYcT3GVIg+RUgsvqqK/L4bBKg9mRKcPcQQjj6ClkY/jxMpP3cQXj4eZxe/z2TovtUbaz7SWVfA1EaUP3ustj90ZKS8q+MFv3MfiL56yIu+b+96P1VVRr4yeLW9jB7cPtU4Pb3gUaC/a0yRvxuwNz+7iWjA6488v5CART+L4eE+5H5hvvShasD7wJY9tVxJvoxsYrxwYx6/Oee0vgeZrL/HKxg/dOfFPoXThT/HBs2+FoQwP9UQmr77j/2+tXiIPq5wFb9WKXg+LGz5PQ/pYb9jCRO/UccpPILTBD+c1iA+Z+cLv8HAETygtfY8CeUmv7+ESz753NI+pM5tP0fAx74kfkq/MjMmvqYPbT/uy+s95c2aPcHesT6Eh3O/Qm6mPnxFTD8RwC0+K9zLPvRJTr6V9zY+skL6PXd5ML6/V8S+e4HwPZcYCT92CA+/QW1AP5FsGj/SwU2+KtaxvxYqDD9mJRc/u2ZFPiqRqb6AlQg/bqutvykGd7/OIIw9IRvHPW6xRD6Q46Q+p6l1wH/VI7/plpg+7Krwu6Kq5z76tZA9uSTnvniyGD/hrEw8NufKvrFJEL00RBG/ApgdvxPfAb+m9rO9870GP8X/yL6rzQq/1KgAvxYbIL+OHxI/NpYyv24BoL7fbwe/FQesvwbToj5JuEC/Nj9GPiy5xz36x6e/wusbP9qxuT7BF3I/JCLbvrF8Mb7Ol2A/gXqkPqtyHz7W/N6+lZI9P8KlWD/Bngk/AljyPjbUhb7pvCK/xDMBv56/I77U5Cy9fmYYPqrY073quN2++/ukPeyswb10JC8/gBVsvraTvj6JPF8/Z17fvcBSpb3wjQW+yW4JPg==
+          MY_VOICE: ${{ secrets.MY_VOICE }}
         run: .github/my_voice.sh
       - name: 음성 만들어 브랜치에 저장
         env:
@@ -56,7 +56,7 @@ jobs:
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
-          MY_VOICE: dQDRvvLlxL3UPnI+iiMxP/E5hz5S4Bw+noCyvgrvhz/GHRa/0jyJPv8S/r5ayk6/DiSjPhwlnT69goM9O7aKvJaKHD+ASNA+BDb4Pgywf75xAqw+CR52PqUSdL3scN++BFsSPiD2ab7UDLY+Fu+jPpbOOz+Wt6S+Ckx1v+jXiL6ZTqq+tjC3Pg/dKT+8vi6+i/QZv+RC+T2bSIm8t88Zv3/JzD0fx5O9F1s9P7tQqL4RKBW/gAc1P58x0b7bZ5Q+pKuZvjQN577EAlO/KepFPz+uIDw6i3W/h+R4PrQscr9eQ7Y9AuGEvfdf6L4Uwlw6oFUuPkTzlj/iz44+IpsNP1GMP75Oeh0/YYpVv8E6870SzxQ+MCA/vtDT9L+GmSA/J6GDPnCopzyS9+89FoKsPudHub3ZyAG+EpDsPjciA76OSma/3Ifxvq7Gu7ybSXG+xb94vo92472VO1u+irmkv6dSz76KEKa/psPJvuHEFb9VApW+f40iPSmYtb0mNoE/uAoCv8xYcT3GVIg+RUgsvqqK/L4bBKg9mRKcPcQQjj6ClkY/jxMpP3cQXj4eZxe/z2TovtUbaz7SWVfA1EaUP3ustj90ZKS8q+MFv3MfiL56yIu+b+96P1VVRr4yeLW9jB7cPtU4Pb3gUaC/a0yRvxuwNz+7iWjA6488v5CART+L4eE+5H5hvvShasD7wJY9tVxJvoxsYrxwYx6/Oee0vgeZrL/HKxg/dOfFPoXThT/HBs2+FoQwP9UQmr77j/2+tXiIPq5wFb9WKXg+LGz5PQ/pYb9jCRO/UccpPILTBD+c1iA+Z+cLv8HAETygtfY8CeUmv7+ESz753NI+pM5tP0fAx74kfkq/MjMmvqYPbT/uy+s95c2aPcHesT6Eh3O/Qm6mPnxFTD8RwC0+K9zLPvRJTr6V9zY+skL6PXd5ML6/V8S+e4HwPZcYCT92CA+/QW1AP5FsGj/SwU2+KtaxvxYqDD9mJRc/u2ZFPiqRqb6AlQg/bqutvykGd7/OIIw9IRvHPW6xRD6Q46Q+p6l1wH/VI7/plpg+7Krwu6Kq5z76tZA9uSTnvniyGD/hrEw8NufKvrFJEL00RBG/ApgdvxPfAb+m9rO9870GP8X/yL6rzQq/1KgAvxYbIL+OHxI/NpYyv24BoL7fbwe/FQesvwbToj5JuEC/Nj9GPiy5xz36x6e/wusbP9qxuT7BF3I/JCLbvrF8Mb7Ol2A/gXqkPqtyHz7W/N6+lZI9P8KlWD/Bngk/AljyPjbUhb7pvCK/xDMBv56/I77U5Cy9fmYYPqrY073quN2++/ukPeyswb10JC8/gBVsvraTvj6JPF8/Z17fvcBSpb3wjQW+yW4JPg==
+          MY_VOICE: ${{ secrets.MY_VOICE }}
         run: |
           python -m longform voice "$STORY"
           git config user.name "github-actions[bot]"
@@ -85,7 +85,7 @@ jobs:
           pip install -q -r requirements.txt
       - name: 내 목소리 준비
         env:
-          MY_VOICE: dQDRvvLlxL3UPnI+iiMxP/E5hz5S4Bw+noCyvgrvhz/GHRa/0jyJPv8S/r5ayk6/DiSjPhwlnT69goM9O7aKvJaKHD+ASNA+BDb4Pgywf75xAqw+CR52PqUSdL3scN++BFsSPiD2ab7UDLY+Fu+jPpbOOz+Wt6S+Ckx1v+jXiL6ZTqq+tjC3Pg/dKT+8vi6+i/QZv+RC+T2bSIm8t88Zv3/JzD0fx5O9F1s9P7tQqL4RKBW/gAc1P58x0b7bZ5Q+pKuZvjQN577EAlO/KepFPz+uIDw6i3W/h+R4PrQscr9eQ7Y9AuGEvfdf6L4Uwlw6oFUuPkTzlj/iz44+IpsNP1GMP75Oeh0/YYpVv8E6870SzxQ+MCA/vtDT9L+GmSA/J6GDPnCopzyS9+89FoKsPudHub3ZyAG+EpDsPjciA76OSma/3Ifxvq7Gu7ybSXG+xb94vo92472VO1u+irmkv6dSz76KEKa/psPJvuHEFb9VApW+f40iPSmYtb0mNoE/uAoCv8xYcT3GVIg+RUgsvqqK/L4bBKg9mRKcPcQQjj6ClkY/jxMpP3cQXj4eZxe/z2TovtUbaz7SWVfA1EaUP3ustj90ZKS8q+MFv3MfiL56yIu+b+96P1VVRr4yeLW9jB7cPtU4Pb3gUaC/a0yRvxuwNz+7iWjA6488v5CART+L4eE+5H5hvvShasD7wJY9tVxJvoxsYrxwYx6/Oee0vgeZrL/HKxg/dOfFPoXThT/HBs2+FoQwP9UQmr77j/2+tXiIPq5wFb9WKXg+LGz5PQ/pYb9jCRO/UccpPILTBD+c1iA+Z+cLv8HAETygtfY8CeUmv7+ESz753NI+pM5tP0fAx74kfkq/MjMmvqYPbT/uy+s95c2aPcHesT6Eh3O/Qm6mPnxFTD8RwC0+K9zLPvRJTr6V9zY+skL6PXd5ML6/V8S+e4HwPZcYCT92CA+/QW1AP5FsGj/SwU2+KtaxvxYqDD9mJRc/u2ZFPiqRqb6AlQg/bqutvykGd7/OIIw9IRvHPW6xRD6Q46Q+p6l1wH/VI7/plpg+7Krwu6Kq5z76tZA9uSTnvniyGD/hrEw8NufKvrFJEL00RBG/ApgdvxPfAb+m9rO9870GP8X/yL6rzQq/1KgAvxYbIL+OHxI/NpYyv24BoL7fbwe/FQesvwbToj5JuEC/Nj9GPiy5xz36x6e/wusbP9qxuT7BF3I/JCLbvrF8Mb7Ol2A/gXqkPqtyHz7W/N6+lZI9P8KlWD/Bngk/AljyPjbUhb7pvCK/xDMBv56/I77U5Cy9fmYYPqrY073quN2++/ukPeyswb10JC8/gBVsvraTvj6JPF8/Z17fvcBSpb3wjQW+yW4JPg==
+          MY_VOICE: ${{ secrets.MY_VOICE }}
         run: .github/my_voice.sh
       - name: 올릴 이야기 고르기
         run: |
@@ -105,7 +105,7 @@ jobs:
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
-          MY_VOICE: dQDRvvLlxL3UPnI+iiMxP/E5hz5S4Bw+noCyvgrvhz/GHRa/0jyJPv8S/r5ayk6/DiSjPhwlnT69goM9O7aKvJaKHD+ASNA+BDb4Pgywf75xAqw+CR52PqUSdL3scN++BFsSPiD2ab7UDLY+Fu+jPpbOOz+Wt6S+Ckx1v+jXiL6ZTqq+tjC3Pg/dKT+8vi6+i/QZv+RC+T2bSIm8t88Zv3/JzD0fx5O9F1s9P7tQqL4RKBW/gAc1P58x0b7bZ5Q+pKuZvjQN577EAlO/KepFPz+uIDw6i3W/h+R4PrQscr9eQ7Y9AuGEvfdf6L4Uwlw6oFUuPkTzlj/iz44+IpsNP1GMP75Oeh0/YYpVv8E6870SzxQ+MCA/vtDT9L+GmSA/J6GDPnCopzyS9+89FoKsPudHub3ZyAG+EpDsPjciA76OSma/3Ifxvq7Gu7ybSXG+xb94vo92472VO1u+irmkv6dSz76KEKa/psPJvuHEFb9VApW+f40iPSmYtb0mNoE/uAoCv8xYcT3GVIg+RUgsvqqK/L4bBKg9mRKcPcQQjj6ClkY/jxMpP3cQXj4eZxe/z2TovtUbaz7SWVfA1EaUP3ustj90ZKS8q+MFv3MfiL56yIu+b+96P1VVRr4yeLW9jB7cPtU4Pb3gUaC/a0yRvxuwNz+7iWjA6488v5CART+L4eE+5H5hvvShasD7wJY9tVxJvoxsYrxwYx6/Oee0vgeZrL/HKxg/dOfFPoXThT/HBs2+FoQwP9UQmr77j/2+tXiIPq5wFb9WKXg+LGz5PQ/pYb9jCRO/UccpPILTBD+c1iA+Z+cLv8HAETygtfY8CeUmv7+ESz753NI+pM5tP0fAx74kfkq/MjMmvqYPbT/uy+s95c2aPcHesT6Eh3O/Qm6mPnxFTD8RwC0+K9zLPvRJTr6V9zY+skL6PXd5ML6/V8S+e4HwPZcYCT92CA+/QW1AP5FsGj/SwU2+KtaxvxYqDD9mJRc/u2ZFPiqRqb6AlQg/bqutvykGd7/OIIw9IRvHPW6xRD6Q46Q+p6l1wH/VI7/plpg+7Krwu6Kq5z76tZA9uSTnvniyGD/hrEw8NufKvrFJEL00RBG/ApgdvxPfAb+m9rO9870GP8X/yL6rzQq/1KgAvxYbIL+OHxI/NpYyv24BoL7fbwe/FQesvwbToj5JuEC/Nj9GPiy5xz36x6e/wusbP9qxuT7BF3I/JCLbvrF8Mb7Ol2A/gXqkPqtyHz7W/N6+lZI9P8KlWD/Bngk/AljyPjbUhb7pvCK/xDMBv56/I77U5Cy9fmYYPqrY073quN2++/ukPeyswb10JC8/gBVsvraTvj6JPF8/Z17fvcBSpb3wjQW+yW4JPg==
+          MY_VOICE: ${{ secrets.MY_VOICE }}
         run: |
           python -m longform voice "$STORY"
           python -m longform chapters "$STORY"
@@ -168,7 +168,7 @@ jobs:
           pip install -q -r requirements.txt
       - name: 내 목소리 준비
         env:
-          MY_VOICE: dQDRvvLlxL3UPnI+iiMxP/E5hz5S4Bw+noCyvgrvhz/GHRa/0jyJPv8S/r5ayk6/DiSjPhwlnT69goM9O7aKvJaKHD+ASNA+BDb4Pgywf75xAqw+CR52PqUSdL3scN++BFsSPiD2ab7UDLY+Fu+jPpbOOz+Wt6S+Ckx1v+jXiL6ZTqq+tjC3Pg/dKT+8vi6+i/QZv+RC+T2bSIm8t88Zv3/JzD0fx5O9F1s9P7tQqL4RKBW/gAc1P58x0b7bZ5Q+pKuZvjQN577EAlO/KepFPz+uIDw6i3W/h+R4PrQscr9eQ7Y9AuGEvfdf6L4Uwlw6oFUuPkTzlj/iz44+IpsNP1GMP75Oeh0/YYpVv8E6870SzxQ+MCA/vtDT9L+GmSA/J6GDPnCopzyS9+89FoKsPudHub3ZyAG+EpDsPjciA76OSma/3Ifxvq7Gu7ybSXG+xb94vo92472VO1u+irmkv6dSz76KEKa/psPJvuHEFb9VApW+f40iPSmYtb0mNoE/uAoCv8xYcT3GVIg+RUgsvqqK/L4bBKg9mRKcPcQQjj6ClkY/jxMpP3cQXj4eZxe/z2TovtUbaz7SWVfA1EaUP3ustj90ZKS8q+MFv3MfiL56yIu+b+96P1VVRr4yeLW9jB7cPtU4Pb3gUaC/a0yRvxuwNz+7iWjA6488v5CART+L4eE+5H5hvvShasD7wJY9tVxJvoxsYrxwYx6/Oee0vgeZrL/HKxg/dOfFPoXThT/HBs2+FoQwP9UQmr77j/2+tXiIPq5wFb9WKXg+LGz5PQ/pYb9jCRO/UccpPILTBD+c1iA+Z+cLv8HAETygtfY8CeUmv7+ESz753NI+pM5tP0fAx74kfkq/MjMmvqYPbT/uy+s95c2aPcHesT6Eh3O/Qm6mPnxFTD8RwC0+K9zLPvRJTr6V9zY+skL6PXd5ML6/V8S+e4HwPZcYCT92CA+/QW1AP5FsGj/SwU2+KtaxvxYqDD9mJRc/u2ZFPiqRqb6AlQg/bqutvykGd7/OIIw9IRvHPW6xRD6Q46Q+p6l1wH/VI7/plpg+7Krwu6Kq5z76tZA9uSTnvniyGD/hrEw8NufKvrFJEL00RBG/ApgdvxPfAb+m9rO9870GP8X/yL6rzQq/1KgAvxYbIL+OHxI/NpYyv24BoL7fbwe/FQesvwbToj5JuEC/Nj9GPiy5xz36x6e/wusbP9qxuT7BF3I/JCLbvrF8Mb7Ol2A/gXqkPqtyHz7W/N6+lZI9P8KlWD/Bngk/AljyPjbUhb7pvCK/xDMBv56/I77U5Cy9fmYYPqrY073quN2++/ukPeyswb10JC8/gBVsvraTvj6JPF8/Z17fvcBSpb3wjQW+yW4JPg==
+          MY_VOICE: ${{ secrets.MY_VOICE }}
         run: .github/my_voice.sh
       - name: 공개 시각 정하기
         run: |
@@ -184,7 +184,7 @@ jobs:
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
-          MY_VOICE: dQDRvvLlxL3UPnI+iiMxP/E5hz5S4Bw+noCyvgrvhz/GHRa/0jyJPv8S/r5ayk6/DiSjPhwlnT69goM9O7aKvJaKHD+ASNA+BDb4Pgywf75xAqw+CR52PqUSdL3scN++BFsSPiD2ab7UDLY+Fu+jPpbOOz+Wt6S+Ckx1v+jXiL6ZTqq+tjC3Pg/dKT+8vi6+i/QZv+RC+T2bSIm8t88Zv3/JzD0fx5O9F1s9P7tQqL4RKBW/gAc1P58x0b7bZ5Q+pKuZvjQN577EAlO/KepFPz+uIDw6i3W/h+R4PrQscr9eQ7Y9AuGEvfdf6L4Uwlw6oFUuPkTzlj/iz44+IpsNP1GMP75Oeh0/YYpVv8E6870SzxQ+MCA/vtDT9L+GmSA/J6GDPnCopzyS9+89FoKsPudHub3ZyAG+EpDsPjciA76OSma/3Ifxvq7Gu7ybSXG+xb94vo92472VO1u+irmkv6dSz76KEKa/psPJvuHEFb9VApW+f40iPSmYtb0mNoE/uAoCv8xYcT3GVIg+RUgsvqqK/L4bBKg9mRKcPcQQjj6ClkY/jxMpP3cQXj4eZxe/z2TovtUbaz7SWVfA1EaUP3ustj90ZKS8q+MFv3MfiL56yIu+b+96P1VVRr4yeLW9jB7cPtU4Pb3gUaC/a0yRvxuwNz+7iWjA6488v5CART+L4eE+5H5hvvShasD7wJY9tVxJvoxsYrxwYx6/Oee0vgeZrL/HKxg/dOfFPoXThT/HBs2+FoQwP9UQmr77j/2+tXiIPq5wFb9WKXg+LGz5PQ/pYb9jCRO/UccpPILTBD+c1iA+Z+cLv8HAETygtfY8CeUmv7+ESz753NI+pM5tP0fAx74kfkq/MjMmvqYPbT/uy+s95c2aPcHesT6Eh3O/Qm6mPnxFTD8RwC0+K9zLPvRJTr6V9zY+skL6PXd5ML6/V8S+e4HwPZcYCT92CA+/QW1AP5FsGj/SwU2+KtaxvxYqDD9mJRc/u2ZFPiqRqb6AlQg/bqutvykGd7/OIIw9IRvHPW6xRD6Q46Q+p6l1wH/VI7/plpg+7Krwu6Kq5z76tZA9uSTnvniyGD/hrEw8NufKvrFJEL00RBG/ApgdvxPfAb+m9rO9870GP8X/yL6rzQq/1KgAvxYbIL+OHxI/NpYyv24BoL7fbwe/FQesvwbToj5JuEC/Nj9GPiy5xz36x6e/wusbP9qxuT7BF3I/JCLbvrF8Mb7Ol2A/gXqkPqtyHz7W/N6+lZI9P8KlWD/Bngk/AljyPjbUhb7pvCK/xDMBv56/I77U5Cy9fmYYPqrY073quN2++/ukPeyswb10JC8/gBVsvraTvj6JPF8/Z17fvcBSpb3wjQW+yW4JPg==
+          MY_VOICE: ${{ secrets.MY_VOICE }}
         run: python -m shorts_factory make ${{ env.DO_UPLOAD == 'true' && '--require-voice' || '' }}
       - uses: actions/upload-artifact@v4
         if: env.SKIP != 'true'
