@@ -6,7 +6,7 @@ from pathlib import Path
 
 import requests
 
-from shorts_factory import youtube
+from shorts_factory import slot, youtube
 from shorts_factory.__main__ import now
 
 from . import catalog, render
@@ -15,7 +15,7 @@ THUMB = "https://www.googleapis.com/upload/youtube/v3/thumbnails/set"
 
 
 def save(name, **entry):
-    catalog.STATE.write_text(json.dumps(catalog.published() | {name: entry | {"at": now()}}, ensure_ascii=False, indent=2) + "\n", "utf-8")
+    catalog.STATE.write_text(json.dumps(catalog.published() | {name: entry | {"at": now()} | slot.note()}, ensure_ascii=False, indent=2) + "\n", "utf-8")
 
 
 def metadata(name):
@@ -53,6 +53,7 @@ def main():
         return
     if catalog.published().get(name, {}).get("status") != "uploading":
         raise SystemExit("먼저 reserve 를 실행하세요")
+    body = slot.apply(body)
     try:
         r = youtube.upload(video, body)
     except Exception as e:
@@ -67,7 +68,7 @@ def main():
     except Exception as e:                  # 영상은 이미 올라갔으므로 썸네일 실패로 멈추지 않는다
         result = str(e)[:300]
     save(name, **entry, thumbnail=result)
-    print(f"https://youtu.be/{r['id']} ({entry['privacy']}) 썸네일: {result}")
+    print(f"https://youtu.be/{r['id']} ({entry['privacy']}, 예약 {r.get('status', {}).get('publishAt')}) 썸네일: {result}")
 
 
 if __name__ == "__main__":

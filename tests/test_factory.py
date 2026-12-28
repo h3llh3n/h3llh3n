@@ -223,3 +223,22 @@ def test_tts_waits_when_busy(monkeypatch):
     monkeypatch.setattr(tts.time, "sleep", waits.append)
     assert tts._post("x").status_code == 200 and len(waits) == 2
     assert tts._post("x").status_code == 400 and len(waits) == 2    # 설정 오류는 바로 알린다
+
+
+def test_publish_slot(monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    from shorts_factory import slot
+    t = lambda *a: datetime(2026, 12, *a, tzinfo=timezone.utc)
+    assert slot.upcoming(t(28, 6, 40)) == slot.upcoming(t(27, 17, 17)) == slot.upcoming(t(28, 4, 30)) == "2026-12-28T09:43:00Z"
+    assert slot.upcoming(t(28, 9, 20)) == "2026-12-29T09:43:00Z"
+    at = "2026-12-28T09:43:00Z"
+    assert slot.taken({"a": {"status": "published", "publish_at": at}}, at) and slot.taken({"a": {"status": "uploading", "publish_at": at}}, at)
+    assert not slot.taken({"a": {"status": "failed", "publish_at": at}, "b": {"status": "published"}}, at)
+    body = {"status": {"privacyStatus": "public"}}
+    later = (datetime.now(timezone.utc) + timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    monkeypatch.setenv("PUBLISH_AT", later)
+    assert slot.apply(body)["status"] == {"privacyStatus": "private", "publishAt": later}
+    monkeypatch.setenv("PUBLISH_AT", at.replace("2026", "2020"))
+    assert slot.apply(body) == body             # 이미 지난 시각이면 바로 공개
+    monkeypatch.delenv("PUBLISH_AT")
+    assert slot.apply(body) == body and slot.note() == {}
