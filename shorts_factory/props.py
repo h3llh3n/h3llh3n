@@ -60,6 +60,8 @@ def _font(size):
 
 def text(c, s, x, y, size, col, a=1.0):
     f = _font(size)
+    if 0 in f.textToGlyphs(s):
+        raise ValueError(f"글꼴에 없는 글자: {s}")
     c.drawString(s, x - f.measureText(s) / 2, y + size * .35, f, fill(col, a))
 
 
