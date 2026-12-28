@@ -49,3 +49,10 @@
 - 사망자가 있는 사고는 희화화하지 않는다. 확인하지 못한 것은 단정하지 않는다.
 - 키와 비밀번호를 채팅이나 저장소에 넣지 않는다.
 - 운영자 허락 없이 공개하거나 main 에 합치지 않는다. `edu/`, `longform/`, `shorts_factory/` 는 다른 세션이 쓰므로 고치지 않는다.
+
+## 업로드 (운영자가 정한 것)
+
+- 매일 1편, 한국 시간 오전 8시 예약 공개. 채널: https://www.youtube.com/channel/UCCcWyL84X62iUyXSGq2K4UQ
+- 001 은 2026-12-29 바로 공개, 002 는 2026-12-30 오전 8시 예약. 기록은 `eng/published.json`
+- 새 편: 이야기 파일에 `INFO`, 그림 파일에 `thumb` 를 만들고, `eng/schedule.json` 에 시각을 적은 뒤 `daily-short.yml` 을 `edu=eng-publish`, `edu_video=<이야기>` 로 실행
+- 로그인 권한은 업로드뿐이라 올린 뒤의 수정, 예약 변경, 삭제는 운영자가 YouTube 스튜디오에서 한다
