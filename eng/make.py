@@ -131,7 +131,7 @@ def main(sid):
     Image.fromarray(lines).save(OUT / "scan.png")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-i", str(OUT / f"{sid}.txt"), "-i", str(OUT / "scan.png"), "-i", str(OUT / f"{sid}.wav"),
                     "-filter_complex", f"[0:v]scale={W * SCALE}:{H * SCALE}:flags=neighbor[a];[a][1:v]overlay,format=yuv420p[v]", "-map", "[v]", "-map", "2:a",
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(OUT / f"{sid}.mp4")], check=True)
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11,alimiter=limit=0.8:level=false", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(OUT / f"{sid}.mp4")], check=True)
     for p in OUT.glob(f"{sid}_*.mkv"): p.unlink()
     print(f"{total:.1f}초", OUT / f"{sid}.mp4")
 
