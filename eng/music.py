@@ -1,4 +1,5 @@
 """분위기에 맞춘 배경음악과 효과음. 모두 여기서 새로 만든다."""
+import importlib
 import wave
 
 import numpy as np
@@ -102,27 +103,22 @@ FX = {
 }
 
 
-def cues(scs):
-    """(시각, 효과음). 장면 그림의 사건과 같은 때"""
+def cues(scs, events):
+    """(시각, 효과음). events: (장면, 문장 번호, 지난 초, 효과음). 초가 음수면 문장 끝에서 거꾸로, 함수면 문장 길이로 계산"""
     out = []
     for s in scs:
         at, d, t0 = s["at"], s["dur"], s["start"]
         if t0: out.append((t0 - .17, "sweep"))
         gap = lambda i: (at[i + 1] - at[i]) if i + 1 < len(at) else d[i] + .3
-        for name, i, off, fx in EVENTS:
+        for name, i, off, fx in events:
             if name == s["name"]:
+                off = off(gap(i)) if callable(off) else off
                 out.append((t0 + at[i] + (off if off >= 0 else gap(i) + off), fx))
-        if s["name"] == "open": out.append((t0 + at[1] + gap(1) * .72, "boom")); out.append((t0 + at[1] + gap(1) * .72, "static"))
     return out
 
 
-EVENTS = [("open", 3, 0, "snap"), ("open", 3, 1.3, "snap"), ("open", 5, .9, "boom"), ("stress", 0, 0, "boom"), ("flow", 0, 0, "boom"), ("fatigue", 0, 0, "boom"),
-          ("flow", 3, 0, "snap"), ("flow", 5, 1.6, "ding"), ("fatigue", 3, -.5, "snap"), ("crack", 1, 0, "ding"), ("crack", 2, .3, "creak"), ("crack", 2, 2, "creak"), ("crack", 3, 1.7, "boom"), ("crack", 3, 1.7, "snap"),
-          ("tank", 4, 1.7, "boom"), ("tank", 6, 1.7, "snap"), ("tank", 6, 1.7, "boom"), ("truth", 1, 1.5, "snap"), ("truth", 4, 1.8, "ding"), ("trick", 3, .6, "creak"), ("trick", 6, 1.2, "ding"),
-          ("legacy", 2, 2.2, "ding"), ("close", 1, 0, "ding"), ("close", 2, 0, "ding"), ("close", 3, 0, "ding"), ("close", 5, 0, "boom")]
-
-
-def mix(sid, scs, total, mood, path):
+def mix(sid, scs, total, path):
+    art = importlib.import_module(f"eng.stories.{sid}_art")
     n = int(total * SR)
     v, fx, gate, m = np.zeros(n, np.float32), np.zeros(n, np.float32), np.zeros(n, np.float32), np.zeros((2, n), np.float32)
 
@@ -134,13 +130,13 @@ def mix(sid, scs, total, mood, path):
             put(v, w, s["start"] + a); gate[int((s["start"] + a - .1) * SR):int((s["start"] + a + d + .2) * SR)] = 1
     blocks = []
     for s in scs:
-        k = mood[s["name"]]
+        k = art.MOOD[s["name"]]
         if blocks and blocks[-1][0] == k: blocks[-1][2] += s["len"]
         else: blocks.append([k, s["start"], s["len"]])
     for i, (k, a, d) in enumerate(blocks):
         put(m, bed(k, d + .3, i), a)
     m *= .055 / np.sqrt((m ** 2).mean())
-    for t, k in cues(scs): put(fx, FX[k]().astype(np.float32), t)
+    for t, k in cues(scs, art.EVENTS): put(fx, FX[k]().astype(np.float32), t)
     # 목소리에 아주 옅은 울림
     e = int(.09 * SR); wet = np.zeros_like(v); wet[e:] = v[:-e] * .10; wet[2 * e:] += v[:-2 * e] * .05
     g = np.convolve(gate[::64], np.ones(180) / 180, "same")

@@ -926,3 +926,7 @@ def close(g, t, L):
 
 SCENES = {"open": open_, "title": title, "sky": sky, "stress": stress, "hoop": hoop, "flow": flow, "fatigue": fatigue, "crack": crack, "curve": curve, "tank": tank, "truth": truth, "trick": trick, "legacy": legacy, "close": close}
 MOOD = {"open": "dread", "title": "title", "sky": "mystery", "stress": "pulse", "hoop": "pulse", "flow": "mystery", "fatigue": "pulse", "crack": "dread", "curve": "mystery", "tank": "tense", "truth": "mystery", "trick": "tense", "legacy": "hope", "close": "hope"}
+EVENTS = [("open", 1, lambda d: d * .72, "boom"), ("open", 1, lambda d: d * .72, "static"), ("open", 3, 0, "snap"), ("open", 3, 1.3, "snap"), ("open", 5, .9, "boom"), ("stress", 0, 0, "boom"), ("flow", 0, 0, "boom"), ("fatigue", 0, 0, "boom"),
+          ("flow", 3, 0, "snap"), ("flow", 5, 1.6, "ding"), ("fatigue", 3, -.5, "snap"), ("crack", 1, 0, "ding"), ("crack", 2, .3, "creak"), ("crack", 2, 2, "creak"), ("crack", 3, 1.7, "boom"), ("crack", 3, 1.7, "snap"),
+          ("tank", 4, 1.7, "boom"), ("tank", 6, 1.7, "snap"), ("tank", 6, 1.7, "boom"), ("truth", 1, 1.5, "snap"), ("truth", 4, 1.8, "ding"), ("trick", 3, .6, "creak"), ("trick", 6, 1.2, "ding"),
+          ("legacy", 2, 2.2, "ding"), ("close", 1, 0, "ding"), ("close", 2, 0, "ding"), ("close", 3, 0, "ding"), ("close", 5, 0, "boom")]

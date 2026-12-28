@@ -121,9 +121,8 @@ def main(sid):
     OUT.mkdir(parents=True, exist_ok=True)
     story, scs = plan(sid)
     total = sum(s["len"] for s in scs)
-    art = importlib.import_module(f"eng.stories.{sid}_art")
     with ProcessPoolExecutor(4) as ex:
-        m = ex.submit(music.mix, sid, scs, total, art.MOOD, str(OUT / f"{sid}.wav"))
+        m = ex.submit(music.mix, sid, scs, total, str(OUT / f"{sid}.wav"))
         list(ex.map(render, [(sid, k) for k in sorted(range(len(scs)), key=lambda k: -scs[k]["len"])]))
         print(m.result())
     (OUT / f"{sid}.txt").write_text("".join(f"file '{sid}_{k:02d}.mkv'\n" for k in range(len(scs))))
