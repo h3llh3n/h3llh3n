@@ -930,3 +930,13 @@ EVENTS = [("open", 1, lambda d: d * .72, "boom"), ("open", 1, lambda d: d * .72,
           ("flow", 3, 0, "snap"), ("flow", 5, 1.6, "ding"), ("fatigue", 3, -.5, "snap"), ("crack", 1, 0, "ding"), ("crack", 2, .3, "creak"), ("crack", 2, 2, "creak"), ("crack", 3, 1.7, "boom"), ("crack", 3, 1.7, "snap"),
           ("tank", 4, 1.7, "boom"), ("tank", 6, 1.7, "snap"), ("tank", 6, 1.7, "boom"), ("truth", 1, 1.5, "snap"), ("truth", 4, 1.8, "ding"), ("trick", 3, .6, "creak"), ("trick", 6, 1.2, "ding"),
           ("legacy", 2, 2.2, "ding"), ("close", 1, 0, "ding"), ("close", 2, 0, "ding"), ("close", 3, 0, "ding"), ("close", 5, 0, "boom")]
+
+
+def thumb(g):
+    """썸네일. 왼쪽 위 320x180 만 쓴다."""
+    g.sky((0, "#0c1733"), (.45, "#2c5a94"), (.68, "#8fa9c4"))
+    clouds(g, 0, 150, "#cfe0ee", 0, 6, 9)
+    comet(g, 214, 128, 1.25, WHITE)
+    g.line([(196, 108), (202, 118), (197, 126), (206, 134), (200, 144)], INK, 5); g.line([(196, 108), (202, 118), (197, 126), (206, 134), (200, 144)], RED, 2)
+    sparks(g, 200, 122, .3, 40, 5, 150)
+    g.text("비행기를", 10, 8, WHITE, 14, 3, edge=INK); g.text("찢은 범인", 10, 54, AMBER, 14, 3, edge=INK)

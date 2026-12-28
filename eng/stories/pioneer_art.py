@@ -881,3 +881,13 @@ EVENTS = [("open", 3, 1.6, "static"), ("open", 4, 0, "creak"), ("open", 5, 2.3, 
           ("light", 0, 0, "boom"), ("light", 1, 1.2, "snap"), ("light", 2, .5, "ding"), ("light", 5, .6, "ding"), ("rtg", 1, 1.8, "ding"), ("rtg", 3, 2.6, "ding"), ("rtg", 4, 1.4, "snap"),
           ("recoil", 0, 2.4, "ding"), ("recoil", 2, 2, "snap"), ("recoil", 3, 0, "boom"), ("recoil", 4, 1.4, "ding"), ("tapes", 0, 2.4, "boom"), ("tapes", 1, 0, "static"), ("tapes", 2, 3, "ding"), ("tapes", 4, 0, "static"),
           ("proof", 0, 0, "boom"), ("proof", 3, 2.4, "ding"), ("proof", 4, 4, "ding"), ("proof", 5, 2.6, "boom"), ("proof", 6, 1.3, "ding"), ("close", 1, 0, "ding"), ("close", 2, 0, "ding"), ("close", 3, 0, "ding"), ("close", 4, 1.6, "boom"), ("close", 6, 0, "boom")]
+
+
+def thumb(g):
+    """썸네일. 왼쪽 위 320x180 만 쓴다."""
+    space(g, 0, 0, 3)
+    for i in range(9): g.rect(14 + i * 13, 132 + (i % 2) * 3, 9, 4, mix(VOID, RED, .3 + i / 12))
+    for s in (-1, 0, 1): g.line([(132, 133 + s * 17), (166, 133 + s * 10)], RED, 6)
+    g.line([(132, 112), (132, 154)], RED, 7)
+    probe(g, 204, 126, 1.35, "#d5dde8", hot=.6)
+    g.text("누가 우주선을", 10, 8, WHITE, 14, 2, edge=INK); g.text("붙잡았나?", 10, 42, AMBER, 14, 3, edge=INK)

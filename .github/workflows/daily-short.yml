@@ -194,6 +194,51 @@ jobs:
         run: |
           git add edu/published.json edu/build
           git diff --cached --quiet || { git commit -qm "chore: record edu result"; .github/push.sh; }
+  eng:
+    # 공대 사건 파일: eng-login 은 로그인 확인만, eng-publish 는 검사를 통과하면 비공개로 한 번 올린다
+    if: github.event_name == 'workflow_dispatch' && (inputs.edu == 'eng-login' || inputs.edu == 'eng-publish')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SID: ${{ inputs.edu_video }}
+      YT_CLIENT_ID: ${{ secrets.ENG_YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.ENG_YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.ENG_YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt pillow scipy
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: 로그인 확인
+        run: python -m eng.publish login
+      - name: 영상 만들고 검사하기
+        if: inputs.edu == 'eng-publish'
+        run: |
+          python -m eng.make "$SID"
+          python -m eng.publish prepare "$SID"
+          python -m eng.publish check "$SID"
+      - name: 업로드 예약 기록 (중복 업로드 방지)
+        if: inputs.edu == 'eng-publish'
+        run: |
+          python -m eng.publish reserve "$SID"
+          git add eng/published.json
+          git commit -qm "chore: reserve engineering video"
+          .github/push.sh
+      - name: 비공개 업로드
+        if: inputs.edu == 'eng-publish'
+        run: python -m eng.publish upload "$SID"
+      - name: 결과 기록
+        if: always() && inputs.edu == 'eng-publish'
+        run: |
+          git add eng/published.json
+          git diff --cached --quiet || { git commit -qm "chore: record engineering result"; .github/push.sh; }
   run:
     # 저장소 변수 SHORTS_ENABLED=true 를 설정하기 전에는 예약 실행이 아무 일도 하지 않는다
     if: (github.event_name == 'workflow_dispatch' && inputs.voice == '' && inputs.publish == '' && inputs.preview == '' && inputs.edu == '') || (github.event_name == 'schedule' && vars.SHORTS_ENABLED == 'true')

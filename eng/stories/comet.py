@@ -18,3 +18,10 @@ SCENES = [
  ("legacy", ["코멧 이후, 비행기는 달라졌습니다.", "창문은 더 둥글게, 껍질은 더 두껍게.", "균열이 생겨도 멈추도록 띠를 덧대고, 자라기 전에 찾아냅니다.", "이 사고를 조사하던 호주의 과학자, 데이비드 워런은,", "마지막 순간을 기록하는 장치를 떠올렸습니다. 바로 블랙박스입니다."]),
  ("close", ["사건을 정리하죠.", "응력. 힘이 얼마나 몰려 있는가.", "응력 집중. 구멍과 모서리에서 커진다.", "피로. 작은 힘도 되풀이되면 쇠를 끊는다.", "실패를 끝까지 들여다본 사람들이, 오늘의 하늘을 지키고 있습니다.", "다음 사건 파일에서, 만나겠습니다."]),
 ]
+INFO = {
+ "title": "세계 최초의 제트 여객기는 왜 하늘에서 부서졌나 | 금속 피로, 응력 집중",
+ "summary": "1954년, 세계 최초의 제트 여객기 코멧이 두 번 연달아 하늘에서 부서졌습니다. 응력, 응력 집중, 피로를 단서로 원인을 추적합니다.",
+ "chapters": {"open": "사건 발생", "sky": "풍선이 된 비행기", "stress": "단서 1. 응력", "hoop": "둥근 통의 응력", "flow": "단서 2. 응력 집중", "fatigue": "단서 3. 피로", "crack": "균열이 자라는 과정", "curve": "S-N 곡선", "tank": "물탱크 실험", "truth": "네모난 창문의 진실", "trick": "시험이 속은 까닭", "legacy": "달라진 비행기", "close": "사건 정리"},
+ "tags": ["재료역학", "금속 피로", "응력 집중", "코멧", "비행기 사고 조사", "S-N 곡선"],
+ "sources": ["https://www.faa.gov/lessons_learned/transport_airplane/accidents/G-ALYV", "https://asn.flightsafety.org/reports/1954/19540408_COMT_G-ALYY.pdf", "https://en.wikipedia.org/wiki/De_Havilland_Comet", "https://en.wikipedia.org/wiki/Fatigue_limit"],
+}
