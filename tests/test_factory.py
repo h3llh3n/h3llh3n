@@ -272,3 +272,29 @@ def test_my_voice(monkeypatch):
     monkeypatch.setenv("MY_VOICE", "x")
     tts.synthesize("안녕", cfg)
     assert asked == ["ko-KR-Chirp3-HD-Leda", my_voice.BASE] and used == [44100]
+
+
+OWN = {k: render.custom_scenes(k) for k in SCRIPTS if render.custom_scenes(k)}
+
+
+@pytest.mark.parametrize("sid", OWN)
+def test_custom_scenes(sid):
+    """전용 장면은 문장 수와 맞고, 처음부터 끝까지 그려지며, 멈춘 그림이 아니다."""
+    name, fns = OWN[sid]
+    assert len(fns) == len(set(fns)) == len(SCRIPTS[sid].beats)
+    surf = render.skia.Surface(render.W, render.H)
+    for f in fns:
+        seen = []
+        for d in (2.6, 7.0):
+            for k in (.01, .5, 1):
+                surf.getCanvas().clear(0xff000000)
+                n = surf.getCanvas().getSaveCount()
+                f(surf.getCanvas(), d * k, d)
+                assert surf.getCanvas().getSaveCount() == n, f.__name__
+                seen.append(surf.toarray()[::8, ::8].astype(int))
+        assert abs(seen[3] - seen[4]).mean() > .3, f"{f.__name__}: 움직임이 거의 없음"
+
+
+def test_custom_scenes_are_not_reused():
+    names = [f.__name__ for _, fns in OWN.values() for f in fns]
+    assert len(names) == len(set(names))

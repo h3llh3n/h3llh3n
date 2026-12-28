@@ -1,4 +1,5 @@
 """대본 -> 1080x1920 mp4."""
+import importlib
 import re
 import subprocess
 import tempfile
@@ -28,6 +29,21 @@ class Shot:
     dur: float
     speech: float
     source: str = ""
+    custom: str = ""                # "s005:0" 이면 custom/s005.py 의 첫 장면
+
+
+def custom_scenes(script_id):
+    """이 대본만을 위해 그린 장면들. 없으면 None (공용 장면을 쓴다)."""
+    name = "s" + script_id.split("-")[0]
+    if (Path(__file__).parent / "custom" / f"{name}.py").exists():
+        return name, importlib.import_module(f".custom.{name}", __package__).SCENES
+
+
+def painter(shot):
+    if not shot.custom:
+        return SCENES[shot.scene]
+    name, i = shot.custom.split(":")
+    return importlib.import_module(f".custom.{name}", __package__).SCENES[int(i)]
 
 
 @lru_cache(None)
@@ -177,7 +193,7 @@ def draw(c, shots, title, t, cfg, frame=0):
         c.translate(W / 2, H * .7)
         c.scale(z, z)
         c.translate(-W / 2, -H * .7)
-        SCENES[s.scene](c, lt + .6, s.dur + .6)
+        painter(s)(c, lt + .6, s.dur + .6)
         c.restore()
         if alpha is not None:
             c.restore()
@@ -219,13 +235,18 @@ def _segment(job):
 def timeline(script, quotes, cfg):
     """대본 -> (장면 목록, 음성 목록, 전체 길이)."""
     shots, voices, t = [], [], 0.0
+    own = custom_scenes(script.id)
+    if own and len(own[1]) != len(script.beats):
+        raise ValueError(f"{script.id}: 전용 장면 {len(own[1])}개와 문장 {len(script.beats)}개가 다릅니다")
+    if not own:
+        print(f"::warning::{script.id}: 전용 장면이 없어 공용 배경을 씁니다")
     for b in script.beats:
         v = tts.synthesize(b.plain, cfg)
         speech = len(v) / tts.SR if v is not None else tts.estimate(b.plain, cfg)
         lead = .25 if shots else .1
         dur = lead + speech + cfg["beat_padding"] + (.6 if b.role == "quote" else 0)
         src = quotes[script.quote_id].source if b.role == "quote" else ""
-        shots.append(Shot(b.scene, b.role, b.text, t, dur, speech + lead, src))
+        shots.append(Shot(b.scene, b.role, b.text, t, dur, speech + lead, src, f"{own[0]}:{len(shots)}" if own else ""))
         if v is not None:
             voices.append((t + lead, v))
         t += dur
