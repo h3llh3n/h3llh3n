@@ -1,4 +1,5 @@
 """내레이션. ElevenLabs(내 목소리)가 설정돼 있으면 우선 쓰고, 없으면 Google TTS 를 쓴다.
+MY_VOICE 가 있으면 Google 음성에 채널 주인의 음색을 입힌다 (my_voice.py).
 
 둘 다 없으면 자막+음악만으로 만든다.
 """
@@ -12,6 +13,8 @@ import wave
 
 import numpy as np
 import requests
+
+from . import my_voice
 
 ELEVEN = "https://api.elevenlabs.io/v1/text-to-speech/"
 URL = "https://texttospeech.googleapis.com/v1/text:synthesize"
@@ -72,11 +75,13 @@ def synthesize(text, cfg):
         return None
     r = _post(URL, headers={"X-Goog-Api-Key": key}, timeout=60, json={
         "input": {"text": text},
-        "voice": {"languageCode": "ko-KR", "name": cfg["voice"]},
+        "voice": {"languageCode": "ko-KR", "name": my_voice.BASE if my_voice.on() else cfg["voice"]},
         "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": 24000,
                         "speakingRate": cfg["speaking_rate"]}})
     if not r.ok:
         raise RuntimeError(f"TTS 실패 {r.status_code}: {r.text[:400]}")
     with wave.open(io.BytesIO(base64.b64decode(r.json()["audioContent"]))) as w:
         pcm = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+        if my_voice.on():
+            return _trim(my_voice.apply(_resample(pcm, w.getframerate()), SR))
         return _trim(_resample(pcm, w.getframerate()))
