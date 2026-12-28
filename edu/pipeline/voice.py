@@ -1,18 +1,32 @@
 """Step 5. 음성과 자막. 음성 키는 GitHub Actions 에만 있으므로 거기서 만들어 edu/voice 에 저장한다."""
+import json
+import os
 import re
 import subprocess
 
 import numpy as np
 
-from shorts_factory import tts
+from shorts_factory import my_voice, tts
 
 from .common import ROOT, BUILD, VIDEO, VOICE_CFG, load, save, sha, stop
 
 DIR = ROOT / "voice" / VIDEO
+NOTE = DIR / "voice.json"               # 이 영상의 목소리. 없으면 처음 목소리로 만든 영상이다
+MINE = f"운영자 본인 음색 (바탕 {my_voice.BASE})"
+
+
+def name():
+    return json.loads(NOTE.read_text("utf-8"))["voice"] if NOTE.exists() else VOICE_CFG["voice"]
+
+
+def choose():
+    """새 영상을 처음 만들 때 한 번 정한다. 한 영상 안에서 목소리가 섞이지 않게 한다."""
+    if not NOTE.exists() and not list(DIR.glob("*.mp3")):
+        NOTE.write_text(json.dumps({"voice": MINE if my_voice.on() else VOICE_CFG["voice"]}, ensure_ascii=False) + "\n", "utf-8")
 
 
 def path(text):
-    return DIR / (sha(f"{VOICE_CFG['voice']}|{VOICE_CFG['speaking_rate']}|{text}")[:16] + ".mp3")
+    return DIR / (sha(f"{name()}|{VOICE_CFG['speaking_rate']}|{text}")[:16] + ".mp3")
 
 
 def cached(text):
@@ -27,6 +41,12 @@ def make():
     """없는 문장만 새로 만든다."""
     DIR.mkdir(parents=True, exist_ok=True)
     lines = [x for s in load("script.json")["segments"] for x in s["sentences"]]
+    choose()
+    if not all(path(x).exists() for x in lines) and (name() == MINE) != my_voice.on():
+        # 이미 있는 영상의 대본을 고칠 때: 처음 정한 목소리로만 이어서 만든다
+        if name() == MINE:
+            raise SystemExit("본인 목소리로 만든 영상인데 MY_VOICE 가 없습니다")
+        os.environ.pop("MY_VOICE")
     for x in lines:
         if not path(x).exists():
             v = tts.synthesize(x, VOICE_CFG)
@@ -64,5 +84,5 @@ def run():
     errors += [f"자막 겹침 {b[2]}" for a, b in zip(cues, cues[1:]) if b[0] < a[1]]
     stop(errors, "5 음성·자막")
     (BUILD / "final.srt").write_text("".join(f"{i}\n{stamp(a)} --> {stamp(b)}\n{x}\n\n" for i, (a, b, x) in enumerate(cues, 1)), "utf-8")
-    save("voice.json", {"voice": VOICE_CFG["voice"], "ai_voice": True, "sentences": len(cues), "max_diff_sec": .05})
+    save("voice.json", {"voice": name(), "ai_voice": True, "sentences": len(cues), "max_diff_sec": .05})
     return f"자막 {len(cues)}개, 음성과 길이 일치"

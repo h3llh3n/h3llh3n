@@ -13,7 +13,7 @@
    - `edu/stages/<이름>.py`: `Video(Stage)` 의 `s01`~`s14` 와 `thumb_props`. 소품은 `edu/pipeline/props.py`. 문장 번호는 0부터 `self.at(i, ...)`. 퀴즈는 `self.think`
    - `edu/schedule.json`: 자리와 이름
 5. `EDU_VIDEO=<이름> python -m edu.pipeline.run validate script` 통과 후 커밋, 푸시.
-6. Actions `daily-short.yml` 을 작업 브랜치에서 `edu=voice`, `edu_video=<이름들>` 로 실행하고 `git pull`.
+6. Actions `daily-short.yml` 을 작업 브랜치에서 `edu=voice`, `edu_video=<이름들>` 로 실행하고 `git pull`. 비밀 값 `MY_VOICE` 가 있으면 새 영상은 운영자 본인 음색으로 만들어진다. 어느 목소리인지는 `edu/voice/<이름>/voice.json` 에서 확인해 알린다. `MY_VOICE` 가 없으면 예전 목소리(Leda)로 만들어 그대로 올리고, 그 사실을 알린다. 이미 만든 영상의 음성은 다시 만들지 않는다. 녹음 파일과 `MY_VOICE` 값은 저장소, 로그, 채팅에 남기지 않는다.
 7. `EDU_VIDEO=<이름> python -m edu.pipeline.run all` 로 만들고, 장면마다 문장 끝 화면을 모아 직접 본다. 글자 겹침, 화면 밖으로 나감, 물에 잠겨 안 보이는 글자, 그림과 말의 어긋남을 고친다. 썸네일도 본다. 음량은 약 -15 LUFS.
 8. `python -m pytest edu/tests` 통과 후 커밋, 푸시.
 9. `edu=publish` 를 **한 편씩** 실행한다. 앞 실행이 끝난 뒤 다음 것을 실행한다.

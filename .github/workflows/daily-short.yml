@@ -172,10 +172,16 @@ jobs:
           pip install -q -r requirements.txt -r edu/requirements.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: 내 목소리 준비
+        if: inputs.edu == 'voice'
+        env:
+          MY_VOICE: ${{ secrets.MY_VOICE }}
+        run: .github/my_voice.sh
       - name: 음성 만들기
         if: inputs.edu == 'voice'
         env:
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          MY_VOICE: ${{ secrets.MY_VOICE }}
         run: |
           for v in $EDU_VIDEO; do EDU_VIDEO=$v python -m edu.pipeline.run validate script voice; done
           git add edu/voice

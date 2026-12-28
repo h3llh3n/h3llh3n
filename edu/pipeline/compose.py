@@ -9,7 +9,7 @@ from shorts_factory import tts
 
 from . import bgm
 from .common import BUILD, FONT, load, save, stop
-from .voice import cached
+from .voice import MINE, cached
 
 SR = tts.SR
 
@@ -97,6 +97,6 @@ def run():
         {"asset": "캐릭터, 배경, 소품, 전환 (edu/pipeline/props.py, stage.py)", "source": "이 프로젝트에서 코드로 직접 그림", "license": "자체 제작"},
         {"asset": "배경음악, 효과음 (edu/pipeline/bgm.py, compose.py)", "source": "코드로 직접 합성", "license": "자체 제작"},
         {"asset": "글꼴 Jua (edu/assets/Jua.ttf)", "source": "https://www.npmjs.com/package/@fontsource/jua (한글과 영문 파일을 하나로 합침)", "license": "SIL Open Font License 1.1 (상업 이용 허용, Jua-OFL.txt)"},
-        {"asset": f"내레이션 ({load('voice.json')['voice']})", "source": "Google Cloud Text-to-Speech 로 자체 대본을 읽음", "license": "Google Cloud 서비스 약관에 따름"},
+        {"asset": f"내레이션 ({load('voice.json')['voice']})", "source": "Google Cloud Text-to-Speech 로 자체 대본을 읽음" + (", OpenVoice V2 로 운영자 본인 음색을 입힘" if load("voice.json")["voice"] == MINE else ""), "license": "Google Cloud 서비스 약관에 따름" + (", OpenVoice V2 는 MIT" if load("voice.json")["voice"] == MINE else "")},
     ])
     return f"{st['video']:.1f}초"
