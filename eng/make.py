@@ -173,8 +173,10 @@ def srt(story, scs, lang):
 LOUD = "loudnorm=I=-15:TP=-1.5:LRA=11,alimiter=limit=0.8:level=false"
 
 
-def dub(sid, story, scs, total):
+def dub(sid):
     """한국어 더빙(음악과 효과음까지 섞은 것)과 두 언어 자막"""
+    story, scs = plan(sid)
+    total = sum(s["len"] for s in scs)
     r = music.mix(sid, scs, total, str(OUT / f"{sid}.ko.wav"), "ko")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(OUT / f"{sid}.ko.wav"), "-af", LOUD, "-ar", "48000", "-b:a", "192k", str(OUT / f"{sid}.ko.mp3")], check=True)
     (OUT / f"{sid}.ko.wav").unlink()
@@ -188,10 +190,15 @@ def main(sid):
     total = sum(s["len"] for s in scs)
     with ProcessPoolExecutor(4) as ex:
         m = ex.submit(music.mix, sid, scs, total, str(OUT / f"{sid}.wav"), "en" if is_bi(story) else "ko")
-        ko = ex.submit(dub, sid, story, scs, total) if is_bi(story) else None
+        ko = ex.submit(dub, sid) if is_bi(story) else None
         list(ex.map(render, [(sid, k) for k in sorted(range(len(scs)), key=lambda k: -scs[k]["len"])]))
         print(m.result())
         if ko: print("한국어", ko.result())
+    join(sid, story, scs, total)
+
+
+def join(sid, story, scs, total):
+    """장면과 영어(또는 한국어) 소리를 합친다"""
     (OUT / f"{sid}.txt").write_text("".join(f"file '{sid}_{k:02d}.mkv'\n" for k in range(len(scs))))
     # 브라운관 같은 옅은 가로줄
     lines = np.full((H * SCALE, W * SCALE, 4), 0, np.uint8); lines[3::4, :, 3] = 38
