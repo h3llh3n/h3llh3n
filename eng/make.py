@@ -26,17 +26,33 @@ class Lines:
     def q(self, i, d=1.0): return max(0, min(1, self.s(i) / d))
 
 
+is_bi = lambda story: hasattr(story, "KO")           # 영어가 기본, 한국어는 더빙과 자막
+FASTEST = 1.12                                        # 한국어가 영어보다 길 때 빠르게 하는 한도
+
+
+def takes(story, sid, lang):
+    """장면마다 [문장, 길이]"""
+    return [[(x, len(voice.read(voice.path(x, sid, lang))) / voice.tts.SR) for x in lines] for _, lines in dict(voice.scripts(story))[lang]]
+
+
 def plan(sid):
+    """두 언어 편은 문장마다 긴 쪽에 자리를 맞춰 영어, 더빙, 자막이 같은 그림에 놓이게 한다"""
     story, out, t0 = importlib.import_module(f"eng.stories.{sid}"), [], 0
-    for name, lines in story.SCENES:
+    main_ = "en" if is_bi(story) else "ko"
+    if is_bi(story) and [(n, len(x)) for n, x in story.SCENES] != [(n, len(x)) for n, x in story.KO]:
+        raise SystemExit("영어와 한국어 대본의 장면이나 문장 수가 다릅니다")
+    A, B = takes(story, sid, main_), takes(story, sid, "ko") if is_bi(story) else None
+    for k, (name, lines) in enumerate(story.SCENES):
         t = LEAD if name != "title" else 1.2
-        at, dur = [], []
-        for x in lines:
-            n = len(voice.read(voice.path(x, sid))) / voice.tts.SR
+        at, dur, say = [], [], {main_: [], "ko": []}
+        for j, x in enumerate(lines):
+            n = A[k][j][1]; say[main_].append((x, n, 1.0))
+            if B:
+                y, m = B[k][j]; r = min(FASTEST, max(1, m / n)); say["ko"].append((y, m / r, r)); n = max(n, m / r)
             at.append(t); dur.append(n)
             t += n + GAP
         end = round((t - GAP + (TAIL if name not in ("title", story.SCENES[-1][0]) else 1.6)) * FPS) / FPS
-        out.append({"name": name, "lines": lines, "at": at, "dur": dur, "start": t0, "len": end})
+        out.append({"name": name, "lines": lines, "at": at, "dur": dur, "start": t0, "len": end, "say": say})
         t0 += end
     return story, out
 
@@ -49,7 +65,7 @@ def wrap(s, w=372):
     return [" ".join(ws[:k]), " ".join(ws[k:])]
 
 
-def box(g, sc, L, t):
+def box(g, story, sc, L, t):
     """대화창: 조사관 얼굴과 타자기처럼 나오는 자막"""
     s, d = L.s(L.i), L.dur[L.i]
     talk = 0 <= s <= d
@@ -60,6 +76,7 @@ def box(g, sc, L, t):
     g.rect(12, FLOOR + 9, 42, 40, None, "#4a5f92")
     if s < 0:
         return
+    if is_bi(story): return                           # 말은 유튜브 자막으로 고른다. 이 자리는 자막이 놓이는 곳
     x = sc["lines"][L.i]
     n = int(len(x) * min(1, s / (d * .9)) + 1)
     rows = wrap(x)
@@ -84,7 +101,7 @@ def frame(art, story, sc, t, last):
     art.SCENES[sc["name"]](g, t, L)
     if sc["name"] != "title":
         g.text(f"{story.NO:03d}  {story.SUBJECT}", W - 10, 5, GRAY, 9, 1, "r", INK)
-        box(g, sc, L, t)
+        box(g, story, sc, L, t)
     e = sc["len"] - t
     if sc["start"] > 0: g.mosaic = max(g.mosaic, 1 - t / .28)
     if e < .28 and not last: g.mosaic = max(g.mosaic, 1 - e / .28)
@@ -124,21 +141,59 @@ def stills(sid, names=None):
     return ims
 
 
+def clock(t):
+    ms = round(t * 1000)
+    return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+
+
+def halves(x, limit):
+    """두 줄로 나누기"""
+    ws = x.split(" ")
+    if len(x) <= limit or len(ws) < 2: return x
+    k = min(range(1, len(ws)), key=lambda k: abs(len(" ".join(ws[:k])) - len(" ".join(ws[k:]))))
+    return " ".join(ws[:k]) + "\n" + " ".join(ws[k:])
+
+
+def srt(story, scs, lang):
+    """유튜브에 올릴 자막"""
+    out = []
+    for s in scs:
+        for i, ((x, n, _), a) in enumerate(zip(s["say"][lang], s["at"])):
+            for p, q in getattr(story, "SHOW", {}).items(): x = x.replace(p, q)
+            t = s["start"] + a; end = t + n + .25
+            out.append(f"{len(out) + 1}\n{clock(t)} --> {clock(min(end, s['start'] + (s['at'][i + 1] if i + 1 < len(s['at']) else s['len'])))}\n{halves(x, 42 if lang == 'en' else 26)}\n")
+    return "\n".join(out)
+
+
+LOUD = "loudnorm=I=-15:TP=-1.5:LRA=11,alimiter=limit=0.8:level=false"
+
+
+def dub(sid, story, scs, total):
+    """한국어 더빙(음악과 효과음까지 섞은 것)과 두 언어 자막"""
+    r = music.mix(sid, scs, total, str(OUT / f"{sid}.ko.wav"), "ko")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(OUT / f"{sid}.ko.wav"), "-af", LOUD, "-ar", "48000", "-b:a", "192k", str(OUT / f"{sid}.ko.mp3")], check=True)
+    (OUT / f"{sid}.ko.wav").unlink()
+    for lang in ("en", "ko"): (OUT / f"{sid}.{lang}.srt").write_text(srt(story, scs, lang), "utf-8")
+    return r
+
+
 def main(sid):
     OUT.mkdir(parents=True, exist_ok=True)
     story, scs = plan(sid)
     total = sum(s["len"] for s in scs)
     with ProcessPoolExecutor(4) as ex:
-        m = ex.submit(music.mix, sid, scs, total, str(OUT / f"{sid}.wav"))
+        m = ex.submit(music.mix, sid, scs, total, str(OUT / f"{sid}.wav"), "en" if is_bi(story) else "ko")
+        ko = ex.submit(dub, sid, story, scs, total) if is_bi(story) else None
         list(ex.map(render, [(sid, k) for k in sorted(range(len(scs)), key=lambda k: -scs[k]["len"])]))
         print(m.result())
+        if ko: print("한국어", ko.result())
     (OUT / f"{sid}.txt").write_text("".join(f"file '{sid}_{k:02d}.mkv'\n" for k in range(len(scs))))
     # 브라운관 같은 옅은 가로줄
     lines = np.full((H * SCALE, W * SCALE, 4), 0, np.uint8); lines[3::4, :, 3] = 38
     Image.fromarray(lines).save(OUT / "scan.png")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-i", str(OUT / f"{sid}.txt"), "-i", str(OUT / "scan.png"), "-i", str(OUT / f"{sid}.wav"),
                     "-filter_complex", "[0:v]format=yuv420p[v]" if is_doc(story) else f"[0:v]scale={W * SCALE}:{H * SCALE}:flags=neighbor[a];[a][1:v]overlay,format=yuv420p[v]", "-map", "[v]", "-map", "2:a",
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11,alimiter=limit=0.8:level=false", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(OUT / f"{sid}.mp4")], check=True)
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-af", LOUD, "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(OUT / f"{sid}.mp4")], check=True)
     for p in OUT.glob(f"{sid}_*.mkv"): p.unlink()
     print(f"{total:.1f}초", OUT / f"{sid}.mp4")
 

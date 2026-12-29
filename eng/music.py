@@ -138,7 +138,7 @@ def cues(scs, events, sweep=True):
     return out
 
 
-def mix(sid, scs, total, path):
+def mix(sid, scs, total, path, lang="ko"):
     art = importlib.import_module(f"eng.stories.{sid}_art")
     n = int(total * SR)
     v, fx, gate, m = np.zeros(n, np.float32), np.zeros(n, np.float32), np.zeros(n, np.float32), np.zeros((2, n), np.float32)
@@ -146,8 +146,8 @@ def mix(sid, scs, total, path):
     def put(b, x, t):
         i = max(0, int(t * SR)); x = x[..., :n - i]; b[..., i:i + x.shape[-1]] += x
     for k, s in enumerate(scs):
-        for x, a, d in zip(s["lines"], s["at"], s["dur"]):
-            w = voice.read(voice.path(x, sid)); w = w * .13 / np.sqrt((w[np.abs(w) > .01] ** 2).mean())
+        for (x, d, r), a in zip(s["say"][lang], s["at"]):
+            w = voice.tempo(voice.read(voice.path(x, sid, lang)), r); w = w * .13 / np.sqrt((w[np.abs(w) > .01] ** 2).mean())
             put(v, w, s["start"] + a); gate[int((s["start"] + a - .1) * SR):int((s["start"] + a + d + .2) * SR)] = 1
     blocks = []
     for s in scs:

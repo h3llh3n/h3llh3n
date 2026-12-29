@@ -23,6 +23,7 @@ from .px import *
 
 ROOT = Path(__file__).parent
 STATE, CHANNEL, PLAN = ROOT / "published.json", ROOT / "channel.json", ROOT / "schedule.json"
+CAPTIONS, VIDEOS = "https://www.googleapis.com/upload/youtube/v3/captions", "https://www.googleapis.com/youtube/v3/videos"
 THUMB = "https://www.googleapis.com/upload/youtube/v3/thumbnails/set"
 
 
@@ -64,18 +65,32 @@ def thumbnail(sid):
     return p
 
 
+TEXT = {
+    "ko": ("사진 출처 (잘라 내고 밝기를 고쳐 씀)", "참고자료", "이해를 돕기 위해 모양과 크기를 과장하거나 단순하게 그린 장면이 있습니다.",
+           "내레이션은 AI 음성이고, 대본과 그림은 AI 의 도움을 받아 만들었습니다. 음악과 효과음은 직접 만들었습니다. 글꼴: "),
+    "en": ("Photo credits (cropped, brightness adjusted)", "Sources", "Some scenes exaggerate or simplify shapes and sizes to make the ideas easier to see.",
+           "The narration is an AI voice, and the script and visuals were made with the help of AI. Music and sound effects are original. Fonts: ")}
+
+
 def metadata(sid):
+    """두 언어 편은 영어가 기본이고 한국어 제목과 설명은 localizations 에 담는다"""
     story, scs = make.plan(sid)
-    i = story.INFO
+    if not make.is_bi(story):
+        return page(sid, story, scs, story.INFO, "ko")
+    m, k = page(sid, story, scs, story.INFO, "en"), page(sid, story, scs, story.INFO_KO, "ko")["snippet"]
+    return m | {"localizations": {"en": {x: m["snippet"][x] for x in ("title", "description")}, "ko": {x: k[x] for x in ("title", "description")}}}
+
+
+def page(sid, story, scs, i, lang):
+    T = TEXT[lang]
     clock = lambda t: f"{int(t) // 60}:{int(t) % 60:02d}"
     ch = [f"{clock(s['start'])} {i['chapters'][s['name']]}" for s in scs if s["name"] in i["chapters"]]
-    pics = ["", "사진 출처 (잘라 내고 밝기를 고쳐 씀)", *[f"- {c['full']}" for c in doc.used(sid)]] if make.is_doc(story) else []
-    fonts = "Galmuri, Pretendard, 나눔명조" if make.is_doc(story) else "Galmuri"
-    desc = "\n".join([i["summary"], "", *ch, "", "참고자료", *[f"- {u}" for u in i["sources"]], *pics, "",
-                      "이해를 돕기 위해 모양과 크기를 과장하거나 단순하게 그린 장면이 있습니다.",
-                      "내레이션은 AI 음성이고, 대본과 그림은 AI 의 도움을 받아 만들었습니다. 음악과 효과음은 직접 만들었습니다. 글꼴: " + fonts + " (SIL OFL)", "",
+    pics = ["", T[0], *[f"- {c['full']}" for c in doc.used(sid)]] if make.is_doc(story) and doc.used(sid) else []
+    fonts = "Pretendard, 나눔명조" if make.is_doc(story) else "Galmuri"
+    desc = "\n".join([i["summary"], "", *ch, "", T[1], *[f"- {u}" for u in i["sources"]], *pics, "",
+                      T[2], T[3] + fonts + " (SIL OFL)", "",
                       " ".join("#" + t.replace(" ", "") for t in ([] if make.is_doc(story) else ["공대사건파일"]) + i["tags"][:3 if make.is_doc(story) else 2])])
-    return {"snippet": {"title": i["title"], "description": desc, "tags": i["tags"] + ([] if make.is_doc(story) else ["공대 사건 파일", "공학", "도트 애니메이션"]), "categoryId": "27", "defaultLanguage": "ko", "defaultAudioLanguage": "ko"},
+    return {"snippet": {"title": i["title"], "description": desc, "tags": i["tags"] + ([] if make.is_doc(story) else ["공대 사건 파일", "공학", "도트 애니메이션"]), "categoryId": "27", "defaultLanguage": lang, "defaultAudioLanguage": lang},
             "status": status(sid)}
 
 
@@ -96,6 +111,10 @@ def reasons(sid):
         e.append(f"이미 처리됨: {state()[sid]['status']}")
     if len(s["title"]) > 100 or len(s["description"].encode()) > 5000 or set("<>") & set(s["title"] + s["description"]):
         e.append("제목이나 설명이 YouTube 형식에 맞지 않음")
+    if make.is_bi(make.plan(sid)[0]):
+        k = m["localizations"]["ko"]
+        if len(k["title"]) > 100 or len(k["description"].encode()) > 5000: e.append("한국어 제목이나 설명이 너무 김")
+        e += [f"파일이 없음: {sid}.{x}" for x in ("ko.mp3", "ko.srt", "en.srt") if not (make.OUT / f"{sid}.{x}").exists()]
     if not f.exists():
         return e + ["영상 파일이 없음"]
     d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)], capture_output=True, text=True, check=True).stdout)
@@ -109,11 +128,28 @@ def reasons(sid):
     return e
 
 
+def languages(sid, vid):
+    """방금 올린 영상에 자막 두 개와 한국어 제목, 설명을 넣는다. 권한이 없으면 까닭만 남기고 운영자가 스튜디오에서 넣는다.
+    한국어 더빙 음성은 API 로 넣을 수 없어 언제나 스튜디오에서 넣는다."""
+    out = {}
+    try:
+        auth = {"Authorization": f"Bearer {youtube.access_token()}"}
+        say = lambda t: "ok" if t.ok else f"{t.status_code}: {t.text[:160]}"
+        for lang in ("en", "ko"):
+            head = json.dumps({"snippet": {"videoId": vid, "language": lang, "name": "", "isDraft": False}})
+            body = f"--eng\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{head}\r\n--eng\r\nContent-Type: application/octet-stream\r\n\r\n".encode() + (make.OUT / f"{sid}.{lang}.srt").read_bytes() + b"\r\n--eng--"
+            out["captions_" + lang] = say(requests.post(CAPTIONS, params={"uploadType": "multipart", "part": "snippet"}, data=body, timeout=120, headers=auth | {"Content-Type": "multipart/related; boundary=eng"}))
+        out["title_ko"] = say(requests.put(VIDEOS, params={"part": "localizations"}, json={"id": vid, "localizations": metadata(sid)["localizations"]}, timeout=60, headers=auth))
+    except Exception as x:                       # 영상은 이미 올라갔으므로 멈추지 않는다
+        out["error"] = str(x)[:200]
+    return out
+
+
 def upload(sid):
     if state().get(sid, {}).get("status") != "uploading":
         raise SystemExit("먼저 reserve 를 실행하세요")
     try:
-        r = youtube.upload(make.OUT / f"{sid}.mp4", metadata(sid))
+        r = youtube.upload(make.OUT / f"{sid}.mp4", {k: v for k, v in metadata(sid).items() if k != "localizations"})
     except Exception as x:
         record(sid, status="failed", error=str(x)[:300])
         raise
@@ -133,8 +169,9 @@ def upload(sid):
         result = "ok" if t.ok else f"{t.status_code}: {t.text[:300]}"
     except Exception as x:                       # 영상은 이미 올라갔으므로 썸네일 실패로 멈추지 않는다
         result = str(x)[:300]
+    if make.is_bi(make.plan(sid)[0]): entry["languages"] = languages(sid, r["id"])
     record(sid, **entry, thumbnail=result)
-    print(f"https://youtu.be/{r['id']} ({entry['privacy']}, 예약 {entry['publish_at']}) 썸네일: {result}")
+    print(f"https://youtu.be/{r['id']} ({entry['privacy']}, 예약 {entry['publish_at']}) 썸네일: {result} 자막: {entry.get('languages')}")
 
 
 def main(cmd, sid=None):

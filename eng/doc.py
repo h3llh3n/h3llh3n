@@ -72,7 +72,7 @@ class D(G):
         """사진을 a 에서 b 로 움직인다. (가운데 x, 가운데 y, 확대). 출처가 자동으로 붙는다."""
         q = max(0, min(1, q))
         self.pic, self.dim = (name, [u + (v - u) * q for u, v in zip(a, b)]), dim
-        self.src("사진: " + credits()[name]["short"])
+        self.src(credits()[name]["short"])
 
     def hd(self, s, x, y, size=44, c=WHITE, kind="body", at="l", a=1.0, shadow=True):
         if s and a > 0:
@@ -148,7 +148,7 @@ def frame(art, story, sc, L, t, first, last):
     g = getattr(art, "CANVAS", D)()
     art.SCENES[sc["name"]](g, t, L)
     s = L.s(L.i)
-    if sc["name"] != "title" and 0 <= s <= L.dur[L.i] + .22:
+    if not hasattr(story, "KO") and sc["name"] != "title" and 0 <= s <= L.dur[L.i] + .22:
         x = sc["lines"][L.i]
         for a, b in getattr(story, "SHOW", {}).items(): x = x.replace(a, b)      # 읽는 말과 보이는 말이 다를 때
         r = rows(x)

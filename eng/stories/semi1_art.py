@@ -7,7 +7,7 @@ DOC = True
 WH = "#f4f7fb"
 
 
-def note(g, s="크기와 개수는 개략 그림"):
+def note(g, s="Not to scale"):
     g.hd(s, 44, 868, 24, "#8f9bb0")
 
 
@@ -19,10 +19,10 @@ def chap(g, L, n, s):
     """단서 제목: 크게 나왔다가 왼쪽 위에 남는다"""
     if L.i == 0:
         k = min(1, (L.at[1] - L.t) / .4); a = L.t - L.at[0]
-        g.hd(f"단서 {n}", CX, 360, 40, GOLD, "body", "c", min(ease(a / .5), k)); g.hd(s, CX, 430, 122, WH, "serif", "c", min(ease((a - .15) / .7), k))
+        g.hd(f"Clue {n}", CX, 360, 40, GOLD, "body", "c", min(ease(a / .5), k)); g.hd(s, CX, 430, 122, WH, "serif", "c", min(ease((a - .15) / .7), k))
         w = 460 * ease(a / 1); g.bar(CX - w / 2, 620, w, 3, GOLD, k)
     else:
-        g.bar(44, 118, 5, 40, GOLD); g.hd(f"단서 {n}  {s}", 64, 114, 32, "#dfe6f2", "body")
+        g.bar(44, 118, 5, 40, GOLD); g.hd(f"Clue {n}  {s}", 64, 114, 32, "#dfe6f2", "body")
 
 
 def big(g, s, y=390, size=150, c=WH, a=1.0, sub="", ya=0):
@@ -33,7 +33,7 @@ def shot(g, name, q, a, b, dim, draw, *args):
     """기록 사진이 있으면 쓰고, 없으면 새로 그린 장면을 쓴다"""
     from ..doc import PHOTOS
     if (PHOTOS / f"{name}.jpg").exists(): g.photo(name, q, a, b, dim)
-    else: draw(g, *args); note(g, "새로 그린 장면")
+    else: draw(g, *args); note(g, "Illustration")
 
 
 def bust(g, x, y, k, t, rim="#8fb0ea", a=1.0, seed=0, turn=0):
@@ -136,7 +136,7 @@ def bench(g, t, z=1.0):
 
 
 def demo(g, t):
-    """간부들 앞의 시연"""
+    """A demonstration for the executives"""
     lamp_room(g, t, "#33302c"); g.glow(CX, 430, 620, "#ffd9a0", .4); g.rr(620, 560, 680, 34, 6, sh=lin((0, 560), (0, 594), ["#a87a50", "#3a2616"])); wedge_(g, 830, 380, .5)
     g.rr(1000, 300, 240, 250, 16, sh=lin((1000, 300), (1240, 550), ["#59626f", "#1b2028"]), edge="#8d99ac"); g.oval(1120, 400, 84, 84, "#06140f", edge="#aab4c4", ew=5); u = np.linspace(-74, 74, 40); g.line(list(zip(1120 + u, 400 + 44 * np.sin(u * .09 + t * 9) * np.sqrt(1 - (u / 80) ** 2))), "#7dffb0", 4, 1, 1)
     for n, (x, k) in enumerate(((190, 1.35), (520, 1.1), (1420, 1.1), (1740, 1.38))): bust(g, x, 760, k, t, "#ffcf94", 1, n * 1.7)
@@ -172,7 +172,7 @@ def still(g, t):
 
 def prize(g, t, s):
     g.back("#3a2c10", "#080602", CX, 360, 1100, t=t); g.glow(CX, 260, 620, GOLD, .3)
-    for k, n in enumerate(("윌리엄 쇼클리", "존 바딘", "월터 브래튼")): a = ease((s - k * .5) / .6); x = CX + (k - 1) * 520; bust(g, x, 480, .95, t, "#ffcf6a", max(.2, a), k * 2); g.hd(n, x, 655, 46, WH, "serif", "c", a)
+    for k, n in enumerate(("William Shockley", "John Bardeen", "Walter Brattain")): a = ease((s - k * .5) / .6); x = CX + (k - 1) * 520; bust(g, x, 480, .95, t, "#ffcf6a", max(.2, a), k * 2); g.hd(n, x, 655, 46, WH, "serif", "c", a)
 
 
 # ---------------------------------------------------------------- 장면
@@ -182,21 +182,21 @@ def open_(g, t, L):
         g.stage(t); q = L.q(0, 9); g.player(CX, 500, .8 + .06 * q, t, i == 1)
         if i == 1: g.wave(260, 1660, 250, 60 * ease(L.q(1, 1.5)), t)
         g.crowd(t)
-        if i == 0: g.place("1954년 5월 10일", "미국 오하이오주 데이턴", t - .5, y=150)
+        if i == 0: g.place("May 10, 1954", "Dayton, Ohio", t - .5, y=150)
     elif i <= 5:
         s4 = L.s(4); q = {2: ease((L.s(2) - 1.4) / 1.6), 3: 1, 4: 1 - ease(s4 / .8) if s4 < 1.3 else ease((s4 - 1.6) / 1.2), 5: 1}[i]
         ge = i < 4 or i == 4 and s4 < 1.05; play = i in (2, 5) or i == 4 and s4 > 1.2
         g.back("#1c2436" if play else "#141824", t=t); g.player(560, 560, .92, t, play); g.beaker(1420, 470, .98, t, q, "#a99bd6" if ge else "#7fc9c0")
         amp = 62 if play else 62 * max(0, 1 - L.s(3) / .4) if i == 3 else 0
         g.wave(180, 960, 290, amp, t, GOLD if play else "#6b7688")
-        if i == 3: g.hd("정적", 560, 190, 72, "#c4ccda", "serif", "c", ease((L.s(3) - .5) / .5))
-        if i == 5: g.hd("음악은 계속된다", 560, 140, 60, "#ffd98a", "serif", "c", ease((L.s(5) - .8) / .6))
+        if i == 3: g.hd("Silence", 560, 190, 72, "#c4ccda", "serif", "c", ease((L.s(3) - .5) / .5))
+        if i == 5: g.hd("The music plays on", 560, 140, 60, "#ffd98a", "serif", "c", ease((L.s(5) - .8) / .6))
     elif i == 6:
-        g.back("#2a2144", t=t); g.glow(CX, 380, 520, GE, .35); g.can(CX, 350, 2.0, "#a99bd6", .5); lab(g, "게르마늄  Ge", CX, 770, 84, "#e0d6fb", a=ease(L.s(6) / .8), kind="serif")
+        g.back("#2a2144", t=t); g.glow(CX, 380, 520, GE, .35); g.can(CX, 350, 2.0, "#a99bd6", .5); lab(g, "Germanium  Ge", CX, 770, 84, "#e0d6fb", a=ease(L.s(6) / .8), kind="serif")
     elif i == 7:
         g.back("#2c2114", "#090604", CX, 700, 1200, False); sand(g, t)
     else:
-        g.back("#0f3a3a", t=t); g.glow(CX, 380, 560, SI, .4 + .4 * max(0, 1 - L.s(8) / .6)); g.can(CX, 350, 2.0, "#7fc9c0", .5); lab(g, "실리콘  Si", CX, 760, 100, "#cdf6ef", a=ease(L.s(8) / .7), kind="serif")
+        g.back("#0f3a3a", t=t); g.glow(CX, 380, 560, SI, .4 + .4 * max(0, 1 - L.s(8) / .6)); g.can(CX, 350, 2.0, "#7fc9c0", .5); lab(g, "Silicon  Si", CX, 760, 100, "#cdf6ef", a=ease(L.s(8) / .7), kind="serif")
 
 
 def sand(g, t):
@@ -213,8 +213,8 @@ def sand(g, t):
 
 def title(g, t, L):
     cam = Cam(.5 + t * .12, .32, 520 + 24 * t, CX, 500); g.back("#0c2b33", t=t); g.crystal(cam); g.c.drawPaint(K(Color=col("#03060b", .66)))
-    g.hd("반도체", CX, 270, 190, WH, "serif", "c", ease((t - .4) / .9)); w = 760 * ease((t - .9) / 1); g.bar(CX - w / 2, 560, w, 3, GOLD)
-    g.hd("1부   모래는 어떻게 스위치가 되었나", CX, 600, 58, "#ffd98a", "serif", "c", ease((t - 1.4) / .8))
+    g.hd("Semiconductor", CX, 270, 190, WH, "serif", "c", ease((t - .4) / .9)); w = 760 * ease((t - .9) / 1); g.bar(CX - w / 2, 560, w, 3, GOLD)
+    g.hd("Part 1   How Sand Became a Switch", CX, 600, 58, "#ffd98a", "serif", "c", ease((t - 1.4) / .8))
 
 
 def chip(g, t, q, dim=1):
@@ -237,11 +237,11 @@ def today(g, t, L):
         g.rr(x - 6, y + 40, w + 12, h, 60, "#000000", a=.6, soft=20); g.rr(x, y, w, h, 58, sh=lin((x, y), (x + w, y + h), ["#8d98a8", "#20252e", "#59626f"])); g.rr(x + 9, y + 9, w - 18, h - 18, 50, "#030406")
         g.c.save(); g.c.clipRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x + 22, y + 22, w - 44, h - 44), 38, 38), True); g.c.drawPaint(K(Shader=rad(CX, 480, 640, ["#2a4468", "#0c1522"]))); g.player(CX, 540 * 1.0, .72 * k, t, True); g.wave(x + 60, x + w - 60, 330, 40, t); g.poly([(x, y), (x + w * .45, y), (x + w * .2, y + h), (x, y + h)], sh=lin((x, y), (x + w * .4, y), [col("#ffffff", .10), col("#ffffff", .02)])); g.c.restore()
     elif i == 1:
-        g.back("#0a1a22", dust=False); chip(g, t, L.q(1, 5), 1 - .55 * ease((L.s(1) - 1.2) / .6)); a = ease((L.s(1) - 1.4) / .7); big(g, "100억 개 이상", 360, 140, a=a, sub="최신 스마트폰의 핵심 칩 하나에 든 트랜지스터")
+        g.back("#0a1a22", dust=False); chip(g, t, L.q(1, 5), 1 - .55 * ease((L.s(1) - 1.2) / .6)); a = ease((L.s(1) - 1.4) / .7); big(g, "Over 10 billion", 360, 140, a=a, sub="transistors in the main chip of a recent smartphone")
     elif i == 2:
-        g.back("#0f3a3a", t=t); g.glow(CX, 330, 520, SI, .35); g.can(CX, 310, 1.75, "#a9b8c6", .5); lab(g, "트랜지스터", CX, 660, 116, a=ease(L.s(2) / .6), kind="serif"); lab(g, "transistor", CX, 822, 36, "#9aa6bb", a=ease((L.s(2) - .5) / .6))
+        g.back("#0f3a3a", t=t); g.glow(CX, 330, 520, SI, .35); g.can(CX, 310, 1.75, "#a9b8c6", .5); lab(g, "Transistor", CX, 660, 116, a=ease(L.s(2) / .6), kind="serif"); lab(g, "transistor", CX, 822, 36, "#9aa6bb", a=ease((L.s(2) - .5) / .6))
     elif i == 3:
-        g.back(t=t); on = L.s(3) > 2 and int((L.s(3) - 2) / 1.1) % 2 == 0; circuit(g, t, on); lab(g, "흘린다" if on else "막는다", CX, 660, 84, "#ffd98a" if on else "#aeb8c9", kind="serif")
+        g.back(t=t); on = L.s(3) > 2 and int((L.s(3) - 2) / 1.1) % 2 == 0; circuit(g, t, on); lab(g, "On" if on else "Off", CX, 660, 84, "#ffd98a" if on else "#aeb8c9", kind="serif")
     else: shot(g, "trio", L.q(4, 6), (.5, .45, 1.0), (.5, .4, 1.15), .2, trio3, t)
 
 
@@ -274,24 +274,24 @@ def valve(g, x, y, k, t, grid):
 
 def tube(g, t, L):
     i = L.i
-    if i == 0: shot(g, "tubes", L.q(0, 6), (.5, .5, 1), (.45, .5, 1.18), 0, shelf, t, None, -t * 6); g.place("1940년대", "진공관의 시대", t - .5, 110, 150)
+    if i == 0: shot(g, "tubes", L.q(0, 6), (.5, .5, 1), (.45, .5, 1.18), 0, shelf, t, None, -t * 6); g.place("The 1940s", "The age of vacuum tubes", t - .5, 110, 150)
     elif i <= 2:
         g.back("#2a1a14", t=t); valve(g, 640 if i == 2 else CX, 480, 1.0, t, i == 2)
         if i == 1:
-            for s, y, c, d in (("공기가 없는 유리관", 200, "#d9ecff", 0), ("전자", 430, E, 2.6), ("뜨겁게 달군 금속", 650, "#ffb48a", 1.4)):
+            for s, y, c, d in (("Glass tube, no air", 200, "#d9ecff", 0), ("Electrons", 430, E, 2.6), ("Red-hot metal", 650, "#ffb48a", 1.4)):
                 a = ease((L.s(1) - d) / .5); lab(g, s, 1230, y, 42, c, "l", a); g.line([(1120, y + 28), (1210, y + 28)], c, 2, a * .7)
         else:
-            k = ease(L.q(2, 2)); g.wave(120, 480, 510, 16, t); g.wave(820, 1800, 320, 130 * (.4 + .6 * k), t, E, 8, .016); lab(g, "작은 신호", 300, 560, 40, "#ffd98a"); lab(g, "큰 전기", 1310, 540, 50, E)
-    elif i == 3: g.photo("eniac1", L.q(3, 7), (.5, .5, 1), (.42, .45, 1.2)); g.place("1945년 완성", "컴퓨터 에니악 · 진공관 약 18,000개", L.s(3) - .3)
+            k = ease(L.q(2, 2)); g.wave(120, 480, 510, 16, t); g.wave(820, 1800, 320, 130 * (.4 + .6 * k), t, E, 8, .016); lab(g, "Small signal", 300, 560, 40, "#ffd98a"); lab(g, "Large current", 1310, 540, 50, E)
+    elif i == 3: g.photo("eniac1", L.q(3, 7), (.5, .5, 1), (.42, .45, 1.2)); g.place("Completed in 1945", "ENIAC · about 18,000 vacuum tubes", L.s(3) - .3)
     elif i == 4:
         g.photo("eniac1", L.q(4, 6), (.7, .5, 1.5), (.5, .5, 1.5), .5)
-        for k, (a, b) in enumerate((("약 27톤", "무게"), ("150 kW", "쓰는 전기"))): e = ease((L.s(4) - k * 1.6) / .6); g.hd(a, 620 + k * 680, 400, 124, WH, "serif", "c", e); g.hd(b, 620 + k * 680, 570, 38, "#ffd98a", "body", "c", e)
-    else: shot(g, "eniac_tube", L.q(5, 6), (.5, .4, 1), (.5, .45, 1.22), 0, shelf, t, (2, 3)); g.name("고장 난 진공관 찾기", "개량 뒤에도 약 이틀에 한 개", L.s(5) - .4, 110, 150)
+        for k, (a, b) in enumerate((("27 metric tons", "weight"), ("150 kW", "power"))): e = ease((L.s(4) - k * 1.6) / .6); g.hd(a, 620 + k * 680, 400, 124, WH, "serif", "c", e); g.hd(b, 620 + k * 680, 570, 38, "#ffd98a", "body", "c", e)
+    else: shot(g, "eniac_tube", L.q(5, 6), (.5, .4, 1), (.5, .45, 1.22), 0, shelf, t, (2, 3)); g.name("Hunting for the dead tube", "About one every two days, even after improvements", L.s(5) - .4, 110, 150)
 
 
 def bell(g, t, L):
     i = L.i
-    if i == 0: shot(g, "call", L.q(0, 6), (.5, .5, 1), (.55, .45, 1.15), 0, phone, t); g.name("미국의 전화 회사 AT&T", "벨 연구소의 모회사", L.s(0) - 1.6)
+    if i == 0: shot(g, "call", L.q(0, 6), (.5, .5, 1), (.55, .45, 1.15), 0, phone, t); g.name("AT&T, the phone company", "Parent company of Bell Labs", L.s(0) - 1.6)
     elif i == 1:
         g.back("#2b2438", "#07070d", CX, 760, 1300, False); g.poly([(0, 760), (500, 730), (1100, 770), (1920, 735), (1920, 940), (0, 940)], "#05060a"); X = (120, 540, 960, 1380, 1800)
         for a, b in zip(X, X[1:]): u = np.linspace(0, 1, 20); g.line(list(zip(a + (b - a) * u, 470 + 60 * 4 * u * (1 - u) * .5)), "#59627a", 3)
@@ -299,14 +299,14 @@ def bell(g, t, L):
         for a, b in zip(X, X[1:]):
             x = np.arange(a, b, 6); g.line(list(zip(x, 320 + np.sin(x * .085 - t * 10) * 78 * (1 - (x - a) / 500))), E, 5, 1, 1)
             if a > 120: g.glow(a, 320, 110, GOLD, .7); g.orb(a, 320, 24, GOLD)
-        lab(g, "키워 준다", CX, 170, 48, "#ffd98a", a=ease((L.s(1) - 2.2) / .5), kind="serif")
+        lab(g, "Boosted", CX, 170, 48, "#ffd98a", a=ease((L.s(1) - 2.2) / .5), kind="serif")
     elif i == 2:
         if L.s(2) < 2: shot(g, "tubes", L.q(2, 4), (.7, .5, 1.5), (.65, .5, 1.6), 0, shelf, t, None, t * 6)
         else: shot(g, "board2", (L.s(2) - 2) / 5, (.45, .5, 1), (.55, .5, 1.15), 0, board, L.s(2))
-    elif i == 3: solo(g, t); note(g, "인물은 실제 모습이 아닌 그림자로 그림"); g.name("머빈 켈리", "벨 연구소의 연구를 이끈 물리학자", L.s(3) - .3, 1130, 420)
+    elif i == 3: solo(g, t); note(g, "Illustration, not an actual likeness"); g.name("Mervin Kelly", "Physicist who led research at Bell Labs", L.s(3) - .3, 1130, 420)
     elif i == 4:
         g.back(t=t)
-        for k, s in enumerate(("뜨겁지 않게", "움직이지 않게", "단단한 고체로")):
+        for k, s in enumerate(("Not hot", "No moving parts", "Solid")):
             a = ease((L.s(4) - k * 1.0) / .5); x = 460 + k * 500; y = 440 + 24 * (1 - a)
             if a <= 0: continue
             if k == 0:
@@ -317,7 +317,7 @@ def bell(g, t, L):
             else: g.glow(x, y, 300, SI, .45 * a); g.box(Cam(t * .5, -.42, 150, x, y), -.7, .7, -.7, .7, -.7, .7, SI, a)
             if k < 2: g.line([(x - 150, y - 150), (x + 150, y + 150)], "#ff4d5e", 13, a, .8)
             lab(g, s, x, 680, 48, a=a)
-    else: g.back("#0c3338", t=t); g.crystal(Cam(t * .15, .3, 460, CX, 500)); g.c.drawPaint(K(Color=col("#03060b", .6))); big(g, "반도체", 350, 190, a=ease(L.s(5) / .8), sub="semiconductor", ya=20)
+    else: g.back("#0c3338", t=t); g.crystal(Cam(t * .15, .3, 460, CX, 500)); g.c.drawPaint(K(Color=col("#03060b", .6))); big(g, "Semiconductor", 350, 190, a=ease(L.s(5) / .8), sub="semiconductor", ya=20)
 
 
 def bar(g, t, y, kind, n, x0=180, x1=1600, k=1.0):
@@ -331,17 +331,17 @@ def bar(g, t, y, kind, n, x0=180, x1=1600, k=1.0):
 
 def what(g, t, L):
     i = L.i; g.back(t=t); s = L.s(i)
-    if i == 1: bar(g, t, 470, "cu", 60); g.bulb(1740, 430, .95, 1); lab(g, "도체   구리", 890, 190, 84, "#ffc79a", kind="serif"); lab(g, "자유롭게 움직이는 전자", 890, 640, 42, E, a=ease((s - 1.5) / .5))
-    elif i == 2: bar(g, t, 470, "glass", 0); g.bulb(1740, 430, .95, 0); lab(g, "부도체   유리", 890, 190, 84, "#cfe6f7", kind="serif"); lab(g, "움직일 전자가 거의 없다", 890, 640, 42, "#aeb8c9", a=ease((s - 1.2) / .5))
+    if i == 1: bar(g, t, 470, "cu", 60); g.bulb(1740, 430, .95, 1); lab(g, "Conductor   Copper", 890, 190, 84, "#ffc79a", kind="serif"); lab(g, "Free-moving electrons", 890, 640, 42, E, a=ease((s - 1.5) / .5))
+    elif i == 2: bar(g, t, 470, "glass", 0); g.bulb(1740, 430, .95, 0); lab(g, "Insulator   Glass", 890, 190, 84, "#cfe6f7", kind="serif"); lab(g, "Almost no free electrons", 890, 640, 42, "#aeb8c9", a=ease((s - 1.2) / .5))
     elif i == 3:
-        for y, (k, n, m, c, d) in enumerate((("glass", 0, "부도체", "#cfe6f7", 0), ("semi", 9, "반도체", "#a9f0e6", .8), ("cu", 52, "도체", "#ffc79a", .2))): bar(g, t, 270 + y * 240, k, n, 640, 1720, .82); lab(g, m, 380, 225 + y * 240, 72, c, kind="serif", a=ease((s - d) / .5))
+        for y, (k, n, m, c, d) in enumerate((("glass", 0, "Insulator", "#cfe6f7", 0), ("semi", 9, "Semiconductor", "#a9f0e6", .8), ("cu", 52, "Conductor", "#ffc79a", .2))): bar(g, t, 270 + y * 240, k, n, 640, 1720, .82); lab(g, m, 380, 225 + y * 240, 72, c, kind="serif", a=ease((s - d) / .5))
     elif i >= 4:
         q = .12 if i == 4 else .5 - .5 * cos(s * 1.7); bar(g, t, 350, "semi", 4 + 58 * q); g.bulb(1740, 310, .95, q); x, y = CX, 700
         g.oval(x, y + 14, 128, 128, "#000000", a=.6, soft=20); g.oval(x, y, 124, 124, sh=lin((x - 90, y - 90), (x + 90, y + 90), ["#eef2f8", "#59626f", "#1c2129"])); g.oval(x, y, 98, 98, sh=lin((x - 70, y - 70), (x + 70, y + 70), ["#3d4552", "#a9b4c4"]))
         for n in range(11): a = -2.35 + n * .47; on = n <= q * 10; g.line([(x + sin(a) * 142, y - cos(a) * 142), (x + sin(a) * 164, y - cos(a) * 164)], GOLD if on else "#3f4858", 7, 1, 1 if on else 0)
         a = -2.35 + 4.7 * q; g.line([(x + sin(a) * 40, y - cos(a) * 40), (x + sin(a) * 88, y - cos(a) * 88)], "#ffcf5a", 11, 1, 1)
-        if i == 5: lab(g, "사람이 바꿀 수 있다", 1430, 672, 56, "#ffd98a", kind="serif", a=ease((s - .8) / .6))
-    chap(g, L, 1, "반도체란 무엇인가")
+        if i == 5: lab(g, "We can change it", 1430, 672, 56, "#ffd98a", kind="serif", a=ease((s - .8) / .6))
+    chap(g, L, 1, "What Is a Semiconductor?")
 
 
 def fly(g, u, q0, k=0, a=1.0):
@@ -353,16 +353,16 @@ def silicon(g, t, L):
     i, s = L.i, L.s(L.i); g.back("#0e2a35", t=t); cam = Cam(.42 + t * .05, .26, 390, CX if i < 4 else 760, 500)
     if i == 1:
         q = ease(L.q(1, 1.6)); X = 220
-        for w, c, m, tc in ((46, "#4d86c6", "산소", "#06101c"), (28, SI, "실리콘", "#04211d"), (26, "#7a6650", "나머지", WH)):
+        for w, c, m, tc in ((46, "#4d86c6", "Oxygen", "#06101c"), (28, SI, "Silicon", "#04211d"), (26, "#7a6650", "Others", WH)):
             W1 = 1480 * w / 100; v = max(0, min(W1, 1480 * q - (X - 220))); g.rr(X, 410, max(1, v - 6), 170, 10, sh=lin((0, 410), (0, 580), [mix(c, "#ffffff", .3), c, mix(c, "#000000", .45)])); lab(g, m, X + W1 / 2, 460, 52, tc, a=ease((s - 1.2) / .5), kind="sub"); X += W1
-        lab(g, "지각을 이루는 원소의 비율 (무게, 대략)", CX, 300, 42); lab(g, "약 28%", 220 + 1480 * .6, 610, 80, "#a9f0e6", a=ease((s - 1.8) / .5), kind="serif")
+        lab(g, "Elements in Earth's crust (approx., by weight)", CX, 300, 42); lab(g, "about 28%", 220 + 1480 * .6, 610, 80, "#a9f0e6", a=ease((s - 1.8) / .5), kind="serif")
     elif i == 2:
         g.glow(CX, 490, 420, SI, .35)
         for th in (0, 1.05, 2.1): g.c.save(); g.c.translate(CX, 490); g.c.rotate(th * 57.3); g.oval(0, 0, 330, 118, None, a=.35, edge="#9fdcff", ew=2); g.c.restore()
         g.orb(CX, 490, 104, SI); lab(g, "Si", CX, 432, 92, "#04211d", kind="sub")
         for k in range(4):
             if s > .7 + k * .3: th, a = (0, 1.05, 2.1, 0)[k], t * 1.3 + k * 1.7 + (pi if k == 3 else 0); x, y = 330 * cos(a), 118 * sin(a); g.el(CX + x * cos(th) - y * sin(th), 490 + x * sin(th) + y * cos(th), 18)
-        lab(g, "바깥쪽 전자 4개", 1390, 460, 54, E, "l", ease((s - 1.6) / .5), "serif"); note(g)
+        lab(g, "4 outer electrons", 1390, 460, 54, E, "l", ease((s - 1.6) / .5), "serif"); note(g)
     elif i in (3, 4, 5):
         c0, w = walk(); h = ease(s / 1.5) if i == 5 else 0; miss = (w[1], w[3], w[4]) if h > .9 else (); bonds = lattice()[1]
         near = tuple(j for j, b in enumerate(bonds) if c0 in b) if i == 3 and s > .5 else ()
@@ -370,17 +370,17 @@ def silicon(g, t, L):
         q, mq = g.crystal(cam, jig=.022 * h, t=t, miss=miss, hot=near)
         if near: g.glow(q[c0][0], q[c0][1], 150, GOLD, .5)
         for k, j in enumerate(miss): fly(g, s - 1.4, mq[j], k)
-        if i > 3: g.shade(); g.hd("모두 묶여 있다" if i == 4 else "온도가 오르면", 1540, 450, 80, "#ffb48a" if i == 5 else "#dfe8f2", "serif", "c", ease((s - .8) / .5))
+        if i > 3: g.shade(); g.hd("All locked in" if i == 4 else "Turn up the heat", 1540, 450, 80, "#ffb48a" if i == 5 else "#dfe8f2", "serif", "c", ease((s - .8) / .5))
         note(g)
     elif i >= 6:
         hot = 0 if i == 6 else ease(s / 1.6)
-        for x, c, m, a1, a2 in ((520, GE, "게르마늄", "약하게 붙잡는다", "전기가 새어 나온다"), (1400, SI, "실리콘", "더 세게 붙잡는다", "버틴다")):
+        for x, c, m, a1, a2 in ((520, GE, "Germanium", "Holds on loosely", "Current leaks out"), (1400, SI, "Silicon", "Holds on tighter", "Holds firm")):
             z = dict(nx=2, ny=2, nz=1); n = len(lattice(**z)[1]); ms = tuple(range(2, n, 5))[:7] if c == GE else (7,); ms = ms if hot > .5 else ()
             if hot: g.glow(x, 500, 520, "#ff5a2a", .14 * hot)
             _, mq = g.crystal(Cam(.4 + t * .06, .24, 205, x, 520), c, .1, .035 * hot * (1 if c == GE else .5), t, miss=ms, size=z)
             for k, j in enumerate(ms): fly(g, (s - .9 + k * .37) % 3.2, mq[j], k)
             lab(g, m, x, 170, 66, mix(c, "#ffffff", .55), kind="serif"); lab(g, a2 if i == 7 else a1, x, 800, 44, "#ffb48a" if i == 7 and c == GE else "#cdeee8", a=ease((s - (1 if c == GE else 1.5)) / .5))
-    chap(g, L, 2, "실리콘의 결정")
+    chap(g, L, 2, "The Silicon Crystal")
 
 
 def doping(g, t, L):
@@ -389,27 +389,27 @@ def doping(g, t, L):
     if 1 <= i <= 3:
         on = i > 1 or s > 1.2; q, mq = g.crystal(cam, t=t, sub={c0: A} if on else None); x, y = q[c0][:2]
         if i == 1 and s > 1.2: g.glow(x, y, 500 * min(1, (s - 1.2) * 2), "#fff0c0", max(0, .8 - (s - 1.2)))
-        if i == 2: a = t * 2; g.oval(x, y, 92, 40, None, a=.4, edge=E); g.el(x + 92 * cos(a), y + 40 * sin(a), 17); side("인  P", "바깥쪽 전자 5개, 하나가 남는다", "#ffd98a")
-        if i == 3: u = (s * .3) % 1; g.el(x + u * 620, y - 60 - 40 * sin(u * 9), 18, min(1, (1 - u) * 5)); side("N형", "남은 전자가 전기를 나른다", "#9cc8ff")
+        if i == 2: a = t * 2; g.oval(x, y, 92, 40, None, a=.4, edge=E); g.el(x + 92 * cos(a), y + 40 * sin(a), 17); side("Phosphorus  P", "5 outer electrons: one to spare", "#ffd98a")
+        if i == 3: u = (s * .3) % 1; g.el(x + u * 620, y - 60 - 40 * sin(u * 9), 18, min(1, (1 - u) * 5)); side("N-type", "The spare electron carries current", "#9cc8ff")
         note(g)
     elif 4 <= i <= 6:
         k = 0 if i == 4 else min(len(w) - 1, int(max(0, s) / .8)) if i == 5 else int(max(0, s) / .55) % len(w)
         q, mq = g.crystal(cam, t=t, sub={c0: B}, miss=(w[k],)); f = max(0, s) / (.8 if i == 5 else .55) % 1; a, b = mq[w[k]][:2], mq[w[max(0, k - 1)]][:2]
         z = a if i == 4 else b + (a - b) * ease(f / .5); g.hole(z[0], z[1], 20)
-        if i == 4: side("붕소  B", "바깥쪽 전자 3개, 하나가 모자란다", "#ffb9c5"); g.hd("빈자리", z[0], z[1] + 40, 38, "#ffc08a", "sub", "c", ease((s - 2) / .4))
-        if i == 5: side("정공", "빈자리가 옆으로 옮겨 간다", "#ffbf8f")
-        if i == 6: side("P형", "정공이 전기를 나른다", "#ff9aa9")
+        if i == 4: side("Boron  B", "3 outer electrons: one short", "#ffb9c5"); g.hd("empty spot", z[0], z[1] + 40, 38, "#ffc08a", "sub", "c", ease((s - 2) / .4))
+        if i == 5: side("Hole", "The empty spot moves over", "#ffbf8f")
+        if i == 6: side("P-type", "Holes carry current", "#ff9aa9")
         note(g)
     elif i == 7:
         cm = Cam(.55, -.6, 62, 620, 470, 2200)
         for z in range(9, -10, -1):
             P1 = cm([(x * .62, 0, z * .62) for x in range(-10, 11)])
             for n, p in enumerate(P1): h = z == 1 and n == 12; (g.glow(p[0], p[1], 90, GOLD, .9) if h else None); g.orb(p[0], p[1], (17 if h else 13) * p[2], GOLD if h else SI, 1, 0 if h else .1 + .5 * (z + 9) / 18)
-        lab(g, "100만 개 중 1개", 620, 790, 48, "#ffd98a", a=ease((s - .8) / .5), kind="serif"); q = ease((s - 3) / 1.2)
-        for x, h, c, m in ((1320, 10, "#8d99ac", "순수"), (1560, 10 + 460 * q, GOLD, "도핑")): g.rr(x - 60, 750 - h, 120, h, 6, sh=lin((x - 60, 0), (x + 60, 0), [mix(c, "#ffffff", .4), c, mix(c, "#000000", .55)])); lab(g, m, x, 770, 42)
+        lab(g, "1 in a million", 620, 790, 48, "#ffd98a", a=ease((s - .8) / .5), kind="serif"); q = ease((s - 3) / 1.2)
+        for x, h, c, m in ((1320, 10, "#8d99ac", "Pure"), (1560, 10 + 460 * q, GOLD, "Doping")): g.rr(x - 60, 750 - h, 120, h, 6, sh=lin((x - 60, 0), (x + 60, 0), [mix(c, "#ffffff", .4), c, mix(c, "#000000", .55)])); lab(g, m, x, 770, 42)
         if q > .1: g.glow(1560, 750 - 460 * q, 160, GOLD, .5)
-        lab(g, "약 100만 배", 1400, 160, 76, a=ease((s - 3.6) / .5), kind="serif"); note(g, "실온에서 계산한 값, 막대 길이는 개략")
-    chap(g, L, 3, "도핑")
+        lab(g, "~1,000,000×", 1400, 160, 76, a=ease((s - 3.6) / .5), kind="serif"); note(g, "Calculated at room temperature; bars not to scale")
+    chap(g, L, 3, "Doping")
 
 
 def rock(g, x, y, k, tint=0):
@@ -424,8 +424,8 @@ def rock(g, x, y, k, tint=0):
 
 def ohl(g, t, L):
     i, s = L.i, L.s(L.i)
-    if i == 0: g.back(t=t); d = 2.2 * (1 - ease(L.q(0, 2.6))); slab(g, t, 440, -3.4 - d, -d, P, "p"); slab(g, t, 440, d, 3.4 + d, N, "n"); lab(g, "P형", 640 - d * 125, 640, 80, "#ff9aa9", kind="serif"); lab(g, "N형", 1280 + d * 125, 640, 80, "#9cc8ff", kind="serif"); return
-    if i == 5: g.back("#1a2030", t=t); g.quote(["누가 나를 놀리는 줄 알았다."], "월터 브래튼, 1964년 인터뷰의 회상을 옮김", s, 420, 76); return
+    if i == 0: g.back(t=t); d = 2.2 * (1 - ease(L.q(0, 2.6))); slab(g, t, 440, -3.4 - d, -d, P, "p"); slab(g, t, 440, d, 3.4 + d, N, "n"); lab(g, "P-type", 640 - d * 125, 640, 80, "#ff9aa9", kind="serif"); lab(g, "N-type", 1280 + d * 125, 640, 80, "#9cc8ff", kind="serif"); return
+    if i == 5: g.back("#1a2030", t=t); g.quote(["I even thought my leg was being pulled."], "Walter Brattain, 1964 interview (quoted by PBS)", s, 420, 76); return
     g.back("#161c28", "#040508", 800, 700, 1100, False); g.poly([(0, 700), (1920, 700), (1920, 940), (0, 940)], sh=lin((0, 700), (0, 900), ["#2b221c", "#0c0907"]))
     lit = i == 2 and s > 1.2 or i == 3 and s > 2.2 or i == 4; q = {1: 0, 2: .55 * ease((s - 1.3) / .4), 3: 0, 4: .95 * ease(s / .45) - .06 * sin(s * 14) * np.exp(-s * 2.2), 6: 0}[i]
     if i != 6: g.line([(500, 660), (470, 800), (1000, 830), (1440, 820), (1490, 640)], "#a8532e", 8, sm=True); g.line([(1120, 660), (1180, 780), (1400, 780), (1530, 640)], "#2f3a4c", 8, sm=True); g.meter(1510, 480, 1.0, max(0, q))
@@ -433,10 +433,10 @@ def ohl(g, t, L):
     if i in (2, 3, 4):
         if lit: g.c.drawPath(path([(395, 330), (420, 296), (1010, 540), (640, 580)]), K(AntiAlias=True, BlendMode=PLUS, MaskFilter=blur(18), Shader=lin((400, 310), (850, 570), [col("#fff0c0", .85), col("#ffdf90", .3)]))); g.glow(800, 560, 330, "#ffe6a0", .6); g.glow(410, 312, 130, "#fff6d8", .9)
         g.c.save(); g.c.translate(400, 306); g.c.rotate(33); g.rr(-330, -34, 270, 68, 14, sh=lin((0, -34), (0, 34), ["#7c8798", "#d8dfe9", "#3a4250", "#171b22"], [0, .25, .7, 1])); g.poly([(-64, -34), (0, -58), (0, 58), (-64, 34)], sh=lin((0, -58), (0, 58), ["#98a4b5", "#eef2f8", "#4a5260", "#1b2028"], [0, .25, .7, 1])); g.oval(0, 0, 14, 58, "#fff6d8" if lit else "#59626f"); g.rr(-210, -42, 44, 14, 6, "#c23a40"); g.c.restore()
-    if i == 1: g.name("러셀 올", "벨 연구소, 1940년", s - .4, 110, 160); g.hd("금", 800, 420, 52, "#ffd98a", "serif", "c", ease((s - 2.4) / .5)); g.arrow(800, 495, 800, 530, GOLD, 5, ease((s - 2.4) / .5))
-    if i == 3: g.place("1940년 3월 6일", "벨 연구소, 켈리의 사무실", s - .2, 800, 150)
-    if i == 4: g.hd("약 0.5 V", 1510, 150, 100, WH, "serif", "c", ease((s - .5) / .4))
-    if i == 6: lab(g, "P형", 560, 420, 80, "#ff9aa9", kind="serif", a=ease((s - .5) / .5)); lab(g, "N형", 1040, 420, 80, "#9cc8ff", kind="serif", a=ease((s - 1.4) / .5)); a = ease((s - 2.6) / .5); g.line([(796, 300), (796, 520)], GOLD, 4, a, 1); lab(g, "우연히 생긴 경계", 800, 210, 58, "#ffd98a", a=a, kind="serif")
+    if i == 1: g.name("Russell Ohl", "Bell Labs, 1940", s - .4, 110, 160); g.hd("crack", 800, 420, 52, "#ffd98a", "serif", "c", ease((s - 2.4) / .5)); g.arrow(800, 495, 800, 530, GOLD, 5, ease((s - 2.4) / .5))
+    if i == 3: g.place("March 6, 1940", "Kelly's office, Bell Labs", s - .2, 800, 150)
+    if i == 4: g.hd("about 0.5 V", 1510, 150, 100, WH, "serif", "c", ease((s - .5) / .4))
+    if i == 6: lab(g, "P-type", 560, 420, 80, "#ff9aa9", kind="serif", a=ease((s - .5) / .5)); lab(g, "N-type", 1040, 420, 80, "#9cc8ff", kind="serif", a=ease((s - 1.4) / .5)); a = ease((s - 2.6) / .5); g.line([(796, 300), (796, 520)], GOLD, 4, a, 1); lab(g, "An accidental border", 800, 210, 58, "#ffd98a", a=a, kind="serif")
 
 
 SC = Cam(.0, -.34, 125, CX, 440, 5200)
@@ -463,19 +463,19 @@ def pn(g, t, L):
             g.rr(820, 745, 280, 90, 14, sh=lin((820, 0), (1100, 0), ["#c98a2e", "#ffd98a", "#8a5a1a"] if i == 2 else ["#2a3240", "#8d99ac", "#1b2028"])); a, b = ("+", "−") if i == 2 else ("−", "+"); lab(g, a, 865, 742, 70, "#10141c", kind="sub"); lab(g, b, 1055, 742, 70, "#10141c", kind="sub")
         slab(g, t, cy, -r, -w, P, "p", 20, .8 if fl else 0); slab(g, t, cy, -w, w, "#5a6678", "x", 0); slab(g, t, cy, w, r, N, "n", 20, -.8 if fl else 0)
         if fl: g.glow(CX, cy, 170 + 30 * sin(t * 14), "#ffe9b0", .55)
-        lab(g, "P형", 560, 128, 66, "#ff9aa9", kind="serif"); lab(g, "N형", 1360, 128, 66, "#9cc8ff", kind="serif")
-        if i == 1: lab(g, "나를 것이 없는 층", CX, 640, 52, "#ffd98a", a=ease((s - 2.2) / .5), kind="serif"); g.arrow(CX, 635, CX, 570, GOLD, 6, ease((s - 2.2) / .5))
-        else: lab(g, "흐른다" if i == 2 else "막힌다", CX, 600, 84, "#ffd98a" if i == 2 else "#c4ccda", kind="serif", a=ease((s - 1.5) / .4))
+        lab(g, "P-type", 560, 128, 66, "#ff9aa9", kind="serif"); lab(g, "N-type", 1360, 128, 66, "#9cc8ff", kind="serif")
+        if i == 1: lab(g, "Nothing here to carry current", CX, 640, 52, "#ffd98a", a=ease((s - 2.2) / .5), kind="serif"); g.arrow(CX, 635, CX, 570, GOLD, 6, ease((s - 2.2) / .5))
+        else: lab(g, "Flowing" if i == 2 else "Blocked", CX, 600, 84, "#ffd98a" if i == 2 else "#c4ccda", kind="serif", a=ease((s - 1.5) / .4))
         note(g)
     elif i == 4:
         f = s % 3.2 < 1.7; a = ease((s % 3.2) / .4) if f else 1 - ease((s % 3.2 - 1.7) / .3)
         for y in (290, 650): g.rr(200, y - 9, 1520, 18, 9, sh=lin((0, y - 9), (0, y + 9), ["#dfe6f0", "#59626f", "#20262f"]))
         g.line([(CX, 300), (CX + 340 * sin(a * 1.2), 300 + 340 * cos(a * 1.2))], "#6b4a16", 26); g.line([(CX - 4, 300), (CX - 4 + 340 * sin(a * 1.2), 298 + 340 * cos(a * 1.2))], GOLD, 14, 1, .6); g.orb(CX, 300, 24, METAL)
         for k in range(12): q = (s * .42 + k / 12) % 1; g.el(230 + (1420 if f else 660) * q, 400 + (k * 73) % 200, 13, min(1, q * 8, (1 - q) * 8 if f else 1))
-        lab(g, "다이오드", CX, 725, 90, "#ffd98a", kind="serif", a=ease((s - 1.4) / .5))
-    elif i == 5: solar(g, t); lab(g, "태양 전지", 1480, 640, 80, kind="serif", a=ease((s - 1.4) / .5))
+        lab(g, "Diode", CX, 725, 90, "#ffd98a", kind="serif", a=ease((s - 1.4) / .5))
+    elif i == 5: solar(g, t); lab(g, "Solar cell", 1480, 640, 80, kind="serif", a=ease((s - 1.4) / .5))
     elif i == 6: circuit(g, t, False); lab(g, "?", CX, 560, 190, GOLD, kind="serif", a=ease((s - 1) / .5))
-    chap(g, L, 4, "PN 접합")
+    chap(g, L, 4, "P-N Junction")
 
 
 def solar(g, t):
@@ -498,19 +498,19 @@ def gate(g, t, mode):
             for k in range(15): q = cam([(-4.2 + k * .6 + (.15 if z == .1 else 0), -.6, z)])[0]; g.el(q[0], q[1], 13)
     n = 1 if mode == 0 else .32
     for k in range(9): x = CX - 420 + k * 105; g.arrow(x, 345, x, 345 + (top - 355) * n + 6 * sin(t * 5 + k), "#ffd98a", 7)
-    g.box(Cam(0, -.38, 130, CX, 290, 4800), -4, 4, -.16, .16, -1, 1, GOLD); lab(g, "전압을 건 금속판", CX, 150, 42, "#ffd98a"); lab(g, "반도체", CX, 770, 44, "#a9f0e6")
+    g.box(Cam(0, -.38, 130, CX, 290, 4800), -4, 4, -.16, .16, -1, 1, GOLD); lab(g, "Metal plate with a voltage", CX, 150, 42, "#ffd98a"); lab(g, "Semiconductor", CX, 770, 44, "#a9f0e6")
 
 
 def team(g, t, L):
     i, s = L.i, L.s(L.i)
-    if i == 0: shot(g, "murray", L.q(0, 6), (.5, .5, 1), (.5, .45, 1.15), 0, campus, t); g.place("1945년 이후", "뉴저지주 머리힐, 벨 연구소", s - .3, 110, 150)
-    elif i == 1: shot(g, "trio", L.q(1, 5), (.5, .62, 1.5), (.5, .6, 1.65), 0, trio3, t, 1); g.name("윌리엄 쇼클리", "이론 물리학자, 팀을 이끎", s - .3, 90, 150)
+    if i == 0: shot(g, "murray", L.q(0, 6), (.5, .5, 1), (.5, .45, 1.15), 0, campus, t); g.place("After 1945", "Bell Labs, Murray Hill, New Jersey", s - .3, 110, 150)
+    elif i == 1: shot(g, "trio", L.q(1, 5), (.5, .62, 1.5), (.5, .6, 1.65), 0, trio3, t, 1); g.name("William Shockley", "Theoretical physicist, team leader", s - .3, 90, 150)
     elif i == 2:
-        a = s < L.d(2) * .5; shot(g, "trio", L.q(2, 6), (.72, .34, 1.7) if a else (.3, .34, 1.7), (.72, .33, 1.8) if a else (.3, .33, 1.8), 0, trio3, t, 2 if a else 0); g.name(*(("월터 브래튼", "실험의 손") if a else ("존 바딘", "이론의 머리")), s - (0 if a else L.d(2) * .5), 90, 150)
+        a = s < L.d(2) * .5; shot(g, "trio", L.q(2, 6), (.72, .34, 1.7) if a else (.3, .34, 1.7), (.72, .33, 1.8) if a else (.3, .33, 1.8), 0, trio3, t, 2 if a else 0); g.name(*(("Walter Brattain", "The hands of the experiment") if a else ("John Bardeen", "The mind behind the theory")), s - (0 if a else L.d(2) * .5), 90, 150)
     elif i <= 5:
         g.back(t=t); gate(g, t, i - 3); note(g)
-        if i == 4: lab(g, "움직이지 않는다", 1710, 270, 48, "#ff9aa9", kind="serif", a=ease((s - 1) / .5))
-        if i == 5: lab(g, "표면에 붙잡힌 전자", 1710, 270, 42, E, kind="serif", a=ease((s - 1.4) / .5))
+        if i == 4: lab(g, "No effect", 1710, 270, 48, "#ff9aa9", kind="serif", a=ease((s - 1) / .5))
+        if i == 5: lab(g, "Trapped electrons", 1710, 270, 42, E, kind="serif", a=ease((s - 1.4) / .5))
     else: shot(g, "bench", 0, (.5, .5, 1), (.5, .5, 1), 0, pair, t)
 
 
@@ -527,21 +527,21 @@ def wedge_(g, x, y, k, gap=1):
 
 def wedge(g, t, L):
     i, s = L.i, L.s(L.i)
-    if i == 0: shot(g, "first", L.q(0, 4), (.5, .5, 1), (.5, .5, 1.1), 0, bench, t, 1 + .03 * t); g.place("1947년 12월 16일", "벨 연구소, 뉴저지주 머리힐", s - .3, 110, 150); return
-    if i == 5: shot(g, "bell51", L.q(5, 6), (.5, .4, 1.2), (.5, .5, 1.05), 0, demo, t); g.place("1947년 12월 23일", "간부들 앞의 시연", s - .3, 110, 130); return
-    if i == 6: g.back("#2a1f18", t=t); g.quote(["멋진 크리스마스 선물"], "윌리엄 쇼클리", s, 410, 96); return
+    if i == 0: shot(g, "first", L.q(0, 4), (.5, .5, 1), (.5, .5, 1.1), 0, bench, t, 1 + .03 * t); g.place("December 16, 1947", "벨 연구소, 뉴저지주 머리힐", s - .3, 110, 150); return
+    if i == 5: shot(g, "bell51", L.q(5, 6), (.5, .4, 1.2), (.5, .5, 1.05), 0, demo, t); g.place("December 23, 1947", "A demonstration for the executives", s - .3, 110, 130); return
+    if i == 6: g.back("#2a1f18", t=t); g.quote(["A magnificent Christmas present"], "William Shockley", s, 410, 96); return
     if i == 2 and s > 3.2: shot(g, "first", (s - 3.2) / 4, (.5, .55, 1.5), (.5, .6, 1.8), 0, bench, t, 1.12 + .05 * (s - 3.2)); return
     g.back("#1c2030", t=t); z = 1 + .35 * ease(L.q(1, 5)) if i == 1 else 1.35 if i == 2 else 1; ty = wedge_(g, CX, 440 if i > 2 else 470 - 60 * (z - 1), z, ease((s - 3) / .3) if i == 1 else 1); 
     if i == 1:
-        for m, y, c, d in (("플라스틱 쐐기", 190, "#dcecf8", 0), ("금박", 290, "#ffd98a", 1.2)): lab(g, m, 1400, y, 46, c, "l", ease((s - d) / .5))
+        for m, y, c, d in (("Plastic wedge", 190, "#dcecf8", 0), ("Gold foil", 290, "#ffd98a", 1.2)): lab(g, m, 1400, y, 46, c, "l", ease((s - d) / .5))
         bx = CX + 260 * (1 - ease((s - 2.2) / .9)); a = ease((s - 1.8) / .4); g.poly([(bx, ty - 8), (bx + 60, ty - 42), (bx + 420, ty - 42), (bx + 420, ty + 18), (bx + 60, ty + 4)], sh=lin((0, ty - 42), (0, ty + 18), ["#f7faff", "#7c8798", "#343b47"]), a=a)
         if s > 2.9: g.glow(CX, ty, 170, "#ffffff", max(0, .9 - (s - 2.9)))
-    if i == 2: g.oval(CX, ty, 58, 58, None, edge="#ff5a6a", ew=6); g.line([(CX + 58, ty), (1350, 600)], "#ff5a6a", 3); lab(g, "아주 가까운 두 접점", 1370, 570, 48, "#ffd98a", "l", ease((s - .5) / .5), "serif")
+    if i == 2: g.oval(CX, ty, 58, 58, None, edge="#ff5a6a", ew=6); g.line([(CX + 58, ty), (1350, 600)], "#ff5a6a", 3); lab(g, "Two contacts, very close", 1370, 570, 48, "#ffd98a", "l", ease((s - .5) / .5), "serif")
     if i >= 3:
-        k = 130 if i == 4 else 110 * ease((s - 1.6) / 1); g.wave(60, 660, 400, 20, t); g.wave(1260, 1860, 400, k, t, E, 9); lab(g, "작은 신호", 360, 470, 46, "#ffd98a"); lab(g, "큰 신호", 1560, 570, 60, E, a=ease((s - 1.8) / .5) if i == 3 else 1, kind="serif")
+        k = 130 if i == 4 else 110 * ease((s - 1.6) / 1); g.wave(60, 660, 400, 20, t); g.wave(1260, 1860, 400, k, t, E, 9); lab(g, "Small signal", 360, 470, 46, "#ffd98a"); lab(g, "Large signal", 1560, 570, 60, E, a=ease((s - 1.8) / .5) if i == 3 else 1, kind="serif")
         for a in range(6): u = (t * 1.2 + a / 6) % 1; g.hole(CX - 30 + 60 * u, ty + 12 + 34 * sin(u * pi), 9)
         if i == 4: g.glow(1560, 400, 420, E, .3)
-    lab(g, "게르마늄", CX, min(840, ty + 105 * z), 40, "#efe8ff", kind="sub") if i > 2 else None; note(g)
+    lab(g, "Germanium", CX, min(840, ty + 105 * z), 40, "#efe8ff", kind="sub") if i > 2 else None; note(g)
 
 
 def npn(g, t, on, cx=CX, cy=440, k=1.0):
@@ -554,14 +554,14 @@ def npn(g, t, on, cx=CX, cy=440, k=1.0):
 def junction(g, t, L):
     i, s = L.i, L.s(L.i)
     if i <= 1: shot(g, "shock51" if i else "trio", L.q(i, 5), (.5, .4, 1.1) if i else (.5, .62, 1.9), (.5, .38, 1.25) if i else (.5, .6, 2.1), .12, alone if i else solo, t); return
-    if i == 2: shot(g, "shockbb", L.q(2, 6), (.45, .5, 1.0), (.55, .5, 1.2), .1, chalk, t, s); g.place("1948년 1월 23일", "쇼클리의 새로운 구상", s - .3, 260, 660); return
+    if i == 2: shot(g, "shockbb", L.q(2, 6), (.45, .5, 1.0), (.55, .5, 1.2), .1, chalk, t, s); g.place("January 23, 1948", "Shockley's new idea", s - .3, 260, 660); return
     g.back(t=t)
-    if i == 6: wedge_(g, 480, 430, .68); npn(g, t, True, 1390, 480, .78); lab(g, "점접촉", 480, 750, 60, "#aeb8c9", kind="serif"); lab(g, "접합 트랜지스터", 1390, 750, 66, "#ffd98a", kind="serif", a=ease((s - 2) / .5)); g.arrow(850, 480, 970, 480, GOLD, 12); return
-    if i == 5: tap(g, t, .5 + .5 * sin(t * 1.8)); lab(g, "가운데 층 = 손잡이", 1440, 440, 64, "#ffd98a", kind="serif", a=ease((s - .6) / .5)); return
+    if i == 6: wedge_(g, 480, 430, .68); npn(g, t, True, 1390, 480, .78); lab(g, "Point contact", 480, 750, 60, "#aeb8c9", kind="serif"); lab(g, "Junction transistor", 1390, 750, 66, "#ffd98a", kind="serif", a=ease((s - 2) / .5)); g.arrow(850, 480, 970, 480, GOLD, 12); return
+    if i == 5: tap(g, t, .5 + .5 * sin(t * 1.8)); lab(g, "Middle layer = handle", 1440, 440, 64, "#ffd98a", kind="serif", a=ease((s - .6) / .5)); return
     on = i == 4 and s > 1.4; npn(g, t, on)
     for m, x, c in (("N", 680, "#9cc8ff"), ("P", CX, "#ff9aa9"), ("N", 1240, "#9cc8ff")): lab(g, m, x, 160, 100, c, kind="serif", a=ease((s - .3) / .5) if i == 3 else 1)
     if i == 4:
-        g.arrow(CX, 760, CX, 620, GOLD, 12); lab(g, "작은 전기", CX, 780, 46, "#ffd98a"); g.bulb(1690, 400, 1.0, 1 if on else 0); lab(g, "큰 전기", 260, 330, 52, E, a=1 if on else 0)
+        g.arrow(CX, 760, CX, 620, GOLD, 12); lab(g, "Small current", CX, 780, 46, "#ffd98a"); g.bulb(1690, 400, 1.0, 1 if on else 0); lab(g, "Large current", 260, 330, 52, E, a=1 if on else 0)
         if on: g.arrow(130, 440, 400, 440, E, 13)
     note(g)
 
@@ -595,10 +595,10 @@ def paper(g, z):
 
 def news(g, t, L):
     i, s = L.i, L.s(L.i)
-    if i == 0: shot(g, "point", L.q(0, 6), (.5, .45, 1), (.5, .5, 1.15), 0, reveal, t); g.place("1948년 6월 30일", "뉴욕, 트랜지스터 발표회", s - .3, 110, 150)
-    elif i == 1: g.back("#1a2030", t=t); g.quote(["진공관이 하는 일은", "거의 다 할 수 있다."], "랠프 바운, 벨 연구소 연구 책임자 (1948년, 뜻을 옮김)", s, 340, 80)
-    elif i == 2: paper(g, 0); lab(g, "뉴욕 타임스, 1948년 7월 1일", 1640, 300, 34, "#e8dcc0", a=ease(s / .5)); lab(g, "46면", 1640, 360, 140, a=ease((s - 1.4) / .5), kind="serif"); note(g, "신문 모양은 새로 그린 그림")
-    elif i == 3: paper(g, ease(s / 1.8)); lab(g, "네 문단", 1660, 420, 100, a=ease((s - 1.4) / .5), kind="serif"); note(g, "신문 모양은 새로 그린 그림")
+    if i == 0: shot(g, "point", L.q(0, 6), (.5, .45, 1), (.5, .5, 1.15), 0, reveal, t); g.place("June 30, 1948", "New York, the transistor announcement", s - .3, 110, 150)
+    elif i == 1: g.back("#1a2030", t=t); g.quote(["...just about everything", "a vacuum tube can do."], "Ralph Bown, research director, Bell Labs, 1948", s, 340, 80)
+    elif i == 2: paper(g, 0); lab(g, "The New York Times, July 1, 1948", 1640, 300, 34, "#e8dcc0", a=ease(s / .5)); lab(g, "Page 46", 1640, 360, 140, a=ease((s - 1.4) / .5), kind="serif"); note(g, "Newspaper layout is an illustration")
+    elif i == 3: paper(g, ease(s / 1.8)); lab(g, "4 paragraphs", 1660, 420, 100, a=ease((s - 1.4) / .5), kind="serif"); note(g, "Newspaper layout is an illustration")
     else:
         g.back("#1b2740", CX and "#04060b", CX, 380, 900, False); g.glow(CX, 330, 420, "#ffe2a8", .5); g.box(Cam(.5, -.3, 110, CX, 560), -.8, .8, -.2, 2.6, -.8, .8, "#5a4636"); g.can(CX, 390, .8)
         for k in range(9):
@@ -616,26 +616,26 @@ def dots():
 
 def teal(g, t, L):
     i, s = L.i, L.s(L.i)
-    if i == 0: g.back("#2a2144", t=t); g.glow(CX, 400, 560, GE, .35); [g.can(CX + d * 430, 380 + 20 * sin(t + d), 1.15 if d else 1.5, "#a99bd6", .6) for d in (-1, 1, 0)]; lab(g, "게르마늄 트랜지스터", CX, 775, 72, "#e0d6fb", a=ease((s - .6) / .6), kind="serif")
+    if i == 0: g.back("#2a2144", t=t); g.glow(CX, 400, 560, GE, .35); [g.can(CX + d * 430, 380 + 20 * sin(t + d), 1.15 if d else 1.5, "#a99bd6", .6) for d in (-1, 1, 0)]; lab(g, "Germanium transistors", CX, 775, 72, "#e0d6fb", a=ease((s - .6) / .6), kind="serif")
     elif i == 1:
         g.back("#241c3c", t=t); h = ease(s / 2); g.glow(CX, 500, 900, "#ff5a2a", .24 * h); ms = tuple(range(8, 130, 13)) if h > .5 else (); _, mq = g.crystal(Cam(.4 + t * .05, .26, 390, CX, 500), GE, jig=.028 * h, t=t, miss=ms)
         for k, j in enumerate(ms):
             if j < len(mq): fly(g, (s - 1 + k * .31) % 3, mq[j], k)
-        g.shade("b"); lab(g, "뜨거워지면 샌다", CX, 790, 64, "#ffb48a", a=ease((s - 1.4) / .5), kind="serif")
+        g.shade("b"); lab(g, "Heat makes it leak", CX, 790, 64, "#ffb48a", a=ease((s - 1.4) / .5), kind="serif")
     elif i in (2, 3):
         g.back("#10233c", t=t, dust=False)
         for x, y in dots(): g.c.drawCircle(x, y, 4.2, K(AntiAlias=True, Color=col("#4a76b4", .75)))
         q = ease((s - 1.4) / 2) if i == 2 else 1; a, b = XY(-74.4, 40.7), XY(-96.8, 32.8); u = np.linspace(0, q, 40); pts = list(zip(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u - 150 * np.sin(pi * u)))
         if q > .02: g.line(pts, GOLD, 6, 1, 1); g.glow(*pts[-1], 60, "#fff0c0", .9)
-        g.glow(*a, 90, E, .8); g.orb(*a, 14, E); lab(g, "뉴저지", a[0] + 34, a[1] - 26, 42, E, "l")
-        if q > .95: g.glow(*b, 100, GOLD, .9); g.orb(*b, 15, GOLD); lab(g, "텍사스", b[0], b[1] + 30, 42, "#ffd98a")
-        if i == 2: g.name("고든 틸", "결정을 기르는 화학자", s - .2, 110, 740)
-        else: lab(g, "텍사스 인스트루먼트", CX, 180, 116, kind="serif", a=ease(s / .6))
-    elif i == 4: g.stage(t); g.speaker(CX, 520, 1.15, t); g.crowd(t); g.place("1954년 5월", "데이턴의 학회", s - .2, 110, 150)
-    elif i == 5: g.back("#0f3a3a", t=t); g.quote(["제 주머니에,", "몇 개 들어 있습니다."], "고든 틸, 1954년 5월 10일 (뜻을 옮김)", s, 340, 88)
+        g.glow(*a, 90, E, .8); g.orb(*a, 14, E); lab(g, "New Jersey", a[0] + 34, a[1] - 26, 42, E, "l")
+        if q > .95: g.glow(*b, 100, GOLD, .9); g.orb(*b, 15, GOLD); lab(g, "Texas", b[0], b[1] + 30, 42, "#ffd98a")
+        if i == 2: g.name("Gordon Teal", "Chemist who grew crystals", s - .2, 110, 740)
+        else: lab(g, "Texas Instruments", CX, 180, 116, kind="serif", a=ease(s / .6))
+    elif i == 4: g.stage(t); g.speaker(CX, 520, 1.15, t); g.crowd(t); g.place("May 1954", "The conference in Dayton", s - .2, 110, 150)
+    elif i == 5: g.back("#0f3a3a", t=t); g.quote(["I happen to have", "a few of them here in my pocket."], "Gordon Teal, May 10, 1954 (quoted by PBS)", s, 340, 88)
     elif i == 6: g.back("#1c2436", t=t); g.player(560, 560, .92, t, True); g.beaker(1420, 470, .98, t, ease((s - .5) / 1.2), "#7fc9c0"); g.wave(180, 960, 290, 62, t)
     else:
-        g.back("#2a2430", "#060509", CX, 640, 1100, False); g.oval(CX, 850, 430, 40, "#000000", a=.7, soft=20); booth(g, t); g.quote(["텍사스가 실리콘 트랜지스터를 해냈다!"], "로비에서 들렸다고 전해지는 말 (IEEE 스펙트럼, 뜻을 옮김)", s - 1.2, 250, 62)
+        g.back("#2a2430", "#060509", CX, 640, 1100, False); g.oval(CX, 850, 430, 40, "#000000", a=.7, soft=20); booth(g, t); g.quote(["They've got the silicon transistor down in Texas!"], "Reportedly overheard in the lobby (IEEE Spectrum)", s - 1.2, 250, 62)
 
 
 def booth(g, t):
@@ -653,10 +653,10 @@ def booth(g, t):
 
 def radio(g, t, L):
     i, s = L.i, L.s(L.i)
-    if i == 0: shot(g, "tr1", L.q(0, 6), (.5, .5, 1), (.5, .5, 1.15), 0, still, t); g.place("1954년 가을", "리전시 TR-1", s - .3)
+    if i == 0: shot(g, "tr1", L.q(0, 6), (.5, .5, 1), (.5, .5, 1.15), 0, still, t); g.place("Fall 1954", "Regency TR-1", s - .3)
     elif i == 1:
         shot(g, "tr1", L.q(1, 6), (.5, .5, 1.15), (.5, .55, 1.3), .6, still, t); g.c.drawPaint(K(Color=col("#050404", .62)))
-        for k, (a, b) in enumerate((("4개", "트랜지스터"), ("49.95달러", "값"))): e = ease((s - k * 1.7) / .6); g.hd(a, 460 + k * 1010, 390, 120, WH, "serif", "c", e); g.hd(b, 460 + k * 1010, 560, 38, "#ffd98a", "body", "c", e)
+        for k, (a, b) in enumerate((("4", "Transistor"), ("$49.95", "price"))): e = ease((s - k * 1.7) / .6); g.hd(a, 460 + k * 1010, 390, 120, WH, "serif", "c", e); g.hd(b, 460 + k * 1010, 560, 38, "#ffd98a", "body", "c", e)
     elif i == 2:
         g.c.drawPaint(K(Shader=lin((0, 80), (0, 900), ["#101a36", "#4a3a62", "#c8705a", "#2a1a24"], [0, .45, .72, 1]))); rng = np.random.default_rng(2)
         for k in range(70):
@@ -665,14 +665,14 @@ def radio(g, t, L):
         g.wave(1180, 1820, 470, 70, t); g.wave(100, 740, 470, 70, -t)
     else:
         prize(g, t, s); g.shade("b", 1)
-        g.hd("1956년 노벨 물리학상", CX, 755, 72, "#ffd98a", "serif", "c", ease((s - 1.8) / .6))
+        g.hd("Nobel Prize in Physics, 1956", CX, 755, 72, "#ffd98a", "serif", "c", ease((s - 1.8) / .6))
 
 
 def close(g, t, L):
     i, s = L.i, L.s(L.i)
-    C = [("반도체", "전기가 흐르는 정도를\n사람이 바꾼다", SI), ("도핑", "원자를 조금 섞어\n전기를 나를 것을 만든다", GOLD), ("PN 접합", "한쪽으로만\n열리는 문", "#ff7f96"), ("트랜지스터", "작은 신호가\n큰 전기를 여닫는다", E)]
+    C = [("Semiconductor", "We can change\nhow well it conducts", SI), ("Doping", "Add a few atoms to\ncreate charge carriers", GOLD), ("P-N Junction", "A one-way\ndoor", "#ff7f96"), ("Transistor", "A small signal controls\na large current", E)]
     if i <= 4:
-        g.back(t=t); g.hd("기록 정리", CX, 130, 60, "#ffd98a", "serif", "c", ease(t / .6))
+        g.back(t=t); g.hd("Reviewing the Record", CX, 130, 60, "#ffd98a", "serif", "c", ease(t / .6))
         for k, (a, b, c) in enumerate(C):
             q = ease(L.s(k + 1) / .5) if i > k else 0
             if q <= 0: continue
@@ -689,7 +689,7 @@ def close(g, t, L):
         g.back("#0a1a22", dust=False); chip(g, t, .3, .55)
         for a in range(8):
             for b in range(4): v = (a * 7 + b * 5 + int(s * 3) * 3) % 4 < 2; lab(g, "1" if v else "0", 290 + a * 192, 150 + b * 180, 110, "#ffd98a" if v else "#5f86b8", kind="sub", a=ease((s - .8 - a * .08) / .5))
-    else: g.back("#0c2b33", t=t); g.hd("2부", CX, 330, 64, "#ffd98a", "serif", "c", ease(s / .5)); g.hd("스위치는 어떻게 계산하는가", CX, 440, 100, WH, "serif", "c", ease((s - .3) / .6))
+    else: g.back("#0c2b33", t=t); g.hd("Part 2", CX, 330, 64, "#ffd98a", "serif", "c", ease(s / .5)); g.hd("How Does a Switch Do Math?", CX, 440, 100, WH, "serif", "c", ease((s - .3) / .6))
 
 
 SCENES = {"open": open_, "title": title, "today": today, "tube": tube, "bell": bell, "what": what, "silicon": silicon, "doping": doping, "ohl": ohl, "pn": pn, "team": team, "wedge": wedge, "junction": junction, "news": news, "teal": teal, "radio": radio, "close": close}
@@ -704,5 +704,5 @@ EVENTS = [("open", 0, 0, "boom"), ("open", 3, .3, "snap"), ("open", 8, 0, "boom"
 def thumb(g):
     g.back("#0f3f44", dust=False); g.crystal(Cam(.5, .3, 470, 1420, 520)); g.glow(1420, 520, 620, SI, .3)
     for k in range(48): g.bar(k * 26, 0, 26, 1080, "#04070c", .9 * (1 - k / 48))
-    g.over.append(("bar", 66, 118, 470, 96, GOLD, 1)); g.hd("반도체 다큐 1부", 90, 130, 64, "#10141c", "sub", shadow=False)
-    for k, (s, c) in enumerate((("모래가", WH), ("스위치가", "#ffd34d"), ("됐다", WH))): g.hd(s, 80, 290 + k * 230, 200, c, "sub")
+    g.over.append(("bar", 66, 118, 470, 96, GOLD, 1)); g.hd("SEMICONDUCTORS 1", 90, 130, 64, "#10141c", "sub", shadow=False)
+    for k, (s, c) in enumerate((("How Sand", WH), ("Became", "#ffd34d"), ("a Switch", WH))): g.hd(s, 80, 290 + k * 230, 200, c, "sub")
