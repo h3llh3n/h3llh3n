@@ -1,0 +1,119 @@
+"""대본(장면 목록)을 시간표로 바꾸고, 시각마다 3D 화면의 상태를 정한다."""
+import hashlib
+import importlib
+import json
+import subprocess
+from pathlib import Path
+
+import numpy as np
+
+from longform.render import load_voice, split      # noqa: F401  (자막 나누기를 함께 쓴다)
+from shorts_factory import tts
+
+ROOT = Path(__file__).parent
+VOICE = ROOT / "voice"
+CFG = {"voice": "ko-KR-Chirp3-HD-Charon", "elevenlabs_model": "eleven_multilingual_v2", "speaking_rate": 1.0, "chars_per_second": 6.4}
+FPS, FPS3D = 24, 12
+SIZE = {"long": (1920, 1080), "short": (1080, 1920)}
+SIZE3D = {"long": (1600, 900), "short": (900, 1600)}
+GAP, LEAD, TAIL = {"long": .34, "short": .16}, {"long": .5, "short": .12}, {"long": .55, "short": .22}
+
+clamp = lambda x, a=0.0, b=1.0: max(a, min(b, x))
+ease = lambda x: (lambda k: k * k * (3 - 2 * k))(clamp(x))
+
+
+def topic(name):
+    return importlib.import_module(f"health.topics.{name}")
+
+
+def shots(t, kind):
+    return t.LONG if kind == "long" else t.SHORT
+
+
+def voice_file(name, text):
+    return VOICE / name / (hashlib.sha256(text.encode()).hexdigest()[:16] + ".mp3")
+
+
+def make_voices(name):
+    t = topic(name)
+    lines = [x for k in SIZE for s in shots(t, k) for x in s["say"]]
+    (VOICE / name).mkdir(parents=True, exist_ok=True)
+    for text in lines:
+        p = voice_file(name, text)
+        if p.exists():
+            continue
+        v = tts.synthesize(text, CFG)
+        if v is None:
+            raise SystemExit("목소리 설정이 없습니다")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(tts.SR), "-ac", "1", "-i", "-", "-b:a", "96k", str(p)], input=v.astype(np.float32).tobytes(), check=True)
+    return lines
+
+
+def plan(name, kind):
+    """장면마다 시작, 길이, 문장별 (시작, 길이)."""
+    t, out, voices = 0.0, [], []
+    for sh in shots(topic(name), kind):
+        s, u, marks = dict(sh), sh.get("lead", LEAD[kind]), []
+        for text in s["say"]:
+            p = voice_file(name, text)
+            v = load_voice(p) if p.exists() else None
+            d = len(v) / tts.SR if v is not None else tts.estimate(text, CFG)
+            if v is not None:
+                voices.append((t + u, v))
+            marks.append((u, d))
+            u += d + GAP[kind]
+        s.update(start=t, marks=marks, dur=u - GAP[kind] + s.get("tail", TAIL[kind]))
+        t += s["dur"]
+        out.append(s)
+    return out, voices, t
+
+
+def at(s, i):
+    """i 번째 문장이 시작하는 시각. 1.5 는 두 번째 문장의 한가운데, 음수는 장면 시작."""
+    if i < 0:
+        return 0.0
+    n = min(int(i), len(s["marks"]) - 1)
+    a, d = s["marks"][n]
+    return a + d * (i - n)
+
+
+def state(s, t):
+    """그 시각의 (장면 이름, 카메라, 값). keys: [(문장, {바꿀 값, cam, over(걸리는 초)})]"""
+    cam, val = None, {}
+    for i, ch in s["keys"]:
+        u = t - at(s, i)
+        if u < 0:
+            break
+        k = 1.0 if cam is None else ease(u / ch.get("over", 1.8))
+        c = ch.get("cam", cam)
+        cam = c if cam is None else tuple(a + (b - a) * k for a, b in zip(cam, c))
+        for n, v in ch.items():
+            if n not in ("cam", "over"):
+                o = val.get(n, 0)
+                val[n] = v if isinstance(v, str) or isinstance(o, str) else o + (v - o) * k
+    if "walk" in s:                                  # 네 자세를 이어 걷는다
+        steps = ("walk1", "walk2", "walk3", "walk4")
+        q = (int(t * FPS3D) % FPS3D) / FPS3D * 4 / 1.0
+        val.update(a=steps[int(q) % 4], b=steps[(int(q) + 1) % 4], k=q % 1)
+    return s["view"], tuple(round(x, 3) for x in cam), {k: v if isinstance(v, str) else round(v, 2) for k, v in sorted(val.items())}
+
+
+def snap(t):
+    return int(t * FPS3D + 1e-6) / FPS3D
+
+
+def key(st, kind):
+    return hashlib.sha256(json.dumps([st, SIZE3D[kind]], sort_keys=True).encode()).hexdigest()[:20]
+
+
+def frames(name):
+    """그려야 하는 3D 그림 목록 [(이름, 종류, 상태)]. 같은 그림은 한 번만 그린다."""
+    seen = {}
+    for kind in SIZE:
+        for s in plan(name, kind)[0]:
+            for n in range(int(s["dur"] * FPS3D) + 2):
+                st = state(s, min(n / FPS3D, s["dur"]))
+                seen.setdefault(key(st, kind), (kind, st))
+    st = topic(name).THUMB["state"]
+    seen.setdefault(key(st, "long"), ("long", st))
+    return sorted(((k, *v) for k, v in seen.items()), key=lambda x: (x[2][0], x[1]))

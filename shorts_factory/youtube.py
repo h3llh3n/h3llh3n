@@ -78,12 +78,12 @@ def upload(path, body):
                 raise RuntimeError("업로드 재시도 횟수 초과")
 
 
-def authorize(client_secret_file):
+def authorize(client_secret_file, prefix=""):
     """내 컴퓨터에서 한 번만 실행: 브라우저 로그인 후 refresh token 출력."""
     from google_auth_oauthlib.flow import InstalledAppFlow
     creds = InstalledAppFlow.from_client_secrets_file(client_secret_file, [SCOPE]).run_local_server(
         port=0, access_type="offline", prompt="consent")
     print("\nGitHub Secrets 에 등록하세요 (다른 곳에 공유 금지):")
-    print("YT_CLIENT_ID     =", creds.client_id)
-    print("YT_CLIENT_SECRET =", creds.client_secret)
-    print("YT_REFRESH_TOKEN =", creds.refresh_token)
+    print(prefix + "YT_CLIENT_ID     =", creds.client_id)
+    print(prefix + "YT_CLIENT_SECRET =", creds.client_secret)
+    print(prefix + "YT_REFRESH_TOKEN =", creds.refresh_token)

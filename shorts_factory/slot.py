@@ -1,4 +1,4 @@
-"""python -m shorts_factory.slot <shorts|longform>  다음 공개 시각을 출력한다. 그 시각의 영상이 이미 있으면 빈 줄.
+"""python -m shorts_factory.slot <shorts|longform|health>  다음 공개 시각을 출력한다. 그 시각의 영상이 이미 있으면 빈 줄.
 
 GitHub 예약 실행은 몇 시간씩 늦기도 한다. 그래서 미리 만들어 비공개로 올려 두고, YouTube 가 정해진 시각에 공개하게 한다.
 """
@@ -11,7 +11,8 @@ from zoneinfo import ZoneInfo
 
 ZONE, HOUR, MINUTE = ZoneInfo("Europe/Budapest"), 8, 0     # 헝가리 시각 오전 8시. 한국 시각 겨울 16시, 서머타임 15시
 ROOT = Path(__file__).parent.parent
-STATES = {"shorts": ROOT / "shorts_factory/state/published.json", "longform": ROOT / "longform/published.json"}
+STATES = {"shorts": ROOT / "shorts_factory/state/published.json", "longform": ROOT / "longform/published.json",
+          "health": ROOT / "health/published.json"}
 
 
 def upcoming(now, margin=timedelta(minutes=45)):

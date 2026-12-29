@@ -1,0 +1,124 @@
+{
+  "title": "허리 디스크, 속에서는 이런 일이 벌어집니다 | 3D로 보는 증상, 치료, 회복",
+  "short_title": "다리가 저린데 범인은 허리? 허리 디스크 40초 정리",
+  "summary": "허리 디스크(요추 추간판 탈출증)가 무엇인지, 어떻게 진행되는지, 병원에서는 어떻게 치료하고 집에서는 무엇을 하면 좋은지 인체 3D 모형으로 쉽게 설명합니다.",
+  "short_summary": "다리가 저린데 원인이 허리일 수 있습니다. 허리 디스크의 원인과 치료, 바로 응급실에 가야 할 신호를 짧게 정리했습니다. 자세한 설명은 연결된 긴 영상에서 보세요.",
+  "tags": [
+    "허리디스크",
+    "허리통증",
+    "좌골신경통",
+    "추간판탈출증",
+    "다리저림",
+    "건강정보",
+    "인체",
+    "3D 인체"
+  ],
+  "sources": [
+    "서울대학교병원 의학정보, 추간판 탈출증",
+    "질병관리청 국가건강정보포털, 요통",
+    "NICE Guideline NG59, Low back pain and sciatica (영국)",
+    "NHS, Slipped disc (영국)",
+    "AAOS OrthoInfo, Herniated Disk in the Lower Back (미국정형외과학회)",
+    "StatPearls, Disc Herniation",
+    "Brinjikji W 외, AJNR 2015 (증상 없는 사람의 척추 영상)",
+    "Chiu CC 외 2015, 2023년과 2024년 메타분석 (디스크 자연 흡수)",
+    "Peul WC 외, NEJM 2007 (수술과 보존 치료 비교)",
+    "WalkBack 연구, Lancet 2024 (걷기와 재발)",
+    "Cochrane Review CD007612 (누워 지내기와 활동 유지)",
+    "Yu P 외, Arthritis Research & Therapy 2022 (디스크 흡수 과정)"
+  ],
+  "claims": [
+    {
+      "claim": "허리 디스크 탈출의 약 95%는 L4-5, L5-S1",
+      "sources": [
+        "https://ncbi.nlm.nih.gov/books/NBK441822",
+        "https://www.ncbi.nlm.nih.gov/books/NBK448134/"
+      ]
+    },
+    {
+      "claim": "수핵과 섬유륜, 나이가 들며 수분과 탄력이 줄어듦",
+      "sources": [
+        "https://orthoinfo.aaos.org/en/diseases--conditions/herniated-disk-in-the-lower-back/",
+        "https://www.snuh.org/health/nMedInfo/nView.do?category=DIS&medid=AA000195"
+      ]
+    },
+    {
+      "claim": "증상 없는 20세의 30%, 80세의 84%에서 디스크 팽윤",
+      "sources": [
+        "https://www.ajnr.org/content/36/4/811",
+        "https://pubmed.ncbi.nlm.nih.gov/25430861/"
+      ]
+    },
+    {
+      "claim": "80~90%는 한두 달의 안정과 보존 치료로 호전",
+      "sources": [
+        "https://www.snuh.org/health/nMedInfo/nView.do?category=DIS&medid=AA000195",
+        "https://orthoinfo.aaos.org/en/diseases--conditions/herniated-disk-in-the-lower-back/"
+      ]
+    },
+    {
+      "claim": "자연 흡수: 탈출 약 70%, 분리 90% 안팎 (66.9~70.4%, 87.8~96%)",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/25009200/",
+        "https://pubmed.ncbi.nlm.nih.gov/37486886/",
+        "https://pubmed.ncbi.nlm.nih.gov/37559207/"
+      ]
+    },
+    {
+      "claim": "응급 신호: 배뇨 장애, 안장 부위 감각 저하, 다리 마비",
+      "sources": [
+        "https://www.nhs.uk/conditions/slipped-disc/",
+        "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=3348"
+      ]
+    },
+    {
+      "claim": "수술 고려: 6~12주 보존 치료 뒤에도 심한 통증, 진행하는 마비, 대소변 장애",
+      "sources": [
+        "https://www.snuh.org/health/nMedInfo/nView.do?category=DIS&medid=AA000195",
+        "https://www.nice.org.uk/guidance/ng59"
+      ]
+    },
+    {
+      "claim": "급성의 심한 좌골신경통에서 경막외 주사를 고려",
+      "sources": [
+        "https://www.nice.org.uk/guidance/ng59/evidence/full-guideline-invasive-treatments-2726157998",
+        "https://orthoinfo.aaos.org/en/diseases--conditions/herniated-disk-in-the-lower-back/"
+      ]
+    },
+    {
+      "claim": "조기 수술은 다리 통증이 빨리 줄지만 1년 결과는 비슷",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2427077/",
+        "https://www.snuh.org/board/B003/view.do?viewType=true&bbs_no=5431"
+      ]
+    },
+    {
+      "claim": "누워 지내기보다 활동 유지 (좌골신경통에서는 차이가 작음)",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/20556780/",
+        "https://www.nice.org.uk/guidance/ng59/chapter/Recommendations"
+      ]
+    },
+    {
+      "claim": "걷기와 교육: 재발까지 중앙값 208일 대 112일, 701명",
+      "study": true,
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/38908392/"
+      ]
+    },
+    {
+      "claim": "흡연은 디스크로 가는 산소를 줄이고 퇴행을 빠르게 함",
+      "sources": [
+        "https://orthoinfo.aaos.org/en/diseases--conditions/herniated-disk-in-the-lower-back/",
+        "https://www.mayoclinic.org/diseases-conditions/herniated-disk/symptoms-causes/syc-20354095"
+      ]
+    },
+    {
+      "claim": "흡수 과정에 면역 세포(대식세포)가 관여",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/35999644/",
+        "https://pubmed.ncbi.nlm.nih.gov/39944739/"
+      ]
+    }
+  ]
+}

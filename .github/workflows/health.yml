@@ -1,0 +1,180 @@
+name: health
+# 건강 채널: 긴 영상 1편과 그 요약 쇼츠 1편을 함께 만든다. 저장소 변수 HEALTH_ENABLED=true 를 설정하기 전에는 예약 실행이 아무 일도 하지 않는다
+on:
+  schedule:
+    - cron: "47 9 * * *"       # 전날 미리 만들고 YouTube 가 헝가리 시각 08:00 에 공개한다 (shorts_factory/slot.py)
+    - cron: "47 15 * * *"      # 앞의 것이 빠졌을 때를 위한 것
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "주제 이름 (비우면 다음 차례)"
+        type: string
+        default: ""
+      upload:
+        description: "YouTube 에 업로드 (끄면 만들기만 하고 Artifacts 에 저장)"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: health${{ (github.event_name == 'schedule' || inputs.upload) && '' || '-preview' }}
+jobs:
+  plan:
+    if: github.event_name == 'workflow_dispatch' || vars.HEALTH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      topic: ${{ steps.pick.outputs.topic }}
+      at: ${{ steps.pick.outputs.at }}
+      upload: ${{ steps.pick.outputs.upload }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libegl1 libgl1
+          pip install -q -r requirements.txt
+      - name: 주제와 공개 시각 고르기
+        id: pick
+        env:
+          TOPIC: ${{ inputs.topic }}
+          UPLOAD: ${{ github.event_name == 'schedule' || inputs.upload }}
+        run: |
+          [[ "$TOPIC" =~ ^[a-z0-9_]*$ ]] || { echo "주제 이름이 잘못됐습니다"; exit 1; }
+          at=""
+          if [ "$UPLOAD" = true ]; then
+            at=$(python -m shorts_factory.slot health)
+            [ -n "$at" ] || { echo "다음 공개 시각의 영상이 이미 준비됐습니다"; exit 0; }
+          fi
+          [ -n "$TOPIC" ] || TOPIC=$(python -m health.publish next)
+          [ -n "$TOPIC" ] || { echo "::warning::준비된 건강 대본이 없어 오늘은 건너뜁니다"; exit 0; }
+          { echo "topic=$TOPIC"; echo "at=$at"; echo "upload=$UPLOAD"; } >> "$GITHUB_OUTPUT"
+      - name: 로그인 확인
+        if: steps.pick.outputs.topic != '' && steps.pick.outputs.upload == 'true'
+        env:
+          YT_CLIENT_ID: ${{ secrets.HEALTH_YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.HEALTH_YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.HEALTH_YT_REFRESH_TOKEN }}
+        run: python -m health.publish login
+      - name: 내 목소리로 음성 만들기
+        if: steps.pick.outputs.topic != ''
+        env:
+          TOPIC: ${{ steps.pick.outputs.topic }}
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          MY_VOICE: ${{ secrets.MY_VOICE }}
+        run: |
+          [ -n "$MY_VOICE" ] || { echo "::error::MY_VOICE 가 없어 멈춥니다"; exit 1; }
+          .github/my_voice.sh
+          python -c "import sys; from health import timeline as t; print(len(t.make_voices(sys.argv[1])), '문장'); [print(k, round(t.plan(sys.argv[1], k)[2], 1), '초') for k in t.SIZE]" "$TOPIC"
+      - uses: actions/upload-artifact@v4
+        if: steps.pick.outputs.topic != ''
+        with:
+          name: voice
+          path: health/voice/${{ steps.pick.outputs.topic }}
+          retention-days: 7
+  draw:
+    needs: plan
+    if: needs.plan.outputs.topic != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: true
+      max-parallel: 10
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/anatomy-model-0.1.2
+          key: anatomy-model-0.1.2
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6 libxrender1
+          pip install -q -r requirements.txt bpy==5.3.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: voice
+          path: health/voice/${{ needs.plan.outputs.topic }}
+      - name: 3D 그리기
+        env:
+          TOPIC: ${{ needs.plan.outputs.topic }}
+        run: python -m health.draw3d "$TOPIC" ${{ matrix.part }} 10 | grep -v -E '^(Fra|Saved| Time)' ; exit ${PIPESTATUS[0]}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pics-${{ matrix.part }}
+          path: out/3d/${{ needs.plan.outputs.topic }}
+          retention-days: 3
+          compression-level: 0
+  make:
+    needs: [plan, draw]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TOPIC: ${{ needs.plan.outputs.topic }}
+      PUBLISH_AT: ${{ needs.plan.outputs.at }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libegl1 libgl1
+          pip install -q -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: voice
+          path: health/voice/${{ needs.plan.outputs.topic }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pics-*
+          path: out/3d/${{ needs.plan.outputs.topic }}
+          merge-multiple: true
+      - name: 영상 두 편과 썸네일
+        run: |
+          python -m health.compose "$TOPIC"
+          python -m health.compose "$TOPIC" thumb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: health-${{ needs.plan.outputs.topic }}
+          path: |
+            out/*.mp4
+            out/*.jpg
+          retention-days: 14
+      - name: 길이, 소리, 근거 확인
+        run: python -m health.publish check "$TOPIC"
+      - name: 업로드 예약 기록 (중복 업로드 방지)
+        if: needs.plan.outputs.upload == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python -m health.publish reserve "$TOPIC"
+          git add health/published.json
+          git commit -qm "chore: reserve health video"
+          .github/push.sh
+      - name: YouTube 업로드
+        if: needs.plan.outputs.upload == 'true'
+        env:
+          YT_CLIENT_ID: ${{ secrets.HEALTH_YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.HEALTH_YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.HEALTH_YT_REFRESH_TOKEN }}
+        run: python -m health.publish upload "$TOPIC"
+      - name: 결과 기록
+        if: always() && needs.plan.outputs.upload == 'true'
+        run: |
+          git add health/published.json health/channel.json
+          git diff --cached --quiet || { git commit -qm "chore: record health result"; .github/push.sh; }
