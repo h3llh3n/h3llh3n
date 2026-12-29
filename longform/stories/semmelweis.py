@@ -35,7 +35,7 @@ SHOTS = [
       cast=[P("semmel", 960, 960, 1.45, arms="down", mood="sad")]),
     S("ward", "두 병동은 하루씩 번갈아 환자를 받았습니다.", "그래서 어느 요일에 진통이 오느냐가 목숨을 갈랐습니다.", "산모들도 그 사실을 알고 있었습니다.", mood="night", cam=LEFT,
       cast=[P("mother_v", 700, 960, 1.4, mood="worry", arms="hug"), P("mother_v2", 1060, 960, 1.4, face=-1, mood="sad")]),
-    S("ward_night", "어떤 산모는 병원 앞에서 하루가 지나기를 기다렸다고 합니다.", "두 번째 병동이 문을 여는 날에 들어가려고요.", mood="night", cam=ZOOM,
+    S("vienna_dusk", "어떤 산모는 병원 앞에서 하루가 지나기를 기다렸다고 합니다.", "두 번째 병동이 문을 여는 날에 들어가려고요.", mood="night", cam=ZOOM,
       cast=[P("mother_v2", 860, 960, 1.45, mood="worry", arms="hug")]),
     S("vienna_dusk", "더 이상한 일이 있었습니다.", "병원에 오다가 길에서 아기를 낳은 산모들은, 오히려 이 병에 잘 걸리지 않았습니다.", "의사가 없는 길바닥이 병원보다 안전했던 겁니다.", mood="night", cam=SLOW,
       cast=[P("semmel", 860, 960, 1.4, arms="chin", mood="shock")]),
