@@ -32,8 +32,10 @@
     "publish_at": "2026-12-29T09:43:00Z"
   },
   "006-xunzi-1": {
-    "status": "uploading",
-    "at": "2026-12-29T18:57:00+00:00",
+    "status": "published",
+    "at": "2026-12-29T18:57:06+00:00",
+    "video_id": "fEwa0CS9-PM",
+    "privacy": "private",
     "publish_at": "2026-12-30T07:00:00Z"
   }
 }
