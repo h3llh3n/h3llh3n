@@ -1,0 +1,35 @@
+name: login-check
+# Life is learning 로그인이 살아 있는지, 어느 채널인지, 자막 권한이 있는지만 본다. 아무것도 올리지 않는다
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.error, urllib.parse, urllib.request
+          e = {k: os.environ["YT_" + k.upper()] for k in ("client_id", "client_secret", "refresh_token")}
+          for k, v in e.items():
+              if not v or v != v.strip() or " " in v:
+                  sys.exit(f"::error::YT_{k.upper()} 값이 비었거나 빈칸이 섞였습니다")
+          try:
+              r = json.load(urllib.request.urlopen("https://oauth2.googleapis.com/token", urllib.parse.urlencode({**e, "grant_type": "refresh_token"}).encode()))
+          except urllib.error.HTTPError as x:
+              sys.exit("::error::로그인 실패: " + str(json.load(x).get("error")))
+          have = r.get("scope", "").split()
+          print("권한:", sorted(s.rsplit("/", 1)[-1] for s in have))
+          if not any(s.endswith("youtube.force-ssl") for s in have):
+              sys.exit("::error::자막 권한이 없습니다")
+          q = urllib.request.Request("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true", headers={"Authorization": "Bearer " + r["access_token"]})
+          try:
+              print("채널:", [(c["id"], c["snippet"]["title"]) for c in json.load(urllib.request.urlopen(q)).get("items", [])])
+          except urllib.error.HTTPError as x:
+              sys.exit("::error::채널 확인 실패: " + json.load(x)["error"]["message"][:200])
+          PY
