@@ -75,7 +75,7 @@ def run():
                 errors.append(f"음성 없음: {x['text']}")
                 continue
             a = s["start"] + x["at"]
-            cues.append((a, a + x["dur"], x["text"]))
+            cues.append((a, a + x["dur"], x["text"], x.get("en")))
             if abs(len(v) / tts.SR - x["dur"]) > .05:
                 errors.append(f"{s['scene_id']}: 음성과 자막 길이가 다름 '{x['text']}'")
             rate = len(re.sub(r"\W", "", x["text"])) / x["dur"]
@@ -83,6 +83,8 @@ def run():
                 errors.append(f"{s['scene_id']}: 말 빠르기 이상 초당 {rate:.1f}자 '{x['text']}'")
     errors += [f"자막 겹침 {b[2]}" for a, b in zip(cues, cues[1:]) if b[0] < a[1]]
     stop(errors, "5 음성·자막")
-    (BUILD / "final.srt").write_text("".join(f"{i}\n{stamp(a)} --> {stamp(b)}\n{x}\n\n" for i, (a, b, x) in enumerate(cues, 1)), "utf-8")
+    for f, k in (("final.srt", 2), ("en.srt", 3)):              # 한국어는 화면에 넣고, 영어는 유튜브에서 고른다
+        if cues[0][k]:
+            (BUILD / f).write_text("".join(f"{i}\n{stamp(q[0])} --> {stamp(q[1])}\n{q[k]}\n\n" for i, q in enumerate(cues, 1)), "utf-8")
     save("voice.json", {"voice": name(), "ai_voice": True, "sentences": len(cues), "max_diff_sec": .05})
     return f"자막 {len(cues)}개, 음성과 길이 일치"

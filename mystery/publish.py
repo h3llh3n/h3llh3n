@@ -71,9 +71,7 @@ def attach(auth, vid, sid):
         except requests.RequestException as e: out[name] = str(e)[:300]
     if not sid.endswith("_short"): send("thumbnail", lambda: requests.post(API + "thumbnails/set", params={"videoId": vid, "uploadType": "media"}, data=(make.OUT / f"{sid}-thumb.jpg").read_bytes(), headers=auth | {"Content-Type": "image/jpeg"}, timeout=120))
     for lang, f in (("en", f"{sid}.srt"), ("ko", f"{sid}-dub.srt")):
-        meta = json.dumps({"snippet": {"videoId": vid, "language": lang, "name": "", "isDraft": False}})
-        body = (f"--SRT\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{meta}\r\n--SRT\r\nContent-Type: application/octet-stream\r\n\r\n" + (make.OUT / f).read_text("utf-8") + "\r\n--SRT--").encode()
-        send(f"captions_{lang}", lambda: requests.post(API + "captions", params={"part": "snippet", "uploadType": "multipart"}, data=body, headers=auth | {"Content-Type": "multipart/related; boundary=SRT"}, timeout=120))
+        out[f"captions_{lang}"] = youtube.caption(vid, lang, make.OUT / f)
     return out
 
 

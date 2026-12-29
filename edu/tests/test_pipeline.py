@@ -159,3 +159,19 @@ def test_metadata(monkeypatch):
     d = out["snippet"]["description"]
     assert out["status"]["privacyStatus"] == "private" and out["status"]["selfDeclaredMadeForKids"] is True
     assert "AI 음성" in d and "참고자료" in d and "0:00" in d
+
+
+def test_english_subtitles_required_for_new_videos():
+    import copy
+    from edu.pipeline import script
+    from edu.pipeline.common import ROOT, load
+    from edu.pipeline.validate import validate
+    d = load("socrates-ask.json", ROOT / "drafts")
+    val = validate(ROOT / "input" / "socrates-ask")
+    assert not script.check(d, val)
+    new = copy.deepcopy(d) | {"id": "new-video"}
+    assert any("영어 자막 수" in x for x in script.check(new, val)) and any("영어 정보 없음" in x for x in script.check(new, val))
+    for s in new["segments"]:
+        s["en"] = ["Hello there."] * len(s["sentences"])
+    new["en"] = {"title": "T", "opening": "O", "summary": "S", "note": "N", "names": ["a", "b", "c"]}
+    assert not any("영어" in x for x in script.check(new, val))

@@ -75,6 +75,8 @@ def upload():
         result = "ok" if t.ok else f"{t.status_code}: {t.text[:300]}"
     except Exception as e:                      # 영상은 이미 올라갔으므로 썸네일 실패로 멈추지 않는다
         result = str(e)[:300]
+    if (BUILD / "en.srt").exists():
+        entry["captions_en"] = youtube.caption(r["id"], "en", BUILD / "en.srt")
     record(**entry, thumbnail=result)
     print(f"https://youtu.be/{r['id']} ({entry['privacy']}) 썸네일: {result}")
 

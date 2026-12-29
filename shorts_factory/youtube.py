@@ -78,6 +78,18 @@ def upload(path, body):
                 raise RuntimeError("업로드 재시도 횟수 초과")
 
 
+def caption(video_id, lang, path):
+    """자막 올리기. youtube.force-ssl 권한이 있는 로그인이어야 한다. 결과를 글로 돌려준다."""
+    meta = json.dumps({"snippet": {"videoId": video_id, "language": lang, "name": "", "isDraft": False}})
+    body = f"--SRT\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{meta}\r\n--SRT\r\nContent-Type: application/octet-stream\r\n\r\n{Path(path).read_text('utf-8')}\r\n--SRT--"
+    try:
+        r = requests.post("https://www.googleapis.com/upload/youtube/v3/captions", params={"part": "snippet", "uploadType": "multipart"}, data=body.encode(), timeout=120,
+                          headers={"Authorization": f"Bearer {access_token()}", "Content-Type": "multipart/related; boundary=SRT"})
+        return "ok" if r.ok else f"{r.status_code}: {r.text[:300]}"
+    except Exception as e:                      # 영상은 이미 올라갔으므로 멈추지 않는다
+        return str(e)[:300]
+
+
 def authorize(client_secret_file, prefix=""):
     """내 컴퓨터에서 한 번만 실행: 브라우저 로그인 후 refresh token 출력."""
     from google_auth_oauthlib.flow import InstalledAppFlow

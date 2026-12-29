@@ -12,6 +12,8 @@ from .common import FONT, INPUT, ROOT, VIDEO, load, save, stop
 PROMPT_VERSION = "edu-script-1"
 PARTS = ["question", "metaphor", "explain", "quiz"]
 MAX_CHARS = 25
+MAX_EN = 80                         # 영어 자막 한 문장
+NO_ENGLISH = {"snack-price", "bank-interest", "ship-float", "socrates-ask"}      # 영어 자막을 넣기로 하기 전에 만든 영상
 
 
 def check(d, val):
@@ -32,11 +34,17 @@ def check(d, val):
                 e.append(f"{s['scene_id']}: {len(x)}자 문장 '{x}'")
             if bad := [ch for ch in x if ch != " " and ord(ch) not in glyphs]:
                 e.append(f"{s['scene_id']}: 글꼴에 없는 글자 {bad}")
+        if d["id"] not in NO_ENGLISH:
+            if len(s.get("en", [])) != len(s["sentences"]):
+                e.append(f"{s['scene_id']}: 영어 자막 수가 문장 수와 다름")
+            e += [f"{s['scene_id']}: 영어 자막에 한글이 있거나 너무 긺 '{x}'" for x in s.get("en", []) if re.search("[가-힣]", x) or len(x) > MAX_EN]
         for k in s["claims"]:
             if k not in val["claims"]:
                 e.append(f"{s['scene_id']}: 없는 근거 {k}")
         if not s["claims"]:
             e.append(f"{s['scene_id']}: 근거 없음")
+    if d["id"] not in NO_ENGLISH:
+        e += [f"영어 정보 없음: en.{k}" for k in ("title", "opening", "summary", "note", "names") if not d.get("en", {}).get(k)]
     m = d["metaphors"]
     if len(set(m.values())) != len(m):
         e.append("같은 비유를 두 용어에 씀")
