@@ -54,3 +54,14 @@ def test_other_voice_is_refused(monkeypatch):
     monkeypatch.delenv("MY_VOICE", raising=False)
     with pytest.raises(SystemExit):
         voice.main("celeste")
+
+
+def test_publish_metadata_and_wrong_channel(monkeypatch, tmp_path):
+    from mystery import login, publish
+    m = publish.metadata("celeste_en")
+    assert m["status"]["privacyStatus"] == "private" and set(m["localizations"]) == {"ko"} and "{chapters}" not in str(m)
+    t = [int(a) * 60 + int(b) for a, b in re.findall(r"^(\d+):(\d\d) ", m["snippet"]["description"], re.M)]
+    assert t[0] == 0 and len(t) >= 3 and np.diff(t).min() >= 10
+    monkeypatch.setattr(publish, "CHANNEL", tmp_path / "c.json"); (tmp_path / "c.json").write_text('{"id": "UCright"}')
+    monkeypatch.setattr(publish.youtube, "access_token", lambda: "t"); monkeypatch.setattr(login, "channel", lambda t: ("UCwrong", "다른 채널"))
+    with pytest.raises(SystemExit, match="다른 채널"): publish.check_channel()

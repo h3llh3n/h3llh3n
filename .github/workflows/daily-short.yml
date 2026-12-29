@@ -155,7 +155,7 @@ jobs:
           git add longform/published.json
           git diff --cached --quiet || { git commit -qm "chore: record longform result"; .github/push.sh; }
   edu:
-    if: github.event_name == 'workflow_dispatch' && (inputs.edu == 'voice' || inputs.edu == 'publish' || inputs.edu == 'eng-voice' || inputs.edu == 'mystery-voice')
+    if: github.event_name == 'workflow_dispatch' && (inputs.edu == 'voice' || inputs.edu == 'publish' || inputs.edu == 'eng-voice' || inputs.edu == 'mystery-voice' || inputs.edu == 'mystery-publish')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -186,6 +186,33 @@ jobs:
           for v in $EDU_VIDEO; do python -m mystery.voice $v; done
           mkdir -p mystery/samples; git add mystery/voice mystery/samples
           git diff --cached --quiet || { git commit -qm "chore: mystery narration"; .github/push.sh; }
+      - name: 기묘한 기록 채널 확인
+        if: inputs.edu == 'mystery-publish'
+        env:
+          YT_CLIENT_ID: ${{ secrets.MYS_YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.MYS_YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.MYS_YT_REFRESH_TOKEN }}
+        run: python -m mystery.publish preflight $EDU_VIDEO
+      - name: 기묘한 기록 영상 만들고 업로드 예약 기록
+        if: inputs.edu == 'mystery-publish'
+        run: |
+          python -m mystery.make $EDU_VIDEO
+          python -m mystery.publish reserve $EDU_VIDEO
+          git add mystery/published.json
+          git commit -qm "chore: reserve mystery video"
+          .github/push.sh
+      - name: 기묘한 기록 비공개 업로드
+        if: inputs.edu == 'mystery-publish'
+        env:
+          YT_CLIENT_ID: ${{ secrets.MYS_YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.MYS_YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.MYS_YT_REFRESH_TOKEN }}
+        run: python -m mystery.publish upload $EDU_VIDEO
+      - name: 기묘한 기록 결과 저장
+        if: always() && inputs.edu == 'mystery-publish'
+        run: |
+          git add mystery/published.json
+          git diff --cached --quiet || { git commit -qm "chore: record mystery result"; .github/push.sh; }
       - name: 음성 만들기
         if: inputs.edu == 'voice'
         env:

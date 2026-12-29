@@ -45,7 +45,7 @@ def upload(path, body):
     path = Path(path)
     size = path.stat().st_size
     auth = {"Authorization": f"Bearer {access_token()}"}
-    r = requests.post(UPLOAD, params={"uploadType": "resumable", "part": "snippet,status"}, timeout=60,
+    r = requests.post(UPLOAD, params={"uploadType": "resumable", "part": ",".join(body)}, timeout=60,
                       headers=auth | {"Content-Type": "application/json; charset=UTF-8",
                                       "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)},
                       data=json.dumps(body).encode())
