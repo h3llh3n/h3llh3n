@@ -1,5 +1,6 @@
 """3D 그림 위에 이름표, 표, 자막을 얹고 소리를 붙여 mp4 로 만든다."""
 import json
+import re
 import os
 import subprocess
 import tempfile
@@ -164,6 +165,8 @@ class Film:
             short = self.kind == "short"
             x, y = b.get("x", self.W / 2 if short else 1440), b.get("y", 420 if short else 440)
             size = b.get("size", 150)
+            room = 960 if short else min(780, 2 * min(x, self.W - x) - 220)       # 그림을 가리지 않게 긴 글자는 줄인다
+            size = min(size, int(size * room / font(size).measureText(b["text"])))
             c.save()
             c.translate(x, y)
             c.scale(.85 + .15 * k, .85 + .15 * k)
@@ -218,7 +221,7 @@ class Film:
             k = min(ease((t - at(s, a)) / .5), ease((at(s, a + 1) + .3 - t) / .3) if a + 1 < len(s["marks"]) else 1)
             if k > 0:
                 short = self.kind == "short"
-                text(c, "출처: " + src, self.W / 2 if short else self.W - 60, 1700 if short else 870, 28, SOFT, k, False, .5 if short else 1, True)
+                text(c, "Source: " + src, self.W / 2 if short else self.W - 60, 1700 if short else 870, 28, SOFT, k, False, .5 if short else 1, True)
         if s.get("note"):
             k = ease((t - at(s, s["note"][0])) / .5)
             if k > 0:
@@ -285,6 +288,9 @@ class Film:
                 c.drawColor(col("#000000", dark))
 
 
+GLUE = {"a", "an", "the", "of", "in", "to", "and", "or", "your", "is", "with", "for"}
+
+
 @lru_cache(None)
 def lines(part, size, wide):
     """줄 길이가 비슷하게 나눈다."""
@@ -311,17 +317,23 @@ def lines(part, size, wide):
 
 @lru_cache(None)
 def shorten(line):
-    """쇼츠 자막은 한 번에 짧게."""
-    out, cur = [], ""
-    for w in line.split():
-        if cur and len(cur) + len(w) + 1 > 24:
+    """쇼츠 자막: 두 줄에 들어가는 묶음. 문장과 쉼표에서 먼저 끊는다."""
+    out = []
+    for sent in re.split(r"(?<=[.?!])\s+", line):
+        cur = ""
+        for bit in re.split(r"(?<=,)\s+", sent):
+            if cur and len(cur) + len(bit) + 1 > 46:
+                out.append(cur)
+                cur = bit
+            else:
+                cur = f"{cur} {bit}".strip()
+        w = cur.split()
+        if len(cur) > 52:                        # 쉼표 없는 긴 문장은 반으로
+            n = min(range(1, len(w)), key=lambda k: abs(len(" ".join(w[:k])) - len(cur) / 2) + (6 if w[k - 1].lower() in GLUE else 0))
+            out += [" ".join(w[:n]), " ".join(w[n:])]
+        else:
             out.append(cur)
-            cur = ""
-        cur = (cur + " " + w).strip()
-        if cur[-1] in ".?!," and len(cur) >= 10:
-            out.append(cur)
-            cur = ""
-    return out + [cur] if cur else out
+    return out
 
 
 def _segment(job):

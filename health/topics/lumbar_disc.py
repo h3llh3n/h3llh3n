@@ -21,7 +21,7 @@ LONG = [
          note=(4, "일반 건강 정보이며 진단과 처방을 대신하지 않습니다"), youtube="허리 디스크란?"),
     dict(view="spine", mood="warm", chapter="1장", title="디스크는 어디에 있을까", keys=[(-1, dict(cam=waist(62, 6, 5.2, left=.02), pelvis=0)), (1, dict(cam=waist(78, 6, 3.7, left=.10))), (3, dict(cam=waist(8, 8, 4.4, left=.06), pelvis=0)), (4, dict(cam=waist(72, 6, 4.2, left=-.04, up=.07), hl=.75))],
          labels=[dict(p=(.16, -.05, 10.66), at=0.2, till=1, text="허리뼈", sub="다섯 개", to=(300, -120)), dict(p=(.21, .05, 10.5), at=1.3, till=3, text="디스크", sub="뼈 사이의 쿠션", to=(300, -60), col="#8fd3f0"),
-                 dict(p=(.02, .43, 10.18), at=3.3, till=4, text="신경 다발", sub="다리로 내려갑니다", to=(420, 60), col=Y), dict(p=(.21, .15, 10.21), at=4.2, text="4번과 5번 사이", to=(320, -110), col=R), dict(p=(.21, .25, 9.88), at=4.3, text="5번과 골반뼈 사이", to=(320, 50), col=R)],
+                 dict(p=(.02, .43, 10.18), at=3.3, till=4, text="신경 다발", sub="다리로 내려갑니다", to=(420, 60), col=Y), dict(p=(.21, .15, 10.21), at=4.2, text="4번과 5번 사이", to=(320, -110), col=R), dict(p=(.21, .25, 9.88), at=4.3, text="5번과 골반뼈 사이", to=(320, -40), col=R)],
          big=[dict(at=4.45, text="약 95%", sub="맨 아래 두 곳에서 생깁니다", x=430, y=420, size=140, col=R)], src=[(4, "StatPearls")],
          say=["허리에는 뼈 다섯 개가 탑처럼 쌓여 있습니다.",
               "뼈와 뼈 사이에 낀 납작한 쿠션, 이것이 추간판, 곧 디스크입니다.",
