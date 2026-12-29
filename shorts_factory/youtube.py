@@ -6,9 +6,11 @@ from pathlib import Path
 
 import requests
 
+from . import english
+
 UPLOAD = "https://www.googleapis.com/upload/youtube/v3/videos"
 TOKEN = "https://oauth2.googleapis.com/token"
-SCOPE = "https://www.googleapis.com/auth/youtube.upload"
+SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.force-ssl"]     # 뒤의 것은 자막용
 CHUNK = 8 * 1024 * 1024
 
 
@@ -24,7 +26,27 @@ def access_token():
     return r.json()["access_token"]
 
 
+KOREAN = "영어 영상입니다. 설정에서 한국어 자막을 고를 수 있습니다.\n\n"
+
+
 def metadata(script, quotes, cfg):
+    """영어 대본이 있으면 영어가 기본이고, 한국어 제목과 설명을 함께 단다."""
+    ko = _korean(script, quotes, cfg)
+    if not english.english_file(script.id).exists():
+        return ko
+    s, _, source = english.film(script, quotes)
+    q = quotes.get(script.quote_id)
+    lines = [s.summary, "", *[b.plain for b in s.beats if b.role not in ("quote", "close")], ""]
+    if q:
+        line = next(b.plain for b in s.beats if b.role == "quote")
+        lines += [f'"{line}"', f"- {source}", f"Original: {q.original.replace('역)', 'translation)')}", *([] if line in q.original else ["English wording by this channel"]), ""]
+    lines += [s.question, "", "AI voice narration. Pictures and music were made for this channel.", "", " ".join("#" + t.replace(" ", "") for t in s.tags[:3] + ["shorts"])]
+    sn = ko["snippet"]
+    return ko | {"snippet": sn | {"title": s.title, "description": "\n".join(lines), "tags": list(dict.fromkeys(s.tags + english.TAGS)), "defaultLanguage": "en", "defaultAudioLanguage": "en"},
+                 "localizations": {"ko": {"title": sn["title"], "description": KOREAN + sn["description"]}}}
+
+
+def _korean(script, quotes, cfg):
     q = quotes.get(script.quote_id)
     body = [b.plain for b in script.beats if b.role not in ("quote", "close")]
     lines = [script.summary, "", *body, ""]
@@ -45,7 +67,7 @@ def upload(path, body):
     path = Path(path)
     size = path.stat().st_size
     auth = {"Authorization": f"Bearer {access_token()}"}
-    r = requests.post(UPLOAD, params={"uploadType": "resumable", "part": "snippet,status"}, timeout=60,
+    r = requests.post(UPLOAD, params={"uploadType": "resumable", "part": ",".join(k for k in body)}, timeout=60,
                       headers=auth | {"Content-Type": "application/json; charset=UTF-8",
                                       "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)},
                       data=json.dumps(body).encode())
@@ -81,7 +103,7 @@ def upload(path, body):
 def authorize(client_secret_file, prefix=""):
     """내 컴퓨터에서 한 번만 실행: 브라우저 로그인 후 refresh token 출력."""
     from google_auth_oauthlib.flow import InstalledAppFlow
-    creds = InstalledAppFlow.from_client_secrets_file(client_secret_file, [SCOPE]).run_local_server(
+    creds = InstalledAppFlow.from_client_secrets_file(client_secret_file, SCOPES).run_local_server(
         port=0, access_type="offline", prompt="consent")
     print("\nGitHub Secrets 에 등록하세요 (다른 곳에 공유 금지):")
     print(prefix + "YT_CLIENT_ID     =", creds.client_id)

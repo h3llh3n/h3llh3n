@@ -24,12 +24,12 @@ def make(story, out):
         prop = k.pop("prop", None)
         people.person(c, who, k.pop("x"), k.pop("y"), k.pop("s"), t=.5, prop=getattr(people, prop) if prop else None, **k)
     size = th.get("size", 178)
-    f = R.font(size)
+    f = R.font(min(R.fitted(t, size, th.get("wide", 1060)) for t, _ in th["lines"]))
     for i, (t, col) in enumerate(th["lines"]):
         y = 330 + i * 230
         c.drawString(t, 70, y, f, stroke(INK, 34))
         c.drawString(t, 70, y, f, fill(col))
-    g = R.font(66)
+    g = R.font(R.fitted(th["tag"], 66, 900))
     w = g.measureText(th["tag"])
     Pen(c, 9).shape([(70, 690), (144 + w, 682), (138 + w, 806), (76, 812)], "#f3e8cb", 6, dx=9, dy=8)
     c.drawString(th["tag"], 106, 768, g, fill(INK))

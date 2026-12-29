@@ -270,12 +270,12 @@ def test_my_voice(monkeypatch):
         ok = True
         def json(self): return {"audioContent": base64.b64encode(b.getvalue()).decode()}
     monkeypatch.setattr(tts, "_post", lambda *a, **k: asked.append(k["json"]["voice"]["name"]) or R())
-    monkeypatch.setattr(my_voice, "apply", lambda x, sr: used.append(sr) or x)
+    monkeypatch.setattr(my_voice, "apply", lambda x, sr, name: used.append((sr, name)) or x)
     cfg = {"voice": "ko-KR-Chirp3-HD-Leda", "speaking_rate": 1}
     tts.synthesize("안녕", cfg)
     monkeypatch.setenv("MY_VOICE", "x")
     tts.synthesize("안녕", cfg)
-    assert asked == ["ko-KR-Chirp3-HD-Leda", my_voice.BASE] and used == [44100]
+    assert asked == ["ko-KR-Chirp3-HD-Leda", my_voice.BASE] and used == [(44100, my_voice.BASE)]
 
 
 OWN = {k: render.custom_scenes(k) for k in SCRIPTS if render.custom_scenes(k)}

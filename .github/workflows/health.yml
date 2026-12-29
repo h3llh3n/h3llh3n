@@ -203,12 +203,14 @@ jobs:
           path: |
             out/*.mp4
             out/*.jpg
+            out/*.mp3
+            out/*.srt
           retention-days: 14
       - name: 미리 보기를 비공개 초안에 올리기
         if: needs.plan.outputs.upload != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "health-preview-${{ github.run_id }}" out/*.mp4 out/*.jpg --draft --title "건강 채널 미리 보기" --notes "확인용 초안"
+        run: gh release create "health-preview-${{ github.run_id }}" out/*.mp4 out/*.jpg out/*.mp3 out/*.srt --draft --title "건강 채널 미리 보기" --notes "확인용 초안"
       - name: 길이, 소리, 근거 확인
         run: python -m health.publish check "$TOPIC"
       - name: 업로드 예약 기록 (중복 업로드 방지)
@@ -230,5 +232,23 @@ jobs:
       - name: 결과 기록
         if: always() && needs.plan.outputs.upload == 'true'
         run: |
-          git add health/published.json health/channel.json
+          mkdir -p captions
+          git add health/published.json health/channel.json captions
           git diff --cached --quiet || { git commit -qm "chore: record health result"; .github/push.sh; }
+      - name: 한국어 더빙 파일을 비공개 초안에 두기
+        if: needs.plan.outputs.upload == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "dub-health-$TOPIC" out/*-korean-dub.mp3 --draft --title "한국어 더빙 (건강) $TOPIC" --notes "유튜브 스튜디오 > 콘텐츠 > 영상 > 언어 > 한국어 > 오디오에 올리는 파일"
+      - name: 영어와 한국어 자막 올리기
+        if: needs.plan.outputs.upload == 'true'
+        continue-on-error: true
+        env:
+          YT_CLIENT_ID: ${{ secrets.HEALTH_YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.HEALTH_YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.HEALTH_YT_REFRESH_TOKEN }}
+        run: |
+          python -m bilingual.captions health/published.json
+          git add health/published.json
+          git diff --cached --quiet || { git commit -qm "chore: health captions"; .github/push.sh; }

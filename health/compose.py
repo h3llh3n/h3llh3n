@@ -9,6 +9,7 @@ from pathlib import Path
 
 import skia
 
+import bilingual
 from longform import render as lf
 
 from . import camera
@@ -274,7 +275,8 @@ class Film:
             c.restore()
         else:
             self.shot(c, s, u)
-        self.subtitle(c, s, u)
+        if self.kind == "short":                 # 긴 영상의 자막은 YouTube 에서 고른다 (영어, 한국어)
+            self.subtitle(c, s, u)
         if self.kind == "short":
             c.drawRect(skia.Rect(0, 0, self.W * t / self.total, 10), paint(GOLD, .9))
         else:
@@ -353,6 +355,12 @@ def make(name, kind, pics, out):
         lf.mix_audio(d / "a.wav", f.shots, f.voices, f.total, sum(name.encode()))
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(d / "l.txt"), "-i", str(d / "a.wav"), "-c:v", "copy",
                         "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-shortest", str(out)], check=True)
+    rows = lambda field: [(s["start"] + a, n, x) for s in f.shots for (a, n), x in zip(s["marks"], s[field])]
+    bilingual.write_srt(out.with_suffix(""), rows("say"), rows("ko"))
+    if dub := plan(name, kind, dub=True)[1]:
+        with tempfile.TemporaryDirectory() as d:
+            lf.mix_audio(Path(d) / "a.wav", f.shots, dub, f.total, sum(name.encode()))
+            bilingual.encode_dub(Path(d) / "a.wav", f"{out.with_suffix('')}-korean-dub.mp3", -15)
     return {"file": str(out), "seconds": round(f.total, 1), "voices": len(f.voices), "lines": sum(len(s["say"]) for s in f.shots)}
 
 

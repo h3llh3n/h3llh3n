@@ -1,0 +1,215 @@
+[check] 9bf0800bd488
+[title] He Faked Madness, Then Solved the Mystery of Light | Ibn al-Haytham
+[description]
+A dark room. One small round hole. But the light on the far wall is shaped like a crescent.
+A man who had failed in front of the Nile sat locked in his house, and began to ask how we see anything at all.
+
+"Listen to much, and set aside what is doubtful." Analects, 2.18
+
+What is one thing you take for granted these days that you would like to check for yourself?
+
+{chapters}
+
+The Nile project and the story of the feigned madness come from books written about 200 years later, and other accounts differ. The opening scene is a reconstruction.
+The lines by Ibn al-Haytham and from the Analects are our own paraphrases.
+Map data: Natural Earth (public domain). Borders are modern.
+Pictures and music were made for this channel. The narration is an AI voice.
+[tags] Ibn al-Haytham, Alhazen, history of science, optics, Islamic Golden Age, history, camera obscura
+[lines]
+One dark room
+One tiny hole
+Ibn al-Haytham · Cairo, c. 1011
+Cairo, Egypt. A thousand years ago.
+A man sits alone in a dark room, with the door shut.
+The man in the dark room
+Cairo, Egypt
+Early 11th century
+A thin beam of light slips in through a small hole in the wall.
+But the light on the far wall looks wrong.
+The hole is perfectly round. The light is shaped like a crescent.
+The man's name is Ibn al-Haytham.
+In the West, they would call him Alhazen.
+People outside, the story goes, believed he had lost his mind.
+So why was he locked away?
+And how did a man in a locked room work out the secret of light?
+History in Pictures
+The Man Who Taught Us to Doubt
+The story of Ibn al-Haytham
+Chapter 1
+I Can Tame the Nile
+A scholar in Basra makes a bold claim
+Chapter 1. I Can Tame the Nile
+Our story begins in Basra, in what is now Iraq.
+Ibn al-Haytham was born here around the year 965.
+Basra
+Modern borders
+He was gifted in mathematics, in astronomy, and in the engineering of water.
+And when something puzzled him, he would not let it go.
+In his day, people who copied and translated books were gathering in Baghdad and Basra.
+Greek works and Indian arithmetic were being put into Arabic, and ended up side by side on the same shelf.
+One day, it is said, he made a remark.
+If I were in Egypt, I could bring the Nile under control.
+Every year, the Nile flooded.
+Too much water, and villages drowned. Too little, and people starved.
+In today's terms, he was talking about building a giant dam.
+For a man living a thousand years ago, that took some confidence.
+His words reached the ear of al-Hakim, the caliph who ruled Egypt.
+A man who could tame the Nile? He had to have him.
+The caliph summoned him to Cairo.
+From Basra to Cairo was a long road, across the desert.
+Cairo
+Route is our guess
+Chapter 2
+Facing the Impossible
+And playing mad
+Chapter 2. Facing the Impossible
+He set off up the Nile with a team of builders.
+They were heading far south, to the rough water near Aswan.
+Aswan
+And the moment he saw the river for himself, he knew.
+This was not a river he could ever hold back.
+On the banks stood enormous stone buildings, raised by the ancient Egyptians.
+Even people with skill like that had never managed it.
+The trip back down the river must have felt much longer than the trip up.
+He had to tell the most powerful man in Egypt that he could not keep his promise.
+He came back, lowered his head, and said it.
+It could not be done.
+For a man who had boasted so loudly, there could hardly be a more shameful moment.
+Al-Hakim was known as a ruler whose moods no one could predict.
+Instead of a punishment, he got a government post. But he could lose his life any day.
+And so, the story says, he pretended to be mad.
+His property was taken, and he was shut up in his house.
+Let's stop here for a moment.
+This story comes from a book written about two hundred years later.
+Other books tell it differently, so we can't say that all of it is true.
+One says he met the caliph briefly at an inn, and then ran away.
+Either way, he was a man who had been badly humbled by the Nile.
+But this much is clear.
+In these same years, he was writing a book about light, in seven volumes.
+Chapter 3
+Does Light Leave the Eye?
+An idea older than a thousand years
+Chapter 3. Does Light Leave the Eye?
+How do we see things?
+The great scholars of ancient Greece had an answer.
+Rays go out from the eye, they said, and feel their way over the object.
+Eye → Object
+The idea that sight shoots out
+It was an idea with the names of Euclid and Ptolemy attached.
+Those were not names you argued with lightly.
+On the other side stood the followers of Aristotle.
+They said the form of a thing enters the eye, but they could never quite explain how it got in.
+For more than a thousand years, the two sides had been fighting with words.
+Ibn al-Haytham tilted his head.
+Look straight at the sun, and your eyes hurt.
+If the light is coming out of your eyes, why would they hurt?
+The night sky was strange too.
+Open your eyes, and at once you see a distant star.
+In that one instant, did something leave your eye, reach the star, and come back?
+Maybe it's the other way around.
+Light strikes an object, and then it comes into our eyes.
+Object → Eye
+The idea that light comes in
+Light from the sun lands on the trees, on the river, on people's faces.
+From there it scatters in every direction, and a little of it reaches our eyes.
+That's why each of us can see the same tree from a different spot.
+He was not the first person ever to think this way.
+But he wove many ideas into one, and above all, he wanted to test it.
+So how do you test a thing like that?
+Chapter 4
+Ask It Through a Hole
+Experiments in a dark room
+Chapter 4. Ask It Through a Hole
+He made a room completely dark.
+Then he opened one small hole in the wall. Just one.
+He needed nothing you couldn't find in any house.
+A dark room, a small hole in the wall, and a few oil lamps.
+Instead of expensive tools, he had a very narrow question.
+What happens if you line up several lamps outside the hole?
+On the wall inside, you get one spot of light for every lamp.
+Cover one lamp, and exactly one spot goes out.
+The others don't change at all.
+The lights met in that one narrow hole, and still they did not mix.
+Each one had passed through in its own straight line.
+Light travels straight
+Many lamps, one hole
+What matters here is that he covered the lamps one at a time.
+Change only one thing, and you can tell what caused what.
+It's very close to what we now learn about experiments in science class.
+And the crescent of light from the beginning? That made sense now too.
+On that day, the moon was covering a small part of the sun.
+The shape on the wall was not the shape of the hole. It was the shape of the sun in the sky.
+It's the same principle that lies at the root of the modern camera.
+People in China and Greece also knew that a small hole can cast an image.
+But few had ever worked through it and written it down with such care.
+He studied mirrors, glass and drops of water, almost as if he were playing.
+He asked why the moon looks bigger when it hangs near the horizon.
+The moon doesn't grow, he decided. It's our mind that judges it to be large.
+The greatest gift he left us was not an answer.
+Don't settle it by arguing. Test it, in a way that anyone can repeat.
+It was that method.
+Chapter 5
+A Book Crosses the Sea
+After he was gone
+Chapter 5. A Book Crosses the Sea
+In 1021, Caliph al-Hakim went out one night and disappeared.
+Only then, it is said, was Ibn al-Haytham free.
+He didn't go looking for high office, or for a fortune.
+He is said to have lived beside the al-Azhar mosque, copying books of mathematics.
+The man who was going to stop the Nile now copied out a few pages a day.
+Each year, the story goes, he copied Euclid and Ptolemy, sold the books, and lived on that until the next.
+One book he copied with his own hand still survives, in Turkey.
+The date on it is 1024.
+1024
+A math book in his own hand
+He died in Cairo, around the year 1040.
+Nearly a hundred works are known by title, perhaps more.
+And the one that traveled farthest was his book about light.
+More than a century after his death, it was put into Latin.
+Bacon read it in England. So did Witelo, who was born in what is now Poland.
+Oxford
+Wroclaw
+Modern borders shown
+Six hundred years later, Kepler, in the German lands, stood on that book and went further.
+And he solved a problem Ibn al-Haytham never could.
+The image at the back of the eye is upside down.
+Ibn al-Haytham never got that far.
+He could be wrong too.
+I doubt he would have minded.
+After all, this is the man who wrote these words.
+Whoever seeks the truth must make himself the enemy of everything he reads.
+Whoever seeks the truth must make himself\nthe enemy of everything he reads
+Doubts Concerning Ptolemy (paraphrased)
+And then he added one more thing.
+He must be suspicious of himself, too.
+Chapter 6
+The Strength to Leave a Doubt
+One line from the classics
+Chapter 6. The Strength to Leave a Doubt
+Some fifteen hundred years earlier, the Analects of Confucius said something close to this.
+Listen to much, set aside what is doubtful, and speak carefully about the rest. Then you will make few mistakes.
+Listen to much, and set aside what is doubtful
+Analects, 2.18
+It sounds a little odd. Why set the doubtful things aside, instead of throwing them out?
+One way to read it is this. Don't rush to believe, and don't rush to dismiss.
+Doubt isn't a way of putting other people down.
+It's a way of marking what you don't know yet as something you don't know yet.
+Here are three things you can try today.
+First, when you hear shocking news, sit on it for one day.
+Just by not passing it on right away, you filter out half of it.
+Let shocking news wait a day
+One
+Second, make one small hole in the wall.
+You can't check everything. But you can check one thing yourself.
+Check one thing yourself
+Two
+Is the rumor real? Is that price really a bargain? Did that person really say those words?
+Check just one of them, and you start to see the rest differently.
+Third, ask yourself the same question.
+Do I know this, or do I just want to believe it?
+Doubt yourself, too
+Three
+He never kept his promise to stop the Nile.
+But from a dark room, through one small hole, he showed us the world again.
+What's something you take for granted these days that you'd like to check for yourself?
+Tell me in the comments. I'll see you in the next story.

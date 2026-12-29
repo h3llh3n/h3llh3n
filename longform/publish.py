@@ -1,5 +1,6 @@
 """python -m longform.publish <check|reserve|upload> <이야기>  긴 영상을 한 번만 공개로 올린다."""
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -11,6 +12,8 @@ from shorts_factory.__main__ import now
 
 from . import catalog, render
 
+KOREAN = "영어 영상입니다. 설정에서 한국어 자막을 고를 수 있고, 한국어 더빙은 준비되는 대로 오디오 트랙에 추가됩니다.\n\n"
+CAPTIONS = Path("captions")
 THUMB = "https://www.googleapis.com/upload/youtube/v3/thumbnails/set"
 
 
@@ -21,8 +24,17 @@ def save(name, **entry):
 def metadata(name):
     text = Path(f"docs/longform-{name}-youtube.txt").read_text("utf-8")
     title, desc = text.split("[제목]\n")[1].split("\n\n[설명]\n")
-    title, desc = title.strip(), desc.strip().replace("{chapters}", render.chapters(catalog.load(name)))
-    assert title and len(title) <= 100 and len(desc.encode()) <= 5000 and not set("<>") & set(title + desc)
+    story = catalog.film(name)
+    en = getattr(story, "EN", None)
+    title, desc = title.strip(), desc.strip().replace("{chapters}", render.chapters(story, "chapter_ko" if en else "chapter"))
+    good = lambda t, d: t and len(t) <= 100 and len(d.encode()) <= 5000 and not set("<>") & set(t + d)
+    assert good(title, desc)
+    if en:                                  # 영어가 기본, 한국어 제목과 설명은 한국어 시청자에게 보인다
+        text = en["description"].replace("{chapters}", render.chapters(story)) + "\n\n" + " ".join("#" + t.replace(" ", "") for t in en["tags"][:4])
+        assert good(en["title"], text) and "{" not in text
+        return {"snippet": {"title": en["title"], "description": text, "tags": en["tags"], "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "en"},
+                "localizations": {"ko": {"title": title, "description": KOREAN + desc}},
+                "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False}}
     return {"snippet": {"title": title, "description": desc,
                         "tags": [w[1:] for w in desc.splitlines()[-1].split() if w.startswith("#")],
                         "categoryId": "27", "defaultLanguage": "ko", "defaultAudioLanguage": "ko"},
@@ -60,6 +72,11 @@ def main():
         save(name, status="failed", error=str(e)[:300])
         raise
     entry = {"status": "published", "video_id": r["id"], "privacy": r.get("status", {}).get("privacyStatus")}
+    if "localizations" in body:             # 자막은 bilingual.captions 가 올린다
+        CAPTIONS.mkdir(exist_ok=True)
+        for lang in ("en", "ko"):
+            shutil.copy(f"out/{name}.{lang}.srt", CAPTIONS / f"{name}.{lang}.srt")
+        entry |= {"captions": "pending", "srt": {r["id"]: str(CAPTIONS / name)}}
     save(name, **entry, thumbnail="pending")
     try:
         t = requests.post(THUMB, params={"videoId": r["id"], "uploadType": "media"}, data=thumb.read_bytes(), timeout=120,

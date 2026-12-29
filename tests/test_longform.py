@@ -1,5 +1,6 @@
 import pytest
 
+import bilingual
 from longform import catalog, maps, people, render, sets
 from longform import publish as P
 
@@ -30,7 +31,7 @@ def test_story_uses_known_pieces(story):
 
 
 def test_length_and_subtitles(story):
-    shots, voices, total = render.timeline(story)
+    shots, voices, total = render.timeline(catalog.film(story.NAME))
     # 음성이 없을 때의 추정은 실제보다 8% 쯤 길게 나온다. 10분 아래로 내려가지 않게 여유를 둔다
     assert (600 if voices else 660) <= total <= 900
     for s in shots:
@@ -44,7 +45,14 @@ def test_story_is_ready_to_publish(story, tmp_path):
     from longform import thumb
     assert story.NAME in STORIES and story.REGION in catalog.REGIONS
     m = P.metadata(story.NAME)
-    assert m["snippet"]["title"] == story.TITLE and m["status"]["privacyStatus"] == "public"
+    en = catalog.english_file(story.NAME).exists()
+    assert en or story.NAME in catalog.published(), "영어 대본이 없다"
+    assert m["status"]["privacyStatus"] == "public" and m["snippet"]["defaultLanguage"] == ("en" if en else "ko")
+    title = m["localizations"]["ko"]["title"] if en else m["snippet"]["title"]
+    assert title == story.TITLE and len(m["snippet"]["title"]) <= 100
+    if en:
+        assert not bilingual.korean(m["snippet"]["title"] + m["snippet"]["description"])
+        story = catalog.film(story.NAME)
     d = m["snippet"]["description"]
     assert "{" not in d and "\n0:00 " in d and 3 <= len(m["snippet"]["tags"]) <= 15
     assert P.Path(f"docs/longform-{story.NAME}.md").exists()

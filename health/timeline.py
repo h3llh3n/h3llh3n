@@ -3,9 +3,13 @@ import hashlib
 import importlib
 import json
 import subprocess
+from functools import lru_cache
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
+
+import bilingual
 
 from longform.render import load_voice, split      # noqa: F401  (자막 나누기를 함께 쓴다)
 from shorts_factory import tts
@@ -22,8 +26,27 @@ clamp = lambda x, a=0.0, b=1.0: max(a, min(b, x))
 ease = lambda x: (lambda k: k * k * (3 - 2 * k))(clamp(x))
 
 
-def topic(name):
+def raw(name):
     return importlib.import_module(f"health.topics.{name}")
+
+
+def english_file(name):
+    return ROOT / "en" / f"{name}.txt"
+
+
+def source(name):
+    """영어로 옮길 한국어 줄."""
+    t, i = raw(name), json.loads((ROOT / "topics" / f"{name}.json").read_text("utf-8"))
+    return bilingual.texts([t.LONG, t.SHORT, t.THUMB, i["summary"], i["short_summary"], i["short_title"], i["sources"]])
+
+
+@lru_cache(None)
+def topic(name):
+    """영어 화면과 내레이션. 문장마다 한국어 원문을 ko 에 둔다."""
+    t = raw(name)
+    table, en = bilingual.table(english_file(name), source(name))
+    both = lambda x: [dict(bilingual.swap(s, table), ko=s["say"], youtube_ko=s.get("youtube")) for s in x]
+    return SimpleNamespace(NAME=t.NAME, LONG=both(t.LONG), SHORT=both(t.SHORT), THUMB=bilingual.swap(t.THUMB, table), EN=en, table=table)
 
 
 def shots(t, kind):
@@ -36,7 +59,7 @@ def voice_file(name, text):
 
 def make_voices(name):
     t = topic(name)
-    lines = [x for k in SIZE for s in shots(t, k) for x in s["say"]]
+    lines = [x for k in SIZE for s in shots(t, k) for x in s["say"] + s["ko"]]
     (VOICE / name).mkdir(parents=True, exist_ok=True)
     for text in lines:
         p = voice_file(name, text)
@@ -49,15 +72,20 @@ def make_voices(name):
     return lines
 
 
-def plan(name, kind):
-    """장면마다 시작, 길이, 문장별 (시작, 길이)."""
+def plan(name, kind, dub=False):
+    """장면마다 시작, 길이, 문장별 (시작, 길이). 영어와 한국어 중 긴 쪽에 맞춘다. dub: 한국어 음성을 돌려준다."""
+    def heard(text):
+        p = voice_file(name, text)
+        v = load_voice(p) if p.exists() else None
+        return v, len(v) / tts.SR if v is not None else tts.estimate(text, CFG)
     t, out, voices = 0.0, [], []
     for sh in shots(topic(name), kind):
         s, u, marks = dict(sh), sh.get("lead", LEAD[kind]), []
-        for text in s["say"]:
-            p = voice_file(name, text)
-            v = load_voice(p) if p.exists() else None
-            d = len(v) / tts.SR if v is not None else tts.estimate(text, CFG)
+        for text, ko in zip(s["say"], s["ko"]):
+            (v, d), (k, e) = heard(text), heard(ko)
+            d = bilingual.slot(d, e)
+            if dub:
+                v = bilingual.squeeze(k, tts.SR, d) if k is not None else None
             if v is not None:
                 voices.append((t + u, v))
             marks.append((u, d))

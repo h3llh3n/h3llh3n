@@ -8,7 +8,7 @@ from . import catalog
 def main():
     cmd = sys.argv[1]
     if cmd == "next":                       # 다음에 올릴 이야기 이름. 없으면 빈 줄
-        print(next(iter(catalog.waiting()), ""))
+        print(next((n for n in catalog.waiting() if catalog.english_file(n).exists()), ""))      # 영어 대본까지 있는 것만
         return
     if cmd == "list":
         for n, s in catalog.published().items():
@@ -18,8 +18,8 @@ def main():
         return
     from . import render, thumb
     name = sys.argv[2]
-    story = catalog.load(name)
-    lines = [x for s in story.SHOTS for x in s.get("say", [])]
+    story = catalog.film(name)
+    lines = [x for s in story.SHOTS for x in [*s.get("say", []), *s.get("ko", [])]]
     if cmd == "voice":
         render.make_voices(name, lines)
         print(f"{len(lines)} 문장, {sum(map(len, lines))}자")

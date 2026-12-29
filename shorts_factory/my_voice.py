@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 
 BASE = "ko-KR-Chirp3-HD-Charon"         # 모든 채널이 같은 바탕을 써야 같은 목소리가 된다
+BASE_EN = "en-US-Chirp3-HD-Charon"      # 영어 내레이션의 바탕
 URL = "https://huggingface.co/myshell-ai/OpenVoiceV2/resolve/f36e7edfe1684461a8343844af60babc2efbb727/converter/checkpoint.pth"
 SHA = "9652c27e92b6b2a91632590ac9962ef7ae2b712e5c5b7f4c34ec55ee2b37ab9e"
 CACHE = Path.home() / ".cache/openvoice/checkpoint.pth"
@@ -23,6 +24,10 @@ SR, FFT, HOP = 22050, 1024, 256
 MODEL = dict(zero_g=True, inter_channels=192, hidden_channels=192, filter_channels=768, n_heads=2, n_layers=6, kernel_size=3,
              p_dropout=.1, resblock="1", resblock_kernel_sizes=[3, 7, 11], resblock_dilation_sizes=[[1, 3, 5]] * 3,
              upsample_rates=[8, 8, 2, 2], upsample_initial_channel=512, upsample_kernel_sizes=[16, 16, 4, 4], gin_channels=256)
+
+SAMPLE = ("The morning ferry left the harbor a little late, and the passengers stood along the rail, watching the town grow small behind them.",
+          "Nobody spoke for a while. Then an old man laughed, pointed at the gulls, and said that they had never once paid for a ticket.",
+          "By noon the wind had changed. Clouds gathered over the hills, and a quiet, steady rain began to fall on the water.")
 
 
 def on():
@@ -84,16 +89,24 @@ def decode(s):
     return v
 
 
-def base():
-    return decode(json.loads(Path(__file__).with_name("my_voice_base.json").read_text("utf-8"))[BASE])
+@functools.cache
+def base(name=BASE):
+    """바탕 목소리의 음색. 파일에 없으면(영어를 처음 쓸 때) 예문을 읽혀서 뽑는다."""
+    known = json.loads(Path(__file__).with_name("my_voice_base.json").read_text("utf-8"))
+    if name in known:
+        return decode(known[name])
+    from . import tts
+    v = tone([resample(tts.google(s, name, 1.0), tts.SR, SR) for s in SAMPLE])
+    print(f"바탕 음색 {name}: {encode(v)}")          # Google 기본 목소리의 값이라 비밀이 아니다. my_voice_base.json 에 넣으면 다시 뽑지 않는다
+    return v
 
 
-def apply(x, sr):
+def apply(x, sr, name=BASE):
     import torch
     g = lambda v: torch.from_numpy(v.copy())[None, :, None]
     s = spec(resample(x, sr, SR))
     with torch.no_grad():
-        y = model().voice_conversion(s, torch.LongTensor([s.size(-1)]), sid_src=g(base()), sid_tgt=g(decode(os.environ["MY_VOICE"])), tau=.3)[0][0, 0].numpy()
+        y = model().voice_conversion(s, torch.LongTensor([s.size(-1)]), sid_src=g(base(name)), sid_tgt=g(decode(os.environ["MY_VOICE"])), tau=.3)[0][0, 0].numpy()
     y = resample(y, SR, sr)
     rms = lambda a: np.sqrt((a ** 2).mean()) + 1e-9
     y *= rms(x) / rms(y)                        # 원래 내레이션과 같은 크기로

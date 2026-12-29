@@ -1,6 +1,7 @@
 """영상마다 새로 그리는 장면(custom/)에서 쓰는 붓과 소품. 배경은 장면마다 새로 짠다."""
 import math
 import random
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -58,7 +59,26 @@ def _font(size):
     return skia.Font(skia.Typeface.MakeFromFile(str(Path(__file__).parent / "assets/fonts/GowunBatang-Bold.ttf")), size)
 
 
+# 그림 속 한국어 글자. 영어로 만드는 007편부터는 새 장면의 글자도 여기에 있어야 한다
+SIGNS = {"월": "M", "화": "T", "수": "W", "목": "T", "금": "F", "토": "S", "일": "S", "회의": "meeting", "약속": "dinner", "마감": "deadline", "장보기": "shopping", "전화": "call",
+         "운동": "workout", "언제?": "when?", "1등": "1st", "어제": "yesterday", "오늘": "today", "하나 더": "one more", "질문 있나요?": "Any questions?",
+         "비가 온다": "It's raining", "난 끝났다": "I'm finished", "답장이 늦다": "Late reply", "날 싫어한다": "hates me", "사실": "Fact", "내 생각": "Thought",
+         "실패": "FAILED", "이쪽": "THIS WAY", "거절": "REJECTED", "배운 점": "Lesson", "나": "me", "해볼 일 하나": "One thing to try"}
+
+
+def sign(s):
+    if s in SIGNS:
+        return SIGNS[s]
+    if m := re.fullmatch(r"(\d+)시간", s):
+        return f"{m[1]} hours"
+    return s
+
+
 def text(c, s, x, y, size, col, a=1.0):
+    wide = _font(size).measureText(s)
+    if s != (s := sign(s)):                     # 영어가 길면 원래 자리의 1.35배 안으로 줄인다
+        while size > 20 and _font(size).measureText(s) > max(wide * 1.35, size * 1.5):
+            size -= 1
     f = _font(size)
     if 0 in f.textToGlyphs(s):
         raise ValueError(f"글꼴에 없는 글자: {s}")

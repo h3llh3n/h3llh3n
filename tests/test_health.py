@@ -4,6 +4,7 @@ import re
 
 import pytest
 
+import bilingual
 from health import publish, timeline
 from shorts_factory import music
 
@@ -22,9 +23,12 @@ def test_script(name):
             assert s["say"] and s["keys"][0][0] < 0 and "cam" in s["keys"][0][1]
             assert s.get("mood", "night") in music.MOODS
             assert [k for k, _ in s["keys"]] == sorted(k for k, _ in s["keys"])
-    said = " ".join(x for s in t.LONG for x in s["say"])
+    said = " ".join(x for s in t.LONG for x in s["ko"])
     assert "진단과 치료는 의사와 상의" in said and "응급실" in said          # 안내와 응급 신호는 반드시 넣는다
-    assert "응급실" in " ".join(x for s in t.SHORT for x in s["say"])
+    assert "응급실" in " ".join(x for s in t.SHORT for x in s["ko"])
+    en = " ".join(x for s in t.LONG for x in s["say"])
+    assert "talk to a doctor" in en and "emergency room" in en and "ER" in " ".join(x for s in t.SHORT for x in s["say"])
+    assert not bilingual.korean(en) and not re.search(r"cure|miracle|guarantee", en, re.I)
     for bad in ("완치", "100%", "기적", "반드시 낫", "무조건"):
         assert bad not in said
 
@@ -35,9 +39,11 @@ def test_metadata_and_sources(name):
     for c in i["claims"]:
         assert all(u.startswith("https://") for u in c["sources"]) and (len(c["sources"]) >= 2 or c.get("study")), c["claim"]
     for kind in ("long", "short"):
-        s = publish.metadata(name, kind, "https://youtu.be/00000000000")["snippet"]
+        m = publish.metadata(name, kind, "https://youtu.be/00000000000")
+        s, k = m["snippet"], m["localizations"]["ko"]
+        assert "진단이나 처방을 대신하지 않습니다" in k["description"] and len(k["title"]) <= 100 and not bilingual.korean(s["title"] + s["description"])
         assert 0 < len(s["title"]) <= 100 and len(s["description"].encode()) <= 5000 and not set("<>") & set(s["title"] + s["description"])
-        assert "BodyParts3D" in s["description"] and "진단이나 처방을 대신하지 않습니다" in s["description"]
+        assert "BodyParts3D" in s["description"] and "does not replace diagnosis" in s["description"]
     ch = re.findall(r"^(\d+):(\d\d) ", publish.metadata(name, "long")["snippet"]["description"], re.M)
     t = [int(a) * 60 + int(b) for a, b in ch]
     assert t[0] == 0 and len(t) >= 3 and all(b - a >= 10 for a, b in zip(t, t[1:]))        # YouTube 장 규칙
@@ -76,6 +82,10 @@ def test_short_links_to_long(monkeypatch, tmp_path):
     ch.write_text(json.dumps({"name": "건강", "channel_id": ""}))
     monkeypatch.setattr(publish, "STATE", st)
     monkeypatch.setattr(publish, "CHANNEL", ch)
+    monkeypatch.setattr(publish, "CAPTIONS", tmp_path / "captions")
+    monkeypatch.setattr(publish, "video", lambda n, k: tmp_path / f"{n}-{k}.mp4")
+    for k in ("long", "short"):
+        bilingual.write_srt(tmp_path / f"lumbar_disc-{k}", [(0, 1, "Hi")], [(0, 1, "안녕")])
     monkeypatch.setenv("PUBLISH_AT", "2099-01-01T07:00:00Z")
     monkeypatch.setattr(publish.requests, "post", lambda *a, **k: (_ for _ in ()).throw(OSError("no net")))
     calls = []
@@ -83,6 +93,7 @@ def test_short_links_to_long(monkeypatch, tmp_path):
     publish.upload("lumbar_disc")
     r = json.loads(st.read_text())["lumbar_disc"]
     assert r["status"] == "published" and r["long"] == "vid1" and r["short"] == "vid2" and r["publish_at"] == "2099-01-01T07:00:00Z"
+    assert r["captions"] == "pending" and set(r["srt"]) == {"vid1", "vid2"}
     assert "https://youtu.be/vid1" in calls[1]["snippet"]["description"]
     assert all(c["status"]["publishAt"] and c["status"]["privacyStatus"] == "private" for c in calls)
     assert json.loads(ch.read_text())["channel_id"] == "UCnew"

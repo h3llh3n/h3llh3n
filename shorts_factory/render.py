@@ -12,7 +12,9 @@ import os
 import numpy as np
 import skia
 
-from . import music, tts
+import bilingual
+
+from . import english, music, tts
 from .scenes import H, SCENES, W, clamp, ease, fill, lerp, stroke
 
 FONTS = Path(__file__).parent / "assets" / "fonts"
@@ -232,9 +234,10 @@ def _segment(job):
     return path
 
 
-def timeline(script, quotes, cfg):
-    """대본 -> (장면 목록, 음성 목록, 전체 길이)."""
+def timeline(script, quotes, cfg, korean=None, source=""):
+    """대본 -> (장면 목록, 음성 목록, 전체 길이). korean: 문장별 한국어. 주면 긴 쪽에 시간을 맞추고, 더빙 음성을 dub 에 담는다."""
     shots, voices, t = [], [], 0.0
+    dub, rows = [], []
     own = custom_scenes(script.id)
     if own and len(own[1]) != len(script.beats):
         raise ValueError(f"{script.id}: 전용 장면 {len(own[1])}개와 문장 {len(script.beats)}개가 다릅니다")
@@ -244,20 +247,32 @@ def timeline(script, quotes, cfg):
         v = tts.synthesize(b.plain, cfg)
         speech = len(v) / tts.SR if v is not None else tts.estimate(b.plain, cfg)
         lead = .25 if shots else .1
+        if korean:
+            ko = korean[len(shots)]
+            k = tts.synthesize(ko, cfg)
+            speech = bilingual.slot(speech, len(k) / tts.SR if k is not None else tts.estimate(ko, cfg))
+            if k is not None:
+                dub.append((t + lead, bilingual.squeeze(k, tts.SR, speech)))
+            rows.append((t + lead, speech, b.plain, ko))
         dur = lead + speech + cfg["beat_padding"] + (.6 if b.role == "quote" else 0)
-        src = quotes[script.quote_id].source if b.role == "quote" else ""
+        src = (source or quotes[script.quote_id].source) if b.role == "quote" else ""
         shots.append(Shot(b.scene, b.role, b.text, t, dur, speech + lead, src, f"{own[0]}:{len(shots)}" if own else ""))
         if v is not None:
             voices.append((t + lead, v))
         t += dur
     shots[-1].dur += .8
-    return shots, voices, t + .8
+    return (shots, voices, t + .8, dub, rows) if korean else (shots, voices, t + .8)
 
 
 def render(script, quotes, cfg, out):
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    shots, voices, total = timeline(script, quotes, cfg)
+    dub, rows = [], []
+    if english.english_file(script.id).exists():
+        script, ko, src = english.film(script, quotes)
+        shots, voices, total, dub, rows = timeline(script, quotes, cfg, ko, src)
+    else:
+        shots, voices, total = timeline(script, quotes, cfg)
     if total > 175:
         raise ValueError(f"쇼츠 최대 길이(3분)를 넘습니다: {total:.0f}초")
     frames, workers = round(total * cfg["fps"]), os.cpu_count() or 2
@@ -273,4 +288,10 @@ def render(script, quotes, cfg, out):
             ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(d / "list.txt"),
              "-i", str(d / "a.wav"), "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000",
              "-ac", "2", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", str(out)], check=True)
-    return {"duration": round(total, 1), "narrated": bool(voices)}
+        if rows:
+            stem = out.with_suffix("")
+            bilingual.write_srt(stem, [(a, n, x) for a, n, x, _ in rows], [(a, n, x) for a, n, _, x in rows])
+        if dub:
+            music.mixdown(d / "k.wav", total, script.mood, dub, seed=sum(script.id.encode()))
+            bilingual.encode_dub(d / "k.wav", f"{stem}-korean-dub.mp3", -14)
+    return {"duration": round(total, 1), "narrated": bool(voices), "english": bool(rows)}

@@ -7,6 +7,7 @@ python -m health.publish reserve <주제>        중복 업로드 방지 기록
 python -m health.publish upload <주제>         긴 영상 → 쇼츠 순서로 업로드 (비공개, 정한 시각에 자동 공개)
 """
 import json
+import shutil
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -20,6 +21,7 @@ from . import anatomy, timeline
 
 ROOT = Path(__file__).parent
 STATE, CHANNEL, PLAN = ROOT / "published.json", ROOT / "channel.json", ROOT / "schedule.json"
+CAPTIONS = Path("captions")
 THUMB = "https://www.googleapis.com/upload/youtube/v3/thumbnails/set"
 RANGE = {"long": (300, 600), "short": (25, 60)}
 
@@ -42,6 +44,27 @@ def info(name):
 
 
 def metadata(name, kind, link=""):
+    """영어가 기본, 한국어 제목과 설명을 함께."""
+    t, i = timeline.topic(name), info(name)
+    ko = _korean(name, kind, link)
+    clock = lambda t: f"{int(t) // 60}:{int(t) % 60:02d}"
+    tail = ["This video is general health information. It does not replace diagnosis or treatment. If you have symptoms, talk to a doctor.", "",
+            "Sources", *[f"- {t.table.get(s, s)}" for s in i["sources"]], "",
+            f"3D anatomy: {anatomy.CREDIT} (recolored and reshaped; nerves and the disc cross-section were added)", "https://creativecommons.org/licenses/by/4.0/",
+            "Color, size and movement are exaggerated or simplified in places to make things clear.",
+            "AI voice narration. Script and pictures were made with the help of AI. Original music. Font: Pretendard (SIL OFL)", ""]
+    tags = lambda n: " ".join("#" + x.replace(" ", "") for x in t.EN["tags"][:n])
+    if kind == "long":
+        ch = [f"{clock(s['start'])} {s['youtube']}" for s in timeline.plan(name, "long")[0] if s.get("youtube")]
+        title, body = t.EN["title"], [t.table[i["summary"]], "", *ch, "", *tail, tags(3)]
+    else:
+        title, body = t.table[i["short_title"]], [t.table[i["short_summary"]], "", *([f"Full video: {link}", ""] if link else []), *tail, tags(2) + " #shorts"]
+    return {"snippet": {"title": title, "description": "\n".join(body), "tags": t.EN["tags"], "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "en"},
+            "localizations": {"ko": {"title": ko[0], "description": "영어 영상입니다. 설정에서 한국어 자막을 고를 수 있고, 한국어 더빙은 준비되는 대로 오디오 트랙에 추가됩니다.\n\n" + ko[1]}},
+            "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False}}
+
+
+def _korean(name, kind, link):
     i = info(name)
     clock = lambda t: f"{int(t) // 60}:{int(t) % 60:02d}"
     tail = ["이 영상은 일반적인 건강 정보이며, 개인의 진단이나 처방을 대신하지 않습니다. 증상이 있으면 의사와 상의하세요.", "",
@@ -50,14 +73,13 @@ def metadata(name, kind, link=""):
             "이해를 돕기 위해 색, 크기, 움직임을 과장하거나 단순하게 그린 장면이 있습니다.",
             "내레이션은 AI 음성이고, 대본과 그림은 AI 의 도움을 받아 만들었습니다. 음악은 직접 만들었습니다. 글꼴: Pretendard (SIL OFL)", ""]
     if kind == "long":
-        ch = [f"{clock(s['start'])} {s['youtube']}" for s in timeline.plan(name, "long")[0] if s.get("youtube")]
+        ch = [f"{clock(s['start'])} {s['youtube_ko']}" for s in timeline.plan(name, "long")[0] if s.get("youtube_ko")]
         body = [i["summary"], "", *ch, "", *tail, " ".join("#" + t.replace(" ", "") for t in i["tags"][:3])]
         title = i["title"]
     else:
         body = [i["short_summary"], "", f"긴 영상: {link}" if link else "", "", *tail, " ".join("#" + t.replace(" ", "") for t in i["tags"][:2] + ["쇼츠"])]
         title = i["short_title"]
-    return {"snippet": {"title": title, "description": "\n".join(body), "tags": i["tags"], "categoryId": "27", "defaultLanguage": "ko", "defaultAudioLanguage": "ko"},
-            "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False}}
+    return title, "\n".join(body)
 
 
 def video(name, kind):
@@ -71,10 +93,10 @@ def reasons(name):
     if name in load(STATE):
         e.append(f"이미 처리됨: {load(STATE)[name]['status']}")
     for kind, (lo, hi) in RANGE.items():
-        s, f = metadata(name, kind, "https://youtu.be/00000000000")["snippet"], video(name, kind)
-        if not s["title"] or len(s["title"]) > 100 or len(s["description"].encode()) > 5000 or set("<>") & set(s["title"] + s["description"]):
+        m, f = metadata(name, kind, "https://youtu.be/00000000000"), video(name, kind)
+        if any(not s["title"] or len(s["title"]) > 100 or len(s["description"].encode()) > 5000 or set("<>") & set(s["title"] + s["description"]) for s in (m["snippet"], m["localizations"]["ko"])):
             e.append(f"{kind}: 제목이나 설명이 YouTube 형식에 맞지 않음")
-        if missing := sum(not timeline.voice_file(name, x).exists() for sh in timeline.shots(timeline.topic(name), kind) for x in sh["say"]):
+        if missing := sum(not timeline.voice_file(name, x).exists() for sh in timeline.shots(timeline.topic(name), kind) for x in sh["say"] + sh["ko"]):
             e.append(f"{kind}: 음성이 없는 문장 {missing}개")
         if not f.exists():
             e.append(f"{kind}: 영상 파일이 없음")
@@ -115,7 +137,11 @@ def upload(name):
         thumb = "ok" if t.ok else f"{t.status_code}: {t.text[:300]}"
     except Exception as x:                       # 영상은 이미 올라갔으므로 썸네일 실패로 멈추지 않는다
         thumb = str(x)[:300]
-    record(name, **entry, status="published", thumbnail=thumb)
+    CAPTIONS.mkdir(exist_ok=True)
+    for kind in ("long", "short"):               # 자막은 bilingual.captions 가 올린다
+        for lang in ("en", "ko"):
+            shutil.copy(video(name, kind).with_suffix(f".{lang}.srt"), CAPTIONS / f"{name}-{kind}.{lang}.srt")
+    record(name, **entry, status="published", thumbnail=thumb, captions="pending", srt={entry[k]: str(CAPTIONS / f"{name}-{k}") for k in ("long", "short")})
     print(f"긴 영상 https://youtu.be/{entry['long']}\n쇼츠 https://youtube.com/shorts/{entry['short']}\n썸네일 {thumb}")
 
 

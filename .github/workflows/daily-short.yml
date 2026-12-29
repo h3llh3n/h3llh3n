@@ -126,6 +126,11 @@ jobs:
           name: longform-${{ env.STORY }}
           path: out/
           retention-days: 7
+      - name: 미리 보기를 비공개 초안에 올리기
+        if: env.STORY != '' && env.DO_UPLOAD != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "preview-long-${{ github.run_id }}" out/*.mp4 out/*.jpg out/*.mp3 out/*.srt --draft --title "미리 보기 $STORY" --notes "확인용 초안"
       - name: 업로드 예약 기록 (중복 업로드 방지)
         if: env.STORY != '' && env.DO_UPLOAD == 'true'
         run: |
@@ -145,8 +150,26 @@ jobs:
       - name: 결과 기록
         if: always() && env.STORY != '' && env.DO_UPLOAD == 'true'
         run: |
-          git add longform/published.json
+          mkdir -p captions
+          git add longform/published.json captions
           git diff --cached --quiet || { git commit -qm "chore: record longform result"; .github/push.sh; }
+      - name: 한국어 더빙 파일을 비공개 초안에 두기
+        if: env.STORY != '' && env.DO_UPLOAD == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "dub-$STORY" "out/$STORY-korean-dub.mp3" --draft --title "한국어 더빙 (긴 영상) $STORY" --notes "유튜브 스튜디오 > 콘텐츠 > 영상 > 언어 > 한국어 > 오디오에 올리는 파일"
+      - name: 영어와 한국어 자막 올리기
+        if: env.STORY != '' && env.DO_UPLOAD == 'true'
+        continue-on-error: true
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python -m bilingual.captions longform/published.json
+          git add longform/published.json
+          git diff --cached --quiet || { git commit -qm "chore: longform captions"; .github/push.sh; }
   run:
     # 저장소 변수 SHORTS_ENABLED=true 를 설정하기 전에는 예약 실행이 아무 일도 하지 않는다
     if: (github.event_name == 'workflow_dispatch' && inputs.voice == '' && inputs.publish == '' && inputs.preview == '') || (github.event_name == 'schedule' && vars.SHORTS_ENABLED == 'true')
@@ -191,8 +214,16 @@ jobs:
         if: env.SKIP != 'true'
         with:
           name: short
-          path: out/*.mp4
+          path: |
+            out/*.mp4
+            out/*.mp3
+            out/*.srt
           retention-days: 7
+      - name: 미리 보기를 비공개 초안에 올리기
+        if: env.SKIP != 'true' && env.DO_UPLOAD != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "preview-short-${{ github.run_id }}" out/*.mp4 out/*.mp3 out/*.srt --draft --title "미리 보기 (쇼츠)" --notes "확인용 초안"
       - name: 업로드 예약 기록 (중복 업로드 방지)
         if: env.SKIP != 'true' && env.DO_UPLOAD == 'true'
         run: |
@@ -212,5 +243,24 @@ jobs:
       - name: 결과 기록
         if: always() && env.SKIP != 'true' && env.DO_UPLOAD == 'true'
         run: |
-          git add shorts_factory/state
+          mkdir -p captions
+          git add shorts_factory/state captions
           git diff --cached --quiet || { git commit -qm "chore: record short result"; .github/push.sh; }
+      - name: 한국어 더빙 파일을 비공개 초안에 두기
+        if: env.SKIP != 'true' && env.DO_UPLOAD == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for f in out/*-korean-dub.mp3; do n=$(basename "$f" -korean-dub.mp3); gh release create "dub-$n" "$f" --draft --title "한국어 더빙 (쇼츠) $n" --notes "유튜브 스튜디오 > 콘텐츠 > 영상 > 언어 > 한국어 > 오디오에 올리는 파일"; done
+      - name: 영어와 한국어 자막 올리기
+        if: env.SKIP != 'true' && env.DO_UPLOAD == 'true'
+        continue-on-error: true
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python -m bilingual.captions shorts_factory/state/published.json
+          git add shorts_factory/state
+          git diff --cached --quiet || { git commit -qm "chore: short captions"; .github/push.sh; }

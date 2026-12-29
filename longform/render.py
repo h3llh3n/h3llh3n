@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 import skia
 
+import bilingual
 from shorts_factory import music, tts
 from shorts_factory.render import FONTS, wrap
 
@@ -67,21 +68,28 @@ def make_voices(story, lines):
             p.unlink()
 
 
-def chapters(story):
+def chapters(story, field="chapter"):
     """YouTube 설명란에 넣는 장별 시각."""
-    return "\n".join(f"{int(s['start']) // 60}:{int(s['start']) % 60:02d} {s['chapter']}" for s in timeline(story)[0] if s.get("chapter"))
+    return "\n".join(f"{int(s['start']) // 60}:{int(s['start']) % 60:02d} {s[field]}" for s in timeline(story)[0] if s.get(field))
 
 
-def timeline(story):
-    """장면마다 시작, 길이, 문장별 (시작, 길이)를 정한다."""
+def timeline(story, dub=False):
+    """장면마다 시작, 길이, 문장별 (시작, 길이)를 정한다. 두 언어면 긴 쪽에 맞춘다. dub: 한국어 더빙의 음성을 돌려준다."""
+    def heard(text):
+        p = cached(story.NAME, text)
+        v = load_voice(p) if p else None
+        return v, len(v) / tts.SR if v is not None else tts.estimate(text, CFG)
     t, shots, voices = 0.0, [], []
     for sh in story.SHOTS:
         s = dict(sh)
         u, marks = s.get("lead", LEAD), []
-        for text in s.get("say", []):
-            p = cached(story.NAME, text)
-            v = load_voice(p) if p else None
-            d = len(v) / tts.SR if v is not None else tts.estimate(text, CFG)
+        for i, text in enumerate(s.get("say", [])):
+            v, d = heard(text)
+            if s.get("ko"):
+                k, e = heard(s["ko"][i])
+                d = bilingual.slot(d, e)
+                if dub:
+                    v = bilingual.squeeze(k, tts.SR, d) if k is not None else None
             if v is not None:
                 voices.append((t + u, v))
             marks.append((u, d))
@@ -168,9 +176,11 @@ def big(c, text, sub, k, x=W / 2, y=360, size=150, col="#b8453a"):
     if k <= 0:
         return
     k = ease(k)
-    f, g = font(size), font(int(size * .32), False)
+    size = fitted(text, size, 1500)
+    f, g = font(size), font(fitted(sub, max(int(size * .32), 26), 1300, False), False)
     w, w2 = f.measureText(text), g.measureText(sub)
     m = max(w, w2) / 2 + 60
+    x = min(max(x, m + 40), W - m - 40)          # 글자판이 화면 밖으로 나가지 않게
     c.save()
     c.translate(x, y)
     c.scale(.8 + .2 * k, .8 + .2 * k)
@@ -189,7 +199,7 @@ def card(c, sh, t):
     p.dry(-60, 0, W + 60, H, "#a8534a" if "bgcol" not in sh else "#ffffff", 26, .22, 50)
     p.shape([(330, 300), (1590, 285), (1575, 800), (345, 790)], "#f3e8cb", 6, dx=14, dy=12)
     k = ease(t / .7)
-    f, g = font(sh.get("size", 104)), font(48, False)
+    f, g = font(fitted(sh["title"], sh.get("size", 104), 1130)), font(fitted(sh.get("sub", ""), 48, 1130, False), False)
     for txt, y, ff, col in ((sh["no"], 420, g, "#8a4a3a"), (sh["title"], 580, f, INK), (sh.get("sub", ""), 700, g, "#5d5148")):
         c.drawString(txt, W / 2 - ff.measureText(txt) / 2, y + (1 - k) * 20, ff, fill(col, k))
 
@@ -202,12 +212,18 @@ def quote(c, sh, t):
     p = Pen(c, 9)
     x0, y0, x1, y1 = q.get("box", (560, 120, 1640, 620))
     p.shape([(x0, y0), (x1, y0 - 8), (x1 - 8, y1), (x0 + 8, y1 + 6)], "#f8f0da", 5, dx=10, dy=9)
-    f, g = font(q.get("size", 66)), font(38, False)
-    lines = wrap(q["text"], f, x1 - x0 - 140)
-    cy = (y0 + y1) / 2 - 18 - (len(lines) - 1) * 48
+    size = q.get("size", 66)
+    while True:                                 # 글이 길면 상자 안에 들어올 때까지 줄인다
+        f, g = font(size), font(fitted(q["src"], 38, x1 - x0 - 80, False), False)
+        lines = wrap(q["text"], f, x1 - x0 - 140)
+        lh = min(96, size * 1.5)
+        if len(lines) * lh <= y1 - y0 - 130 or size <= 34:
+            break
+        size -= 4
+    cy = (y0 + y1) / 2 - 18 - (len(lines) - 1) * lh / 2
     for i, l in enumerate(lines):
         s = " ".join(l)
-        c.drawString(s, (x0 + x1) / 2 - f.measureText(s) / 2, cy + i * 96, f, fill(INK, k))
+        c.drawString(s, (x0 + x1) / 2 - f.measureText(s) / 2, cy + i * lh, f, fill(INK, k))
     s = q["src"]
     c.drawString(s, (x0 + x1) / 2 - g.measureText(s) / 2, y1 - 52, g, fill("#8a4a3a", k))
 
@@ -332,7 +348,8 @@ def frame(c, shots, t):
     p = skia.Paint(Dither=True)
     p.setShader(skia.GradientShader.MakeRadial(skia.Point(W / 2, H / 2), 1200, [skia.Color(0, 0, 0, 0), skia.Color(0, 0, 0, 0), skia.Color(30, 16, 6, 95)], [0, .62, 1]))
     c.drawPaint(p)
-    subtitle(c, s, u)
+    if "ko" not in s:                      # 영어 영상은 자막을 새기지 않고, YouTube 자막(영어, 한국어)으로 고르게 한다
+        subtitle(c, s, u)
     total = shots[-1]["start"] + shots[-1]["dur"]
     dark = max(1 - t / .6, (t - total + 1.2) / 1.1, 0)
     if dark > 0:
@@ -394,6 +411,27 @@ def mix_audio(p, shots, voices, total, seed):
         w.writeframes((x * 32767).astype(np.int16).tobytes())
 
 
+def rows(shots, field):
+    return [(s["start"] + a, d, x) for s in shots for (a, d), x in zip(s["marks"], s.get(field, []))]
+
+
+def extras(story, stem, shots, total):
+    """한국어 더빙 파일과 두 언어 자막."""
+    bilingual.write_srt(stem, rows(shots, "say"), rows(shots, "ko"))
+    voices = timeline(story, dub=True)[1]
+    if voices:
+        with tempfile.TemporaryDirectory() as d:
+            mix_audio(Path(d) / "a.wav", shots, voices, total, sum(story.NAME.encode()))
+            bilingual.encode_dub(Path(d) / "a.wav", f"{stem}-korean-dub.mp3", -15)
+
+
+def fitted(text, size, width, bold=True):
+    """폭에 들어오는 글자 크기."""
+    while size > 24 and max(font(size, bold).measureText(x) for x in text.split("\n")) > width:
+        size -= 2
+    return size
+
+
 def render(story, out, a=0.0, b=None):
     shots, voices, total = timeline(story)
     out = Path(out)
@@ -411,4 +449,6 @@ def render(story, out, a=0.0, b=None):
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(d / "l.txt"), "-ss", str(lo / FPS), "-i", str(d / "a.wav"),
                         "-c:v", "copy", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "160k",
                         "-movflags", "+faststart", "-shortest", str(out)], check=True)
+    if any("ko" in s for s in shots):
+        extras(story, out.with_suffix(""), shots, total)
     return {"duration": round(total, 1), "voices": len(voices), "lines": sum(len(s.get("say", [])) for s in shots)}

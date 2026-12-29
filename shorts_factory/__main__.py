@@ -2,13 +2,15 @@
 import argparse
 import json
 import os
+import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import schema, slot, youtube
+from . import english, schema, slot, youtube
 
 STATE = schema.ROOT / "state" / "published.json"
 OUT = Path("out")
+CAPTIONS = Path("captions")
 
 
 def load_state():
@@ -31,12 +33,9 @@ def cmd_make(a):
     if a.id:
         s = scripts[a.id]
     else:
-        s = next((x for x in scripts.values() if x.id not in state), None)
+        s = next((x for x in scripts.values() if x.id not in state and english.english_file(x.id).exists()), None)       # 영어까지 준비된 것만
         if s is None:
-            if not os.environ.get("ANTHROPIC_API_KEY"):
-                raise SystemExit("남은 대본이 없습니다. ANTHROPIC_API_KEY 를 설정하거나 content/scripts 에 대본을 추가하세요.")
-            from .writer import write
-            s = write(quotes, scripts, cfg)
+            raise SystemExit("영어 대본(content/en)이 있는 쇼츠가 없습니다")
     if a.require_voice and not tts.provider():
         raise SystemExit("목소리 설정이 없습니다. GOOGLE_TTS_API_KEY 또는 ELEVENLABS_* 를 설정하세요")
     info = render(s, quotes, cfg, OUT / f"{s.id}.mp4")
@@ -71,6 +70,11 @@ def cmd_upload(a):
         raise
     got = r.get("status", {}).get("privacyStatus")
     state[s.id] = {"status": "published", "at": now(), "video_id": r["id"], "privacy": got, **slot.note()}
+    if "localizations" in body:             # 자막은 bilingual.captions 가 올린다
+        CAPTIONS.mkdir(exist_ok=True)
+        for lang in ("en", "ko"):
+            shutil.copy(Path(j["video"]).with_suffix(f".{lang}.srt"), CAPTIONS / f"{s.id}.{lang}.srt")
+        state[s.id] |= {"captions": "pending", "srt": {r["id"]: str(CAPTIONS / s.id)}}
     save_state(state)
     print(f"https://youtube.com/shorts/{r['id']} ({got})")
     if body["status"].get("publishAt"):

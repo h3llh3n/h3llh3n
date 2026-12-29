@@ -109,7 +109,7 @@ SHOTS = [
       cast=[P("settler", 480, 980, 1.4, arms="point", mood="proud"), P("cherchief", 1080, 980, 1.45, face=-1, mood="angry", arms="cross")]),
     S("printshop", "신문은 떠날 수 없다고 외쳤습니다.", "1834년에 신문은 멈췄고, 이듬해 조지아주 병사들이 인쇄기를 빼앗아 갑니다.", mood="night", cam=ZOOM,
       cast=[P("editor", 560, 960, 1.4, mood="angry", acts=[(1, dict(mood="sad", arms="down"))], talk=(0,)), P("ussoldier", 1000, 960, 1.35, face=-1, arms="gun", prop="musket")]),
-    S("council", "1835년에는 일부 사람들이 땅을 넘기는 조약에 서명해 버립니다.", "체로키 나라의 뜻이 아니라며, 만 명이 넘는 사람이 반대하는 글에 이름을 올렸습니다.", "하지만 미국 의회는 그 조약을 통과시켰습니다.", mood="night", cam=SLOW,
+    S("council", "1835년에는 일부 사람들이 땅을 넘기는 조약에 서명해 버립니다.", "체로키 나라의 뜻이 아니라며, 만 명이 넘는 사람이 반대하는 글에 이름을 올렸습니다.", "하지만 미국 상원은 그 조약을 승인했습니다.", mood="night", cam=SLOW,
       cast=[P("cherchief", 620, 960, 1.45, arms="up", mood="angry", talk=(1,)), P("settler", 1120, 960, 1.4, face=-1, arms="read", prop="paper_", mood="proud")]),
     S("map_cherokee", "1838년, 미국 정부는 군대를 보내 체로키 사람들을 몰아냈습니다.", "만 육천 명 가까운 사람이 고향을 떠나 서쪽으로 끌려갔습니다.", mood="night", cam=WHOLE,
       pins=[dict(ll=(-84.9, 34.55), name="고향", at=0, big=True), dict(ll=(-94.97, 35.9), name="탈레콰", at=1, big=True, side=-1)],
