@@ -54,7 +54,7 @@ def thumbnail(sid):
     story, art = importlib.import_module(f"eng.stories.{sid}"), importlib.import_module(f"eng.stories.{sid}_art")
     p = make.OUT / f"{sid}.jpg"
     if make.is_doc(story):
-        g = doc.D(); art.thumb(g)
+        g = art.CANVAS(); art.thumb(g)
         g.compose(0, 0, doc.PH).resize((1280, 720), Image.Resampling.LANCZOS).save(p, quality=93, subsampling=0)
         return p
     g = G()

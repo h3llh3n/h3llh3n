@@ -112,7 +112,8 @@ class D(G):
             out.paste(im.resize((PW, BOT - TOP), Image.Resampling.BILINEAR, box=(x, y, x + w, y + h)), (0, TOP))
             if self.dim: out = Image.blend(out, Image.new("RGB", out.size), self.dim)
         else:
-            out = Image.fromarray(self.out(t)).resize((PW, PH), Image.Resampling.NEAREST)
+            out = Image.fromarray(self.out(t))
+            if out.size != (PW, PH): out = out.resize((PW, PH), Image.Resampling.NEAREST)
         out.paste(vignette(), (0, 0), vignette())
         d = ImageDraw.Draw(out)
         d.rectangle((0, 0, PW, TOP - 1), (0, 0, 0)); d.rectangle((0, BOT, PW, PH), (0, 0, 0))
@@ -144,7 +145,7 @@ def rows(s, limit=1500):
 
 
 def frame(art, story, sc, L, t, first, last):
-    g = D()
+    g = getattr(art, "CANVAS", D)()
     art.SCENES[sc["name"]](g, t, L)
     s = L.s(L.i)
     if sc["name"] != "title" and 0 <= s <= L.dur[L.i] + .22:
