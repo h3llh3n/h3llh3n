@@ -1,6 +1,11 @@
 {
   "celeste_en": {
-    "status": "uploading",
-    "at": "2026-12-29T22:43:12+00:00"
+    "status": "published",
+    "video_id": "Q0prK4v_04U",
+    "privacy": "private",
+    "thumbnail": "403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n        \"domain\": \"you",
+    "captions_en": "ok",
+    "captions_ko": "ok",
+    "at": "2026-12-29T22:43:28+00:00"
   }
 }
