@@ -196,7 +196,7 @@ jobs:
       - name: 기묘한 기록 영상 만들고 업로드 예약 기록
         if: inputs.edu == 'mystery-publish'
         run: |
-          python -m mystery.make $EDU_VIDEO
+          case "$EDU_VIDEO" in *_short) python -m mystery.short $EDU_VIDEO ;; *) python -m mystery.make $EDU_VIDEO ;; esac
           python -m mystery.publish reserve $EDU_VIDEO
           git add mystery/published.json
           git commit -qm "chore: reserve mystery video"

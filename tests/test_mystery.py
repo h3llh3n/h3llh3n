@@ -65,3 +65,18 @@ def test_publish_metadata_and_wrong_channel(monkeypatch, tmp_path):
     monkeypatch.setattr(publish, "CHANNEL", tmp_path / "c.json"); (tmp_path / "c.json").write_text('{"id": "UCright"}')
     monkeypatch.setattr(publish.youtube, "access_token", lambda: "t"); monkeypatch.setattr(login, "channel", lambda t: ("UCwrong", "다른 채널"))
     with pytest.raises(SystemExit, match="다른 채널"): publish.check_channel()
+
+
+def test_short(monkeypatch):
+    from mystery import publish, short
+    st, art, scs = short.prepare("celeste_short")
+    assert [s["name"] for s in scs] == list(st.SHOTS) and len(st.KO) == len(scs) and sum(s["len"] for s in scs) < 60
+    for s in scs:
+        cs = short.chunks(s["lines"][0])
+        assert " ".join(cs) == s["lines"][0].lstrip("*") and max(map(len, cs)) < 30 and len(cs[-1]) > 5
+    assert all(voice.path(s["lines"][0], "celeste_short").exists() for s in scs)
+    monkeypatch.setattr(publish, "state", lambda: {})
+    assert "{long}" in str(publish.metadata("celeste_short"))          # 긴 영상이 없으면 올리지 않는다
+    monkeypatch.setattr(publish, "state", lambda: {"celeste_en": {"video_id": "abc"}})
+    m = publish.metadata("celeste_short")
+    assert "https://youtu.be/abc" in m["snippet"]["description"] and "{" not in m["snippet"]["description"]

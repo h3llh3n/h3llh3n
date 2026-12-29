@@ -125,9 +125,9 @@ def one(kind, seed=0):
         return np.sin(2 * np.pi * (41 * t + 10 * (1 - np.exp(-t * 12)))) * np.exp(-t * 2.2) * .7
 
 
-def mix(sid, scs, total, path):
+def mix(sid, scs, total, path, art=None):
     from .make import art_of
-    art = art_of(sid)
+    art = art or art_of(sid)
     n = int(total * SR); v, gate, duck = np.zeros(n), np.zeros(n), np.ones(n); m, a, s2, fx = (np.zeros((2, n)) for _ in range(4))
 
     def put(b, x, t, vol=1.):

@@ -22,7 +22,7 @@ SHOTS = {
     "ship": ("open", 1, 0, 1090, 1040, "sea"), "deck": ("open", 4, .2, 960, 960, "sea"),
     "cargo": ("hold", 0, .6, 900, 1000, "case"), "food": ("cabin", 2, 0, 800, 960, "case"),
     "people": ("family", 1, 1.2, 900, 1000, "case"), "gone": ("family", 3, -.3, 965, 965, "case"),
-    "log": ("log", 1, 1.2, 480, 640, "case"), "sword": ("court", 2, .9, 620, 1000, "case"), "rust": ("court", 3, .6, 1000, 1080, "case"),
+    "log": ("log", 1, 1.2, 480, 640, "case"), "sword": ("court", 2, .9, 620, 1000, "case"), "rust": ("court", 4, -1.3, 1000, 1080, "case"),
     "lifeboat": ("boat", 0, .8, 700, 640, "sea"), "why": ("boat", 2, .2, 1000, 1400, "sea"),
     "barrels": ("hold", 1, .3, 960, 960, "case"), "empty": ("vapor", 2, 1.6, 860, 1060, "case"), "card": ("end", 0, 1, 960, 960, "sea"),
 }

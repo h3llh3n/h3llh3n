@@ -11,7 +11,7 @@ import requests
 from shorts_factory import youtube
 from shorts_factory.__main__ import now
 
-from . import login, make, voice
+from . import login, make, short, voice
 
 ROOT = Path(__file__).parent
 STATE, CHANNEL = ROOT / "published.json", ROOT / "channel.json"
@@ -25,11 +25,17 @@ def record(sid, **entry):
     STATE.write_text(json.dumps(state() | {sid: entry | {"at": now()}}, ensure_ascii=False, indent=2) + "\n", "utf-8")
 
 
+def plan(sid): return (short if sid.endswith("_short") else make).plan(sid)
+
+
 def metadata(sid):
     m = json.loads((ROOT / "stories" / f"{sid}.json").read_text("utf-8"))
-    at = {s["name"]: int(s["start"]) for s in make.plan(sid)}
+    if "long" in m:                                         # 쇼츠: 긴 영상 주소를 설명에 적는다
+        vid = state().get(m["long"], {}).get("video_id")
+        for v in (m["en"], m["ko"]): v["description"] = v["description"].replace("{long}", f"https://youtu.be/{vid}" if vid else "{long}")
+    at = {s["name"]: int(s["start"]) for s in plan(sid)}
     for i, v in enumerate((m["en"], m["ko"])):
-        v["description"] = v["description"].replace("{chapters}", "\n".join(f"{at[c[0]] // 60}:{at[c[0]] % 60:02d} {c[1 + i]}" for c in m["chapters"]))
+        v["description"] = v["description"].replace("{chapters}", "\n".join(f"{at[c[0]] // 60}:{at[c[0]] % 60:02d} {c[1 + i]}" for c in m.get("chapters", ())))
         assert v["title"] and len(v["title"]) <= 100 and len(v["description"].encode()) <= 5000 and not set("<>") & set(v["title"] + v["description"])
     return {"snippet": {**m["en"], "tags": m["tags"], "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "en"},
             "localizations": {"ko": m["ko"]},
@@ -49,9 +55,9 @@ def check_channel():
 def check_files(sid):
     f = make.OUT / f"{sid}.mp4"
     d = {s["codec_type"]: float(s["duration"]) for s in json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,duration", "-of", "json", str(f)], check=True, capture_output=True).stdout)["streams"]}
-    want = sum(s["len"] for s in make.plan(sid))
+    want = sum(s["len"] for s in plan(sid))
     assert abs(d["video"] - want) < 1 and abs(d["audio"] - want) < 1, d
-    assert 0 < (make.OUT / f"{sid}-thumb.jpg").stat().st_size < 2_000_000
+    assert sid.endswith("_short") or 0 < (make.OUT / f"{sid}-thumb.jpg").stat().st_size < 2_000_000
     assert (make.OUT / f"{sid}.srt").read_text("utf-8").count("-->") == (make.OUT / f"{sid}-dub.srt").read_text("utf-8").count("-->") > 0
 
 
@@ -63,7 +69,7 @@ def attach(auth, vid, sid):
         try:
             r = call(); out[name] = "ok" if r.ok else f"{r.status_code}: {r.text[:300]}"
         except requests.RequestException as e: out[name] = str(e)[:300]
-    send("thumbnail", lambda: requests.post(API + "thumbnails/set", params={"videoId": vid, "uploadType": "media"}, data=(make.OUT / f"{sid}-thumb.jpg").read_bytes(), headers=auth | {"Content-Type": "image/jpeg"}, timeout=120))
+    if not sid.endswith("_short"): send("thumbnail", lambda: requests.post(API + "thumbnails/set", params={"videoId": vid, "uploadType": "media"}, data=(make.OUT / f"{sid}-thumb.jpg").read_bytes(), headers=auth | {"Content-Type": "image/jpeg"}, timeout=120))
     for lang, f in (("en", f"{sid}.srt"), ("ko", f"{sid}-dub.srt")):
         meta = json.dumps({"snippet": {"videoId": vid, "language": lang, "name": "", "isDraft": False}})
         body = (f"--SRT\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{meta}\r\n--SRT\r\nContent-Type: application/octet-stream\r\n\r\n" + (make.OUT / f).read_text("utf-8") + "\r\n--SRT--").encode()
@@ -74,6 +80,7 @@ def attach(auth, vid, sid):
 def main():
     cmd, sid = sys.argv[1:3]
     body = metadata(sid)
+    if "{long}" in str(body): raise SystemExit("긴 영상을 먼저 올려야 쇼츠를 올릴 수 있습니다")
     if cmd in ("preflight", "reserve"):
         if sid in state(): raise SystemExit(f"{sid} 은 이미 처리됨: {state()[sid]}")
         assert all(voice.path(x, s).exists() for s in filter(None, (sid, getattr(voice.story(sid), "DUB", None))) for _, ls in voice.script(s) for x in ls)
