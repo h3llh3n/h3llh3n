@@ -36,7 +36,7 @@
 
 ## 순서
 1. 웹 검색으로 사실을 확인한다. 항목마다 자료 2개 이상이 좋다. `mit.edu`, `youtube.com` 은 뺀다. 확인한 것, 일반 지식, 직접 계산한 것을 `docs/eng-<이름>.md` 에 나눠 적는다. (본보기: `docs/eng-comet.md`)
-2. `eng/stories/<이름>.py` 에 대본(14장면, 80문장 안팎, 5~6분), `<이름>_art.py` 에 장면 그림을 쓴다. 본보기는 `comet`. 그림 도구는 `eng/px.py`, 음악과 효과음은 `eng/music.py`. 효과음이 나는 때는 `_art.py` 의 `EVENTS` 에 적는다.
+2. `eng/stories/<이름>.py` 에 대본(14장면, 80문장 안팎, 5~6분), `<이름>_art.py` 에 장면 그림을 쓴다. 본보기는 `comet`. 그림 도구는 `eng/px.py`, 음악과 효과음은 `eng/music.py`. 효과음이 나는 때는 `_art.py` 의 `EVENTS` 에 적는다. **운영자 요청(2026-12-30): 장면에 맞는 효과음을 충분히 넣고, 긴박한 대목에는 긴장감 있는 음악을 쓴다.** 효과음 이름은 `music.py` 의 `FX`. 긴박한 음악은 `suspense` 이고, `MOOD` 값을 `[(0, "record"), (3, "suspense"), (5, "drive")]` 처럼 쓰면 장면 안에서 문장에 맞춰 바뀐다. 효과음이 중요한 말을 덮지 않게 한다.
 3. 푸시한 뒤 Actions 로 음성을 만들고 `git pull` 한다.
    `gh api -X POST repos/h3llh3n/h3llh3n/actions/workflows/daily-short.yml/dispatches -f ref=<작업 브랜치> -F 'inputs[upload]=false' -f 'inputs[edu]=eng-voice' -f 'inputs[edu_video]=<이름>'`
 4. `python -m eng.sheet <이름> <저장할 앞이름>` 으로 모든 문장의 화면을 직접 보고 겹침, 잘림, 깨진 글자를 고친다. (σ 는 11픽셀 글꼴에만 있다)
