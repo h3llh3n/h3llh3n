@@ -4,8 +4,9 @@ from ._kit import BLUE, CLOSE, DARK, GOLD, GREEN, LEFT, NOTE, P, RED, RIGHT, S, 
 NAME, REGION, ORDER = "wright", "북미", 3
 TITLE = "자전거 가게 형제가 하늘을 난 12초 | 라이트 형제 이야기"
 THUMB = dict(
-    bg="dunes", shift=(0, 60),
-    cast=[("orville", dict(x=1440, y=1210, s=2.6, face=-1, arms="hold", prop="wing", mood="smile"))],
+    bg="dunes_bare", shift=(0, 60),
+    fx=[("plane", dict(x0=1400, x1=1400, y0=330, y1=330, k=1.25, tilt=-5))],
+    cast=[("wilbur", dict(x=1560, y=1250, s=1.9, face=-1, arms="up", mood="smile"))],
     lines=[("단 12초", "#fff6df"), ("하늘을 열다", "#ffcf4a")],
     tag="라이트 형제 · 키티호크 1903년", size=160,
 )
