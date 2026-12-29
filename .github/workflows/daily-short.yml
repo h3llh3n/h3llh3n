@@ -35,14 +35,10 @@ on:
         description: "교육 영상 이름 (voice 는 띄어쓰기로 여러 개 가능)"
         type: string
         default: snack-price
-      animals:
-        description: "동물 Top 5: Pexels 에서 영상 후보를 찾을 주제 (예: baby). 업로드하지 않는다"
-        type: string
-        default: ""
 permissions:
   contents: write
 concurrency:
-  group: daily-short${{ inputs.animals != '' && '-animals' || startsWith(inputs.edu, 'eng') && '-eng' || inputs.edu != '' && '-edu' || inputs.preview != '' && format('-preview-{0}', inputs.preview) || '' }}
+  group: daily-short${{ startsWith(inputs.edu, 'eng') && '-eng' || startsWith(inputs.edu, 'mystery') && '-mystery' || inputs.edu != '' && '-edu' || inputs.preview != '' && format('-preview-{0}', inputs.preview) || '' }}
 jobs:
   voice:
     if: github.event_name == 'workflow_dispatch' && inputs.voice != ''
@@ -158,28 +154,8 @@ jobs:
         run: |
           git add longform/published.json
           git diff --cached --quiet || { git commit -qm "chore: record longform result"; .github/push.sh; }
-  animals:
-    if: github.event_name == 'workflow_dispatch' && inputs.animals != ''
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-      - run: pip install -q requests
-      - name: 영상 후보 찾기
-        env:
-          TOPIC: ${{ inputs.animals }}
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-        run: |
-          python -m animals.search "$TOPIC"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add animals/candidates
-          git diff --cached --quiet || { git commit -qm "chore: animal clip candidates"; .github/push.sh; }
   edu:
-    if: github.event_name == 'workflow_dispatch' && (inputs.edu == 'voice' || inputs.edu == 'publish' || inputs.edu == 'eng-voice')
+    if: github.event_name == 'workflow_dispatch' && (inputs.edu == 'voice' || inputs.edu == 'publish' || inputs.edu == 'eng-voice' || inputs.edu == 'mystery-voice')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -197,10 +173,19 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: 내 목소리 준비
-        if: inputs.edu == 'voice'
+        if: inputs.edu == 'voice' || inputs.edu == 'mystery-voice'
         env:
           MY_VOICE: ${{ secrets.MY_VOICE }}
         run: .github/my_voice.sh
+      - name: 기묘한 기록 음성 만들기
+        if: inputs.edu == 'mystery-voice'
+        env:
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          MY_VOICE: ${{ secrets.MY_VOICE }}
+        run: |
+          for v in $EDU_VIDEO; do python -m mystery.voice $v; done
+          git add mystery/voice
+          git diff --cached --quiet || { git commit -qm "chore: mystery narration"; .github/push.sh; }
       - name: 음성 만들기
         if: inputs.edu == 'voice'
         env:
@@ -248,7 +233,7 @@ jobs:
           git diff --cached --quiet || { git commit -qm "chore: record edu result"; .github/push.sh; }
   run:
     # 저장소 변수 SHORTS_ENABLED=true 를 설정하기 전에는 예약 실행이 아무 일도 하지 않는다
-    if: (github.event_name == 'workflow_dispatch' && inputs.voice == '' && inputs.publish == '' && inputs.preview == '' && inputs.edu == '' && inputs.animals == '') || (github.event_name == 'schedule' && vars.SHORTS_ENABLED == 'true')
+    if: (github.event_name == 'workflow_dispatch' && inputs.voice == '' && inputs.publish == '' && inputs.preview == '' && inputs.edu == '') || (github.event_name == 'schedule' && vars.SHORTS_ENABLED == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
