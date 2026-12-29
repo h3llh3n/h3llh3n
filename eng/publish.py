@@ -66,8 +66,10 @@ def login():
 
 
 def when(sid):
-    """"now", 예약 시각(datetime), 일정에 없으면 None"""
+    """"now", 예약 시각(datetime), "+10m" 은 올리는 때부터 10분 뒤, 일정에 없으면 None"""
     t = json.loads(PLAN.read_text("utf-8")).get(sid)
+    if t and re.fullmatch(r"\+\d+m", t):
+        return datetime.now(timezone.utc) + timedelta(minutes=int(t[1:-1]))
     return t if t in (None, "now") else datetime.fromisoformat(t).astimezone(timezone.utc)
 
 
@@ -131,7 +133,7 @@ def reasons(sid):
         e.append("eng/schedule.json 에 공개 일정이 없음")
     elif t == "now" and not re.fullmatch(r"UC[\w-]{22}", channel()):
         e.append("채널 ID 를 확인하기 전에는 바로 공개하지 않음 (예약 영상을 먼저 올리면 확인된다)")
-    elif t != "now" and t < datetime.now(timezone.utc) + timedelta(minutes=20):
+    elif t != "now" and not json.loads(PLAN.read_text("utf-8"))[sid].startswith("+") and t < datetime.now(timezone.utc) + timedelta(minutes=20):
         e.append(f"예약 시각이 지났거나 너무 가까움: {t}")
     if sid in state():
         e.append(f"이미 처리됨: {state()[sid]['status']}")

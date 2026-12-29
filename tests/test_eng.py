@@ -100,3 +100,12 @@ def test_login_checks_channel(tmp_path, monkeypatch):
     monkeypatch.setattr(publish.requests, "get", reply("DocuDocu"))
     publish.login()
     assert publish.channel() == "UCx"
+
+
+def test_minutes_after_upload(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    (tmp_path / "p").write_text('{"semi1": "+10m"}')
+    monkeypatch.setattr(publish, "PLAN", tmp_path / "p")
+    s = publish.status("semi1")
+    left = datetime.fromisoformat(s["publishAt"].replace("Z", "+00:00")) - datetime.now(timezone.utc)
+    assert s["privacyStatus"] == "private" and 590 < left.total_seconds() <= 600
