@@ -13,7 +13,7 @@ import skia
 import bilingual
 from longform import render as lf
 
-from . import camera
+from . import camera, tunes
 from .timeline import FPS, FPS3D, ROOT, SIZE, at, clamp, ease, key, plan, snap, split, state, topic
 
 XF = .45
@@ -364,14 +364,14 @@ def make(name, kind, pics, out):
         with ProcessPoolExecutor(w) as ex:
             seg = list(ex.map(_segment, [(name, kind, pics, a, b, d / f"{i:03d}.mp4") for i, (a, b) in enumerate(zip(cuts, cuts[1:]))]))
         (d / "l.txt").write_text("".join(f"file '{p}'\n" for p in seg))
-        lf.mix_audio(d / "a.wav", f.shots, f.voices, f.total, sum(name.encode()))
+        lf.mix_audio(d / "a.wav", f.shots, f.voices, f.total, 0, tunes.bed(f.shots, f.total))
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(d / "l.txt"), "-i", str(d / "a.wav"), "-c:v", "copy",
                         "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-shortest", str(out)], check=True)
     rows = lambda field: [(s["start"] + a, n, x) for s in f.shots for (a, n), x in zip(s["marks"], s[field])]
     bilingual.write_srt(out.with_suffix(""), rows("say"), rows("ko"))
     if dub := plan(name, kind, dub=True)[1]:
         with tempfile.TemporaryDirectory() as d:
-            lf.mix_audio(Path(d) / "a.wav", f.shots, dub, f.total, sum(name.encode()))
+            lf.mix_audio(Path(d) / "a.wav", f.shots, dub, f.total, 0, tunes.bed(f.shots, f.total))
             bilingual.encode_dub(Path(d) / "a.wav", f"{out.with_suffix('')}-korean-dub.mp3", -15)
     return {"file": str(out), "seconds": round(f.total, 1), "voices": len(f.voices), "lines": sum(len(s["say"]) for s in f.shots)}
 

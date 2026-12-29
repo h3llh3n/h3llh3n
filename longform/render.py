@@ -406,8 +406,9 @@ def score(shots, total, seed):
     return bed
 
 
-def mix_audio(p, shots, voices, total, seed):
-    bed = score(shots, total, seed) * .32
+def mix_audio(p, shots, voices, total, seed, bed=None):
+    """bed: 배경음악. 없으면 장면 분위기에 맞춘 이 채널의 음악."""
+    bed = score(shots, total, seed) * .32 if bed is None else bed
     voice, gate = np.zeros(len(bed), np.float32), np.zeros(len(bed), np.float32)
     if voices:
         ref = np.median([np.sqrt((v[np.abs(v) > .01] ** 2).mean()) for _, v in voices])

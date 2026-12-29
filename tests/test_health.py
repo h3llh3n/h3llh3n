@@ -2,11 +2,11 @@
 import json
 import re
 
+import numpy as np
 import pytest
 
 import bilingual
-from health import publish, timeline
-from shorts_factory import music
+from health import publish, timeline, tunes
 
 TOPICS = json.loads(publish.PLAN.read_text("utf-8"))["order"]
 VIEWS = {"spine", "disc", "body", "muscle", "figure"}
@@ -21,7 +21,6 @@ def test_script(name):
         assert lo <= total <= hi, (kind, total)
         for s in shots:
             assert s["say"] and s["keys"][0][0] < 0 and "cam" in s["keys"][0][1]
-            assert s.get("mood", "night") in music.MOODS
             assert [k for k, _ in s["keys"]] == sorted(k for k, _ in s["keys"])
     said = " ".join(x for s in t.LONG for x in s["ko"])
     assert "진단과 치료는 의사와 상의" in said and "응급실" in said          # 안내와 응급 신호는 반드시 넣는다
@@ -106,3 +105,11 @@ def test_only_missing_pictures_are_redrawn(tmp_path):
         (tmp_path / f"{k}.webp").touch()
     left = draw3d.missing(f, tmp_path)
     assert left == f[900:] and [x for n in range(6) for x in draw3d.part(left, n, 6)] == left
+
+
+def test_music_is_softer_during_emergency_signs():
+    shots = [dict(start=0, dur=20), dict(start=20, dur=20, bg="red"), dict(start=40, dur=20)]
+    x, y = tunes.bed(shots, 60), tunes.compose(60)
+    size = lambda z, a, b: np.sqrt((z[int(a * tunes.SR):int(b * tunes.SR)] ** 2).mean())
+    assert len(x) == 60 * tunes.SR + 1 and .1 < np.abs(x).max() < .5
+    assert abs(size(x, 21, 39) / size(y, 21, 39) - .4) < .01 and abs(size(x, 5, 15) / size(y, 5, 15) - 1) < .01

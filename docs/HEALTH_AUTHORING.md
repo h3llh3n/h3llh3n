@@ -24,3 +24,6 @@
 
 ## 영어
 주제마다 `health/en/<이름>.txt` 를 [ENGLISH_STYLE.md](ENGLISH_STYLE.md) 대로 쓴다. 기본 영상이 영어이고 한국어는 더빙과 자막이 된다. `python -m bilingual stamp health <이름>` 뒤 `check` 를 통과시킨다.
+
+## 배경음악
+사용자가 고른 경쾌한 마림바(`health/tunes.py`)를 모든 편에 쓴다. `bg="red"` 장면(응급 신호)에서는 저절로 작아진다. Life is learning 의 음악과는 따로다.
