@@ -18,7 +18,7 @@ import requests
 
 from shorts_factory import youtube
 
-from . import make
+from . import doc, make
 from .px import *
 
 ROOT = Path(__file__).parent
@@ -51,11 +51,15 @@ def status(sid):
 
 
 def thumbnail(sid):
-    g = G()
-    importlib.import_module(f"eng.stories.{sid}_art").thumb(g)
-    story = importlib.import_module(f"eng.stories.{sid}")
-    g.tag(f"{story.NO:03d} {story.SUBJECT}", 48, 158, RED, WHITE)
+    story, art = importlib.import_module(f"eng.stories.{sid}"), importlib.import_module(f"eng.stories.{sid}_art")
     p = make.OUT / f"{sid}.jpg"
+    if make.is_doc(story):
+        g = doc.D(); art.thumb(g)
+        g.compose(0, 0, doc.PH).resize((1280, 720), Image.Resampling.LANCZOS).save(p, quality=93, subsampling=0)
+        return p
+    g = G()
+    art.thumb(g)
+    g.tag(f"{story.NO:03d} {story.SUBJECT}", 48, 158, RED, WHITE)
     g.im.crop((0, 0, 320, 180)).resize((1280, 720), 0).save(p, quality=93, subsampling=0)
     return p
 
@@ -65,9 +69,11 @@ def metadata(sid):
     i = story.INFO
     clock = lambda t: f"{int(t) // 60}:{int(t) % 60:02d}"
     ch = [f"{clock(s['start'])} {i['chapters'][s['name']]}" for s in scs if s["name"] in i["chapters"]]
-    desc = "\n".join([i["summary"], "", *ch, "", "참고자료", *[f"- {u}" for u in i["sources"]], "",
+    pics = ["", "사진 출처 (잘라 내고 밝기를 고쳐 씀)", *[f"- {c['full']}" for c in doc.used(sid)]] if make.is_doc(story) else []
+    fonts = "Galmuri, Pretendard, 나눔명조" if make.is_doc(story) else "Galmuri"
+    desc = "\n".join([i["summary"], "", *ch, "", "참고자료", *[f"- {u}" for u in i["sources"]], *pics, "",
                       "이해를 돕기 위해 모양과 크기를 과장하거나 단순하게 그린 장면이 있습니다.",
-                      "내레이션은 AI 음성이고, 대본과 그림은 AI 의 도움을 받아 만들었습니다. 음악과 효과음은 직접 만들었습니다. 글꼴: Galmuri (SIL OFL)", "",
+                      "내레이션은 AI 음성이고, 대본과 그림은 AI 의 도움을 받아 만들었습니다. 음악과 효과음은 직접 만들었습니다. 글꼴: " + fonts + " (SIL OFL)", "",
                       " ".join("#" + t.replace(" ", "") for t in ["공대사건파일"] + i["tags"][:2])])
     return {"snippet": {"title": i["title"], "description": desc, "tags": i["tags"] + ["공대 사건 파일", "공학", "도트 애니메이션"], "categoryId": "27", "defaultLanguage": "ko", "defaultAudioLanguage": "ko"},
             "status": status(sid)}

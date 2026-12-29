@@ -19,6 +19,11 @@ MOODS = {
     "mystery": ([(38, 53, 57), (36, 52, 55), (34, 50, 58), (33, 49, 57)], {"drone", "bass", "keys", "hat"}),
     "pulse": ([(38, 50, 57), (38, 53, 57), (41, 53, 60), (36, 52, 60)], {"bass", "arp", "kick", "hat", "drone"}),
     "tense": ([(38, 50, 53), (39, 51, 55), (38, 50, 53), (37, 49, 52)], {"bass8", "kick", "hat", "drone", "bell"}),
+    # 다큐멘터리: 현과 피아노 위주
+    "record": ([(38, 50, 57, 65), (34, 50, 58, 65), (41, 53, 60, 69), (36, 52, 60, 67)], {"strings", "piano"}),
+    "doubt": ([(38, 45, 53, 57), (34, 46, 53, 58), (31, 46, 50, 58), (33, 45, 52, 61)], {"strings", "low", "piano"}),
+    "drive": ([(38, 50, 57, 65), (36, 52, 55, 64), (34, 50, 58, 65), (36, 52, 60, 64)], {"strings", "ostinato", "low"}),
+    "dawn": ([(41, 53, 60, 69), (36, 52, 60, 67), (38, 53, 57, 65), (34, 53, 58, 65)], {"strings", "ostinato", "piano", "low"}),
     "hope": ([(34, 50, 58, 65), (41, 53, 60, 65), (36, 52, 60, 64), (38, 53, 57, 62)], {"drone", "bass", "arp", "keys", "hat"}),
 }
 
@@ -77,6 +82,22 @@ def bed(mood, dur, seed):
             for u, k in ((0, ch[-1] + 12), (1.5, ch[1] + 12), (2.5, ch[-1] + 7 + (0 if mood == "hope" else 3))):
                 k = min((c + 12 * o for c in ch for o in (0, 1, 2)), key=lambda c: abs(c - k))
                 put(osc(hz(k), int(1.6 * SR), "bell") * env(int(1.6 * SR), .004, 2.6), t + u * BEAT, .06, rng.uniform(-.4, .4))
+        if "strings" in lay:                                # 살짝 어긋난 소리를 겹쳐 현악처럼
+            m = int((bar + 1.4) * SR); q = np.arange(m) / SR
+            e = np.minimum(1, q / 1.1) * np.minimum(1, (bar + 1.4 - q) / 1.4)
+            for j, k in enumerate(ch):
+                v = sum(np.sin(2 * np.pi * h * hz(k) * det * q + .5 * np.sin(2 * np.pi * 4.6 * q + j)) / h ** 1.6 for h in (1, 2, 3, 4) for det in (.998, 1.002))
+                put(v * e, t, .034, (-.3, .4, -.5, .5)[j])
+        if "piano" in lay:
+            for u, k in ((0, ch[-1] + 12), (1.5, ch[-2] + 12), (3, ch[-1] + 12 - (0 if b % 2 else 2))) if b % 2 == 0 else ((2, ch[-2] + 12),):
+                k = min((c + 12 * o for c in ch for o in (1, 2)), key=lambda c: abs(c - k)); m = int(2.6 * SR); q = np.arange(m) / SR
+                put(sum(np.sin(2 * np.pi * hz(k) * h * (1 + .0004 * h * h) * q) * np.exp(-q * (1.3 + h * .9)) / h ** 1.3 for h in range(1, 7)) * np.minimum(1, q / .004), t + u * BEAT, .075, rng.uniform(-.25, .25))
+        if "ostinato" in lay:
+            for s in range(8):
+                k = (ch[1:] + ch[2:3])[(s + s // 4) % 4]; m = int(.5 * SR); q = np.arange(m) / SR
+                put(sum(np.sin(2 * np.pi * hz(k) * h * q) / h ** 1.5 for h in range(1, 5)) * np.minimum(1, q / .02) * np.exp(-q * 7), t + s * BEAT / 2, .05, .45 * (-1) ** s)
+        if "low" in lay:
+            m = int(2.4 * SR); q = np.arange(m) / SR; put(np.sin(2 * np.pi * 46 * q) * np.exp(-q * 2.2) * np.minimum(1, q / .02), t, .11)
         if "bell" in lay and b % 2:
             put(osc(hz(ch[1] + 24), int(2.6 * SR), "bell") * env(int(2.6 * SR), .01, 1.6), t + BEAT * 2, .035, -.4)
         if "hit" in lay and b == 0:
@@ -103,12 +124,12 @@ FX = {
 }
 
 
-def cues(scs, events):
+def cues(scs, events, sweep=True):
     """(시각, 효과음). events: (장면, 문장 번호, 지난 초, 효과음). 초가 음수면 문장 끝에서 거꾸로, 함수면 문장 길이로 계산"""
     out = []
     for s in scs:
         at, d, t0 = s["at"], s["dur"], s["start"]
-        if t0: out.append((t0 - .17, "sweep"))
+        if t0 and sweep: out.append((t0 - .17, "sweep"))
         gap = lambda i: (at[i + 1] - at[i]) if i + 1 < len(at) else d[i] + .3
         for name, i, off, fx in events:
             if name == s["name"]:
@@ -136,11 +157,16 @@ def mix(sid, scs, total, path):
     for i, (k, a, d) in enumerate(blocks):
         put(m, bed(k, d + .3, i), a)
     m *= .055 / np.sqrt((m ** 2).mean())
-    for t, k in cues(scs, art.EVENTS): put(fx, FX[k]().astype(np.float32), t)
+    for t, k in cues(scs, art.EVENTS, not getattr(art, "DOC", False)): put(fx, FX[k]().astype(np.float32), t)
     # 목소리에 아주 옅은 울림
     e = int(.09 * SR); wet = np.zeros_like(v); wet[e:] = v[:-e] * .10; wet[2 * e:] += v[:-2 * e] * .05
     g = np.convolve(gate[::64], np.ones(180) / 180, "same")
     m *= 1 - .5 * np.interp(np.arange(n), np.arange(len(g)) * 64, g)
+    for s in scs:                                           # 음악이 끊기는 문장. (장면, 문장 번호)
+        for name, i in getattr(art, "HUSH", []):
+            if name == s["name"]:
+                p, q = (int((s["start"] + s["at"][j] + o) * SR) for j, o in ((i, .3), (i + 1, .6))); r = int(.05 * SR); f = SR
+                m[:, p:p + r] *= np.linspace(1, 0, r); m[:, p + r:q] = 0; m[:, q:q + f] *= np.linspace(0, 1, f)
     x = v + wet + fx * .8 + m
     x *= min(1.6, .88 / np.abs(x).max())
     with wave.open(path, "wb") as f:

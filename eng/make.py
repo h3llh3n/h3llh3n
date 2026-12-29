@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import music, voice
+from . import doc, music, voice
 from .px import *
 
 OUT = Path("out/eng")
@@ -72,10 +72,15 @@ def box(g, sc, L, t):
 
 
 FLOOR = 212
+is_doc = lambda story: getattr(story, "DOC", False)
 
 
 def frame(art, story, sc, t, last):
-    g, L = G(), Lines(sc["at"], sc["dur"], t)
+    """도트 편은 480x270, 다큐멘터리 편(DOC)은 1920x1080 배열"""
+    L = Lines(sc["at"], sc["dur"], t)
+    if is_doc(story):
+        return np.asarray(doc.frame(art, story, sc, L, t, sc["start"] == 0, last))
+    g = G()
     art.SCENES[sc["name"]](g, t, L)
     if sc["name"] != "title":
         g.text(f"{story.NO:03d}  {story.SUBJECT}", W - 10, 5, GRAY, 9, 1, "r", INK)
@@ -91,7 +96,8 @@ def render(a):
     sid, k = a
     story, scs = plan(sid)
     art, sc = importlib.import_module(f"eng.stories.{sid}_art"), scs[k]
-    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264rgb", "-crf", "0", "-preset", "ultrafast", "-threads", "1", str(OUT / f"{sid}_{k:02d}.mkv")], stdin=subprocess.PIPE)
+    size, enc = (f"{doc.PW}x{doc.PH}", ["libx264", "-pix_fmt", "yuv420p", "-crf", "12"]) if is_doc(story) else (f"{W}x{H}", ["libx264rgb", "-crf", "0"])
+    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", size, "-r", str(FPS), "-i", "-", "-c:v", *enc, "-preset", "ultrafast", "-threads", "1", str(OUT / f"{sid}_{k:02d}.mkv")], stdin=subprocess.PIPE)
     for f in range(round(sc["len"] * FPS)):
         p.stdin.write(frame(art, story, sc, f / FPS, k == len(scs) - 1).tobytes())
     p.stdin.close()
@@ -110,6 +116,7 @@ def stills(sid, names=None):
         for i in range(len(sc["lines"])):
             ts += [sc["at"][i] + sc["dur"][i] * .45, sc["at"][i] + sc["dur"][i] + .1]
         row = [Image.fromarray(frame(art, story, sc, t, False)) for t in ts]
+        if is_doc(story): row = [r.resize((W, H), Image.Resampling.LANCZOS) for r in row]
         for a in range(0, len(row), 7):
             im = Image.new("RGB", (W * 7, H))
             for j, r in enumerate(row[a:a + 7]): im.paste(r, (j * W, 0))
@@ -130,7 +137,7 @@ def main(sid):
     lines = np.full((H * SCALE, W * SCALE, 4), 0, np.uint8); lines[3::4, :, 3] = 38
     Image.fromarray(lines).save(OUT / "scan.png")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-i", str(OUT / f"{sid}.txt"), "-i", str(OUT / "scan.png"), "-i", str(OUT / f"{sid}.wav"),
-                    "-filter_complex", f"[0:v]scale={W * SCALE}:{H * SCALE}:flags=neighbor[a];[a][1:v]overlay,format=yuv420p[v]", "-map", "[v]", "-map", "2:a",
+                    "-filter_complex", "[0:v]format=yuv420p[v]" if is_doc(story) else f"[0:v]scale={W * SCALE}:{H * SCALE}:flags=neighbor[a];[a][1:v]overlay,format=yuv420p[v]", "-map", "[v]", "-map", "2:a",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11,alimiter=limit=0.8:level=false", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(OUT / f"{sid}.mp4")], check=True)
     for p in OUT.glob(f"{sid}_*.mkv"): p.unlink()
     print(f"{total:.1f}초", OUT / f"{sid}.mp4")
