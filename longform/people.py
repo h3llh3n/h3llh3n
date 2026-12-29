@@ -7,7 +7,7 @@ import skia
 
 from . import people_world as world
 from .ink import INK, Pen, TAU, clamp, curve, fill, lerp, mix, oval
-from .people_world import banner, bonten, bow, brush, compass, cup, feather, hammer, oil_lamp, spear, specs, sword    # noqa: F401 (대본에서 이름으로 부른다)
+from .people_world import banner, basin, bonten, bow, brush, compass, cup, feather, hammer, ingot, oil_lamp, rice, spear, specs, sword, tablet, tangerine, toyheli, wing    # noqa: F401 (대본에서 이름으로 부른다)
 
 SKIN = "#ecc6a0"
 BLUE, RED, WHITE, GOLD, GREY, GREEN = "#34507e", "#b8453a", "#f1ead8", "#d8a843", "#8f8c84", "#4f7058"

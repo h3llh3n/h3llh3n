@@ -20,12 +20,15 @@ VIEWS = {   # 중심 경도, 위도, 1도당 픽셀
     "map_colonies": (-76, 38.6, 66), "map_delaware": (-75.2, 40.4, 260), "map_ocean": (-38, 42, 19),
     "map_france": (2.6, 47.6, 104),
     "map_nile": (32.4, 27.0, 72), "map_iraq": (38.6, 32.0, 62), "map_japan": (137.6, 37.0, 58), "map_ezo": (141.6, 40.6, 110), "map_kanto": (140.1, 35.6, 420),
+    "map_danube": (17.4, 47.9, 190), "map_gulf": (51.2, 27.6, 82), "map_wright": (-79.8, 38.0, 118), "map_jeju": (127.6, 36.0, 118),
     "map_cherokee": (-90.0, 35.2, 78), "map_appalachia": (-85.2, 34.9, 190),
 }
 TINT = {   # 지도별로 색을 달리할 나라
     "map_levant": {"Egypt": "#dcb873", "Syria": "#d9a86a"}, "map_eastasia": {"South Korea": "#d9a86a", "North Korea": "#d9a86a", "Japan": "#b9c3c4"},
     "map_korea": {"Japan": "#b9c3c4"}, "map_namhae": {"Japan": "#b9c3c4"},
     "map_colonies": {"United States of America": "#dcc490"}, "map_ocean": {"United Kingdom": "#d9a08c", "United States of America": "#dcc490"},
+    "map_danube": {"Austria": "#dcb873", "Hungary": "#c9c08a"}, "map_gulf": {"Iraq": "#dcb873", "Bahrain": "#d08a5c", "Oman": "#cfa86a"}, "map_wright": {"United States of America": "#dcc490"},
+    "map_jeju": {"South Korea": "#dcc490", "North Korea": "#dcc490"},
     "map_nile": {"Egypt": "#dcb873"}, "map_iraq": {"Iraq": "#dcb873", "Egypt": "#dcb873"}, "map_japan": {"Japan": "#dcb07a"}, "map_ezo": {"Japan": "#dcb07a"}, "map_kanto": {"Japan": "#dcc490"},
     "map_cherokee": {"United States of America": "#dcc490"}, "map_appalachia": {"United States of America": "#dcc490"},
     "map_france": {"France": "#dcc490", "United Kingdom": "#d9a08c"},

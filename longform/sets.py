@@ -608,3 +608,4 @@ from . import sets_world  # noqa: E402  (위의 도구를 쓰므로 마지막에
 
 SETS |= sets_world.SETS
 FRONT |= sets_world.FRONT
+FX["plane"] = sets_world.plane

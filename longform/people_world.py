@@ -1,7 +1,7 @@
 """중동, 아시아, 북미, 유럽 편에 나오는 인물, 모자, 갑옷, 소품. people.py 가 불러 쓴다."""
 import math
 
-from .ink import INK, mix, oval
+from .ink import INK, curve, mix, oval
 
 BLUE, RED, WHITE, GOLD, GREY = "#34507e", "#b8453a", "#f1ead8", "#d8a843", "#8f8c84"
 STEEL, BUFF, HANJI = "#a9b0b4", "#e0c48e", "#f3ecd9"
@@ -103,6 +103,50 @@ WHO = {
     "editor": dict(kind="tail", coat="#3f4a5a", trim=INK, legs="#8a8272", boots=True, hair="short", hairc="#2a2320", nose=15, skin="#c8946c", collar=WHITE),
     "settler": dict(kind="tail", coat="#6f5a42", trim=INK, legs="#b8a888", boots=True, hair="side", hairc="#a87a44", nose=21, collar=WHITE),
     "ussoldier": dict(kind="tail", coat="#3f5a86", trim=WHITE, legs="#c9ccd0", boots=True, hair="side", hairc="#7a5a3a", hat="shako", plume=WHITE, nose=19, belts=True),
+    # 제멜바이스 편
+    "semmel": dict(kind="tail", coat="#4a4f5e", trim=INK, legs="#6a6660", hair="thin", hairc="#5a4232", nose=16, stache=True, collar=WHITE, fat=4),
+    "semmel_coat": dict(kind="great", coat="#e6e0d0", under="#4a4f5e", trim="#c9c2ae", legs="#6a6660", hair="thin", hairc="#5a4232", nose=16, stache=True, fat=4),
+    "semmel_old": dict(kind="tail", coat="#5a5a5c", trim=INK, legs="#6a6660", hair="thin", hairc="#a8a298", nose=16, beard="#a8a298", collar=WHITE, fat=8),
+    "klein": dict(kind="tail", coat="#3a3a44", trim=INK, legs="#4a4643", hair="side", hairc="#c4beb2", nose=24, collar=WHITE, glasses=True, fat=12),
+    "doctor_a": dict(kind="tail", coat="#5f4a3a", trim=INK, legs="#5a5650", hair="side", hairc="#3a2d26", nose=20, beard="#3a2d26", collar=WHITE),
+    "doctor_b": dict(kind="tail", coat="#3f5a56", trim=INK, legs="#5a5650", hair="short", hairc="#a87a44", nose=17, collar=WHITE),
+    "kolletschka": dict(kind="tail", coat="#5a6a86", trim=INK, legs="#6a6660", hair="side", hairc="#7a5a3a", nose=15, collar=WHITE, glasses=True),
+    "midwife": dict(kind="dress", coat="#6f86a0", trim=WHITE, legs=WHITE, hair="bun", hairc="#4a3a30", nose=12, apron=True, size=.93),
+    "mother_v": dict(kind="dress", coat="#a8705a", trim="#7a4a3c", legs=WHITE, hair="long", hairc="#5a4232", nose=11, scarf="#d9c08a", size=.92),
+    "mother_v2": dict(kind="dress", coat="#7a8a6a", trim="#5a6a4a", legs=WHITE, hair="bun", hairc="#8a5a36", nose=11, scarf="#c8a0a0", size=.92),
+    "wife_s": dict(kind="dress", coat="#5f6f86", trim=WHITE, legs=WHITE, hair="bun", hairc="#7a5a3a", nose=11, size=.92),
+    # 에아나시르 편
+    "eanasir": dict(kind="robe", coat="#a8603a", trim=GOLD, legs="#e6d3b4", hair="long", hairc="#2a2320", nose=20, beard="#2a2320", longbeard=True, fat=12, skin="#c08e68"),
+    "nanni": dict(kind="robe", coat="#4f7a72", trim="#e6d6ac", legs="#e6d3b4", hair="short", hairc="#2a2320", nose=17, beard="#2a2320", skin="#c8946c"),
+    "ur_runner": dict(kind="great", coat="#d9c08a", under="#b89a62", trim="#8a5a3a", legs="#c8946c", hair="mop", hairc="#2a2320", nose=14, skin="#c08a62", rope=True, size=.95),
+    "scribe": dict(kind="robe", coat="#e6dcc0", trim="#a8473e", legs="#c8946c", hair="none", hairc="#2a2320", nose=15, skin="#c08e68"),
+    "merchant2": dict(kind="robe", coat="#7a5a7c", trim="#e6d6ac", legs="#e6d3b4", hair="long", hairc="#3a2d26", nose=18, beard="#3a2d26", skin="#c8946c"),
+    "ur_woman": dict(kind="robe", coat="#b8784f", trim=GOLD, legs="#c8946c", hair="long", hairc="#2a2320", nose=12, skin="#c8946c", size=.93),
+    "digger": dict(kind="great", coat="#cfc4a2", under="#8a7a5a", trim="#8a7a5a", legs="#e6dcc4", hair="side", hairc="#2a2320", hat="skull", hatc="#e6dcc4", nose=17, stache=True, skin="#b07d57", rope=True),
+    "digchief": dict(kind="tail", coat="#b89a6a", trim="#8a6f4a", legs="#cfc4a2", boots=True, hair="side", hairc="#7a5a3a", nose=20, collar=WHITE),
+    # 김만덕 편
+    "mandeok_girl": dict(kind="dress", coat="#c9a07a", trim=HANJI, legs=WHITE, hair="long", hairc="#2a2320", nose=9, size=.66, head=1.2),
+    "mandeok_young": dict(kind="dress", coat="#a8574a", trim=HANJI, legs=WHITE, hair="bun", hairc="#2a2320", nose=11, sash="#4f7058", size=.93),
+    "mandeok": dict(kind="dress", coat="#4f7a72", trim=HANJI, legs=WHITE, hair="bun", hairc="#4a4440", nose=11, sash="#d9b45a", size=.95),
+    "mandeok_old": dict(kind="dress", coat="#8a7a9a", trim=HANJI, legs=WHITE, hair="bun", hairc="#b4aea4", nose=11, sash="#d9b45a", size=.92),
+    "jejuw": dict(kind="dress", coat="#c0a878", trim="#7a6a4a", legs=WHITE, hair="bun", hairc="#2a2320", nose=12, apron=True, size=.92),
+    "jejum": dict(kind="great", coat="#b08a5c", under=HANJI, trim=HANJI, legs="#cfc4a8", hair="topknot", hairc="#2a2320", nose=16, rope=True),
+    "jejukid": dict(kind="great", coat="#cfb48a", under=HANJI, trim=HANJI, legs="#e6d3b4", hair="mop", hairc="#2a2320", nose=9, size=.62, head=1.2, rope=True),
+    "jeongjo": dict(kind="robe", coat="#a8332f", trim=GOLD, legs=WHITE, hair="side", hairc="#2f2622", hat="ikseon", nose=15, beard="#2f2622", star=True, fat=6),
+    "chae": dict(kind="robe", coat="#7a4a5c", trim="#2f2c2b", legs=WHITE, hair="side", hairc="#d9d4ca", hat="samo", nose=16, beard="#d9d4ca", star=True),
+    # 라이트 형제 편
+    "wilbur": dict(kind="tail", coat="#4a4a50", trim=INK, legs="#4a4a50", hair="thin", hairc="#5a4232", nose=20, collar=WHITE),
+    "orville": dict(kind="tail", coat="#5f5a50", trim=INK, legs="#5f5a50", hair="side", hairc="#4a3426", nose=17, stache=True, collar=WHITE),
+    "wrightboy": dict(kind="tail", coat="#6f86a0", trim=INK, legs="#5a5650", hair="mop", hairc="#5a4232", nose=11, size=.7, head=1.2),
+    "wrightboy2": dict(kind="tail", coat="#a8784f", trim=INK, legs="#5a5650", hair="mop", hairc="#4a3426", nose=10, size=.62, head=1.2),
+    "bishop": dict(kind="tail", coat="#33343c", trim=INK, legs="#33343c", hair="side", hairc="#c4beb2", nose=18, beard="#d9d4ca", collar=WHITE),
+    "katharine": dict(kind="dress", coat="#6a7a9a", trim=WHITE, legs=WHITE, hair="bun", hairc="#4a3426", nose=12, glasses=True, size=.93),
+    "charlie": dict(kind="great", coat="#7f8a72", under="#b8a888", trim="#5a6250", legs="#5a5650", hair="side", hairc="#3a2d26", nose=18, stache=True, apron=True),
+    "surfman": dict(kind="great", coat="#4f6478", under=WHITE, trim=INK, legs="#5a5650", boots=True, hair="side", hairc="#7a5a3a", nose=18, stache=True),
+    "langley": dict(kind="tail", coat="#5a4a3f", trim=INK, legs="#6a6660", hair="side", hairc="#c4beb2", nose=18, beard="#d9d4ca", collar=WHITE, fat=10),
+    "reporter": dict(kind="tail", coat="#8a7a5c", trim=INK, legs="#5a5650", hair="short", hairc="#5a4232", nose=19, collar=WHITE),
+    "frenchman": dict(kind="tail", coat="#7a4a4a", trim=INK, legs="#4a4643", hair="side", hairc="#2f2622", nose=22, stache=True, collar=WHITE, fat=6),
+    "frenchwoman": dict(kind="dress", coat="#c89a5c", trim=WHITE, legs=WHITE, hair="bun", hairc="#8a4a2c", nose=12, scarf="#7a8f8a", size=.93),
 }
 
 
@@ -274,3 +318,45 @@ def feather(p, x, y):
 def hammer(p, x, y):
     p.line([(x - 8, y + 30), (x + 18, y - 60)], 7, "#7a5638", double=False)
     p.shape([(x - 8, y - 78), (x + 46, y - 62), (x + 40, y - 40), (x - 14, y - 56)], "#8f9498", 3)
+
+
+def tablet(p, x, y):
+    """쐐기문자 점토판."""
+    p.shape(curve([(x - 6, y - 66), (x + 30, y - 72), (x + 62, y - 62), (x + 66, y - 14), (x + 60, y + 26), (x + 26, y + 32), (x - 8, y + 24), (x - 12, y - 20)], True), "#c79a66", 3)
+    for i in range(6):
+        for j in range(5):
+            q, w = x + 2 + j * 11, y - 54 + i * 13
+            p.line([(q, w), (q + 6, w + (4 if (i + j) % 2 else -2))], 2.4, "#6f4a30", double=False)
+
+
+def ingot(p, x, y):
+    """구리 덩이."""
+    p.shape(curve([(x - 20, y + 4), (x + 6, y - 26), (x + 48, y - 28), (x + 74, y - 2), (x + 50, y + 16), (x + 4, y + 18)], True), "#b8693c", 3)
+    p.line([(x + 6, y - 12), (x + 46, y - 14)], 3, "#e0a070", double=False)
+
+
+def basin(p, x, y):
+    p.shape([(x - 26, y - 16), (x + 74, y - 16), (x + 58, y + 22), (x - 8, y + 22)], "#eef0ea", 3.2)
+    p.shape(oval(x + 24, y - 16, 50, 10), "#bcd2cc", 2.6)
+
+
+def tangerine(p, x, y):
+    p.shape(oval(x + 14, y - 22, 26, 24), "#e8913a", 3)
+    p.shape([(x + 14, y - 46), (x + 30, y - 60), (x + 34, y - 46)], "#6f8f55", 2.2)
+
+
+def wing(p, x, y):
+    """날개 모형."""
+    p.shape(curve([(x - 40, y - 26), (x + 20, y - 46), (x + 84, y - 30), (x + 20, y - 34)], True), "#eee4cc", 3)
+
+
+def toyheli(p, x, y):
+    p.line([(x + 6, y + 10), (x + 10, y - 70)], 5, "#b89a5c", double=False)
+    p.shape(oval(x + 10, y - 72, 52, 9), "#eee4cc", 2.6)
+    p.shape(oval(x + 7, y - 6, 36, 7), "#eee4cc", 2.6)
+
+
+def rice(p, x, y):
+    """쌀자루."""
+    p.shape(curve([(x - 22, y + 24), (x - 24, y - 24), (x + 6, y - 44), (x + 44, y - 26), (x + 46, y + 22), (x + 10, y + 32)], True), "#e6d3a2", 3.2)
+    p.line([(x - 4, y - 38), (x + 24, y - 38)], 5, "#a8784f", double=False)

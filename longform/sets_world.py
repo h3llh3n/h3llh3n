@@ -4,7 +4,7 @@ import random
 
 import skia
 
-from .ink import INK, TAU, box, curve, fill, mix, oval, path
+from .ink import INK, TAU, Pen, box, clamp, curve, ease, fill, lerp, mix, oval, path
 from .sets import B, CREAM, GOLD, L, R, RED, T, cannon, ground, house, ship, tree, wash
 
 
@@ -829,4 +829,446 @@ SETS |= {
     "darkroom": lambda p: _dark(p, (260, 420, 580)), "darkroom_two": lambda p: _dark(p, (260, 580)), "darkroom_eclipse": lambda p: _dark(p, (420,), True), "darkroom_shut": lambda p: _dark(p, ()),
     "shoji_night": lambda p: shoji_room(p, True), "sawara_flood": lambda p: sawara(p, True), "coast_cold": lambda p: coast_jp(p, True),
     "cherokee_dusk": lambda p: cherokee_town(p, True), "log_night": lambda p: log_room(p, True),
+}
+
+
+# ---- 제멜바이스 편
+def vienna(p, dusk=False):
+    wash(p, "#a9a3b4" if dusk else "#cfdcd8", y1=760, streak="#cfc6cc" if dusk else "#f0f2e2")
+    p.shape([(900, 520), (960, 90), (1020, 520)], "#8f938f", 4.4)          # 멀리 보이는 첨탑
+    p.shape(box(860, 420, 1060, 745), "#a7a79c", 4.4)
+    r = random.Random(31)
+    for i, x in enumerate((-90, 180, 450, 1110, 1390, 1660)):
+        house(p, x, 740, 268, r.uniform(330, 440), ("#e3cfa4", "#d3b7a0", "#c9cdb4")[i % 3], "#8a5a4a", (3, 4), i, pitch=.24)
+    ground(p, [(L, 745), (900, 740), (R, 746)], "#b9ab90", n=20)
+    for y, n in ((820, 12), (900, 10), (1000, 8)):
+        for i in range(n):
+            x = L + i * 2140 / n + (y % 7) * 14
+            p.line([(x, y), (x + 60, y - 3)], 2.6, a=.5, double=False)
+    for x in (640, 1290):
+        p.line([(x, 850), (x, 560)], 9, "#3f3a38")
+        p.shape([(x - 26, 560), (x - 18, 500), (x + 18, 500), (x + 26, 560)], "#f6dc8e" if dusk else "#efe8cc", 3.4)
+
+
+def ward(p, night=False):
+    """병원의 긴 방. 침대가 줄지어 있다."""
+    c = "#6f7480" if night else "#d3dacc"
+    wash(p, c, y1=800, streak=mix(c, "#ffffff", .35))
+    for i in range(5):
+        x = 60 + i * 390
+        p.shape(box(x, 130, x + 170, 460), "#2f3c58" if night else "#eef4ec", 5, dx=7)
+        p.line([(x + 85, 130), (x + 85, 460)], 3.4)
+        p.line([(x, 290), (x + 170, 290)], 3.4)
+    p.shape(box(L, 600, R, 800), mix(c, INK, .12), 3.4)
+    floor(p, 800, "#a88a64")
+    for x in (30, 420, 1180, 1570):
+        p.shape(box(x, 560, x + 14, 860), "#5a5650", 3)
+        p.shape(box(x + 290, 640, x + 304, 860), "#5a5650", 3)
+        p.shape(box(x + 6, 710, x + 298, 800), "#f3eee0", 4)
+        p.shape(curve([(x + 14, 712), (x + 20, 672), (x + 80, 670), (x + 90, 712)]), "#ffffff", 3)
+        p.shape(curve([(x + 96, 712), (x + 160, 690), (x + 296, 700), (x + 300, 800), (x + 96, 800)], True), "#9fb2b8", 3.6)
+
+
+def washroom(p):
+    """대야와 물병이 있는 손 씻는 방."""
+    wash(p, "#cfd8cc", y1=820, streak="#e9eee0")
+    for i in range(9):
+        p.line([(L, 100 + i * 90), (R, 97 + i * 90)], 2, a=.3, double=False)
+    for i in range(18):
+        p.line([(L + i * 125, T), (L + i * 125, 820)], 2, a=.3, double=False)
+    p.shape(box(180, 170, 440, 520), "#eef4ec", 5, dx=7)
+    p.line([(310, 170), (310, 520)], 3.4)
+    floor(p, 820, "#a88a64")
+    p.shape(box(980, 690, 1760, 730), "#8a6444", 4.6)
+    for x in (1010, 1720):
+        p.shape(box(x, 730, x + 24, 930), "#8a6444", 4)
+    for x in (1140, 1560):
+        p.shape([(x - 110, 630), (x + 110, 630), (x + 76, 690), (x - 76, 690)], "#f4f3ea", 4.4)
+        p.shape(oval(x, 630, 110, 18), "#bcd2cc", 3.4)
+    p.shape(curve([(1310, 690), (1300, 600), (1330, 560), (1326, 520), (1384, 520), (1380, 560), (1412, 600), (1400, 690)]), "#e3e8dc", 4)
+    p.shape(box(1290, 300, 1690, 420), "#f6eed8", 4.4)
+    for i in range(3):
+        p.line([(1320, 330 + i * 28), (1660 - i * 40, 330 + i * 28)], 3.4, a=.8, double=False)
+
+
+def lecture(p):
+    """의사들이 모인 계단식 강의실."""
+    wash(p, "#8f8070", y1=560, streak="#a89a86")
+    for j in range(4):
+        y = 420 + j * 100
+        p.shape(box(L, y, R, y + 100), mix("#7a5a42", "#a8805a", j / 4), 4)
+    p.shape(box(700, 60, 1220, 340), "#3f5049", 6, dx=8)
+    p.line([(760, 290), (820, 150), (900, 210), (1000, 250), (1160, 262)], 5, "#dfe6d8")
+    p.line([(760, 110), (760, 300), (1170, 300)], 3.4, "#dfe6d8")
+    floor(p, 820, "#a8805a")
+    p.shape(box(1330, 640, 1660, 680), "#6f4e38", 4.6)
+    p.shape(box(1360, 680, 1630, 880), "#7a5a42", 4.6)
+
+
+# ---- 에아나시르 편
+def ur_street(p, night=False):
+    """진흙 벽돌 집과 멀리 지구라트."""
+    wash(p, "#3a4666" if night else "#f0cf96", y1=820, streak="#55618a" if night else "#fbe8c2")
+    if night:
+        p.shape(oval(380, 190, 52, 52), "#f3e8c0", 3)
+    z = "#6f5f66" if night else "#c9935c"
+    for w, y0, y1 in ((420, 560, 690), (320, 450, 560), (210, 360, 450)):
+        p.shape([(960 - w, y1), (960 - w + 30, y0), (960 + w - 30, y0), (960 + w, y1)], z, 4.6)
+    p.shape([(900, 690), (930, 360), (990, 360), (1020, 690)], mix(z, "#ffffff", .15), 3.6)
+    h = "#7a6a66" if night else "#dcb27a"
+    for i, (x, w, t) in enumerate(((-100, 330, 380), (240, 240, 470), (1440, 260, 450), (1700, 330, 370))):
+        p.shape(box(x, t, x + w, 800), h if i % 2 else mix(h, INK, .1), 4.8, dx=8)
+        p.shape(box(x - 10, t - 20, x + w + 10, t + 6), mix(h, INK, .18), 3.6)
+        p.shape(box(x + w * .4, 620, x + w * .72, 800), "#5a4036", 4)
+        for k in (.15, .8):
+            p.shape(box(x + w * k - 16, t + 70, x + w * k + 16, t + 110), "#5a4036", 3)
+        for q in range(5):
+            p.line([(x + 20 + (q * 53) % (w - 60), t + 150 + q * 50), (x + 56 + (q * 53) % (w - 60), t + 150 + q * 50)], 2.4, a=.5, double=False)
+    ground(p, [(L, 800), (900, 770), (R, 800)], "#5f5358" if night else "#cfa468", n=26)
+
+
+def ur_house(p, night=False):
+    """점토판 선반과 구리 덩이가 있는 상인의 집."""
+    c = "#6d5548" if night else "#d9b07c"
+    wash(p, c, y1=830, streak=mix(c, "#ffffff", .25))
+    p.shape(box(150, 260, 400, 830), "#33405e" if night else "#f3dfae", 5.5, dx=8)
+    p.shape(box(1230, 230, 1800, 250), "#7a5638", 4)
+    for j in range(3):
+        y = 330 + j * 130
+        p.shape(box(1230, y, 1800, y + 16), "#7a5638", 4)
+        for i in range(8):
+            x = 1262 + i * 66 + (j * 17) % 23
+            if (i + j) % 5 != 3:
+                p.shape(box(x, y - 64 - (i % 3) * 8, x + 46, y), "#c79a66", 3, dx=3)
+                for k in range(3):
+                    p.line([(x + 8, y - 50 + k * 14), (x + 36, y - 50 + k * 14)], 2, "#6f4a30", double=False)
+    floor(p, 830, mix(c, INK, .18), False)
+    for x, y in ((1330, 850), (1450, 862), (1390, 815), (1580, 856), (1520, 818)):
+        p.shape(curve([(x - 60, y), (x - 24, y - 40), (x + 34, y - 42), (x + 62, y - 6), (x + 24, y + 16), (x - 36, y + 16)], True), "#b8693c", 3.6)
+    if night:
+        p.c.drawCircle(900, 700, 440, fill("#f0b45c", .28, 100))
+
+
+def gulf_dock(p):
+    """걸프 바다의 갈대배와 부두."""
+    wash(p, "#f3d9a6", y1=560, streak="#fdeecb")
+    sea(p, 540, "#4f929a", "#dcf0e6", 34)
+    p.shape(curve([(1180, 556), (1340, 524), (1560, 500), (R, 496), (R, 560)]) + [(1180, 556)], "#d9b57c", 4)
+    for x in (1560, 1650, 1760):
+        palm(p, x, 520, 130, .1)
+    for x, y, k in ((620, 700, 1.25), (1180, 640, .8)):
+        q = lambda pts: [(x + a * k, y + b * k) for a, b in pts]
+        p.line(q([(0, -20), (4, -260)]), 7, "#7a5638")
+        p.shape(q([(-90, -250), (96, -256), (110, -80), (-100, -76)]), "#efe0ba", 4)
+        for i in range(1, 4):
+            p.line(q([(-94 + 4 * i, -250 + 44 * i), (100, -254 + 44 * i)]), 2.4, a=.5, double=False)
+        p.shape(curve(q([(-210, -80), (-150, -20), (0, -6), (150, -22), (216, -90), (170, 30), (0, 46), (-160, 32)]), True), "#b08a4c", 4.4)
+        for i in range(7):
+            p.line(q([(-150 + i * 50, -14), (-146 + i * 50, 36)]), 3, "#7a5638", double=False)
+    p.shape([(L, 800), (560, 800), (760, 880), (700, B), (L, B)], "#c79a66", 4.6)
+    for x in (430, 530, 480):
+        p.shape(curve([(x - 56, 850), (x - 20, 812), (x + 36, 812), (x + 58, 846), (x + 20, 866), (x - 34, 866)], True), "#b8693c", 3.4)
+
+
+def dig(p):
+    """발굴 현장."""
+    wash(p, "#f2d49c", y1=520, streak="#fcecc6")
+    for w, y0, y1 in ((300, 420, 510), (200, 350, 420)):
+        p.shape([(1450 - w, y1), (1450 - w + 40, y0 + 10), (1450 + w - 60, y0), (1450 + w, y1)], "#c9935c", 4)
+    ground(p, [(L, 520), (900, 505), (R, 515)], "#dcb27a", n=20)
+    for j, (y, c) in enumerate(((620, "#c99a62"), (720, "#b8875a"), (830, "#a8774e"))):
+        p.shape([(L, y), (520 + j * 60, y + 8), (580 + j * 60, y + 100), (1340 - j * 40, y + 100), (1400 - j * 40, y + 4), (R, y), (R, B), (L, B)], c, 4.4)
+    for x in (700, 860, 1020, 1180):
+        p.shape(box(x, 830, x + 130, 890), "#dcb27a", 3.6)
+        p.line([(x + 65, 830), (x + 65, 890)], 2.6)
+    ground(p, [(L, 940), (900, 930), (R, 940)], "#b8875a", n=20)
+
+
+def museum(p):
+    wash(p, "#c9c4b4", y1=820, streak="#e3dfd0")
+    for x in (120, 520, 1400, 1800):
+        p.shape(box(x - 44, 90, x + 44, 820), "#e3dcc8", 4.6, dx=8)
+        p.shape(box(x - 62, 60, x + 62, 100), "#d3c9b0", 4)
+    floor(p, 820, "#a89a84", False)
+    p.shape(box(1010, 640, 1290, 900), "#6f5a48", 4.6)
+    p.shape(box(1020, 400, 1280, 640), "#dfeae6", 4.6, dx=4)
+    p.shape(curve([(1100, 470), (1150, 455), (1202, 470), (1206, 560), (1190, 610), (1150, 616), (1106, 604), (1096, 540)], True), "#c79a66", 4)
+    for i in range(8):
+        for j in range(6):
+            x, y = 1112 + j * 15, 482 + i * 15
+            p.line([(x, y), (x + 8, y + (4 if (i + j) % 2 else -2))], 2.4, "#6f4a30", double=False)
+
+
+# ---- 김만덕 편
+def jeju(p, storm=False):
+    """돌담과 초가, 멀리 한라산."""
+    wash(p, "#7f8a94" if storm else "#cfe2de", y1=560, streak="#a9b2b8" if storm else "#f4f6e6")
+    ground(p, [(L, 520), (300, 450), (700, 330), (960, 250), (1230, 330), (1650, 450), (R, 500)], "#6f8580" if storm else "#8fae9a")
+    if not storm:
+        p.block([(890, 280), (960, 250), (1040, 282), (1000, 296), (950, 284), (920, 298)], "#f3f3ea", 0, 0)
+    ground(p, [(L, 560), (700, 540), (1300, 560), (R, 545)], "#7f8f62" if storm else "#a9bd76", n=20)
+    for x, y, w in ((90, 740, 380), (1330, 730, 420)):
+        p.shape(box(x, y - 130, x + w, y), "#8a8078", 4)
+        for i in range(22):
+            p.line(oval(x + 24 + (i * 57) % (w - 50), y - 112 + (i * 29) % 100, 20, 12, n=9), 2, closed=True, a=.6, double=False)
+        p.shape(box(x + w * .42, y - 110, x + w * .58, y), "#4a3a30", 3.4)
+        p.shape(curve([(x - 40, y - 112), (x + w * .1, y - 190), (x + w * .5, y - 226), (x + w * .9, y - 190), (x + w + 40, y - 112)]), "#c2a45e", 4.6)
+        for i in range(1, 7):
+            p.line([(x + w * i / 7, y - 212 + abs(i - 3.5) * 10), (x + w * i / 7, y - 114)], 2.4, a=.6, double=False)
+    r = random.Random(5)
+    for x in range(-90, 2030, 58):
+        for j in range(2):
+            p.shape(oval(x + r.uniform(-8, 8) + j * 26, 800 - j * 34, 34, 22, n=9), r.choice(["#6d6a68", "#7d7874", "#5f5c5c"]), 3)
+    if not storm:
+        for x in (610, 760):
+            p.line([(x, 770), (x, 680)], 9, "#5f4a3a")
+            p.shape(oval(x, 640, 76, 66, n=12), "#5f8a55", 4, smooth=True, amp=4)
+            for i in range(6):
+                p.shape(oval(x - 40 + (i * 37) % 86, 612 + (i * 23) % 60, 11, 11), "#e8913a", 2)
+    ground(p, [(L, 830), (800, 818), (R, 832)], "#8a7a5a" if storm else "#c2a674", n=24)
+
+
+def jeju_port(p):
+    """제주 포구와 짐배."""
+    wash(p, "#d3e2dc", y1=560, streak="#f3f3e2")
+    sea(p, 520, "#4f8a98", "#dcefe6", 34)
+    for x, y, k in ((760, 660, 1.2), (1300, 600, .8), (1620, 640, .9)):
+        q = lambda pts: [(x + a * k, y + b * k) for a, b in pts]
+        p.line(q([(-10, -20), (-6, -270)]), 7, "#6f4e38")
+        p.shape(q([(-84, -258), (78, -266), (86, -70), (-90, -66)]), "#e6d3a2", 4)
+        for i in range(1, 5):
+            p.line(q([(-86, -258 + 38 * i), (82, -264 + 38 * i)]), 3, "#8a6a48", double=False)
+        p.shape(q([(-170, -50), (176, -60), (140, 26), (-136, 26)]), "#8a6444", 4.6)
+        p.line(q([(-160, -22), (166, -30)]), 3)
+    r = random.Random(9)
+    for i in range(26):
+        p.shape(oval(L + i * 44 + r.uniform(-8, 8), 780 + r.uniform(-10, 26), 40, 26, n=9), r.choice(["#5f5c5c", "#6d6a68", "#7d7874"]), 3)
+    ground(p, [(L, 820), (700, 806), (1150, 860), (1300, B)], "#c2a674", n=22)
+    for x, y in ((210, 830), (290, 836), (250, 790)):
+        p.shape(curve([(x - 46, y + 24), (x - 46, y - 26), (x, y - 44), (x + 46, y - 26), (x + 46, y + 24)], True), "#e6d3a2", 3.6)
+
+
+def storehouse(p):
+    """객주의 창고. 말총, 미역, 귤, 옷감."""
+    wash(p, "#c9a878", y1=830, streak="#dcc296")
+    for i in range(11):
+        p.line([(i * 200 - 80, T), (i * 200 - 80, 830)], 3, a=.45)
+    for j in range(3):
+        y = 330 + j * 160
+        p.shape(box(1050, y, 1800, y + 18), "#6f4e38", 4)
+        for i in range(6):
+            x = 1080 + i * 118
+            if j == 0:
+                p.shape(box(x, y - 60, x + 92, y), ("#a8574a", "#5f7a94", "#d9b45a", "#7a8f6a")[i % 4], 3.4)
+                p.line([(x, y - 30), (x + 92, y - 30)], 2.4)
+            elif j == 1:
+                p.shape([(x, y - 54), (x + 96, y - 54), (x + 80, y), (x + 14, y)], "#b08a4c", 3.4)
+                for k in range(4):
+                    p.shape(oval(x + 20 + k * 19, y - 62, 13, 13), "#e8913a", 2.2)
+            else:
+                p.shape(oval(x + 46, y - 40, 44, 38, n=12), "#3f5a4a" if i % 2 else "#2f2a28", 3.4)
+    floor(p, 830, "#a8845a", False)
+    for x, y in ((130, 860), (250, 868), (190, 806)):
+        p.shape(curve([(x - 66, y + 30), (x - 66, y - 34), (x, y - 58), (x + 66, y - 34), (x + 66, y + 30)], True), "#e6d3a2", 4)
+
+
+def storm_sea(p):
+    wash(p, "#4a5664", y1=560, streak="#6d7a88")
+    for i, (y, c) in enumerate(((470, "#4f6a7a"), (590, "#456072"), (720, "#3a5468"))):
+        pts = [(L, y)]
+        for k in range(9):
+            pts += [(L + k * 250 + i * 60, y), (L + k * 250 + 110 + i * 60, y - 110), (L + k * 250 + 190 + i * 60, y - 40)]
+        p.shape(curve(pts + [(R + 200, y), (R + 200, B), (L, B)], True), c, 4.4)
+        for k in range(8):
+            p.line(curve([(L + k * 250 + 60 + i * 60, y - 80), (L + k * 250 + 112 + i * 60, y - 108), (L + k * 250 + 176 + i * 60, y - 52)]), 6, "#dfe8e6", double=False)
+    for x, y, a in ((620, 560, -.3), (1320, 500, .35)):
+        q = lambda pts: [(x + u * math.cos(a) - v * math.sin(a), y + u * math.sin(a) + v * math.cos(a)) for u, v in pts]
+        p.line(q([(0, -20), (4, -230)]), 7, "#5a4232")
+        p.shape(q([(-60, -220), (60, -226), (50, -120), (-20, -80)]), "#cfc09a", 4)
+        p.shape(q([(-160, -46), (166, -56), (130, 26), (-128, 26)]), "#6f5038", 4.6)
+
+
+def geumgang(p):
+    """금강산 일만이천봉."""
+    wash(p, "#d3e0dc", y1=850, streak="#f6f6ea")
+    r = random.Random(41)
+    for j, (y, c) in enumerate(((560, "#c4cdca"), (680, "#aab8b2"), (800, "#8fa39a"))):
+        x = L
+        while x < R:
+            w, h = r.uniform(60, 110), r.uniform(200, 430) - j * 60
+            p.shape([(x, y), (x + w * .2, y - h * .7), (x + w * .45, y - h), (x + w * .62, y - h * .82), (x + w, y - h * .2), (x + w * 1.1, y)], c, 3.8, dx=5)
+            p.line([(x + w * .5, y - h * .9), (x + w * .55, y - h * .3)], 2.2, a=.5, double=False)
+            x += w * .82
+        p.dry(L, y - 50, R, y + 20, "#f3f3ea", 12, .55)
+    for i in range(10):
+        x = L + i * 215
+        p.shape(oval(x, 800 - (i * 31) % 40, 90, 44, n=12), "#d98a7a" if i % 3 == 0 else "#6f8f62", 3.6, smooth=True, amp=5)
+    ground(p, [(L, 830), (700, 812), (1300, 834), (R, 820)], "#a9b07c", n=22)
+
+
+def throne(p):
+    """조선 궁궐의 어좌."""
+    wash(p, "#7a4a3c", y1=800, streak="#94604c")
+    p.shape(box(560, 130, 1360, 700), "#33506a", 5.5, dx=8)
+    p.shape(oval(740, 250, 52, 52), "#c8503c", 3.4)
+    p.shape(oval(1180, 250, 52, 52), "#f3ead2", 3.4)
+    p.shape([(580, 700), (700, 470), (800, 560), (960, 370), (1110, 560), (1220, 460), (1340, 700)], "#4f7f6a", 4.4)
+    p.shape(box(800, 600, 1120, 800), "#a8332f", 4.6)
+    p.shape(box(780, 580, 1140, 616), GOLD, 3.6)
+    for x in (130, 460, 1460, 1790):
+        p.shape(box(x - 34, T, x + 34, 800), "#a8332f", 4.6, dx=6)
+    p.shape(box(L, 60, R, 110), "#4f7058", 4.4)
+    floor(p, 800, "#a8784f", False)
+    p.shape(box(500, 800, 1420, 850), "#8a5a3e", 4.4)
+
+
+# ---- 라이트 형제 편
+def bikeshop(p, night=False):
+    c = "#6a5a4a" if night else "#d3bd92"
+    wash(p, c, y1=830, streak=mix(c, "#ffffff", .3))
+    p.shape(box(140, 200, 520, 560), "#2f3c58" if night else "#dcebe6", 6, dx=8)
+    p.line([(330, 200), (330, 560)], 4)
+    p.line([(140, 380), (520, 380)], 4)
+    for x in (1240, 1600):                                     # 벽에 걸린 자전거 바퀴
+        p.shape(oval(x, 330, 120, 120), None, 7, line="#3a3634")
+        for i in range(8):
+            a = math.pi * i / 8
+            p.line([(x - math.cos(a) * 118, 330 - math.sin(a) * 118), (x + math.cos(a) * 118, 330 + math.sin(a) * 118)], 1.8, "#5f6468", double=False)
+    p.line([(700, 200), (700, 330)], 6, "#5a4232")
+    for i in range(6):
+        p.line([(640 + i * 60, 240), (640 + i * 60, 330 + (i % 3) * 20)], 7, "#6f6a64", double=False)
+    p.line([(610, 236), (980, 236)], 8, "#5a4232")
+    floor(p, 830, "#8a6a4a" if not night else "#4f4238")
+    p.shape(box(1060, 640, 1780, 680), "#8a6444", 4.6)
+    for x in (1090, 1730):
+        p.shape(box(x, 680, x + 26, 900), "#7a5638", 4)
+    p.shape(box(1240, 560, 1560, 640), "#c9a070", 4.4)
+    p.shape(box(1260, 580, 1330, 624), "#5a4a3c", 3)
+    if night:
+        p.c.drawCircle(980, 660, 460, fill("#f0b45c", .28, 100))
+
+
+def parlor(p):
+    """벽지와 난로가 있는 19세기 거실."""
+    wash(p, "#c9b48c", y1=820, streak="#ddcaa2")
+    for i in range(24):
+        p.line([(L + i * 92, 60), (L + i * 92, 640)], 2.4, "#a8895c", a=.5, double=False)
+    p.shape(box(L, 640, R, 820), "#8a6444", 4)
+    p.shape(box(170, 170, 450, 560), "#dcebe6", 6, dx=8)
+    p.line([(310, 170), (310, 560)], 4)
+    p.line([(170, 360), (450, 360)], 4)
+    for x in (140, 440):
+        p.shape([(x, 150), (x + 50, 150), (x + 36, 590), (x + 8, 590)], "#7a8f6a", 4)
+    p.shape(box(1330, 520, 1750, 820), "#a85a44", 5)
+    p.shape(box(1430, 610, 1650, 820), "#2f2622", 4)
+    p.shape(box(1290, 490, 1790, 526), "#6f4e38", 4.6)
+    p.shape(oval(1540, 330, 88, 110), "#e6dcc0", 6)
+    p.line(curve([(1480, 370), (1530, 320), (1600, 360)]), 4, "#7a8f6a")
+    p.shape(box(1370, 440, 1410, 490), "#c9a45c", 3.4)
+    floor(p, 820, "#a07a54")
+    p.shape(oval(900, 960, 620, 70), "#a8574a", 4)
+
+
+def dunes(p, shed=True, cold=False):
+    """키티호크 모래 언덕."""
+    wash(p, "#c3ced2" if cold else "#d3e4e4", y1=600, streak="#e3e8e6" if cold else "#f6f6e6")
+    sea(p, 560, "#5f8f9c", "#e6f2ee", 20)
+    ground(p, [(L, 600), (300, 560), (700, 640), (1100, 610), (1500, 470), (1760, 430), (R, 470)], "#e3cf9e", n=16)
+    if shed:
+        p.shape(box(180, 520, 470, 690), "#a88a62", 4.6)
+        p.shape([(160, 526), (325, 430), (490, 526)], "#7a6248", 4.6)
+        p.shape(box(230, 560, 420, 690), "#4f4238", 4)
+        for i in range(1, 5):
+            p.line([(180 + i * 58, 524), (180 + i * 58, 690)], 2.2, a=.5, double=False)
+    ground(p, [(L, 720), (600, 690), (1200, 740), (R, 700)], "#d9c08a", n=22)
+    for x in (90, 620, 1410, 1730):
+        for k in range(5):
+            p.line([(x + k * 9, 760), (x - 14 + k * 16, 712)], 3, "#8a9a5e", double=False)
+    ground(p, [(L, 880), (900, 862), (R, 880)], "#cdb27a", n=20)
+
+
+def potomac(p):
+    """강 위의 배와 발사대."""
+    wash(p, "#b9c4c8", y1=560, streak="#d9e0e0")
+    ground(p, [(L, 520), (500, 470), (1100, 510), (1600, 460), (R, 490)], "#8f9f8c")
+    sea(p, 530, "#5f8088", "#dce8e4", 30)
+    p.shape([(900, 700), (1600, 700), (1560, 800), (940, 800)], "#6f4e38", 4.6)
+    p.shape(box(960, 520, 1540, 700), "#cdb890", 4.6)
+    for x in (1010, 1150, 1290, 1430):
+        p.shape(box(x, 570, x + 70, 650), "#4a4a50", 3.4)
+    p.shape(box(930, 490, 1570, 522), "#7a6248", 4)
+    for x in (980, 1500):
+        p.line([(x, 490), (x, 400)], 7, "#5a4232")
+    p.line([(700, 402), (1580, 396)], 9, "#5a4232")
+    ground(p, [(L, 860), (700, 845), (R, 865)], "#a89a72", n=20)
+
+
+def pasture(p, crowd=False):
+    """소 풀밭, 또는 프랑스 경마장."""
+    wash(p, "#cfe2e2", y1=640, streak="#f4f6e6")
+    ground(p, [(L, 560), (700, 530), (1300, 560), (R, 535)], "#8fab7a")
+    for i in range(12):
+        tree(p, 20 + i * 178, 600, 120 + (i * 37) % 60, "#6f9560", seed=i)
+    ground(p, [(L, 620), (900, 606), (R, 622)], "#a9bd76", n=24)
+    if crowd:
+        p.shape(box(1180, 470, 1860, 690), "#d9c09a", 4.6)
+        p.shape([(1150, 474), (1210, 400), (1860, 400), (1900, 474)], "#a8574a", 4.6)
+        r = random.Random(6)
+        for j in range(3):
+            for i in range(15):
+                x, y = 1210 + i * 44 + j * 12, 540 + j * 50
+                p.shape(oval(x, y, 14, 17), "#ecc6a0", 2.4)
+                p.shape(oval(x, y + 32, 20, 20), r.choice(["#5f6a7a", "#7a5a4a", "#4f6a5a", "#8a6a7a"]), 2.4)
+                p.shape(box(x - 14, y - 26, x + 14, y - 12), r.choice(["#2f2a28", "#5a4632"]), 2)
+    else:
+        for x, y, k in ((1340, 700, 1.0), (1620, 680, .8)):
+            q = lambda pts: [(x + a * k, y + b * k) for a, b in pts]
+            for a in (-60, -30, 40, 66):
+                p.line(q([(a, -10), (a, 50)]), 9 * k, "#6d4f3a", double=False)
+            p.shape(curve(q([(-84, -60), (0, -72), (80, -62), (86, 0), (0, 14), (-80, 2)]), True), "#f1e6d0", 4)
+            p.block(curve(q([(-30, -66), (20, -68), (24, -20), (-20, -16)]), True), "#6d4f3a", 0, 0)
+            p.shape(curve(q([(80, -66), (126, -84), (140, -54), (100, -34)]), True), "#6d4f3a", 3.6)
+    ground(p, [(L, 860), (800, 846), (R, 862)], "#93a862", n=20)
+
+
+def plane(c, t, dur, kind="flyer", tail=True, pilot=True, x0=700, x1=1300, y0=560, y1=420, k=1.0, t0=0.0, tilt=0.0, prop=True):
+    """날아가는 글라이더나 비행기. t0 부터 끝까지 x0→x1, y0→y1."""
+    q = clamp((t - t0) / max(.1, dur - t0), 0, 1)
+    x, y = lerp(x0, x1, q), lerp(y0, y1, ease(q)) + math.sin(t * 2.3) * 7
+    c.save()
+    c.translate(x, y)
+    c.rotate(tilt + math.sin(t * 1.7) * 2)
+    c.scale(k, k)
+    p = Pen(c, 5)
+    for dy in (0, -86):
+        p.shape([(-230, dy - 4), (-190, dy - 22), (230, dy - 24), (212, dy - 2)], "#f3ead2", 4, dx=3)
+        for i in range(1, 8):
+            p.line([(-220 + i * 54, dy - 3), (-196 + i * 54, dy - 22)], 2, a=.6, double=False)
+    for i in (-190, -100, -30, 40, 110, 196):
+        p.line([(i, -4), (i + 8, -92)], 4, "#8a6444", double=False)
+    p.line([(-190, -4), (-92, -92)], 1.6, double=False)
+    p.line([(196, -4), (118, -92)], 1.6, double=False)
+    p.line([(120, -20), (300, -44)], 4, "#8a6444", double=False)      # 앞 승강타
+    p.line([(120, -2), (300, -30)], 4, "#8a6444", double=False)
+    p.shape([(280, -50), (360, -58), (372, -44), (292, -34)], "#f3ead2", 3.4)
+    if tail:                                                          # 뒤 방향타
+        p.line([(-120, -20), (-290, -34)], 4, "#8a6444", double=False)
+        p.shape([(-330, -84), (-284, -88), (-282, -6), (-326, -4)], "#f3ead2", 3.4)
+    if pilot:
+        p.shape(curve([(-60, -14), (-20, -34), (40, -34), (62, -18), (20, -8), (-40, -6)], True), "#4a4a50", 3)   # 엎드린 사람
+        p.shape(oval(74, -28, 14, 14), "#ecc6a0", 3)
+    if kind == "flyer":
+        p.shape(box(-26, -58, 26, -36), "#6f6a64", 3)
+        if prop:
+            a = t * 38
+            for px in (-150, 156):
+                p.shape(oval(px, -48, 8, 58 * abs(math.cos(a)) + 6), "#c9a070", 2.6)
+        p.line([(-140, 20), (150, 14)], 5, "#8a6444", double=False)
+    c.restore()
+
+
+SETS |= {f.__name__: f for f in (vienna, ward, washroom, lecture, ur_street, ur_house, gulf_dock, dig, museum, jeju, jeju_port, storehouse, storm_sea, geumgang, throne, bikeshop, parlor, dunes, potomac, pasture)}
+SETS |= {
+    "vienna_dusk": lambda p: vienna(p, True), "ward_night": lambda p: ward(p, True), "ur_night": lambda p: ur_street(p, True), "ur_house_night": lambda p: ur_house(p, True),
+    "jeju_storm": lambda p: jeju(p, True), "bikeshop_night": lambda p: bikeshop(p, True), "dunes_cold": lambda p: dunes(p, True, True), "dunes_bare": lambda p: dunes(p, False), "lemans": lambda p: pasture(p, True),
 }
