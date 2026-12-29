@@ -33,7 +33,8 @@
 - 잔인한 장면은 그리지 않는다. 죽음은 연기, 빈자리, 지켜보는 사람으로 표현한다.
 
 ## 6. 파일
-편마다 `longform/stories/이름.py`, `docs/longform-이름.md`, `docs/longform-이름-youtube.txt`(`{chapters}` 포함, 마지막 줄에 지역 해시태그).
+편마다 `longform/stories/이름.py`, `docs/longform-이름.md`, `docs/longform-이름-youtube.txt`(`{chapters}` 포함, 마지막 줄에 지역 해시태그), `longform/en/이름.txt`(영어 대본, [ENGLISH_STYLE.md](ENGLISH_STYLE.md)).
+영어가 기본 영상이므로 영어권 사람이 처음 듣는다고 생각하고 자연스럽게 다시 쓴다. 한국어는 더빙과 자막이 된다. 화면에 나오는 글자도 영어로 바뀐 모습으로 확인한다.
 
 ## 7. 검사 (모두 통과해야 합친다)
 1. `python -m longform stills 이름` 으로 모든 장면을, `python -m longform thumb 이름` 으로 썸네일을 직접 눈으로 본다.

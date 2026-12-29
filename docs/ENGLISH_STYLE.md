@@ -32,4 +32,7 @@ Pictures and music made for this channel. AI voice narration.
 [lines]
 one English line per Korean line
 ```
+Shorts use `shorts_factory/content/en/<id>.txt`: only `[title]`, `[tags]` and `[lines]`. The `*stress*` marks stay, on the English words that carry the weight. Any word painted inside a custom scene must be added to `SIGNS` in `shorts_factory/props.py`.
+Health topics use `health/en/<topic>.txt` (`[title]`, `[tags]`, `[lines]`). Keep every warning sign, number and "talk to a doctor" line exactly as strong as the Korean.
+
 Then `python -m bilingual stamp longform <name>` and `python -m bilingual check longform <name>`.

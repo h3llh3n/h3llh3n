@@ -23,7 +23,7 @@ Settings → Secrets and variables → Actions
 | Secret | `GOOGLE_TTS_API_KEY` | 업로드에 필수 (내 목소리를 쓰면 생략 가능) |
 | Secret | `MY_VOICE` | 본인 음색 값. 있으면 Google 음성에 본인 음색을 입힘. 공개 저장소에 올리지 말 것 |
 | Secret | `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID` | 내 목소리를 쓸 때. 있으면 Google 목소리 대신 사용 |
-| Secret | `ANTHROPIC_API_KEY` | 준비된 대본 20개를 다 쓴 뒤부터 필수 |
+| Secret | `ANTHROPIC_API_KEY` | 쓰지 않음 (영어 대본까지 준비된 쇼츠만 올림) |
 | Variable | `SHORTS_ENABLED` = `true` | 매일 자동 실행을 켤 때 |
 
 예약 실행은 워크플로가 **기본 브랜치(main)** 에 있어야 작동합니다.
@@ -44,9 +44,15 @@ Settings → Secrets and variables → Actions
 - **대본 추가:** `longform/stories/이름.py`, `docs/longform-이름.md`(근거), `docs/longform-이름-youtube.txt`(제목과 설명)를 만들고 `python -m pytest tests/test_longform.py` 를 통과시킵니다.
 - 결과는 `longform/published.json` 에 남습니다.
 
+## 영어 영상, 한국어 자막과 더빙
+기본 영상은 영어(내 목소리)이고, 한국어 제목과 설명이 함께 들어갑니다.
+- **자막 (자동):** 영어와 한국어 자막을 올립니다. 로그인에 자막 권한이 필요합니다. 2026년 12월 30일 전에 로그인했다면 위 2번을 한 번 더 하고 `YT_REFRESH_TOKEN` 을 새 값으로 바꾸세요. 그전에 올라간 영상의 자막은 `captions/` 에 모였다가 권한이 생긴 뒤 다음 실행에서 함께 올라갑니다.
+- **더빙 (직접):** 저장소의 Releases 에 "한국어 더빙" 초안이 생깁니다. 로그인한 관리자에게만 보입니다. mp3 를 내려받아 YouTube 스튜디오 → 콘텐츠 → 영상 → **언어** → 한국어 → **오디오** 에 올립니다. 업로드 프로그램(API)에는 이 기능이 없습니다. 메뉴가 안 보이면 채널에 아직 열리지 않은 것입니다.
+- **영어 대본:** 긴 영상은 `longform/en/`, 쇼츠는 `shorts_factory/content/en/`. 영어 대본이 없는 것은 올리지 않습니다. 쓰는 법은 [ENGLISH_STYLE.md](ENGLISH_STYLE.md)
+
 ## 내용 바꾸기
 - 책 문장 추가: `content/quotes.json`. 저작권이 끝난 고전만, 원문과 함께 넣습니다. 출판된 번역문을 옮기지 마세요. [COPYRIGHT.md](COPYRIGHT.md) 참고
-- 대본 추가: `content/scripts/` 에 JSON 을 추가합니다. 번호 순서대로 올라갑니다.
+- 대본 추가: `content/scripts/` 에 JSON 을, `content/en/` 에 영어를 추가합니다. 번호 순서대로 올라갑니다.
 - 목소리, 채널 이름 표시, 공개 상태: `config.json`
 - 공개 시각: `shorts_factory/slot.py` 의 `HOUR`, `MINUTE` (UTC). 만드는 시각은 `.github/workflows/daily-short.yml` 의 `cron`
 

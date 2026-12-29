@@ -57,3 +57,20 @@ def test_captions_wait_for_permission(monkeypatch, tmp_path):
     monkeypatch.setattr(captions.requests, "post", lambda *a, **k: sent.append(json.loads(k["files"]["metadata"][1])["snippet"]["language"]) or R(200))
     captions.main([str(p)])
     assert sent == ["ko"] and json.loads(p.read_text())["a"]["captions"] == "ok"
+
+
+@pytest.mark.parametrize("sid", [k for k in SCRIPTS if k not in STATE and render.custom_scenes(k)])
+def test_painted_words_are_english(sid, monkeypatch):
+    import skia
+
+    from shorts_factory import props
+    seen, real = [], props.sign
+    monkeypatch.setattr(props, "sign", lambda s: seen.append(real(s)) or seen[-1])
+    s, ko, src = english.film(SCRIPTS[sid], QUOTES)
+    shots, _, total, *_ = render.timeline(s, QUOTES, CFG, ko, src)
+    c = skia.Surface(270, 480).getCanvas()
+    c.scale(.25, .25)
+    for sh in shots:
+        for k in (.1, .4, .7, .95):
+            render.draw(c, shots, s.title, sh.start + sh.dur * k, CFG)
+    assert not [x for x in seen if bilingual.korean(x)]
