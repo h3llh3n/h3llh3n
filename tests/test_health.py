@@ -86,3 +86,12 @@ def test_short_links_to_long(monkeypatch, tmp_path):
     assert "https://youtu.be/vid1" in calls[1]["snippet"]["description"]
     assert all(c["status"]["publishAt"] and c["status"]["privacyStatus"] == "private" for c in calls)
     assert json.loads(ch.read_text())["channel_id"] == "UCnew"
+
+
+def test_only_missing_pictures_are_redrawn(tmp_path):
+    from health import draw3d
+    f = timeline.frames("lumbar_disc")
+    for k, *_ in f[:900]:
+        (tmp_path / f"{k}.webp").touch()
+    left = draw3d.missing(f, tmp_path)
+    assert left == f[900:] and [x for n in range(6) for x in draw3d.part(left, n, 6)] == left

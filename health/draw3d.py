@@ -3,10 +3,11 @@ import sys
 import time
 from pathlib import Path
 
-from . import stage, timeline
+from . import timeline
 
 
 def run(jobs, out, scale=1.0, samples=8):
+    from . import stage          # bpy 는 그릴 때만 필요하다
     out.mkdir(parents=True, exist_ok=True)
     now, st = None, None
     for i, (k, kind, (view, cam, val)) in enumerate(jobs):
@@ -24,7 +25,14 @@ def run(jobs, out, scale=1.0, samples=8):
             print(f"{i + 1}/{len(jobs)} {view} {time.time() - a:.1f}초", flush=True)
 
 
+def missing(f, out):
+    return [x for x in f if not (out / f"{x[0]}.webp").exists()]
+
+
+def part(f, n, m):
+    return f[len(f) * n // m:len(f) * (n + 1) // m]
+
+
 if __name__ == "__main__":
     name, n, m = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
-    f = timeline.frames(name)
-    run(f[len(f) * n // m:len(f) * (n + 1) // m], Path("out/3d") / name, float(sys.argv[4]) if len(sys.argv) > 4 else 1.0)
+    run(part(missing(timeline.frames(name), Path("out/3d") / name), n, m), Path("out/3d") / name, float(sys.argv[4]) if len(sys.argv) > 4 else 1.0)
