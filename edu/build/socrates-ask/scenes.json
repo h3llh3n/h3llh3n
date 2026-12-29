@@ -1,0 +1,797 @@
+[
+  {
+    "scene_id": "S01",
+    "start": 0.0,
+    "narration": "안녕하세요! 저는 쏘쏘예요. 오늘은 옛날 그리스로 왔어요. 질문을 멈추지 않는 사람, 철학자 소크라테스가 있네요! 그는 왜 자꾸 물어봤을까요? 세 가지 비밀을 찾아봐요!",
+    "visual_description": "그리스 기둥 앞에 소크라테스가 걸어 나오고 물음표 말풍선이 잇달아 뜬다.",
+    "motion": [
+      "walk",
+      "bubble",
+      "count"
+    ],
+    "duration_sec": 18.6,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "part": "intro",
+    "lines": [
+      {
+        "text": "안녕하세요! 저는 쏘쏘예요.",
+        "at": 0.7,
+        "dur": 2.767,
+        "voice": false
+      },
+      {
+        "text": "오늘은 옛날 그리스로 왔어요.",
+        "at": 3.747,
+        "dur": 2.767,
+        "voice": false
+      },
+      {
+        "text": "질문을 멈추지 않는 사람,",
+        "at": 6.793,
+        "dur": 2.433,
+        "voice": false
+      },
+      {
+        "text": "철학자 소크라테스가 있네요!",
+        "at": 9.507,
+        "dur": 2.767,
+        "voice": false
+      },
+      {
+        "text": "그는 왜 자꾸 물어봤을까요?",
+        "at": 12.553,
+        "dur": 2.6,
+        "voice": false
+      },
+      {
+        "text": "세 가지 비밀을 찾아봐요!",
+        "at": 15.433,
+        "dur": 2.433,
+        "voice": false
+      }
+    ]
+  },
+  {
+    "scene_id": "S02",
+    "start": 18.6,
+    "narration": "첫 번째 비밀은 '모름'이에요. 플라톤의 글을 보면, 소크라테스는 이렇게 여겼어요. 나는 모른다는 걸 알아. 모르는 게 부끄러운 걸까요? 이걸 무지의 자각이라고 해요.",
+    "visual_description": "소크라테스의 생각 풍선에 물음표가 떠오르고 용어 카드가 나온다.",
+    "motion": [
+      "thought",
+      "flip",
+      "glow"
+    ],
+    "duration_sec": 18.9,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R1",
+      "R2"
+    ],
+    "part": "question",
+    "lines": [
+      {
+        "text": "첫 번째 비밀은 '모름'이에요.",
+        "at": 0.7,
+        "dur": 2.933,
+        "voice": false
+      },
+      {
+        "text": "플라톤의 글을 보면,",
+        "at": 3.913,
+        "dur": 2.4,
+        "voice": false
+      },
+      {
+        "text": "소크라테스는 이렇게 여겼어요.",
+        "at": 6.593,
+        "dur": 2.933,
+        "voice": false
+      },
+      {
+        "text": "나는 모른다는 걸 알아.",
+        "at": 9.807,
+        "dur": 2.4,
+        "voice": false
+      },
+      {
+        "text": "모르는 게 부끄러운 걸까요?",
+        "at": 12.487,
+        "dur": 2.6,
+        "voice": false
+      },
+      {
+        "text": "이걸 무지의 자각이라고 해요.",
+        "at": 15.367,
+        "dur": 2.767,
+        "voice": false
+      }
+    ]
+  },
+  {
+    "scene_id": "S03",
+    "start": 37.5,
+    "narration": "탐험가의 지도를 떠올려 봐요. 지도에 하얀 빈칸이 있어요. 빈칸은 아직 모르는 곳이죠. 빈칸이 보여야 탐험을 떠나요. 무지의 자각도 이와 같아요. 내 생각의 빈칸을 찾는 거예요.",
+    "visual_description": "지도가 펼쳐지고 하얀 빈칸이 깜빡인 뒤 깃발이 그곳까지 길을 낸다.",
+    "motion": [
+      "unroll",
+      "blink",
+      "travel"
+    ],
+    "duration_sec": 18.9333,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R1",
+      "R2"
+    ],
+    "part": "metaphor",
+    "lines": [
+      {
+        "text": "탐험가의 지도를 떠올려 봐요.",
+        "at": 0.7,
+        "dur": 2.767,
+        "voice": false
+      },
+      {
+        "text": "지도에 하얀 빈칸이 있어요.",
+        "at": 3.747,
+        "dur": 2.6,
+        "voice": false
+      },
+      {
+        "text": "빈칸은 아직 모르는 곳이죠.",
+        "at": 6.627,
+        "dur": 2.6,
+        "voice": false
+      },
+      {
+        "text": "빈칸이 보여야 탐험을 떠나요.",
+        "at": 9.507,
+        "dur": 2.767,
+        "voice": false
+      },
+      {
+        "text": "무지의 자각도 이와 같아요.",
+        "at": 12.553,
+        "dur": 2.6,
+        "voice": false
+      },
+      {
+        "text": "내 생각의 빈칸을 찾는 거예요.",
+        "at": 15.433,
+        "dur": 2.767,
+        "voice": false
+      }
+    ]
+  },
+  {
+    "scene_id": "S04",
+    "start": 56.4333,
+    "narration": "소크라테스는 아테네에 살았어요. 직접 쓴 책은 남기지 않았대요. 제자 플라톤의 글로 알려졌죠. 글 속에서 그는 자꾸 물어봐요. 모른다는 걸 알아야, 묻고 배울 수 있으니까요.",
+    "visual_description": "빈 책 옆에 플라톤이 글을 쓰고, 모름과 질문과 배움이 화살표로 이어진다.",
+    "motion": [
+      "fade",
+      "write",
+      "chain"
+    ],
+    "duration_sec": 19.0667,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R1",
+      "R2",
+      "R3"
+    ],
+    "part": "explain",
+    "lines": [
+      {
+        "text": "소크라테스는 아테네에 살았어요.",
+        "at": 0.7,
+        "dur": 3.1,
+        "voice": false
+      },
+      {
+        "text": "직접 쓴 책은 남기지 않았대요.",
+        "at": 4.08,
+        "dur": 2.767,
+        "voice": false
+      },
+      {
+        "text": "제자 플라톤의 글로 알려졌죠.",
+        "at": 7.127,
+        "dur": 2.767,
+        "voice": false
+      },
+      {
+        "text": "글 속에서 그는 자꾸 물어봐요.",
+        "at": 10.173,
+        "dur": 2.767,
+        "voice": false
+      },
+      {
+        "text": "모른다는 걸 알아야,",
+        "at": 13.22,
+        "dur": 2.4,
+        "voice": false
+      },
+      {
+        "text": "묻고 배울 수 있으니까요.",
+        "at": 15.9,
+        "dur": 2.433,
+        "voice": false
+      }
+    ]
+  },
+  {
+    "scene_id": "S05",
+    "start": 75.5,
+    "narration": "한 줄 퀴즈 나갑니다! 바다가 왜 짠지 물어봤어요. 별이는 다 알아! 달이는 몰라! 누가 먼저 질문을 할까요? 정답은, 달이예요! 모르는 걸 알면 물을 수 있죠.",
+    "visual_description": "두 친구가 바다 앞에서 서로 다른 말을 하고, 정답인 친구가 뛰어오른다.",
+    "motion": [
+      "side",
+      "think",
+      "jump"
+    ],
+    "duration_sec": 19.9667,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R1",
+      "R2"
+    ],
+    "part": "quiz",
+    "lines": [
+      {
+        "text": "한 줄 퀴즈 나갑니다!",
+        "at": 0.7,
+        "dur": 2.4,
+        "voice": false
+      },
+      {
+        "text": "바다가 왜 짠지 물어봤어요.",
+        "at": 3.38,
+        "dur": 2.6,
+        "voice": false
+      },
+      {
+        "text": "별이는 다 알아! 달이는 몰라!",
+        "at": 6.26,
+        "dur": 2.767,
+        "voice": false
+      },
+      {
+        "text": "누가 먼저 질문을 할까요?",
+        "at": 9.307,
+        "dur": 2.433,
+        "voice": false
+      },
+      {
+        "text": "정답은, 달이예요!",
+        "at": 13.94,
+        "dur": 2.4,
+        "voice": false
+      },
+      {
+        "text": "모르는 걸 알면 물을 수 있죠.",
+        "at": 16.62,
+        "dur": 2.6,
+        "voice": false
+      }
+    ]
+  },
+  {
+    "scene_id": "S06",
+    "start": 95.4667,
+    "narration": "두 번째 비밀은 대화예요. 친구란 무엇일까요? 같이 노는 사람이라고요? 멀리 살아 못 놀면 어때요? 그래도 친구일 수 있죠. 이런 대화가 문답법이에요.",
+    "visual_description": "말풍선이 좌우에서 번갈아 쌓이고 용어 카드가 나온다.",
+    "motion": [
+      "chat",
+      "stack",
+      "reveal"
+    ],
+    "duration_sec": 17.5333,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R2",
+      "R4"
+    ],
+    "part": "question",
+    "lines": [
+      {
+        "text": "두 번째 비밀은 대화예요.",
+        "at": 0.7,
+        "dur": 2.433,
+        "voice": false
+      },
+      {
+        "text": "친구란 무엇일까요?",
+        "at": 3.413,
+        "dur": 2.4,
+        "voice": false
+      },
+      {
+        "text": "같이 노는 사람이라고요?",
+        "at": 6.093,
+        "dur": 2.433,
+        "voice": false
+      },
+      {
+        "text": "멀리 살아 못 놀면 어때요?",
+        "at": 8.807,
+        "dur": 2.433,
+        "voice": false
+      },
+      {
+        "text": "그래도 친구일 수 있죠.",
+        "at": 11.52,
+        "dur": 2.4,
+        "voice": false
+      },
+      {
+        "text": "이런 대화가 문답법이에요.",
+        "at": 14.2,
+        "dur": 2.6,
+        "voice": false
+      }
+    ]
+  },
+  {
+    "scene_id": "S07",
+    "start": 113.0,
+    "narration": "모래밭에 보물이 묻혀 있어요. 한 삽 뜨면 조금 깊어지고, 또 한 삽 뜨면 더 깊어져요. 문답법에선 질문이 삽이에요. 물을 때마다 생각이 깊어지죠. 반짝이는 생각도 찾게 돼요!",
+    "visual_description": "삽이 모래를 뜰 때마다 구덩이가 깊어지고 보물 상자가 드러난다.",
+    "motion": [
+      "dig",
+      "deepen",
+      "shine"
+    ],
+    "duration_sec": 18.6333,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R2",
+      "R4",
+      "R5"
+    ],
+    "part": "metaphor",
+    "lines": [
+      {
+        "text": "모래밭에 보물이 묻혀 있어요.",
+        "at": 0.7,
+        "dur": 2.767,
+        "voice": false
+      },
+      {
+        "text": "한 삽 뜨면 조금 깊어지고,",
+        "at": 3.747,
+        "dur": 2.433,
+        "voice": false
+      },
+      {
+        "text": "또 한 삽 뜨면 더 깊어져요.",
+        "at": 6.46,
+        "dur": 2.433,
+        "voice": false
+      },
+      {
+        "text": "문답법에선 질문이 삽이에요.",
+        "at": 9.173,
+        "dur": 2.767,
+        "voice": false
+      },
+      {
+        "text": "물을 때마다 생각이 깊어지죠.",
+        "at": 12.22,
+        "dur": 2.767,
+        "voice": false
+      },
+      {
+        "text": "반짝이는 생각도 찾게 돼요!",
+        "at": 15.267,
+        "dur": 2.6,
+        "voice": false
+      }
+    ]
+  },
+  {
+    "scene_id": "S08",
+    "start": 131.6333,
+    "narration": "소크라테스는 답을 주기보다, 되묻고 또 되물었어요. 그는 자신을 산파에 빗댔어요. 산파는 아기 낳는 걸 돕는 분이죠. 그는 질문으로 도왔어요. 스스로 생각을 낳게 말이죠.",
+    "visual_description": "질문이 오가고, 친구 머리 위 생각 전구가 켜진다.",
+    "motion": [
+      "return",
+      "crack",
+      "hatch"
+    ],
+    "duration_sec": 18.7333,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R1",
+      "R2",
+      "R5"
+    ],
+    "part": "explain",
+    "lines": [
+      {
+        "text": "소크라테스는 답을 주기보다,",
+        "at": 0.7,
+        "dur": 2.767,
+        "voice": false
+      },
+      {
+        "text": "되묻고 또 되물었어요.",
+        "at": 3.747,
+        "dur": 2.4,
+        "voice": false
+      },
+      {
+        "text": "그는 자신을 산파에 빗댔어요.",
+        "at": 6.427,
+        "dur": 2.767,
+        "voice": false
+      },
+      {
+        "text": "산파는 아기 낳는 걸 돕는 분이죠.",
+        "at": 9.473,
+        "dur": 2.933,
+        "voice": false
+      },
+      {
+        "text": "그는 질문으로 도왔어요.",
+        "at": 12.687,
+        "dur": 2.433,
+        "voice": false
+      },
+      {
+        "text": "스스로 생각을 낳게 말이죠.",
+        "at": 15.4,
+        "dur": 2.6,
+        "voice": false
+      }
+    ]
+  },
+  {
+    "scene_id": "S09",
+    "start": 150.3667,
+    "narration": "퀴즈! 친구는 비가 싫대요. 1번, 아니야. 비는 좋아! 2번, 왜 그렇게 생각해? 문답법은 몇 번일까요? 정답은, 2번이에요! 까닭을 물으면 생각이 열려요.",
+    "visual_description": "두 가지 대답 카드가 미끄러져 들어오고 2번에 동그라미가 그려진다.",
+    "motion": [
+      "slide",
+      "think",
+      "stamp"
+    ],
+    "duration_sec": 19.9667,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R2",
+      "R4"
+    ],
+    "part": "quiz",
+    "lines": [
+      {
+        "text": "퀴즈! 친구는 비가 싫대요.",
+        "at": 0.7,
+        "dur": 2.6,
+        "voice": false
+      },
+      {
+        "text": "1번, 아니야. 비는 좋아!",
+        "at": 3.58,
+        "dur": 2.6,
+        "voice": false
+      },
+      {
+        "text": "2번, 왜 그렇게 생각해?",
+        "at": 6.46,
+        "dur": 2.433,
+        "voice": false
+      },
+      {
+        "text": "문답법은 몇 번일까요?",
+        "at": 9.173,
+        "dur": 2.4,
+        "voice": false
+      },
+      {
+        "text": "정답은, 2번이에요!",
+        "at": 13.773,
+        "dur": 2.4,
+        "voice": false
+      },
+      {
+        "text": "까닭을 물으면 생각이 열려요.",
+        "at": 16.453,
+        "dur": 2.767,
+        "voice": false
+      }
+    ]
+  },
+  {
+    "scene_id": "S10",
+    "start": 170.3333,
+    "narration": "마지막 비밀은 이 말 속에! 착한 일은 모두 칭찬받아! 정말 언제나 그럴까요? 몰래 쓰레기를 주웠다면요? 아무도 못 봐서 칭찬이 없죠. 이런 예를 반례라고 해요.",
+    "visual_description": "칭찬 별이 붙은 말풍선 뒤, 아이가 몰래 쓰레기를 줍고 조명이 비춘다.",
+    "motion": [
+      "speak",
+      "sneak",
+      "spotlight"
+    ],
+    "duration_sec": 17.7333,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R6",
+      "R7"
+    ],
+    "part": "question",
+    "lines": [
+      {
+        "text": "마지막 비밀은 이 말 속에!",
+        "at": 0.7,
+        "dur": 2.433,
+        "voice": false
+      },
+      {
+        "text": "착한 일은 모두 칭찬받아!",
+        "at": 3.413,
+        "dur": 2.433,
+        "voice": false
+      },
+      {
+        "text": "정말 언제나 그럴까요?",
+        "at": 6.127,
+        "dur": 2.4,
+        "voice": false
+      },
+      {
+        "text": "몰래 쓰레기를 주웠다면요?",
+        "at": 8.807,
+        "dur": 2.6,
+        "voice": false
+      },
+      {
+        "text": "아무도 못 봐서 칭찬이 없죠.",
+        "at": 11.687,
+        "dur": 2.6,
+        "voice": false
+      },
+      {
+        "text": "이런 예를 반례라고 해요.",
+        "at": 14.567,
+        "dur": 2.433,
+        "voice": false
+      }
+    ]
+  },
+  {
+    "scene_id": "S11",
+    "start": 188.0667,
+    "narration": "커다란 풍선을 떠올려 봐요. 풍선에 '모두'라고 적혀 있어요. 반례는 작은 바늘이에요. 바늘 하나만 콕 닿아도, 커다란 풍선이 펑 터지죠! 반례도 하나면 충분해요.",
+    "visual_description": "'모두'라고 적힌 풍선이 부풀고 작은 바늘이 다가와 터뜨린다.",
+    "motion": [
+      "inflate",
+      "poke",
+      "burst"
+    ],
+    "duration_sec": 18.2667,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R6",
+      "R7",
+      "R8"
+    ],
+    "part": "metaphor",
+    "lines": [
+      {
+        "text": "커다란 풍선을 떠올려 봐요.",
+        "at": 0.7,
+        "dur": 2.6,
+        "voice": false
+      },
+      {
+        "text": "풍선에 '모두'라고 적혀 있어요.",
+        "at": 3.58,
+        "dur": 3.1,
+        "voice": false
+      },
+      {
+        "text": "반례는 작은 바늘이에요.",
+        "at": 6.96,
+        "dur": 2.433,
+        "voice": false
+      },
+      {
+        "text": "바늘 하나만 콕 닿아도,",
+        "at": 9.673,
+        "dur": 2.4,
+        "voice": false
+      },
+      {
+        "text": "커다란 풍선이 펑 터지죠!",
+        "at": 12.353,
+        "dur": 2.433,
+        "voice": false
+      },
+      {
+        "text": "반례도 하나면 충분해요.",
+        "at": 15.067,
+        "dur": 2.433,
+        "voice": false
+      }
+    ]
+  },
+  {
+    "scene_id": "S12",
+    "start": 206.3333,
+    "narration": "맞는 예가 백 개 있어도, 모두 그렇다고는 못 해요. 안 맞는 예가 하나 나오면, 모두라는 말은 틀린 거예요. 그럼 말을 고치면 돼요. 모두 대신 '어떤'이라고요!",
+    "visual_description": "맞음 표시가 가득 찬 판에 아님 표시 하나가 생기고 낱말 카드가 바뀐다.",
+    "motion": [
+      "fill",
+      "cross",
+      "swap"
+    ],
+    "duration_sec": 17.9,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R6",
+      "R7",
+      "R8"
+    ],
+    "part": "explain",
+    "lines": [
+      {
+        "text": "맞는 예가 백 개 있어도,",
+        "at": 0.7,
+        "dur": 2.4,
+        "voice": false
+      },
+      {
+        "text": "모두 그렇다고는 못 해요.",
+        "at": 3.38,
+        "dur": 2.433,
+        "voice": false
+      },
+      {
+        "text": "안 맞는 예가 하나 나오면,",
+        "at": 6.093,
+        "dur": 2.433,
+        "voice": false
+      },
+      {
+        "text": "모두라는 말은 틀린 거예요.",
+        "at": 8.807,
+        "dur": 2.6,
+        "voice": false
+      },
+      {
+        "text": "그럼 말을 고치면 돼요.",
+        "at": 11.687,
+        "dur": 2.4,
+        "voice": false
+      },
+      {
+        "text": "모두 대신 '어떤'이라고요!",
+        "at": 14.367,
+        "dur": 2.767,
+        "voice": false
+      }
+    ]
+  },
+  {
+    "scene_id": "S13",
+    "start": 224.2333,
+    "narration": "마지막 한 줄 퀴즈! 바퀴가 있으면 모두 탈것이다. 이 말의 반례는 뭘까요? 자전거? 아니면 여행 가방? 정답은, 여행 가방이에요! 바퀴는 있지만 짐을 담죠.",
+    "visual_description": "자전거와 여행 가방이 굴러 들어오고 가방이 정답으로 커진다.",
+    "motion": [
+      "roll",
+      "think",
+      "spin"
+    ],
+    "duration_sec": 19.9667,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R6",
+      "R7"
+    ],
+    "part": "quiz",
+    "lines": [
+      {
+        "text": "마지막 한 줄 퀴즈!",
+        "at": 0.7,
+        "dur": 2.4,
+        "voice": false
+      },
+      {
+        "text": "바퀴가 있으면 모두 탈것이다.",
+        "at": 3.38,
+        "dur": 2.767,
+        "voice": false
+      },
+      {
+        "text": "이 말의 반례는 뭘까요?",
+        "at": 6.427,
+        "dur": 2.4,
+        "voice": false
+      },
+      {
+        "text": "자전거? 아니면 여행 가방?",
+        "at": 9.107,
+        "dur": 2.6,
+        "voice": false
+      },
+      {
+        "text": "정답은, 여행 가방이에요!",
+        "at": 13.907,
+        "dur": 2.6,
+        "voice": false
+      },
+      {
+        "text": "바퀴는 있지만 짐을 담죠.",
+        "at": 16.787,
+        "dur": 2.433,
+        "voice": false
+      }
+    ]
+  },
+  {
+    "scene_id": "S14",
+    "start": 244.2,
+    "narration": "세 가지 비밀, 다시 볼까요? 무지의 자각은 빈칸 찾기! 문답법은 질문으로 깊이 파기! 반례는 하나면 충분해요! 질문은 생각을 키워 줘요. 쏘쏘와 또 쉽게 배워 봐요!",
+    "visual_description": "지도, 삽, 풍선이 차례로 나오고 색종이가 내린다.",
+    "motion": [
+      "carousel",
+      "confetti",
+      "wave"
+    ],
+    "duration_sec": 17.9333,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R1",
+      "R2",
+      "R4",
+      "R6",
+      "R7",
+      "R8"
+    ],
+    "part": "outro",
+    "lines": [
+      {
+        "text": "세 가지 비밀, 다시 볼까요?",
+        "at": 0.7,
+        "dur": 2.6,
+        "voice": false
+      },
+      {
+        "text": "무지의 자각은 빈칸 찾기!",
+        "at": 3.58,
+        "dur": 2.433,
+        "voice": false
+      },
+      {
+        "text": "문답법은 질문으로 깊이 파기!",
+        "at": 6.293,
+        "dur": 2.767,
+        "voice": false
+      },
+      {
+        "text": "반례는 하나면 충분해요!",
+        "at": 9.34,
+        "dur": 2.433,
+        "voice": false
+      },
+      {
+        "text": "질문은 생각을 키워 줘요.",
+        "at": 12.053,
+        "dur": 2.433,
+        "voice": false
+      },
+      {
+        "text": "쏘쏘와 또 쉽게 배워 봐요!",
+        "at": 14.767,
+        "dur": 2.433,
+        "voice": false
+      }
+    ]
+  }
+]
