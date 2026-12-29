@@ -13,6 +13,14 @@ OUT = Path("out/mystery")
 LEAD, GAP, TAIL, HUSH = .7, .42, .8, .75            # HUSH: 핵심 사실 앞의 침묵
 
 
+def art_of(sid):
+    """그림 모듈. 다른 언어판은 원래 그림에 화면 글자만 바꿔 쓴다"""
+    story = importlib.import_module(f"mystery.stories.{sid}")
+    LANG.clear()
+    if getattr(story, "LANG", "ko") != "ko": LANG.update(text=story.TEXT, rules=story.RULES)
+    return importlib.import_module(f"mystery.stories.{getattr(story, 'ART', sid)}_art")
+
+
 class Lines:
     """문장 시각. s(i) 지난 초, q(i, d) 진행(0~1), d(i) 길이"""
     def __init__(self, sc, t):
@@ -26,7 +34,7 @@ class Lines:
 
 def seconds(text, sid):
     p = voice.path(text, sid)
-    return len(voice.read(p)) / voice.tts.SR if p.exists() else len(re.sub(r"\W", "", text)) / 5.6 + .4
+    return len(voice.read(p)) / voice.tts.SR if p.exists() else len(re.sub(r"\W", "", text)) / (5.6 if re.search("[가-힣]", text) else 13) + .4
 
 
 def plan(sid):
@@ -74,7 +82,7 @@ def frame(art, sc, t, first=False, last=False):
 
 def render(a):
     sid, k, f0, f1 = a
-    scs = plan(sid); sc = scs[k]; art = importlib.import_module(f"mystery.stories.{sid}_art")
+    scs = plan(sid); sc = scs[k]; art = art_of(sid)
     o = OUT / f"{sid}_{k:02d}_{f0:05d}.mp4"
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-threads", "1", str(o)], stdin=subprocess.PIPE)
     for f in range(f0, f1): p.stdin.write(frame(art, sc, f / FPS, k == 0, k == len(scs) - 1).tobytes())
@@ -84,7 +92,7 @@ def render(a):
 
 def still(a):
     sid, k, t = a
-    im = skia.Image.fromarray(frame(importlib.import_module(f"mystery.stories.{sid}_art"), plan(sid)[k], t), colorType=skia.kRGBA_8888_ColorType)
+    im = skia.Image.fromarray(frame(art_of(sid), plan(sid)[k], t), colorType=skia.kRGBA_8888_ColorType)
     s = skia.Surface(640, 360); s.getCanvas().drawImageRect(im, skia.Rect(0, 0, W, H), skia.Rect(0, 0, 640, 360), skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear)); return s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)
 
 
@@ -118,7 +126,7 @@ def main(sid, join=False):
 
 
 def thumb(sid):
-    s = skia.Surface(W, H); c = s.getCanvas(); importlib.import_module(f"mystery.stories.{sid}_art").thumb(c); finish(c, 3)
+    s = skia.Surface(W, H); c = s.getCanvas(); art_of(sid).thumb(c); finish(c, 3)
     o = skia.Surface(1280, 720); o.getCanvas().drawImageRect(s.makeImageSnapshot(), skia.Rect(0, 0, W, H), skia.Rect(0, 0, 1280, 720), skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear))
     OUT.mkdir(parents=True, exist_ok=True); o.makeImageSnapshot().save(str(OUT / f"{sid}-thumb.jpg"), skia.kJPEG)
 

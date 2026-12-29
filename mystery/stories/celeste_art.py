@@ -9,13 +9,13 @@ STORM = ((0, "#070c10"), (.5, "#1a2b32"), (.65, "#2d444a"), (1, "#0a1418"))
 
 def stamp(c, a, b, t, k=1.):
     """왼쪽 아래 날짜와 장소. 타자기처럼"""
-    n = int(max(0, t) * 14)
+    a, b = tr(a)[0], tr(b)[0]; n = int(max(0, t) * 14)
     line(c, [(110, 838), (110, 838 + 78 * ease(t * 2))], BLOOD, 5, k)
     text(c, a[:n], 134, 868, 40, BONE, k, "l", 8); text(c, b[:max(0, n - len(a))], 134, 912, 28, "#b9c4bd", k, "l", 8)
 
 
 def tag(c, s, a=1.):
-    w = font(26).measureText(s)
+    s = tr(s)[0]; w = font(26).measureText(s)
     rect(c, W - 120 - w - 32, 146, w + 32, 44, "#000000", .55 * a, 4); c.drawRect(skia.Rect.MakeXYWH(W - 120 - w - 32, 146, w + 32, 44), stroke(AMBER, 1.5, .7 * a))
     text(c, s, W - 136, 177, 26, AMBER, a, "r")
 
@@ -246,7 +246,7 @@ def log(c, t, L):
             x = np.arange(a, b, 4.); u = x + 300 * i; line(c, list(zip(x, -210 + i * 132 + 13 * np.sin(u / 7) * np.sin(u / 23) + 6 * np.sin(u / 4.1))), "#3a2818", 3.4, .8)
     for i, (d, s) in list(enumerate(WRITE))[2:]:
         n = int(max(0, (L.s(1) + .1) * 16))
-        q = (d + "   " + s)[:n]; text(c, q, -700, -196 + i * 132, 44, "#7a1c14" if i == 2 else "#3a2818", 1, "l")
+        q = (tr(d)[0] + "   " + tr(s)[0])[:n]; text(c, q, -700, -196 + i * 132, 44, "#7a1c14" if i == 2 else "#3a2818", 1, "l")
     if L.s(1) > 1.2: u = L.q(1, 2.4); line(c, [(-705, 92), (-705 + 300 * ease((L.s(1) - 1.2) / .8), 88)], BLOOD, 6, .9)
     c.restore(); c.restore()
     glow(c, 330, 250, 520 + 18 * sin(t * 9), AMBER, .35)

@@ -88,12 +88,13 @@ def base():
     return decode(json.loads(Path(__file__).with_name("my_voice_base.json").read_text("utf-8"))[BASE])
 
 
-def apply(x, sr):
+def apply(x, sr, src=None):
+    """src: 바탕 목소리의 음색. 없으면 한국어 바탕 목소리"""
     import torch
     g = lambda v: torch.from_numpy(v.copy())[None, :, None]
     s = spec(resample(x, sr, SR))
     with torch.no_grad():
-        y = model().voice_conversion(s, torch.LongTensor([s.size(-1)]), sid_src=g(base()), sid_tgt=g(decode(os.environ["MY_VOICE"])), tau=.3)[0][0, 0].numpy()
+        y = model().voice_conversion(s, torch.LongTensor([s.size(-1)]), sid_src=g(base() if src is None else src), sid_tgt=g(decode(os.environ["MY_VOICE"])), tau=.3)[0][0, 0].numpy()
     y = resample(y, SR, sr)
     rms = lambda a: np.sqrt((a ** 2).mean()) + 1e-9
     y *= rms(x) / rms(y)                        # 원래 내레이션과 같은 크기로

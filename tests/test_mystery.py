@@ -1,4 +1,3 @@
-import importlib
 import re
 from pathlib import Path
 
@@ -13,18 +12,29 @@ STORIES = [p.stem for p in Path("mystery/stories").glob("*.py") if p.stem != "__
 
 @pytest.mark.parametrize("sid", STORIES)
 def test_story(sid):
-    art, scs = importlib.import_module(f"mystery.stories.{sid}_art"), make.plan(sid)
+    art, scs = make.art_of(sid), make.plan(sid)
     assert all(voice.path(x, sid).exists() for s in scs for x in s["lines"])
     assert {s["name"] for s in scs} <= set(art.SCENES) and all(art.MOOD[s["name"]] in music.MOODS for s in scs)
     keys = [s["start"] + a for s in scs for x, a in zip(s["lines"], s["at"]) if x.startswith("*")]
     assert keys and np.diff(keys).min() > 8                  # 소름 돋는 음악은 아껴 쓴다
     at = {s["name"]: s for s in scs}
     assert all(i < len(at[n]["at"]) and k for n, i, _, k in art.EVENTS)
-    doc = Path(f"docs/mystery-{sid}.md").read_text("utf-8")
+    doc = Path(f"docs/mystery-{sid.removesuffix('_en')}.md").read_text("utf-8")
     assert len(set(re.findall(r"https://[^)\s]+", doc))) >= 5
     for s in scs:
         im = make.frame(art, s, s["at"][-1] + .5)
         assert im.shape == (1080, 1920, 4) and im[..., :3].std() > 3
+
+
+def test_english_matches_korean():
+    ko, en = voice.script("celeste"), voice.story("celeste_en")
+    assert [(n, len(x), [y[0] == "*" for y in x]) for n, x in ko] == [(n, len(x), [y[0] == "*" for y in x]) for n, x in en.SCENES]
+    make.art_of("celeste_en")
+    for q in re.findall(r'(?<![f"])"([^"\n]*[가-힣][^"\n]*)"(?!")', Path("mystery/stories/celeste_art.py").read_text("utf-8")):
+        assert not re.search("[가-힣]", make.tr(q)[0])
+    assert all(make.font(41).measureText(x.lstrip("*")) < 1700 for _, ls in en.SCENES for x in ls)
+    make.art_of("celeste")
+    assert make.tr("뉴욕") == ("뉴욕", 1)
 
 
 def test_never_auto_uploaded():

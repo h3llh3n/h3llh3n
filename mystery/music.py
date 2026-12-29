@@ -126,8 +126,8 @@ def one(kind, seed=0):
 
 
 def mix(sid, scs, total, path):
-    import importlib
-    art = importlib.import_module(f"mystery.stories.{sid}_art")
+    from .make import art_of
+    art = art_of(sid)
     n = int(total * SR); v, gate, duck = np.zeros(n), np.zeros(n), np.ones(n); m, a, s2, fx = (np.zeros((2, n)) for _ in range(4))
 
     def put(b, x, t, vol=1.):

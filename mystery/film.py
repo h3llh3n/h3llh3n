@@ -1,6 +1,7 @@
 """다큐멘터리 화면 도구: 빛과 그림자로 그리는 배경, 바다, 배, 사람. 모두 코드로 새로 그린다."""
 import json
 import math
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -81,7 +82,21 @@ def face(): return skia.Typeface.MakeFromFile(str(ROOT / "shorts_factory/assets/
 def font(s): f = skia.Font(face(), s); f.setSubpixel(True); return f
 
 
+LANG = {}                                           # 다른 언어판이면 {"text": 화면 글자, "rules": 숫자가 든 글자}
+
+
+def tr(s):
+    """화면 글자를 그 언어로 바꾼다. (글, 크기 배율)"""
+    if not LANG or not re.search("[가-힣]", s): return s, 1
+    if s in LANG["text"]:
+        v = LANG["text"][s]; return v if isinstance(v, tuple) else (v, 1)
+    for p, q in LANG["rules"]:
+        if re.fullmatch(p, s): return re.sub(p, q, s), 1
+    raise KeyError(f"번역이 없는 화면 글자: {s}")
+
+
 def text(c, s, x, y, size, col=BONE, a=1.0, align="c", shadow=0, track=0, blur=0):
+    s, k = tr(s); size *= k
     f = font(size)
     ws = [f.measureText(ch) + track for ch in s] if track else None
     w = sum(ws) - track if track else f.measureText(s)

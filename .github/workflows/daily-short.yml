@@ -184,7 +184,7 @@ jobs:
           MY_VOICE: ${{ secrets.MY_VOICE }}
         run: |
           for v in $EDU_VIDEO; do python -m mystery.voice $v; done
-          git add mystery/voice
+          mkdir -p mystery/samples; git add mystery/voice mystery/samples
           git diff --cached --quiet || { git commit -qm "chore: mystery narration"; .github/push.sh; }
       - name: 음성 만들기
         if: inputs.edu == 'voice'
