@@ -23,7 +23,11 @@
     "at": "2026-12-27T20:01:59+00:00"
   },
   "socrates-ask": {
-    "status": "uploading",
-    "at": "2026-12-29T00:59:38+00:00"
+    "video_id": "WsjN5Vq_g8s",
+    "privacy": "private",
+    "publish_at": "2026-12-29T23:00:00Z",
+    "status": "published",
+    "thumbnail": "ok",
+    "at": "2026-12-29T00:59:44+00:00"
   }
 }

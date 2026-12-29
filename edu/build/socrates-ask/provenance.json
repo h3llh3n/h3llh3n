@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-29T00:54:55+00:00",
+  "at": "2026-12-29T00:59:37+00:00",
   "video": "socrates-ask",
   "input_sha256": {
     "concepts.json": "edda063bbe290ada03fcd3ed011a859d25a5480ee01af7e45676ea44d27ff8e6",
@@ -203,8 +203,8 @@
     "standing_instruction": true,
     "subject_sha256": "a7116267614235be6f5283f83ba26fd7f718e161eb500c197abb448ac6a719ed",
     "ok": true,
-    "at": "2026-12-29T00:54:55+00:00"
+    "at": "2026-12-29T00:59:37+00:00"
   },
   "original_material_used": false,
-  "final_sha256": "adf9c09e5a6c1b24b1d46d9ad7680d43b2808080472c0c92af5b5026d2ad0621"
+  "final_sha256": "fb81a7e5d6dd7e101640f5eb30b72108969116d2c3ce2799a20889c310fe109d"
 }
