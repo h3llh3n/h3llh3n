@@ -1,0 +1,439 @@
+{
+  "id": "socrates-ask",
+  "title": "소크라테스는 왜 자꾸 물어봤을까?",
+  "author": "AI 가 대화에서 작성",
+  "metaphors": {
+    "무지의 자각": "탐험가의 지도에 남은 하얀 빈칸",
+    "문답법": "보물이 묻힌 모래밭을 한 삽씩 파는 일",
+    "반례": "'모두'라고 적힌 커다란 풍선을 터뜨리는 작은 바늘"
+  },
+  "examples": [
+    "바다가 왜 짠지 다 안다는 별이와 모르겠다는 달이",
+    "친구란 무엇인지 묻고 되묻기",
+    "비 오는 날이 싫다는 친구에게 까닭 묻기",
+    "아무도 모르게 쓰레기를 주운 일",
+    "바퀴가 있지만 탈것이 아닌 여행 가방"
+  ],
+  "info": {
+    "opening": "질문을 멈추지 않은 철학자",
+    "summary": "소크라테스는 왜 답 대신 질문을 했을까요? 부엉이 쏘쏘와 함께 무지의 자각, 문답법, 반례를 쉽게 알아봐요.",
+    "note": "소크라테스는 직접 쓴 책을 남기지 않아서, 플라톤 등 다른 사람의 글로 알려져 있어요. 실제 모습과 다를 수 있어요.",
+    "tags": [
+      "철학교육",
+      "어린이철학",
+      "소크라테스",
+      "문답법",
+      "생각하는 힘"
+    ]
+  },
+  "thumb": [
+    "소크라테스는",
+    "왜 자꾸",
+    "물어봤을까?"
+  ],
+  "segments": [
+    {
+      "scene_id": "S01",
+      "concept_id": "C1",
+      "part": "intro",
+      "claims": [
+        "C1.F1",
+        "C2.definition"
+      ],
+      "motion": [
+        "walk",
+        "bubble",
+        "count"
+      ],
+      "visual_description": "그리스 기둥 앞에 소크라테스가 걸어 나오고 물음표 말풍선이 잇달아 뜬다.",
+      "sentences": [
+        "안녕하세요! 저는 쏘쏘예요.",
+        "오늘은 옛날 그리스로 왔어요.",
+        "질문을 멈추지 않는 사람,",
+        "철학자 소크라테스가 있네요!",
+        "그는 왜 자꾸 물어봤을까요?",
+        "세 가지 비밀을 찾아봐요!"
+      ],
+      "reference_ids": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S02",
+      "concept_id": "C1",
+      "part": "question",
+      "claims": [
+        "C1.definition"
+      ],
+      "motion": [
+        "thought",
+        "flip",
+        "glow"
+      ],
+      "visual_description": "소크라테스의 생각 풍선에 물음표가 떠오르고 용어 카드가 나온다.",
+      "sentences": [
+        "첫 번째 비밀은 '모름'이에요.",
+        "플라톤의 글을 보면,",
+        "소크라테스는 이렇게 여겼어요.",
+        "나는 모른다는 걸 알아.",
+        "모르는 게 부끄러운 걸까요?",
+        "이걸 무지의 자각이라고 해요."
+      ],
+      "reference_ids": [
+        "R1",
+        "R2"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S03",
+      "concept_id": "C1",
+      "part": "metaphor",
+      "claims": [
+        "C1.definition"
+      ],
+      "motion": [
+        "unroll",
+        "blink",
+        "travel"
+      ],
+      "visual_description": "지도가 펼쳐지고 하얀 빈칸이 깜빡인 뒤 깃발이 그곳까지 길을 낸다.",
+      "sentences": [
+        "탐험가의 지도를 떠올려 봐요.",
+        "지도에 하얀 빈칸이 있어요.",
+        "빈칸은 아직 모르는 곳이죠.",
+        "빈칸이 보여야 탐험을 떠나요.",
+        "무지의 자각도 이와 같아요.",
+        "내 생각의 빈칸을 찾는 거예요."
+      ],
+      "reference_ids": [
+        "R1",
+        "R2"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S04",
+      "concept_id": "C1",
+      "part": "explain",
+      "claims": [
+        "C1.F1",
+        "C1.F2",
+        "C1.definition"
+      ],
+      "motion": [
+        "fade",
+        "write",
+        "chain"
+      ],
+      "visual_description": "빈 책 옆에 플라톤이 글을 쓰고, 모름과 질문과 배움이 화살표로 이어진다.",
+      "sentences": [
+        "소크라테스는 아테네에 살았어요.",
+        "직접 쓴 책은 남기지 않았대요.",
+        "제자 플라톤의 글로 알려졌죠.",
+        "글 속에서 그는 자꾸 물어봐요.",
+        "모른다는 걸 알아야,",
+        "묻고 배울 수 있으니까요."
+      ],
+      "reference_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S05",
+      "concept_id": "C1",
+      "part": "quiz",
+      "claims": [
+        "C1.definition"
+      ],
+      "motion": [
+        "side",
+        "think",
+        "jump"
+      ],
+      "visual_description": "두 친구가 바다 앞에서 서로 다른 말을 하고, 정답인 친구가 뛰어오른다.",
+      "sentences": [
+        "한 줄 퀴즈 나갑니다!",
+        "바다는 왜 짤까요?",
+        "별이는 벌써 다 안대요.",
+        "달이는 잘 모르겠대요.",
+        "누가 먼저 질문을 할까요?",
+        "정답은, 달이예요!",
+        "모르는 걸 알면 물을 수 있죠."
+      ],
+      "reference_ids": [
+        "R1",
+        "R2"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S06",
+      "concept_id": "C2",
+      "part": "question",
+      "claims": [
+        "C2.definition"
+      ],
+      "motion": [
+        "chat",
+        "stack",
+        "reveal"
+      ],
+      "visual_description": "말풍선이 좌우에서 번갈아 쌓이고 용어 카드가 나온다.",
+      "sentences": [
+        "두 번째 비밀은 대화예요.",
+        "친구란 무엇일까요?",
+        "같이 노는 사람이라고요?",
+        "멀리 살아 못 놀면 어때요?",
+        "그래도 친구일 수 있죠.",
+        "이렇게 묻고 답하는 방법을,",
+        "문답법이라고 해요."
+      ],
+      "reference_ids": [
+        "R2",
+        "R4"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S07",
+      "concept_id": "C2",
+      "part": "metaphor",
+      "claims": [
+        "C2.definition",
+        "C2.F2"
+      ],
+      "motion": [
+        "dig",
+        "deepen",
+        "shine"
+      ],
+      "visual_description": "삽이 모래를 뜰 때마다 구덩이가 깊어지고 보물 상자가 드러난다.",
+      "sentences": [
+        "모래밭에 보물이 묻혀 있어요.",
+        "한 삽 뜨면 조금 깊어지고,",
+        "또 한 삽 뜨면 더 깊어져요.",
+        "문답법에선 질문이 삽이에요.",
+        "물을 때마다 생각이 깊어지죠.",
+        "반짝이는 생각도 찾게 돼요!"
+      ],
+      "reference_ids": [
+        "R2",
+        "R4",
+        "R5"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S08",
+      "concept_id": "C2",
+      "part": "explain",
+      "claims": [
+        "C2.F1",
+        "C2.F2"
+      ],
+      "motion": [
+        "return",
+        "crack",
+        "hatch"
+      ],
+      "visual_description": "질문이 오가고, 친구 머리 위 생각 전구가 켜진다.",
+      "sentences": [
+        "소크라테스는 답을 주기보다,",
+        "되묻고 또 되물었어요.",
+        "그는 자신을 산파에 빗댔어요.",
+        "산파는 아기 낳는 걸 돕는 분이죠.",
+        "그는 질문으로 도왔어요.",
+        "스스로 생각을 낳게 말이죠."
+      ],
+      "reference_ids": [
+        "R1",
+        "R2",
+        "R5"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S09",
+      "concept_id": "C2",
+      "part": "quiz",
+      "claims": [
+        "C2.definition"
+      ],
+      "motion": [
+        "slide",
+        "think",
+        "stamp"
+      ],
+      "visual_description": "두 가지 대답 카드가 미끄러져 들어오고 2번에 동그라미가 그려진다.",
+      "sentences": [
+        "한 줄 퀴즈, 두 번째!",
+        "친구가 비 오는 날이 싫대요.",
+        "1번, 아니야. 비는 좋은 거야!",
+        "2번, 왜 그렇게 생각해?",
+        "문답법은 몇 번일까요?",
+        "정답은, 2번이에요!",
+        "까닭을 물으면 생각이 열려요."
+      ],
+      "reference_ids": [
+        "R2",
+        "R4"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S10",
+      "concept_id": "C3",
+      "part": "question",
+      "claims": [
+        "C3.definition"
+      ],
+      "motion": [
+        "speak",
+        "sneak",
+        "spotlight"
+      ],
+      "visual_description": "칭찬 별이 붙은 말풍선 뒤, 아이가 몰래 쓰레기를 줍고 조명이 비춘다.",
+      "sentences": [
+        "이제 마지막 비밀이에요.",
+        "누가 이렇게 말했어요.",
+        "착한 일은 모두 칭찬받아!",
+        "정말 언제나 그럴까요?",
+        "몰래 쓰레기를 주웠다면요?",
+        "아무도 못 봐서 칭찬이 없죠.",
+        "이런 예를 반례라고 해요."
+      ],
+      "reference_ids": [
+        "R6",
+        "R7"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S11",
+      "concept_id": "C3",
+      "part": "metaphor",
+      "claims": [
+        "C3.definition",
+        "C3.F1"
+      ],
+      "motion": [
+        "inflate",
+        "poke",
+        "burst"
+      ],
+      "visual_description": "'모두'라고 적힌 풍선이 부풀고 작은 바늘이 다가와 터뜨린다.",
+      "sentences": [
+        "커다란 풍선을 떠올려 봐요.",
+        "풍선에 '모두'라고 적혀 있어요.",
+        "반례는 작은 바늘이에요.",
+        "바늘 하나만 콕 닿아도,",
+        "커다란 풍선이 펑 터지죠!",
+        "반례도 하나면 충분해요."
+      ],
+      "reference_ids": [
+        "R6",
+        "R7",
+        "R8"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S12",
+      "concept_id": "C3",
+      "part": "explain",
+      "claims": [
+        "C3.F1",
+        "C3.F2"
+      ],
+      "motion": [
+        "fill",
+        "cross",
+        "swap"
+      ],
+      "visual_description": "맞음 표시가 가득 찬 판에 아님 표시 하나가 생기고 낱말 카드가 바뀐다.",
+      "sentences": [
+        "맞는 예가 백 개 있어도,",
+        "모두 그렇다고는 못 해요.",
+        "안 맞는 예가 하나 나오면,",
+        "모두라는 말은 틀린 거예요.",
+        "그럼 말을 고치면 돼요.",
+        "모두 대신 '어떤'이라고요!"
+      ],
+      "reference_ids": [
+        "R6",
+        "R7",
+        "R8"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S13",
+      "concept_id": "C3",
+      "part": "quiz",
+      "claims": [
+        "C3.definition"
+      ],
+      "motion": [
+        "roll",
+        "think",
+        "spin"
+      ],
+      "visual_description": "자전거와 여행 가방이 굴러 들어오고 가방이 정답으로 커진다.",
+      "sentences": [
+        "마지막 한 줄 퀴즈!",
+        "바퀴가 있으면 모두 탈것이다.",
+        "이 말의 반례는 뭘까요?",
+        "자전거일까요, 여행 가방일까요?",
+        "정답은, 여행 가방이에요!",
+        "바퀴는 있지만 짐을 담죠."
+      ],
+      "reference_ids": [
+        "R6",
+        "R7"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S14",
+      "concept_id": "C2",
+      "part": "outro",
+      "claims": [
+        "C1.definition",
+        "C2.definition",
+        "C3.F1"
+      ],
+      "motion": [
+        "carousel",
+        "confetti",
+        "wave"
+      ],
+      "visual_description": "지도, 삽, 풍선이 차례로 나오고 색종이가 내린다.",
+      "sentences": [
+        "세 가지 비밀, 다시 볼까요?",
+        "무지의 자각은 빈칸 찾기!",
+        "문답법은 질문으로 깊이 파기!",
+        "반례는 하나면 충분해요!",
+        "질문은 생각을 키워 줘요.",
+        "쏘쏘와 또 쉽게 배워 봐요!"
+      ],
+      "reference_ids": [
+        "R1",
+        "R2",
+        "R4",
+        "R6",
+        "R7",
+        "R8"
+      ],
+      "review": []
+    }
+  ],
+  "prompt_version": "edu-script-1"
+}
