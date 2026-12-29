@@ -7,7 +7,7 @@ import pytest
 from longform import catalog
 from mystery import make, music, voice
 
-STORIES = [p.stem for p in Path("mystery/stories").glob("*.py") if p.stem != "__init__" and not p.stem.endswith("_art")]
+STORIES = [p.stem for p in Path("mystery/stories").glob("*.py") if p.stem != "__init__" and not p.stem.endswith(("_art", "_short"))]
 
 
 @pytest.mark.parametrize("sid", STORIES)
