@@ -6,6 +6,7 @@ import base64
 import hashlib
 import importlib
 import io
+import json
 import os
 import subprocess
 import sys
@@ -25,7 +26,7 @@ SAMPLE = "범인은, 눈에 보이지 않는 곳에 있었습니다. 오늘의 �
 
 
 def path(text, sid, lang="ko"):
-    voice = "my-voice/" + EN if lang == "en" else OLD.get(sid, "my-voice/" + my_voice.BASE)
+    voice = "my-voice/en-base/" + EN if lang == "en" else OLD.get(sid, "my-voice/" + my_voice.BASE)
     return ROOT / "voice" / sid / (hashlib.sha256(f"{voice}|{CFG['speaking_rate']}|{text}".encode()).hexdigest()[:16] + ".mp3")
 
 
@@ -62,6 +63,16 @@ def squeeze(x, longest=.6, keep=.5):
     return np.concatenate(out + [x[len(q) * n:]])
 
 
+def owner(x, sr):
+    """영어 바탕 목소리의 음색을 빼고 본인 음색을 입힌다. my_voice 는 한국어 바탕을 쓰므로 바탕만 바꿔 부른다 (값은 Google 기본 목소리에서 뽑은 것)"""
+    keep = my_voice.base
+    my_voice.base = lambda *a: my_voice.decode(json.loads(Path(__file__).with_name("voice_base.json").read_text("utf-8"))[EN])
+    try:
+        return my_voice.apply(x, sr)
+    finally:
+        my_voice.base = keep
+
+
 def english(text):
     """영어 문장. 한국어 전용인 tts.synthesize 대신 같은 방법으로 만든다"""
     r = tts._post(tts.URL, headers={"X-Goog-Api-Key": os.environ["GOOGLE_TTS_API_KEY"]}, timeout=60, json={
@@ -71,7 +82,7 @@ def english(text):
         raise RuntimeError(f"TTS 실패 {r.status_code}: {r.text[:400]}")
     with wave.open(io.BytesIO(base64.b64decode(r.json()["audioContent"]))) as w:
         pcm = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
-        return squeeze(tts._trim(my_voice.apply(tts._resample(pcm, w.getframerate()), tts.SR)))
+        return squeeze(tts._trim(owner(tts._resample(pcm, w.getframerate()), tts.SR)))
 
 
 def scripts(story):
