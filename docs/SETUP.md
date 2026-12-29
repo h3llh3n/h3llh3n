@@ -10,7 +10,7 @@
 ## 2. YouTube 로그인 (내 컴퓨터에서 한 번)
 ```
 pip install -r requirements.txt
-python -m shorts_factory auth client_secret.json
+python -m shorts_factory.login client_secret.json
 ```
 올릴 채널을 선택하면 값 3개가 출력됩니다. 비밀번호와 같으니 저장소에 올리지 마세요.
 

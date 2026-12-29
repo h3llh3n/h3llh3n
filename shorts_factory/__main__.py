@@ -6,7 +6,7 @@ import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import english, schema, slot, youtube
+from . import english, login, schema, slot, youtube
 
 STATE = schema.ROOT / "state" / "published.json"
 OUT = Path("out")
@@ -103,7 +103,7 @@ def main():
     sub.add_parser("list", help="대본 목록과 상태").set_defaults(f=cmd_list)
     t = sub.add_parser("auth", help="최초 1회 YouTube 로그인")
     t.add_argument("client_secret")
-    t.set_defaults(f=lambda a: youtube.authorize(a.client_secret))
+    t.set_defaults(f=lambda a: login.authorize(a.client_secret))
     a = p.parse_args()
     a.f(a)
 
