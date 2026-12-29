@@ -32,8 +32,10 @@ def test_two_languages():
     assert "localizations" not in old and old["snippet"]["defaultLanguage"] == "ko"
 
 
-def test_documentary_never_goes_to_this_channel():
+def test_documentary_never_goes_to_this_channel(monkeypatch):
     assert any("다른 채널" in e for e in publish.reasons("semi1"))
+    monkeypatch.setenv("ENG_CHANNEL", "docu")
+    assert not any("다른 채널" in e for e in publish.reasons("semi1")) and any("다른 채널" in e for e in publish.reasons("comet"))
     assert "공대" not in json.dumps(publish.metadata("semi1"), ensure_ascii=False)
 
 
@@ -83,3 +85,18 @@ def test_new_story_needs_owner_voice(monkeypatch):
     with pytest.raises(SystemExit):              # 이미 올린 영상
         voice.main("comet")
     assert voice.path("a", "new-story").name != voice.path("a", "comet").name
+
+
+def test_login_checks_channel(tmp_path, monkeypatch):
+    (tmp_path / "d").write_text('{"name": "DocuDocu", "channel_id": ""}')
+    monkeypatch.setattr(publish, "DOCU", tmp_path / "d")
+    monkeypatch.setenv("ENG_CHANNEL", "docu")
+    monkeypatch.setattr(publish.youtube, "access_token", lambda: "t")
+    reply = lambda title: lambda *a, **k: type("R", (), {"status_code": 200, "raise_for_status": lambda s: None, "json": lambda s: {"items": [{"id": "UCx", "snippet": {"title": title}}]}})()
+    monkeypatch.setattr(publish.requests, "get", reply("공대 사건 파일"))
+    with pytest.raises(SystemExit):
+        publish.login()
+    assert publish.channel() == ""
+    monkeypatch.setattr(publish.requests, "get", reply("DocuDocu"))
+    publish.login()
+    assert publish.channel() == "UCx"

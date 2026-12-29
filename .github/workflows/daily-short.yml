@@ -38,7 +38,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: daily-short${{ startsWith(inputs.edu, 'eng') && '-eng' || inputs.edu != '' && '-edu' || inputs.preview != '' && format('-preview-{0}', inputs.preview) || '' }}
+  group: daily-short${{ (startsWith(inputs.edu, 'eng') || startsWith(inputs.edu, 'docu')) && '-eng' || inputs.edu != '' && '-edu' || inputs.preview != '' && format('-preview-{0}', inputs.preview) || '' }}
 jobs:
   voice:
     if: github.event_name == 'workflow_dispatch' && inputs.voice != ''
@@ -219,15 +219,16 @@ jobs:
           git add edu/published.json edu/build
           git diff --cached --quiet || { git commit -qm "chore: record edu result"; .github/push.sh; }
   eng:
-    # 공대 사건 파일: eng-login 은 로그인 확인만, eng-publish 는 eng/schedule.json 일정대로 한 번 올린다
-    if: github.event_name == 'workflow_dispatch' && (inputs.edu == 'eng-login' || inputs.edu == 'eng-publish')
+    # 공대 사건 파일(eng-)과 DocuDocu(docu-): -login 은 로그인 확인만, -publish 는 eng/schedule.json 일정대로 한 번 올린다
+    if: github.event_name == 'workflow_dispatch' && contains(fromJSON('["eng-login","eng-publish","docu-login","docu-publish"]'), inputs.edu)
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
       SID: ${{ inputs.edu_video }}
-      YT_CLIENT_ID: ${{ secrets.ENG_YT_CLIENT_ID }}
-      YT_CLIENT_SECRET: ${{ secrets.ENG_YT_CLIENT_SECRET }}
-      YT_REFRESH_TOKEN: ${{ secrets.ENG_YT_REFRESH_TOKEN }}
+      ENG_CHANNEL: ${{ startsWith(inputs.edu, 'docu') && 'docu' || 'eng' }}
+      YT_CLIENT_ID: ${{ startsWith(inputs.edu, 'docu') && secrets.DOCU_YT_CLIENT_ID || secrets.ENG_YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ startsWith(inputs.edu, 'docu') && secrets.DOCU_YT_CLIENT_SECRET || secrets.ENG_YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ startsWith(inputs.edu, 'docu') && secrets.DOCU_YT_REFRESH_TOKEN || secrets.ENG_YT_REFRESH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -241,15 +242,18 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: 로그인 확인
-        run: python -m eng.publish login
+        run: |
+          python -m eng.publish login
+          git add eng/docu_channel.json eng/channel.json
+          git diff --cached --quiet || { git commit -qm "chore: record channel id"; .github/push.sh; }
       - name: 영상 만들기 (여러 편이면 동시에)
-        if: inputs.edu == 'eng-publish'
+        if: endsWith(inputs.edu, '-publish')
         run: |
           pids=""
           for s in $SID; do python -m eng.make "$s" & pids="$pids $!"; done
           for p in $pids; do wait "$p"; done
       - name: 검사, 예약 기록, 업로드 (적은 순서대로)
-        if: inputs.edu == 'eng-publish'
+        if: endsWith(inputs.edu, '-publish')
         run: |
           for s in $SID; do
             python -m eng.publish prepare "$s"
@@ -258,7 +262,7 @@ jobs:
             git commit -qm "chore: reserve engineering video $s"
             .github/push.sh
             ok=1; python -m eng.publish upload "$s" || ok=0
-            git add eng/published.json eng/channel.json
+            git add eng/published.json eng/channel.json eng/docu_channel.json
             git commit -qm "chore: record engineering result $s"
             .github/push.sh
             [ "$ok" = 1 ] || exit 1

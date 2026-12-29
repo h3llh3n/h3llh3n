@@ -8,6 +8,7 @@ python -m eng.publish upload <이야기>       업로드
 """
 import importlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -23,6 +24,7 @@ from .px import *
 
 ROOT = Path(__file__).parent
 STATE, CHANNEL, PLAN = ROOT / "published.json", ROOT / "channel.json", ROOT / "schedule.json"
+DOCU = ROOT / "docu_channel.json"
 CAPTIONS, VIDEOS = "https://www.googleapis.com/upload/youtube/v3/captions", "https://www.googleapis.com/youtube/v3/videos"
 THUMB = "https://www.googleapis.com/upload/youtube/v3/thumbnails/set"
 
@@ -35,8 +37,32 @@ def record(sid, **entry):
     STATE.write_text(json.dumps(state() | {sid: entry | {"at": datetime.now(timezone.utc).isoformat(timespec="seconds")}}, ensure_ascii=False, indent=2) + "\n", "utf-8")
 
 
+def docu():
+    """지금 로그인 값이 DocuDocu 것인가. 워크플로가 정한다"""
+    return os.environ.get("ENG_CHANNEL") == "docu"
+
+
+def book():
+    return DOCU if docu() else CHANNEL
+
+
 def channel():
-    return json.loads(CHANNEL.read_text("utf-8"))["channel_id"]
+    return json.loads(book().read_text("utf-8"))["channel_id"]
+
+
+def login():
+    """로그인 값과 채널 이름 확인. 이름이 맞으면 채널 ID 를 적어 둔다"""
+    r = requests.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "snippet", "mine": "true"}, headers={"Authorization": f"Bearer {youtube.access_token()}"}, timeout=30)
+    c = json.loads(book().read_text("utf-8"))
+    if r.status_code == 403 and not docu():
+        return print("로그인 값이 작동합니다. 자막 권한은 없습니다")
+    r.raise_for_status()
+    got = r.json().get("items", [])
+    if len(got) != 1 or got[0]["snippet"]["title"] != c["name"] or c["channel_id"] not in ("", got[0]["id"]):
+        raise SystemExit(f"다른 채널의 로그인 값입니다: {[x['snippet']['title'] for x in got]}, 있어야 할 채널 {c['name']}")
+    if not c["channel_id"]:
+        book().write_text(json.dumps(c | {"channel_id": got[0]["id"]}, ensure_ascii=False) + "\n", "utf-8")
+    print(f"로그인 값이 작동합니다. 채널: {c['name']}, 자막 권한 있음")
 
 
 def when(sid):
@@ -99,8 +125,8 @@ def reasons(sid):
     e, m, f = [], metadata(sid), make.OUT / f"{sid}.mp4"
     s = m["snippet"]
     t = when(sid)
-    if make.is_doc(make.plan(sid)[0]):
-        e.append("다큐멘터리 편은 공대 사건 파일이 아닌 다른 채널에 올린다 (운영자 결정 2026-12-30). 그 채널은 아직 연결되지 않음")
+    if make.is_doc(make.plan(sid)[0]) != docu():
+        e.append("다큐멘터리는 DocuDocu 에, 나머지는 공대 사건 파일에 올린다. 지금 로그인 값은 다른 채널 것")
     if t is None:
         e.append("eng/schedule.json 에 공개 일정이 없음")
     elif t == "now" and not re.fullmatch(r"UC[\w-]{22}", channel()):
@@ -154,10 +180,10 @@ def upload(sid):
         record(sid, status="failed", error=str(x)[:300])
         raise
     sn, st = r.get("snippet", {}), r.get("status", {})
-    c = json.loads(CHANNEL.read_text("utf-8"))
+    c = json.loads(book().read_text("utf-8"))
     if not c["channel_id"] and sn.get("channelTitle") == c["name"]:      # 첫 업로드: 이름이 맞으면 채널 ID 를 기억한다
         c["channel_id"] = sn["channelId"]
-        CHANNEL.write_text(json.dumps(c, ensure_ascii=False) + "\n", "utf-8")
+        book().write_text(json.dumps(c, ensure_ascii=False) + "\n", "utf-8")
     ok = bool(channel()) and sn.get("channelId") == channel()
     entry = {"video_id": r["id"], "channel": sn.get("channelTitle"), "channel_id": sn.get("channelId"), "privacy": st.get("privacyStatus"), "publish_at": st.get("publishAt"), "status": "uploaded" if ok else "wrong_channel"}
     record(sid, **entry, thumbnail="pending")
@@ -176,8 +202,7 @@ def upload(sid):
 
 def main(cmd, sid=None):
     if cmd == "login":
-        youtube.access_token()
-        print("로그인 값이 작동합니다")
+        login()
     elif cmd == "prepare":
         make.OUT.mkdir(parents=True, exist_ok=True)
         m = metadata(sid)
