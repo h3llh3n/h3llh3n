@@ -38,12 +38,12 @@ def seconds(text, sid):
 
 
 def plan(sid):
-    out, t0, src = [], 0, voice.script(sid)
+    out, t0, src, hold = [], 0, voice.script(sid), getattr(voice.story(sid), "HOLD", {})
     for name, lines in src:
         t, at, dur = LEAD if name != "title" else 1.4, [], []
-        for x in lines:
+        for i, x in enumerate(lines):
             if x.startswith("*"): t += HUSH
-            n = seconds(x, sid); at.append(t); dur.append(n); t += n + GAP + (.7 if x.startswith("*") else 0)
+            n = seconds(x, sid); at.append(t); dur.append(n); t += n + GAP + (.7 if x.startswith("*") else 0) + hold.get((name, i), 0)
         n = math.ceil((t - GAP + (TAIL if name not in ("title", src[-1][0]) else 2.6)) * FPS)
         out.append({"name": name, "lines": lines, "at": at, "dur": dur, "start": t0, "len": n / FPS}); t0 += n / FPS
     return out

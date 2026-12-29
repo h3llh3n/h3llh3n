@@ -58,9 +58,9 @@ SCENES = [
     ("pump", ["The second clue is a pump.",
               "One of the ship's pumps had been taken apart.",
               "It may have been hard to tell how much water was in the hold.",
-              "And with a faulty clock, he may have misjudged his position.",
+              "And with a faulty clock, the captain may have misjudged his position.",
               "One research team puts that error at about 120 miles.",
-              "The captain may have believed his ship was sinking."]),
+              "He may have believed his ship was sinking."]),
     ("boat", ["All ten probably climbed into one small lifeboat.",
               "Perhaps they meant to come right back.",
               "But the wind rises, and the ship slips away.",
@@ -73,6 +73,8 @@ SCENES = [
              "*more than 150 years later, is still unknown.",
              "What do you think happened?"]),
 ]
+
+HOLD = {("map", 1): 1.6, ("log", 4): .9, ("reef", 1): 1.2, ("hold", 0): .5, ("boat", 3): .8}      # 영어 문장이 짧아 그림이 다 보일 시간이 모자란 곳의 여유(초)
 
 # 화면 글자. (글, 크기 배율) 로 적으면 그만큼 줄여 쓴다
 TEXT = {
