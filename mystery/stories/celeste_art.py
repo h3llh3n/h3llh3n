@@ -105,7 +105,7 @@ def dock(c, t, L):
         a = ease(L.q(2, .8)) * (1 - L.q(3, .7))
         c.saveLayerAlpha(skia.Rect(0, 0, W, H), int(255 * a)); c.save(); c.clipRect(skia.Rect(240, 190, 1000, 560)); c.translate(-340, -165); v = (-32, 41, 7.4)
         put(c, layer(_map, *v)); e = route(c, v, ((-74, 40.7), (-50, 40), (-25, 37.4), (-9, 36), (-3, 36.2), (4, 40), (8.9, 44.3)), L.q(2, 2.2)); c.drawCircle(*e, 9, fill(BONE)); c.restore()
-        c.drawRect(skia.Rect(240, 190, 1000, 560), stroke(BONE, 2, .6)); text(c, "뉴욕", 306, 396, 28, BONE, 1, "c", 6); text(c, "제노바", 912, 318, 28, BONE, 1, "c", 6); c.restore()
+        c.drawRect(skia.Rect(240, 190, 1000, 560), stroke(BONE, 2, .6)); text(c, "뉴욕", 330, 396, 28, BONE, 1, "c", 6); text(c, "제노바", 912, 318, 28, BONE, 1, "c", 6); c.restore()
     if L.s(3) > 0: note(c, "벤저민 브리그스", 1500, 300, L.q(3, 1), 60, sub="메리 셀레스트호 선장")
 
 
