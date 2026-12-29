@@ -34,7 +34,7 @@ def chunks(x):
     w, out = x.lstrip("*").split(), [[]]
     for i, q in enumerate(w):
         out[-1].append(q)
-        if len(" ".join(w[i + 1:])) > 9 and (q[-1] in ".,?:" and q != "Mr." and len(" ".join(out[-1])) > 5 or len(" ".join(out[-1])) > 15): out.append([])
+        if len(" ".join(w[i + 1:])) > 9 and (q[-1] in ".,?:" and q != "Mr." and len(" ".join(out[-1])) > 5 or len(" ".join(out[-1])) > 15 and not (w[i + 1][-1] in ".,?:" and len(" ".join(out[-1] + [w[i + 1]])) < 27)): out.append([])
     return [" ".join(q) for q in out]
 
 
@@ -114,7 +114,7 @@ def main(sid):
     wav, lst = make.OUT / f"{sid}.wav", make.OUT / f"{sid}.txt"; print(music.mix(sid, scs, total, str(wav), art), flush=True)
     with ProcessPoolExecutor(4) as ex: parts = list(ex.map(render, [(sid, k) for k in range(len(scs))]))
     lst.write_text("".join(f"file '{p.name}'\n" for p in parts))
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-i", str(lst), "-i", str(wav), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "loudnorm=I=-15:TP=-1.5:LRA=14", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(make.OUT / f"{sid}.mp4")], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-i", str(lst), "-i", str(wav), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "loudnorm=I=-15:TP=-3:LRA=14", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(make.OUT / f"{sid}.mp4")], check=True)
     for p in parts: p.unlink()
     for g, n in (("en", ""), ("ko", "-dub")): (make.OUT / f"{sid}{n}.srt").write_text(srt(sid, g), "utf-8")
     print(f"{total:.1f}초")
