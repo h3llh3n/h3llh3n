@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from eng import publish, voice
+from eng import make, publish, voice
 from eng.stories import comet, nitinol, ozone, pioneer, semi1
 
 STORIES = [comet, pioneer, ozone, nitinol, semi1]
@@ -10,11 +10,26 @@ STORIES = [comet, pioneer, ozone, nitinol, semi1]
 
 @pytest.mark.parametrize("s", STORIES)
 def test_ready(s):
-    assert all(voice.path(x, s.ID).exists() for _, lines in s.SCENES for x in lines)
+    assert all(voice.path(x, s.ID, lang).exists() for lang, scenes in voice.scripts(s) for _, lines in scenes for x in lines)
     m = publish.metadata(s.ID)
     assert len(m["snippet"]["title"]) <= 100 and len(m["snippet"]["description"].encode()) <= 5000
     assert m["snippet"]["description"].split("\n")[2].startswith("0:00 ")
     assert set(s.INFO["chapters"]) <= {n for n, _ in s.SCENES}
+
+
+def test_two_languages():
+    """영어가 기본이고 자막 두 개가 같은 시각에 놓인다. 앞서 올린 한국어 편은 그대로다"""
+    import re
+    story, scs = make.plan("semi1")
+    m = publish.metadata("semi1")
+    assert m["snippet"]["defaultAudioLanguage"] == "en" and not re.search("[가-힣]", m["snippet"]["title"] + m["snippet"]["description"])
+    assert re.search("[가-힣]", m["localizations"]["ko"]["title"])
+    en, ko = (make.srt(story, scs, x) for x in ("en", "ko"))
+    starts = lambda s: re.findall(r"(\S+) -->", s)
+    assert starts(en) == starts(ko) and len(starts(en)) == sum(len(x) for _, x in story.SCENES)
+    assert "TR-1" in en and "N형" in ko
+    old = publish.metadata("nitinol")
+    assert "localizations" not in old and old["snippet"]["defaultLanguage"] == "ko"
 
 
 def test_documentary_never_goes_to_this_channel():

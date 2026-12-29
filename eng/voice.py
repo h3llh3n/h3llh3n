@@ -46,6 +46,22 @@ def tempo(x, r):
     return np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(tts.SR), "-ac", "1", "-i", "-", "-af", f"atempo={r:.4f}", "-f", "f32le", "-"], input=x.astype(np.float32).tobytes(), stdout=subprocess.PIPE, check=True).stdout, np.float32)
 
 
+def squeeze(x, longest=.6, keep=.5):
+    """문장 안의 너무 긴 쉼을 줄인다"""
+    n = tts.SR // 100
+    f = np.sqrt((x[:len(x) // n * n].reshape(-1, n) ** 2).mean(1)); q = f < f.max() * .03
+    out, i = [], 0
+    while i < len(q):
+        j = i
+        while j < len(q) and q[j] == q[i]: j += 1
+        a = x[i * n:j * n]
+        if q[i] and i and j < len(q) and j - i > longest * 100:
+            h, r = int(keep * tts.SR / 2), n
+            a, b = a[:h].copy(), a[-h:].copy(); a[-r:] *= np.linspace(1, 0, r); b[:r] *= np.linspace(0, 1, r); a = np.concatenate([a, b])
+        out.append(a); i = j
+    return np.concatenate(out + [x[len(q) * n:]])
+
+
 def english(text):
     """영어 문장. 한국어 전용인 tts.synthesize 대신 같은 방법으로 만든다"""
     r = tts._post(tts.URL, headers={"X-Goog-Api-Key": os.environ["GOOGLE_TTS_API_KEY"]}, timeout=60, json={
@@ -55,7 +71,7 @@ def english(text):
         raise RuntimeError(f"TTS 실패 {r.status_code}: {r.text[:400]}")
     with wave.open(io.BytesIO(base64.b64decode(r.json()["audioContent"]))) as w:
         pcm = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
-        return tts._trim(my_voice.apply(tts._resample(pcm, w.getframerate()), tts.SR))
+        return squeeze(tts._trim(my_voice.apply(tts._resample(pcm, w.getframerate()), tts.SR)))
 
 
 def scripts(story):

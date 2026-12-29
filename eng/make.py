@@ -30,9 +30,14 @@ is_bi = lambda story: hasattr(story, "KO")           # 영어가 기본, 한국�
 FASTEST = 1.12                                        # 한국어가 영어보다 길 때 빠르게 하는 한도
 
 
+@lru_cache(None)
+def length(p):
+    return len(voice.read(p)) / voice.tts.SR
+
+
 def takes(story, sid, lang):
     """장면마다 [문장, 길이]"""
-    return [[(x, len(voice.read(voice.path(x, sid, lang))) / voice.tts.SR) for x in lines] for _, lines in dict(voice.scripts(story))[lang]]
+    return [[(x, length(voice.path(x, sid, lang))) for x in lines] for _, lines in dict(voice.scripts(story))[lang]]
 
 
 def plan(sid):

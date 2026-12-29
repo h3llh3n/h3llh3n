@@ -86,7 +86,7 @@ def page(sid, story, scs, i, lang):
     clock = lambda t: f"{int(t) // 60}:{int(t) % 60:02d}"
     ch = [f"{clock(s['start'])} {i['chapters'][s['name']]}" for s in scs if s["name"] in i["chapters"]]
     pics = ["", T[0], *[f"- {c['full']}" for c in doc.used(sid)]] if make.is_doc(story) and doc.used(sid) else []
-    fonts = "Pretendard, 나눔명조" if make.is_doc(story) else "Galmuri"
+    fonts = "Pretendard, Nanum Myeongjo" if make.is_doc(story) else "Galmuri"
     desc = "\n".join([i["summary"], "", *ch, "", T[1], *[f"- {u}" for u in i["sources"]], *pics, "",
                       T[2], T[3] + fonts + " (SIL OFL)", "",
                       " ".join("#" + t.replace(" ", "") for t in ([] if make.is_doc(story) else ["공대사건파일"]) + i["tags"][:3 if make.is_doc(story) else 2])])

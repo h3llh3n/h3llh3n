@@ -18,7 +18,7 @@
 
 일반 지식: 도체와 부도체, 공유 결합, N형과 P형, 정공, 공핍층, 다이오드, 표면 전자, 게르마늄이 전자를 더 약하게 붙잡는다는 점.
 
-- 인용은 모두 뜻을 옮긴 것이고 화면에 말한 사람을 적었다. 로비의 외침은 "전해지는 말"로 적었다.
+- 영어판 인용은 원문 그대로다: 틸 "I happen to have a few of them here in my pocket"(PBS), 로비 "They've got the silicon transistor down in Texas!"(IEEE Spectrum), 브래튼 "I even thought my leg was being pulled"(PBS 가 옮긴 1964년 인터뷰, 원 기록은 확인 못 함), 바운 "do just about everything a vacuum tube can do"([Linda Hall](https://www.lindahall.org/about/news/scientist-of-the-day/the-transistor/)), 쇼클리 "magnificent Christmas present"(CHM). 한국어 더빙은 뜻을 옮긴 것이다. 로비의 외침은 "전해지는 말"로 적었다.
 - 신문, 학회장, 원자, 전류 그림은 새로 그린 개략 그림이다. 신문 지면은 실제 모습이 아니다(화면에 적음).
 - 방송사나 유튜브의 영상은 쓰지 않았다. 기록 사진은 에니악 한 장(공공 영역)만 썼고 `eng/photos/credits.json` 에 적었다.
 - 음악과 효과음은 코드로 새로 만듦. 글꼴: Galmuri, Pretendard, 나눔명조 (SIL OFL 1.1)

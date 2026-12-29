@@ -239,7 +239,7 @@ def today(g, t, L):
     elif i == 1:
         g.back("#0a1a22", dust=False); chip(g, t, L.q(1, 5), 1 - .55 * ease((L.s(1) - 1.2) / .6)); a = ease((L.s(1) - 1.4) / .7); big(g, "Over 10 billion", 360, 140, a=a, sub="transistors in the main chip of a recent smartphone")
     elif i == 2:
-        g.back("#0f3a3a", t=t); g.glow(CX, 330, 520, SI, .35); g.can(CX, 310, 1.75, "#a9b8c6", .5); lab(g, "Transistor", CX, 660, 116, a=ease(L.s(2) / .6), kind="serif"); lab(g, "transistor", CX, 822, 36, "#9aa6bb", a=ease((L.s(2) - .5) / .6))
+        g.back("#0f3a3a", t=t); g.glow(CX, 330, 520, SI, .35); g.can(CX, 310, 1.75, "#a9b8c6", .5); lab(g, "Transistor", CX, 660, 116, a=ease(L.s(2) / .6), kind="serif")
     elif i == 3:
         g.back(t=t); on = L.s(3) > 2 and int((L.s(3) - 2) / 1.1) % 2 == 0; circuit(g, t, on); lab(g, "On" if on else "Off", CX, 660, 84, "#ffd98a" if on else "#aeb8c9", kind="serif")
     else: shot(g, "trio", L.q(4, 6), (.5, .45, 1.0), (.5, .4, 1.15), .2, trio3, t)
@@ -285,7 +285,7 @@ def tube(g, t, L):
     elif i == 3: g.photo("eniac1", L.q(3, 7), (.5, .5, 1), (.42, .45, 1.2)); g.place("Completed in 1945", "ENIAC · about 18,000 vacuum tubes", L.s(3) - .3)
     elif i == 4:
         g.photo("eniac1", L.q(4, 6), (.7, .5, 1.5), (.5, .5, 1.5), .5)
-        for k, (a, b) in enumerate((("27 metric tons", "weight"), ("150 kW", "power"))): e = ease((L.s(4) - k * 1.6) / .6); g.hd(a, 620 + k * 680, 400, 124, WH, "serif", "c", e); g.hd(b, 620 + k * 680, 570, 38, "#ffd98a", "body", "c", e)
+        for k, (a, b) in enumerate((("27 metric tons", "weight"), ("150 kW", "power"))): e = ease((L.s(4) - k * 1.6) / .6); g.hd(a, 560 + k * 800, 400, 112, WH, "serif", "c", e); g.hd(b, 560 + k * 800, 560, 38, "#ffd98a", "body", "c", e)
     else: shot(g, "eniac_tube", L.q(5, 6), (.5, .4, 1), (.5, .45, 1.22), 0, shelf, t, (2, 3)); g.name("Hunting for the dead tube", "About one every two days, even after improvements", L.s(5) - .4, 110, 150)
 
 
@@ -317,7 +317,7 @@ def bell(g, t, L):
             else: g.glow(x, y, 300, SI, .45 * a); g.box(Cam(t * .5, -.42, 150, x, y), -.7, .7, -.7, .7, -.7, .7, SI, a)
             if k < 2: g.line([(x - 150, y - 150), (x + 150, y + 150)], "#ff4d5e", 13, a, .8)
             lab(g, s, x, 680, 48, a=a)
-    else: g.back("#0c3338", t=t); g.crystal(Cam(t * .15, .3, 460, CX, 500)); g.c.drawPaint(K(Color=col("#03060b", .6))); big(g, "Semiconductor", 350, 190, a=ease(L.s(5) / .8), sub="semiconductor", ya=20)
+    else: g.back("#0c3338", t=t); g.crystal(Cam(t * .15, .3, 460, CX, 500)); g.c.drawPaint(K(Color=col("#03060b", .6))); big(g, "Semiconductor", 350, 190, a=ease(L.s(5) / .8), sub="a solid that can become a switch", ya=20)
 
 
 def bar(g, t, y, kind, n, x0=180, x1=1600, k=1.0):
@@ -334,7 +334,7 @@ def what(g, t, L):
     if i == 1: bar(g, t, 470, "cu", 60); g.bulb(1740, 430, .95, 1); lab(g, "Conductor   Copper", 890, 190, 84, "#ffc79a", kind="serif"); lab(g, "Free-moving electrons", 890, 640, 42, E, a=ease((s - 1.5) / .5))
     elif i == 2: bar(g, t, 470, "glass", 0); g.bulb(1740, 430, .95, 0); lab(g, "Insulator   Glass", 890, 190, 84, "#cfe6f7", kind="serif"); lab(g, "Almost no free electrons", 890, 640, 42, "#aeb8c9", a=ease((s - 1.2) / .5))
     elif i == 3:
-        for y, (k, n, m, c, d) in enumerate((("glass", 0, "Insulator", "#cfe6f7", 0), ("semi", 9, "Semiconductor", "#a9f0e6", .8), ("cu", 52, "Conductor", "#ffc79a", .2))): bar(g, t, 270 + y * 240, k, n, 640, 1720, .82); lab(g, m, 380, 225 + y * 240, 72, c, kind="serif", a=ease((s - d) / .5))
+        for y, (k, n, m, c, d) in enumerate((("glass", 0, "Insulator", "#cfe6f7", 0), ("semi", 9, "Semiconductor", "#a9f0e6", .8), ("cu", 52, "Conductor", "#ffc79a", .2))): bar(g, t, 270 + y * 240, k, n, 640, 1720, .82); lab(g, m, 370, 232 + y * 240, 62, c, kind="serif", a=ease((s - d) / .5))
     elif i >= 4:
         q = .12 if i == 4 else .5 - .5 * cos(s * 1.7); bar(g, t, 350, "semi", 4 + 58 * q); g.bulb(1740, 310, .95, q); x, y = CX, 700
         g.oval(x, y + 14, 128, 128, "#000000", a=.6, soft=20); g.oval(x, y, 124, 124, sh=lin((x - 90, y - 90), (x + 90, y + 90), ["#eef2f8", "#59626f", "#1c2129"])); g.oval(x, y, 98, 98, sh=lin((x - 70, y - 70), (x + 70, y + 70), ["#3d4552", "#a9b4c4"]))
@@ -389,14 +389,14 @@ def doping(g, t, L):
     if 1 <= i <= 3:
         on = i > 1 or s > 1.2; q, mq = g.crystal(cam, t=t, sub={c0: A} if on else None); x, y = q[c0][:2]
         if i == 1 and s > 1.2: g.glow(x, y, 500 * min(1, (s - 1.2) * 2), "#fff0c0", max(0, .8 - (s - 1.2)))
-        if i == 2: a = t * 2; g.oval(x, y, 92, 40, None, a=.4, edge=E); g.el(x + 92 * cos(a), y + 40 * sin(a), 17); side("Phosphorus  P", "5 outer electrons: one to spare", "#ffd98a")
+        if i == 2: a = t * 2; g.oval(x, y, 92, 40, None, a=.4, edge=E); g.el(x + 92 * cos(a), y + 40 * sin(a), 17); side("Phosphorus", "5 outer electrons: one to spare", "#ffd98a")
         if i == 3: u = (s * .3) % 1; g.el(x + u * 620, y - 60 - 40 * sin(u * 9), 18, min(1, (1 - u) * 5)); side("N-type", "The spare electron carries current", "#9cc8ff")
         note(g)
     elif 4 <= i <= 6:
         k = 0 if i == 4 else min(len(w) - 1, int(max(0, s) / .8)) if i == 5 else int(max(0, s) / .55) % len(w)
         q, mq = g.crystal(cam, t=t, sub={c0: B}, miss=(w[k],)); f = max(0, s) / (.8 if i == 5 else .55) % 1; a, b = mq[w[k]][:2], mq[w[max(0, k - 1)]][:2]
         z = a if i == 4 else b + (a - b) * ease(f / .5); g.hole(z[0], z[1], 20)
-        if i == 4: side("Boron  B", "3 outer electrons: one short", "#ffb9c5"); g.hd("empty spot", z[0], z[1] + 40, 38, "#ffc08a", "sub", "c", ease((s - 2) / .4))
+        if i == 4: side("Boron", "3 outer electrons: one short", "#ffb9c5"); g.hd("empty spot", z[0], z[1] + 40, 38, "#ffc08a", "sub", "c", ease((s - 2) / .4))
         if i == 5: side("Hole", "The empty spot moves over", "#ffbf8f")
         if i == 6: side("P-type", "Holes carry current", "#ff9aa9")
         note(g)
@@ -406,7 +406,7 @@ def doping(g, t, L):
             P1 = cm([(x * .62, 0, z * .62) for x in range(-10, 11)])
             for n, p in enumerate(P1): h = z == 1 and n == 12; (g.glow(p[0], p[1], 90, GOLD, .9) if h else None); g.orb(p[0], p[1], (17 if h else 13) * p[2], GOLD if h else SI, 1, 0 if h else .1 + .5 * (z + 9) / 18)
         lab(g, "1 in a million", 620, 790, 48, "#ffd98a", a=ease((s - .8) / .5), kind="serif"); q = ease((s - 3) / 1.2)
-        for x, h, c, m in ((1320, 10, "#8d99ac", "Pure"), (1560, 10 + 460 * q, GOLD, "Doping")): g.rr(x - 60, 750 - h, 120, h, 6, sh=lin((x - 60, 0), (x + 60, 0), [mix(c, "#ffffff", .4), c, mix(c, "#000000", .55)])); lab(g, m, x, 770, 42)
+        for x, h, c, m in ((1320, 10, "#8d99ac", "Pure"), (1560, 10 + 460 * q, GOLD, "Doped")): g.rr(x - 60, 750 - h, 120, h, 6, sh=lin((x - 60, 0), (x + 60, 0), [mix(c, "#ffffff", .4), c, mix(c, "#000000", .55)])); lab(g, m, x, 770, 42)
         if q > .1: g.glow(1560, 750 - 460 * q, 160, GOLD, .5)
         lab(g, "~1,000,000×", 1400, 160, 76, a=ease((s - 3.6) / .5), kind="serif"); note(g, "Calculated at room temperature; bars not to scale")
     chap(g, L, 3, "Doping")
@@ -504,9 +504,9 @@ def gate(g, t, mode):
 def team(g, t, L):
     i, s = L.i, L.s(L.i)
     if i == 0: shot(g, "murray", L.q(0, 6), (.5, .5, 1), (.5, .45, 1.15), 0, campus, t); g.place("After 1945", "Bell Labs, Murray Hill, New Jersey", s - .3, 110, 150)
-    elif i == 1: shot(g, "trio", L.q(1, 5), (.5, .62, 1.5), (.5, .6, 1.65), 0, trio3, t, 1); g.name("William Shockley", "Theoretical physicist, team leader", s - .3, 90, 150)
+    elif i == 1: shot(g, "trio", L.q(1, 5), (.5, .62, 1.5), (.5, .6, 1.65), 0, trio3, t, 1); g.name("William Shockley", "Theorist, team leader", s - .3, 90, 150)
     elif i == 2:
-        a = s < L.d(2) * .5; shot(g, "trio", L.q(2, 6), (.72, .34, 1.7) if a else (.3, .34, 1.7), (.72, .33, 1.8) if a else (.3, .33, 1.8), 0, trio3, t, 2 if a else 0); g.name(*(("Walter Brattain", "The hands of the experiment") if a else ("John Bardeen", "The mind behind the theory")), s - (0 if a else L.d(2) * .5), 90, 150)
+        a = s < L.d(2) * .5; shot(g, "trio", L.q(2, 6), (.72, .34, 1.7) if a else (.3, .34, 1.7), (.72, .33, 1.8) if a else (.3, .33, 1.8), 0, trio3, t, 2 if a else 0); g.name(*(("Walter Brattain", "Experiment") if a else ("John Bardeen", "Theory")), s - (0 if a else L.d(2) * .5), 90, 150)
     elif i <= 5:
         g.back(t=t); gate(g, t, i - 3); note(g)
         if i == 4: lab(g, "No effect", 1710, 270, 48, "#ff9aa9", kind="serif", a=ease((s - 1) / .5))
@@ -527,7 +527,7 @@ def wedge_(g, x, y, k, gap=1):
 
 def wedge(g, t, L):
     i, s = L.i, L.s(L.i)
-    if i == 0: shot(g, "first", L.q(0, 4), (.5, .5, 1), (.5, .5, 1.1), 0, bench, t, 1 + .03 * t); g.place("December 16, 1947", "벨 연구소, 뉴저지주 머리힐", s - .3, 110, 150); return
+    if i == 0: shot(g, "first", L.q(0, 4), (.5, .5, 1), (.5, .5, 1.1), 0, bench, t, 1 + .03 * t); g.place("December 16, 1947", "Bell Labs, New Jersey", s - .3, 110, 150); return
     if i == 5: shot(g, "bell51", L.q(5, 6), (.5, .4, 1.2), (.5, .5, 1.05), 0, demo, t); g.place("December 23, 1947", "A demonstration for the executives", s - .3, 110, 130); return
     if i == 6: g.back("#2a1f18", t=t); g.quote(["A magnificent Christmas present"], "William Shockley", s, 410, 96); return
     if i == 2 and s > 3.2: shot(g, "first", (s - 3.2) / 4, (.5, .55, 1.5), (.5, .6, 1.8), 0, bench, t, 1.12 + .05 * (s - 3.2)); return
@@ -596,9 +596,9 @@ def paper(g, z):
 def news(g, t, L):
     i, s = L.i, L.s(L.i)
     if i == 0: shot(g, "point", L.q(0, 6), (.5, .45, 1), (.5, .5, 1.15), 0, reveal, t); g.place("June 30, 1948", "New York, the transistor announcement", s - .3, 110, 150)
-    elif i == 1: g.back("#1a2030", t=t); g.quote(["...just about everything", "a vacuum tube can do."], "Ralph Bown, research director, Bell Labs, 1948", s, 340, 80)
+    elif i == 1: g.back("#1a2030", t=t); g.quote(["...do just about everything", "a vacuum tube can do."], "Ralph Bown, research director, Bell Labs, 1948", s, 340, 80)
     elif i == 2: paper(g, 0); lab(g, "The New York Times, July 1, 1948", 1640, 300, 34, "#e8dcc0", a=ease(s / .5)); lab(g, "Page 46", 1640, 360, 140, a=ease((s - 1.4) / .5), kind="serif"); note(g, "Newspaper layout is an illustration")
-    elif i == 3: paper(g, ease(s / 1.8)); lab(g, "4 paragraphs", 1660, 420, 100, a=ease((s - 1.4) / .5), kind="serif"); note(g, "Newspaper layout is an illustration")
+    elif i == 3: paper(g, ease(s / 1.8)); lab(g, "4 paragraphs", 1655, 440, 72, a=ease((s - 1.4) / .5), kind="serif"); note(g, "Newspaper layout is an illustration")
     else:
         g.back("#1b2740", CX and "#04060b", CX, 380, 900, False); g.glow(CX, 330, 420, "#ffe2a8", .5); g.box(Cam(.5, -.3, 110, CX, 560), -.8, .8, -.2, 2.6, -.8, .8, "#5a4636"); g.can(CX, 390, .8)
         for k in range(9):
@@ -656,7 +656,7 @@ def radio(g, t, L):
     if i == 0: shot(g, "tr1", L.q(0, 6), (.5, .5, 1), (.5, .5, 1.15), 0, still, t); g.place("Fall 1954", "Regency TR-1", s - .3)
     elif i == 1:
         shot(g, "tr1", L.q(1, 6), (.5, .5, 1.15), (.5, .55, 1.3), .6, still, t); g.c.drawPaint(K(Color=col("#050404", .62)))
-        for k, (a, b) in enumerate((("4", "Transistor"), ("$49.95", "price"))): e = ease((s - k * 1.7) / .6); g.hd(a, 460 + k * 1010, 390, 120, WH, "serif", "c", e); g.hd(b, 460 + k * 1010, 560, 38, "#ffd98a", "body", "c", e)
+        for k, (a, b) in enumerate((("4", "transistors"), ("$49.95", "price"))): e = ease((s - k * 1.7) / .6); g.hd(a, 460 + k * 1010, 390, 120, WH, "serif", "c", e); g.hd(b, 460 + k * 1010, 560, 38, "#ffd98a", "body", "c", e)
     elif i == 2:
         g.c.drawPaint(K(Shader=lin((0, 80), (0, 900), ["#101a36", "#4a3a62", "#c8705a", "#2a1a24"], [0, .45, .72, 1]))); rng = np.random.default_rng(2)
         for k in range(70):
@@ -683,7 +683,7 @@ def close(g, t, L):
             elif k == 1: g.orb(cx - 78, cy, 46, SI); g.orb(cx + 30, cy, 52, GOLD); g.el(cx + 30 + 96 * cos(t * 2), cy + 40 * sin(t * 2), 15)
             elif k == 2: cam = Cam(0, -.34, 52, cx, cy, 4000); slab(g, t, cy, -2.8, 0, P, "p", 7, .5, cam); slab(g, t, cy, 0, 2.8, N, "n", 7, -.5, cam)
             else: g.can(cx, cy - 46, .74, "#8fc4d8")
-            lab(g, a, cx, y + 320, 58, kind="serif", a=q); [lab(g, r, cx, y + 430 + j * 48, 33, "#cdd6e6", a=q) for j, r in enumerate(b.split("\n"))]
+            lab(g, a, cx, y + 324, 52, kind="serif", a=q); [lab(g, r, cx, y + 430 + j * 48, 33, "#cdd6e6", a=q) for j, r in enumerate(b.split("\n"))]
     elif i == 5: sand(g, t) if s < 1.6 else shot(g, "first", L.q(5, 5), (.5, .5, 1.3), (.5, .5, 1.05), .1, bench, t % 9, 1.0 + .03 * s); g.back("#2c2114", "#090604", CX, 700, 1200, False) if 0 else None
     elif i == 6:
         g.back("#0a1a22", dust=False); chip(g, t, .3, .55)
@@ -704,5 +704,5 @@ EVENTS = [("open", 0, 0, "boom"), ("open", 3, .3, "snap"), ("open", 8, 0, "boom"
 def thumb(g):
     g.back("#0f3f44", dust=False); g.crystal(Cam(.5, .3, 470, 1420, 520)); g.glow(1420, 520, 620, SI, .3)
     for k in range(48): g.bar(k * 26, 0, 26, 1080, "#04070c", .9 * (1 - k / 48))
-    g.over.append(("bar", 66, 118, 470, 96, GOLD, 1)); g.hd("SEMICONDUCTORS 1", 90, 130, 64, "#10141c", "sub", shadow=False)
-    for k, (s, c) in enumerate((("How Sand", WH), ("Became", "#ffd34d"), ("a Switch", WH))): g.hd(s, 80, 290 + k * 230, 200, c, "sub")
+    g.over.append(("bar", 66, 118, 690, 96, GOLD, 1)); g.hd("SEMICONDUCTORS 1", 90, 130, 64, "#10141c", "sub", shadow=False)
+    for k, (s, c) in enumerate((("How Sand", WH), ("Became", WH), ("a Switch", "#ffd34d"))): g.hd(s, 80, 290 + k * 230, 200, c, "sub")
