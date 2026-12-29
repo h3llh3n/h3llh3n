@@ -45,7 +45,7 @@ def metadata(sid):
 def check_channel():
     """정해 둔 채널이 아니면 아무것도 올리지 않는다."""
     if not CHANNEL.exists():
-        raise SystemExit("mystery/channel.json 에 올릴 채널이 아직 없습니다")
+        raise SystemExit("mystery/channel.json 에 올릴 채널이 아직 없습니다. 지금 로그인된 채널: %s %s" % login.channel(youtube.access_token()))
     want, (cid, name) = json.loads(CHANNEL.read_text("utf-8"))["id"], login.channel(youtube.access_token())
     if cid != want:
         raise SystemExit(f"다른 채널({name})로 로그인돼 있어 올리지 않습니다. MYS_YT_REFRESH_TOKEN 을 다시 만드세요")
