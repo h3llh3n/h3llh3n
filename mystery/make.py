@@ -37,16 +37,26 @@ def seconds(text, sid):
     return len(voice.read(p)) / voice.tts.SR if p.exists() else len(re.sub(r"\W", "", text)) / (5.6 if re.search("[가-힣]", text) else 13) + .4
 
 
-def plan(sid):
+def plan(sid, track=None):
+    """장면과 문장 시각. 더빙(DUB)이 있으면 문장마다 두 언어 중 긴 쪽에 맞춰, 한 화면에 어느 음성을 얹어도 맞게 한다.
+    track 을 주면 같은 시각에 그 언어의 문장을 넣어 돌려준다."""
+    dub = getattr(voice.story(sid), "DUB", None)
+    other = dict(voice.script(dub)) if dub else {}
     out, t0, src, hold = [], 0, voice.script(sid), getattr(voice.story(sid), "HOLD", {})
     for name, lines in src:
         t, at, dur = LEAD if name != "title" else 1.4, [], []
         for i, x in enumerate(lines):
             if x.startswith("*"): t += HUSH
-            n = seconds(x, sid); at.append(t); dur.append(n); t += n + GAP + (.7 if x.startswith("*") else 0) + hold.get((name, i), 0)
+            n = seconds(x, sid); m = seconds(other[name][i], dub) if dub else 0; at.append(t); dur.append(m if track == dub and dub else n); t += max(n, m) + GAP + (.7 if x.startswith("*") else 0) + hold.get((name, i), 0)
         n = math.ceil((t - GAP + (TAIL if name not in ("title", src[-1][0]) else 2.6)) * FPS)
-        out.append({"name": name, "lines": lines, "at": at, "dur": dur, "start": t0, "len": n / FPS}); t0 += n / FPS
+        out.append({"name": name, "lines": other[name] if track == dub and dub else lines, "at": at, "dur": dur, "start": t0, "len": n / FPS}); t0 += n / FPS
     return out
+
+
+def srt(scs):
+    f = lambda t: "%02d:%02d:%02d,%03d" % (t // 3600, t // 60 % 60, t % 60, t * 1000 % 1000)
+    rows = [(s["start"] + a, s["start"] + a + d + .25, x.lstrip("*")) for s in scs for x, a, d in zip(s["lines"], s["at"], s["dur"])]
+    return "".join(f"{i}\n{f(a)} --> {f(b)}\n{x}\n\n" for i, (a, b, x) in enumerate(rows, 1))
 
 
 def subtitle(c, sc, L):
@@ -66,7 +76,7 @@ def shock(sc, L):
     return v
 
 
-def frame(art, sc, t, first=False, last=False):
+def frame(art, sc, t, first=False, last=False, subs=True):
     s = skia.Surface(W, H); c = s.getCanvas(); L = Lines(sc, t); k = shock(sc, L)
     c.clear(0xFF000000); c.save()
     if k > .5:                                      # 심장 박동처럼 밀려드는 화면
@@ -76,7 +86,8 @@ def frame(art, sc, t, first=False, last=False):
     dark = max(1 - t / (.9 if first else .45), 1 - e / (2.0 if last else .45), 0)
     finish(c, sc["start"] + t, clamp(dark), clamp(k * 1.1) if k > .02 else 0)
     if sc["name"] != "title":
-        rect(c, 0, 0, W, BAR, "#000000"); rect(c, 0, H - BAR, W, BAR, "#000000"); subtitle(c, sc, L)
+        rect(c, 0, 0, W, BAR, "#000000"); rect(c, 0, H - BAR, W, BAR, "#000000")
+        if subs: subtitle(c, sc, L)
     return s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)
 
 
@@ -85,7 +96,7 @@ def render(a):
     scs = plan(sid); sc = scs[k]; art = art_of(sid)
     o = OUT / f"{sid}_{k:02d}_{f0:05d}.mp4"
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-threads", "1", str(o)], stdin=subprocess.PIPE)
-    for f in range(f0, f1): p.stdin.write(frame(art, sc, f / FPS, k == 0, k == len(scs) - 1).tobytes())
+    for f in range(f0, f1): p.stdin.write(frame(art, sc, f / FPS, k == 0, k == len(scs) - 1, not hasattr(voice.story(sid), "DUB")).tobytes())
     p.stdin.close()
     if p.wait(): raise RuntimeError(sc["name"])
 
@@ -122,6 +133,11 @@ def main(sid, join=False):
         with ProcessPoolExecutor(4) as ex: list(ex.map(render, jobs))
     (OUT / f"{sid}.txt").write_text("".join(f"file '{n}'\n" for n in names))
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-i", str(OUT / f"{sid}.txt"), "-i", str(OUT / f"{sid}.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "loudnorm=I=-15:TP=-1.5:LRA=14", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(OUT / f"{sid}.mp4")], check=True)
+    if dub := getattr(voice.story(sid), "DUB", None):                            # 유튜브에서 고르는 음성과 자막은 따로 만든다
+        ko = plan(sid, dub); wav, mp3 = OUT / f"{sid}-dub.wav", OUT / f"{sid}-dub.mp3"
+        print(music.mix(dub, ko, total, str(wav)))
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-af", "loudnorm=I=-15:TP=-1.5:LRA=14", "-ar", "48000", "-c:a", "libmp3lame", "-b:a", "192k", str(mp3)], check=True)
+        (OUT / f"{sid}.srt").write_text(srt(scs), "utf-8"); (OUT / f"{sid}-dub.srt").write_text(srt(ko), "utf-8")
     print(f"{total:.1f}초", OUT / f"{sid}.mp4")
 
 

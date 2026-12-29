@@ -1,6 +1,6 @@
 """메리 셀레스트호 영어판. 그림은 celeste_art 를 그대로 쓰므로 장면 이름과 문장 수가 한국어판과 같아야 한다.
 직역이 아니라 영어 다큐멘터리 말투로 새로 썼다. 근거는 docs/mystery-celeste.md"""
-NO, TITLE, LANG, ART = 1, "The Ghost Ship Mary Celeste", "en", "celeste"
+NO, TITLE, LANG, ART, DUB = 1, "The Ghost Ship Mary Celeste", "en", "celeste", "celeste"     # DUB: 같은 화면에 얹을 한국어 더빙
 
 SCENES = [
     ("open", ["December 4th, 1872. The middle of the Atlantic.",

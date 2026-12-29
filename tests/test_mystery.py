@@ -37,6 +37,15 @@ def test_english_matches_korean():
     assert make.tr("뉴욕") == ("뉴욕", 1)
 
 
+def test_dub_shares_one_timeline():
+    en, ko = make.plan("celeste_en"), make.plan("celeste_en", "celeste")
+    for a, b in zip(en, ko, strict=True):
+        assert (a["at"], a["start"], a["len"]) == (b["at"], b["start"], b["len"]) and a["lines"] != b["lines"]
+        for s in (a, b):                                     # 어느 언어든 다음 문장이나 다음 장면과 겹치지 않는다
+            assert all(t + d < n for t, d, n in zip(s["at"], s["dur"], [*s["at"][1:], s["len"]]))
+    assert make.srt(ko).count("-->") == sum(len(s["lines"]) for s in ko)
+
+
 def test_never_auto_uploaded():
     assert not set(STORIES) & {str(x) for x in catalog.waiting()}
 
