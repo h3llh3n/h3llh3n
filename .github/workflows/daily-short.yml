@@ -28,7 +28,7 @@ on:
         type: string
         default: ""
       edu:
-        description: "It's So Easy 교육 영상: voice(음성만 만들기) 또는 publish(검사 통과 시 비공개 업로드)"
+        description: "It's So Easy 교육 영상: login(로그인 확인만), voice(음성만 만들기), publish(검사 통과 시 비공개 업로드)"
         type: string
         default: ""
       edu_video:
@@ -154,6 +154,24 @@ jobs:
         run: |
           git add longform/published.json
           git diff --cached --quiet || { git commit -qm "chore: record longform result"; .github/push.sh; }
+  edu-login:
+    if: github.event_name == 'workflow_dispatch' && inputs.edu == 'login'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -q requests
+      - name: 채널과 자막 권한 확인 (올리지 않음)
+        env:
+          YT_CLIENT_ID: ${{ secrets.EDU_YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.EDU_YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.EDU_YT_REFRESH_TOKEN }}
+        run: python -m edu.pipeline.publish login
   edu:
     if: github.event_name == 'workflow_dispatch' && (inputs.edu == 'voice' || inputs.edu == 'publish' || inputs.edu == 'eng-voice' || inputs.edu == 'mystery-voice' || inputs.edu == 'mystery-publish')
     runs-on: ubuntu-latest

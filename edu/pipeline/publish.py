@@ -1,6 +1,6 @@
 """Step 9. 모든 검사를 통과했을 때만 비공개로 한 번 올린다.
 
-python -m edu.pipeline.publish gate|preflight|reserve|upload
+python -m edu.pipeline.publish gate|login|preflight|reserve|upload
 """
 import json
 import sys
@@ -81,13 +81,27 @@ def upload():
     print(f"https://youtu.be/{r['id']} ({entry['privacy']}) 썸네일: {result}")
 
 
+def check_login():
+    """영상을 만들기 전에 로그인한 채널과 자막 권한을 확인한다. 아무것도 바꾸지 않는다."""
+    from mystery import login
+    token = youtube.access_token()
+    cid, name = login.channel(token)
+    if cid != CHANNEL_ID:
+        raise SystemExit(f"다른 채널({name})로 로그인돼 있습니다. python -m edu.login 으로 It's So Easy 를 골라 다시 로그인하세요")
+    vid = next(v["video_id"] for v in state().values() if v.get("status") == "published")
+    r = requests.get("https://www.googleapis.com/youtube/v3/captions", params={"part": "snippet", "videoId": vid}, headers={"Authorization": f"Bearer {token}"}, timeout=30)
+    print("채널 확인:", name, "/ 자막 권한:", "있음" if r.ok else f"없음 {r.status_code}: {r.text[:200]}")
+
+
 def main():
     cmd = sys.argv[1]
     if cmd == "upload":
         return upload()
+    if cmd == "login":
+        return check_login()
     stop(reasons(final=cmd != "preflight"), "9 업로드 차단")
     if cmd == "preflight":
-        youtube.access_token()                  # 로그인이 없거나 만료됐으면 영상을 만들기 전에 멈춘다
+        check_login()                           # 로그인이 없거나 만료됐으면 영상을 만들기 전에 멈춘다
     if cmd == "reserve":
         record(status="uploading")
     print("통과")
