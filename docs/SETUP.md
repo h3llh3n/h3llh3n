@@ -29,13 +29,13 @@ Settings → Secrets and variables → Actions
 예약 실행은 워크플로가 **기본 브랜치(main)** 에 있어야 작동합니다.
 
 ## 4. 켜기와 끄기
-- **켜기:** Settings → Secrets and variables → Actions → **Variables** 에 `SHORTS_ENABLED` = `true` 를 추가합니다. 새벽에 미리 만들어 비공개로 올려 두고, 매일 18:43 KST 에 YouTube 가 자동으로 **공개**합니다.
+- **켜기:** Settings → Secrets and variables → Actions → **Variables** 에 `SHORTS_ENABLED` = `true` 를 추가합니다. 전날 미리 만들어 비공개로 올려 두고, 매일 헝가리 시각 08:00 에 YouTube 가 자동으로 **공개**합니다.
 - **끄기:** 그 값을 `false` 로 바꿉니다.
 - **공개 상태:** `shorts_factory/config.json` 의 `privacy` (`public` / `unlisted` / `private`)
 - **미리 보기:** Actions → daily-short → Run workflow 를 `upload` 끈 채 실행하면 업로드 없이 Artifacts 에 저장됩니다.
 
 ## 긴 영상 (10~15분)
-- 하루 1편이 쇼츠와 같은 18:43 KST 에 공개됩니다. 새벽에 미리 올려 두므로 그 전에 YouTube 스튜디오에서 먼저 볼 수 있습니다.
+- 하루 1편이 쇼츠와 같은 헝가리 시각 08:00 에 공개됩니다. 전날 미리 올려 두므로 그 전에 YouTube 스튜디오에서 먼저 볼 수 있습니다.
 - **순서:** 유럽 → 중동 → 아시아 → 북미. 대본이 없는 지역은 건너뛰고, 대본이 하나도 없으면 그날은 쉽니다.
 - **긴 영상만 끄기:** Variables 에 `LONGFORM_ENABLED` = `false` 를 추가합니다. `SHORTS_ENABLED` 를 끄면 둘 다 멈춥니다.
 - **미리 보기:** Actions → daily-short → Run workflow 의 `preview` 칸에 이야기 이름(예: `saladin`)을 넣으면 올리지 않고 Artifacts 에 저장합니다.

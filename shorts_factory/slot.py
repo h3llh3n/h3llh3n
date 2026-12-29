@@ -7,22 +7,24 @@ import os
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
-HOUR, MINUTE = 9, 43                        # UTC. 한국 시각 18:43
+ZONE, HOUR, MINUTE = ZoneInfo("Europe/Budapest"), 8, 0     # 헝가리 시각 오전 8시. 한국 시각 겨울 16시, 서머타임 15시
 ROOT = Path(__file__).parent.parent
 STATES = {"shorts": ROOT / "shorts_factory/state/published.json", "longform": ROOT / "longform/published.json"}
 
 
 def upcoming(now, margin=timedelta(minutes=45)):
     """만들고 올릴 여유(margin)가 남은 가장 가까운 공개 시각."""
-    t = now.replace(hour=HOUR, minute=MINUTE, second=0, microsecond=0)
-    while t < now + margin:
-        t += timedelta(days=1)
-    return t.strftime("%Y-%m-%dT%H:%M:%SZ")
+    t = now.astimezone(ZONE).replace(hour=HOUR, minute=MINUTE, second=0, microsecond=0)
+    while t.astimezone(timezone.utc) < now + margin:
+        t += timedelta(days=1)              # 현지 시각으로 하루를 더해 서머타임이 바뀌어도 8시를 지킨다
+    return t.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def taken(state, at):
-    return any(v.get("publish_at") == at and v["status"] != "failed" for v in state.values())
+    """그날 공개할 영상이 이미 있는지. 날짜로 비교해 공개 시각을 바꾼 날에도 겹치지 않는다."""
+    return any(v.get("publish_at", "")[:10] == at[:10] and v["status"] != "failed" for v in state.values())
 
 
 def requested():

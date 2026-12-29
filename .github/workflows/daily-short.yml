@@ -1,14 +1,15 @@
 name: daily-short
 on:
   schedule:
-    # 예약 실행은 몇 시간 늦을 수 있어 새벽에 미리 만들고, YouTube 가 18:43 KST 에 공개한다 (shorts_factory/slot.py)
-    # 두 번째는 첫 번째가 빠졌을 때를 위한 것. 이미 준비됐으면 아무 일도 하지 않는다
-    - cron: "17 17 * * *"       # 02:17 KST
-    - cron: "17 21 * * *"       # 06:17 KST
+    # 예약 실행은 몇 시간 늦을 수 있어 전날 미리 만들고, YouTube 가 헝가리 시각 08:00 에 공개한다 (shorts_factory/slot.py)
+    # 두 번째부터는 앞의 것이 빠졌을 때를 위한 것. 이미 준비됐으면 아무 일도 하지 않는다
+    - cron: "17 11 * * *"
+    - cron: "17 17 * * *"
+    - cron: "17 21 * * *"
   workflow_dispatch:
     inputs:
       daily:
-        description: "예약 실행과 똑같이: 다음 18:43 에 공개될 쇼츠와 긴 영상을 준비한다"
+        description: "예약 실행과 똑같이: 다음 공개 시각(헝가리 08:00)에 공개될 쇼츠와 긴 영상을 준비한다"
         type: boolean
         default: false
       upload:

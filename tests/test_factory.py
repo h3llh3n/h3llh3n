@@ -229,8 +229,12 @@ def test_publish_slot(monkeypatch):
     from datetime import datetime, timedelta, timezone
     from shorts_factory import slot
     t = lambda *a: datetime(2026, 12, *a, tzinfo=timezone.utc)
-    assert slot.upcoming(t(28, 6, 40)) == slot.upcoming(t(27, 17, 17)) == slot.upcoming(t(28, 4, 30)) == "2026-12-28T09:43:00Z"
-    assert slot.upcoming(t(28, 9, 20)) == "2026-12-29T09:43:00Z"
+    assert slot.upcoming(t(28, 6, 10)) == slot.upcoming(t(27, 11, 17)) == slot.upcoming(t(28, 4, 30)) == "2026-12-28T07:00:00Z"
+    assert slot.upcoming(t(28, 6, 20)) == "2026-12-29T07:00:00Z"
+    utc = lambda m, d, h: datetime(2027, m, d, h, tzinfo=timezone.utc)      # 서머타임: 3월 28일, 10월 31일
+    assert [slot.upcoming(utc(3, d, 12))[8:13] for d in (26, 27, 28)] == ["27T07", "28T06", "29T06"]
+    assert [slot.upcoming(utc(10, d, 12))[8:13] for d in (29, 30)] == ["30T06", "31T07"]
+    assert slot.taken({"a": {"status": "published", "publish_at": "2026-12-28T09:43:00Z"}}, "2026-12-28T07:00:00Z")
     at = "2026-12-28T09:43:00Z"
     assert slot.taken({"a": {"status": "published", "publish_at": at}}, at) and slot.taken({"a": {"status": "uploading", "publish_at": at}}, at)
     assert not slot.taken({"a": {"status": "failed", "publish_at": at}, "b": {"status": "published"}}, at)
