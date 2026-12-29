@@ -116,7 +116,7 @@ class D(G):
             if out.size != (PW, PH): out = out.resize((PW, PH), Image.Resampling.NEAREST)
         out.paste(vignette(), (0, 0), vignette())
         d = ImageDraw.Draw(out)
-        d.rectangle((0, 0, PW, TOP - 1), (0, 0, 0)); d.rectangle((0, BOT, PW, PH), (0, 0, 0))
+        [d.rectangle(b, (0, 0, 0)) for b in ((0, 0, PW, TOP - 1), (0, BOT, PW, PH)) if b[3] > b[1]]
         for o in self.over:
             if o[0] == "pic":
                 _, im, x, y, a = o
