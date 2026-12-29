@@ -65,6 +65,44 @@ WHO = {
     "clerk": dict(kind="robe", coat="#6a5a48", trim=INK, legs=INK, hair="side", hairc="#5a4232", nose=17),
     "villager": dict(kind="great", coat="#8a7a55", legs="#6f6152", boots=True, hair="side", hairc="#5a4232", hat="hood", hatc="#5f6f55", nose=20, rope=True),
     "villagew": dict(kind="dress", coat="#6f8294", trim=INK, legs=WHITE, hair="side", hairc="#5a4232", hat="veil", hatc=WHITE, nose=13, apron=True, size=.93),
+    # 이븐 알하이삼 편
+    "alhazen": dict(kind="robe", coat="#4f7a86", trim="#d8b45a", legs=WHITE, hair="side", hairc="#3a2d26", hat="turban", hatc="#f1ead8", nose=17, beard="#3a2d26"),
+    "alhazen_mad": dict(kind="great", coat="#a39678", under="#7d7360", trim="#7d7360", legs="#8a7f6a", hair="mop", hairc="#3a2d26", nose=17, beard="#3a2d26"),
+    "alhazen_old": dict(kind="robe", coat="#7d8f8a", trim="#5a6a62", legs=WHITE, hair="side", hairc="#8b857b", hat="turban", hatc="#e6dcc0", nose=17, beard="#b4aea4"),
+    "vizier": dict(kind="robe", coat="#7a4a5c", trim=GOLD, legs=WHITE, hair="side", hairc="#2f2622", hat="turban", hatc="#c98a4a", nose=21, beard="#2f2622", fat=8),
+    "palace_guard": dict(kind="great", coat="#8a5a3a", under="#d8c08a", trim=GOLD, legs="#e0d2b0", boots=True, hair="side", hairc="#2f2622", hat="turban", hatc="#6f8f7a", nose=16, beard="#2f2622", rope=True),
+    "nileman": dict(kind="great", coat="#d9c9a2", under="#a88f62", trim="#a88f62", legs="#d9c9a2", hair="side", hairc="#2f2622", hat="turban", hatc="#b8745a", nose=16, rope=True, skin="#b07d57"),
+    "student": dict(kind="robe", coat="#8fa27a", trim="#5f7a55", legs=WHITE, hair="short", hairc="#2f2622", hat="turban", hatc="#e6d3a2", nose=13, size=.92),
+    "friar": dict(kind="robe", coat="#7a6550", trim=INK, legs=INK, hair="thin", hairc="#6b4a34", nose=22, rope=True),
+    "scholar17": dict(kind="tail", coat="#3f4a58", trim=INK, legs="#5a5348", hair="side", hairc="#5a4232", nose=20, beard="#5a4232", collar=WHITE),
+    # 이노 다다타카 편
+    "ino_boy": dict(kind="great", coat="#7a8fa0", under=HANJI, trim=HANJI, legs="#e6d3b4", hair="mop", hairc="#2f2622", nose=10, size=.68, head=1.2, rope=True),
+    "ino_merchant": dict(kind="robe", coat="#4a5f7a", trim=HANJI, legs=WHITE, hair="topknot", hairc="#2f2622", nose=15, sash="#8a5a3a"),
+    "ino": dict(kind="robe", coat="#6d6a72", trim=HANJI, legs=WHITE, hair="topknot", hairc="#9a948a", nose=15, sash="#4a5f7a"),
+    "ino_walk": dict(kind="great", coat="#4f6a80", under=HANJI, trim=HANJI, legs="#8a8272", boots=False, gaiter=True, hair="side", hairc="#9a948a", hat="jingasa", nose=15, rope=True),
+    "ino_old": dict(kind="robe", coat="#8f897c", trim=HANJI, legs=WHITE, hair="topknot", hairc="#d9d4ca", nose=15, size=.94),
+    "takahashi": dict(kind="robe", coat="#5a7a6a", trim=HANJI, legs=WHITE, hair="topknot", hairc="#2a2320", nose=12, sash="#3a3a44"),
+    "takahashi_jr": dict(kind="robe", coat="#7a6a8a", trim=HANJI, legs=WHITE, hair="topknot", hairc="#2a2320", nose=13),
+    "surveyor": dict(kind="great", coat="#8a6f52", under=HANJI, trim=HANJI, legs="#8a8272", gaiter=True, hair="side", hairc="#2f2622", hat="jingasa", nose=14, rope=True),
+    "pupil": dict(kind="robe", coat="#8a6f52", trim=HANJI, legs=WHITE, hair="topknot", hairc="#2a2320", nose=14, sash="#5a6a5a"),
+    "navy": dict(kind="tail", coat="#33456b", trim=GOLD, legs="#e6dcc4", hair="side", hairc="#8a6240", hat="bicorne", nose=20, beard="#8a6240"),
+    "samurai_off": dict(kind="robe", coat="#3f4658", trim="#c9b98a", legs=WHITE, hair="topknot", hairc="#2a2320", nose=18, sash="#c9b98a"),
+    "edo_m": dict(kind="great", coat="#9a7a5a", under=HANJI, trim=HANJI, legs="#e6d3b4", hair="topknot", hairc="#2a2320", nose=16, rope=True),
+    "edo_w": dict(kind="robe", coat="#a86a6a", trim=HANJI, legs=WHITE, hair="bun", hairc="#2a2320", nose=11, sash="#d9b45a", size=.9),
+    "ei": dict(kind="robe", coat="#7a8f6a", trim=HANJI, legs=WHITE, hair="bun", hairc="#2a2320", nose=11, sash="#8a4a5a", size=.9),
+    # 세쿼이아 편
+    "sequoyah": dict(kind="great", coat="#5f7a94", under="#e6d6ac", trim=RED, legs="#a88a5f", boots=True, hair="side", hairc="#2a2320", hat="turban", hatc="#c8604a", nose=18, skin="#c8946c", rope=True),
+    "sequoyah_young": dict(kind="great", coat="#8a7050", under="#e6d6ac", trim="#5a4632", legs="#a88a5f", boots=True, hair="long", hairc="#2a2320", nose=17, skin="#c8946c", rope=True),
+    "sequoyah_old": dict(kind="great", coat="#6f7f8a", under="#e6d6ac", trim=RED, legs="#8f7a5a", boots=True, hair="side", hairc="#b4aea4", hat="turban", hatc="#b8705a", nose=18, skin="#c08e68", rope=True),
+    "ayoka": dict(kind="dress", coat="#c8804a", trim="#5f3a2a", legs="#c8946c", hair="long", hairc="#2a2320", nose=9, skin="#c8946c", size=.66, head=1.2),
+    "chermother": dict(kind="dress", coat="#7a8f8a", trim="#a8473e", legs="#c8946c", hair="long", hairc="#2a2320", nose=12, skin="#c8946c", size=.92),
+    "cherwife": dict(kind="dress", coat="#a8574a", trim="#e6d6ac", legs="#c8946c", hair="long", hairc="#2a2320", nose=12, skin="#c8946c", size=.92, apron=True),
+    "cherman": dict(kind="great", coat="#7a8a5a", under="#e6d6ac", trim="#a8473e", legs="#a88a5f", boots=True, hair="side", hairc="#2a2320", hat="turban", hatc="#d9b45a", nose=17, skin="#c08a62", rope=True),
+    "cherman2": dict(kind="great", coat="#7a6a8a", under="#e6d6ac", trim=GOLD, legs="#a88a5f", boots=True, hair="long", hairc="#2a2320", nose=15, skin="#c8946c", rope=True),
+    "cherchief": dict(kind="great", coat="#8a4f3f", under="#d9b45a", trim=GOLD, legs="#a88a5f", boots=True, hair="side", hairc="#5a5048", hat="turban", hatc="#5f7f86", nose=20, skin="#c08a62", rope=True),
+    "editor": dict(kind="tail", coat="#3f4a5a", trim=INK, legs="#8a8272", boots=True, hair="short", hairc="#2a2320", nose=15, skin="#c8946c", collar=WHITE),
+    "settler": dict(kind="tail", coat="#6f5a42", trim=INK, legs="#b8a888", boots=True, hair="side", hairc="#a87a44", nose=21, collar=WHITE),
+    "ussoldier": dict(kind="tail", coat="#3f5a86", trim=WHITE, legs="#c9ccd0", boots=True, hair="side", hairc="#7a5a3a", hat="shako", plume=WHITE, nose=19, belts=True),
 }
 
 
@@ -206,3 +244,33 @@ def specs(p, x, y):
 def bow(p, x, y):
     p.line([(x - 10, y - 110), (x + 26, y - 50), (x + 14, y), (x + 26, y + 50), (x - 10, y + 110)], 7, "#7a5638", smooth=True)
     p.line([(x - 10, y - 110), (x - 10, y + 110)], 2, double=False)
+
+
+def bonten(p, x, y):
+    """측량할 때 세우는, 종이 술을 단 대나무 장대."""
+    p.line([(x - 4, y + 150), (x + 8, y - 250)], 7, "#b89a5c", double=False)
+    for i in range(5):
+        dx = (i - 2) * 13
+        p.shape([(x + 6 + dx * .3, y - 250), (x + 14 + dx * .5, y - 250), (x + 14 + dx, y - 168 + abs(dx) * .5), (x + 2 + dx, y - 170 + abs(dx) * .5)], HANJI, 2.4, dx=1, dy=1)
+
+
+def compass(p, x, y):
+    """지팡이 끝에 단 나침반."""
+    p.line([(x + 4, y - 30), (x - 2, y + 160)], 7, "#7a5638", double=False)
+    p.shape(oval(x + 4, y - 44, 30, 11), GOLD, 3)
+    p.line([(x - 14, y - 46), (x + 22, y - 42)], 2.6, RED, double=False)
+
+
+def oil_lamp(p, x, y):
+    p.shape([(x - 24, y - 16), (x + 30, y - 18), (x + 44, y - 30), (x + 34, y + 2), (x - 14, y + 4)], "#b8804a", 3)
+    p.shape(oval(x + 44, y - 46, 9, 18, n=10), "#f2a53c", 2.4)
+
+
+def feather(p, x, y):
+    p.line([(x + 2, y + 26), (x + 30, y - 40)], 3, INK, double=False)
+    p.shape([(x + 12, y), (x + 24, y - 60), (x + 52, y - 92), (x + 44, y - 40), (x + 22, y - 4)], WHITE, 2.6, smooth=True)
+
+
+def hammer(p, x, y):
+    p.line([(x - 8, y + 30), (x + 18, y - 60)], 7, "#7a5638", double=False)
+    p.shape([(x - 8, y - 78), (x + 46, y - 62), (x + 40, y - 40), (x - 14, y - 56)], "#8f9498", 3)
