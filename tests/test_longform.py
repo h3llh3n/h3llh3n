@@ -41,6 +41,19 @@ def test_length_and_subtitles(story):
             assert all(len(render._lines(p)) <= 2 for p in parts)
 
 
+def test_real_voices_still_reach_ten_minutes(story, monkeypatch):
+    """실제 음성은 추정보다 짧다 (첫 영어판은 713초로 추정, 실제 604초). 그래도 업로드 하한 600초를 넘어야 한다."""
+    if not catalog.english_file(story.NAME).exists():
+        return
+    real = render.tts.estimate
+    monkeypatch.setattr(render, "cached", lambda *a: None)
+    monkeypatch.setattr(render.tts, "estimate", lambda *a: real(*a) * .80)
+    shots, _, total = render.timeline(catalog.film(story.NAME))
+    assert 615 <= total <= 900
+    for s in shots:
+        assert all(a + d <= b for (a, d), (b, _) in zip(s["marks"], s["marks"][1:]))
+
+
 def test_story_is_ready_to_publish(story, tmp_path):
     from longform import thumb
     assert story.NAME in STORIES and story.REGION in catalog.REGIONS

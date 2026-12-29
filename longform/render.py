@@ -73,27 +73,43 @@ def chapters(story, field="chapter"):
     return "\n".join(f"{int(s['start']) // 60}:{int(s['start']) % 60:02d} {s[field]}" for s in timeline(story)[0] if s.get(field))
 
 
+LEAST, MAX_REST = 630, .5               # 이보다 짧으면(초) 문장 사이를 고르게 더 쉰다. 문장마다 최대 0.5초
+
+
 def timeline(story, dub=False):
     """장면마다 시작, 길이, 문장별 (시작, 길이)를 정한다. 두 언어면 긴 쪽에 맞춘다. dub: 한국어 더빙의 음성을 돌려준다."""
-    def heard(text):
-        p = cached(story.NAME, text)
-        v = load_voice(p) if p else None
-        return v, len(v) / tts.SR if v is not None else tts.estimate(text, CFG)
+    heard = {}
+
+    def hear(text):
+        if text not in heard:
+            p = cached(story.NAME, text)
+            v = load_voice(p) if p else None
+            heard[text] = v, len(v) / tts.SR if v is not None else tts.estimate(text, CFG)
+        return heard[text]
+
+    out = _lay(story, dub, hear, 0.0)
+    n = sum(len(s["marks"]) for s in out[0])
+    if n and out[2] < LEAST and any(s.get("ko") for s in story.SHOTS):
+        out = _lay(story, dub, hear, min(MAX_REST, (LEAST - out[2]) / n))
+    return out
+
+
+def _lay(story, dub, hear, rest):
     t, shots, voices = 0.0, [], []
     for sh in story.SHOTS:
         s = dict(sh)
         u, marks = s.get("lead", LEAD), []
         for i, text in enumerate(s.get("say", [])):
-            v, d = heard(text)
+            v, d = hear(text)
             if s.get("ko"):
-                k, e = heard(s["ko"][i])
+                k, e = hear(s["ko"][i])
                 d = bilingual.slot(d, e)
                 if dub:
                     v = bilingual.squeeze(k, tts.SR, d) if k is not None else None
             if v is not None:
                 voices.append((t + u, v))
             marks.append((u, d))
-            u += d + GAP
+            u += d + GAP + rest
         s.update(start=t, marks=marks, dur=max(u - (GAP if marks else 0) + s.get("tail", TAIL), s.get("min", 0)))
         t += s["dur"]
         shots.append(s)
