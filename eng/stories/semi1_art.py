@@ -145,7 +145,7 @@ def title(g, t, L):
         g.rect(x + (gx - x) * q, y0 + (gy - y0) * q, 2, 2, mix("#6d5a36", "#1f5f66", q))
     g.hd("반도체", PW / 2, 300, 150, WHITE, "serif", "c", ease((t - .4) / .9)); w = 640 * ease((t - .9) / 1); g.bar(PW / 2 - w / 2, 530, w, 4, AMBER)
     g.hd("1부   모래는 어떻게 스위치가 되었나", PW / 2, 570, 54, "#ffd98a", "serif", "c", ease((t - 1.4) / .8))
-    g.hd("공대 사건 파일  다큐멘터리", PW / 2, 690, 30, "#9aa6bb", "body", "c", ease((t - 2) / .8))
+    g.hd("다큐멘터리", PW / 2, 690, 30, "#9aa6bb", "body", "c", ease((t - 2) / .8))
 
 
 def switch(g, x, y, on, c=AMBER, t=0):

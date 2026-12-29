@@ -17,6 +17,11 @@ def test_ready(s):
     assert set(s.INFO["chapters"]) <= {n for n, _ in s.SCENES}
 
 
+def test_documentary_never_goes_to_this_channel():
+    assert any("다른 채널" in e for e in publish.reasons("semi1"))
+    assert "공대" not in json.dumps(publish.metadata("semi1"), ensure_ascii=False)
+
+
 def test_blocks(tmp_path, monkeypatch):
     monkeypatch.setattr(publish, "STATE", tmp_path / "p.json")
     monkeypatch.setattr(publish, "CHANNEL", tmp_path / "c.json")

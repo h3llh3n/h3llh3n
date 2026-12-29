@@ -74,8 +74,8 @@ def metadata(sid):
     desc = "\n".join([i["summary"], "", *ch, "", "참고자료", *[f"- {u}" for u in i["sources"]], *pics, "",
                       "이해를 돕기 위해 모양과 크기를 과장하거나 단순하게 그린 장면이 있습니다.",
                       "내레이션은 AI 음성이고, 대본과 그림은 AI 의 도움을 받아 만들었습니다. 음악과 효과음은 직접 만들었습니다. 글꼴: " + fonts + " (SIL OFL)", "",
-                      " ".join("#" + t.replace(" ", "") for t in ["공대사건파일"] + i["tags"][:2])])
-    return {"snippet": {"title": i["title"], "description": desc, "tags": i["tags"] + ["공대 사건 파일", "공학", "도트 애니메이션"], "categoryId": "27", "defaultLanguage": "ko", "defaultAudioLanguage": "ko"},
+                      " ".join("#" + t.replace(" ", "") for t in ([] if make.is_doc(story) else ["공대사건파일"]) + i["tags"][:3 if make.is_doc(story) else 2])])
+    return {"snippet": {"title": i["title"], "description": desc, "tags": i["tags"] + ([] if make.is_doc(story) else ["공대 사건 파일", "공학", "도트 애니메이션"]), "categoryId": "27", "defaultLanguage": "ko", "defaultAudioLanguage": "ko"},
             "status": status(sid)}
 
 
@@ -84,6 +84,8 @@ def reasons(sid):
     e, m, f = [], metadata(sid), make.OUT / f"{sid}.mp4"
     s = m["snippet"]
     t = when(sid)
+    if make.is_doc(make.plan(sid)[0]):
+        e.append("다큐멘터리 편은 공대 사건 파일이 아닌 다른 채널에 올린다 (운영자 결정 2026-12-30). 그 채널은 아직 연결되지 않음")
     if t is None:
         e.append("eng/schedule.json 에 공개 일정이 없음")
     elif t == "now" and not re.fullmatch(r"UC[\w-]{22}", channel()):
