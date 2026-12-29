@@ -1,0 +1,11 @@
+{
+  "id": "baby",
+  "title": "심장 녹는 아기 동물 Top 5",
+  "items": [
+    {"rank": 5, "name": "새끼 오리", "queries": ["ducklings", "ducklings following mother duck"]},
+    {"rank": 4, "name": "아기 양", "queries": ["baby lamb", "lamb jumping"]},
+    {"rank": 3, "name": "강아지", "queries": ["puppy sleeping", "puppy"]},
+    {"rank": 2, "name": "아기 코끼리", "queries": ["baby elephant", "elephant calf trunk"]},
+    {"rank": 1, "name": "아기 고양이", "queries": ["kitten close up", "kitten playing"]}
+  ]
+}
