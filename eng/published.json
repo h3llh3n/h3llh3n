@@ -55,7 +55,18 @@
     "at": "2026-12-29T23:51:03+00:00"
   },
   "bitflip": {
-    "status": "uploading",
-    "at": "2026-12-30T04:56:09+00:00"
+    "video_id": "5Y4Z-TSMw48",
+    "channel": "공대 사건 파일",
+    "channel_id": "UCCcWyL84X62iUyXSGq2K4UQ",
+    "privacy": "private",
+    "publish_at": "2027-01-01T23:00:00Z",
+    "status": "uploaded",
+    "languages": {
+      "captions_en": "403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permi",
+      "captions_ko": "403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permi",
+      "title_ko": "403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permi"
+    },
+    "thumbnail": "ok",
+    "at": "2026-12-30T04:56:25+00:00"
   }
 }
