@@ -112,14 +112,14 @@ def state(s, t):
         u = t - at(s, i)
         if u < 0:
             break
-        k = 1.0 if cam is None else ease(u / ch.get("over", 1.8))
+        k = 1.0 if cam is None or ch.get("over") == 0 else ease(u / ch.get("over", 1.8))      # over=0: 바로 바뀐다
         c = ch.get("cam", cam)
         cam = c if cam is None else tuple(a + (b - a) * k for a, b in zip(cam, c))
         for n, v in ch.items():
             if n not in ("cam", "over"):
                 o = val.get(n, 0)
                 val[n] = v if isinstance(v, str) or isinstance(o, str) else o + (v - o) * k
-    if "walk" in s:                                  # 57장(0.95초)에 두 걸음. 딱 떨어져야 같은 그림을 다시 쓴다
+    if "walk" in s or val.get("a") == "walk":                               # 57장(0.95초)에 두 걸음. 딱 떨어져야 같은 그림을 다시 쓴다
         w = f"walk{round(round(t * FPS) % 57 / 57, 4)}"
         val.update(a=w, b=w, k=0)
     return s["view"], tuple(round(x, 3) for x in cam), {k: v if isinstance(v, str) else round(v, 3) for k, v in sorted(val.items())}
