@@ -14,8 +14,13 @@ on:
         description: "YouTube 에 업로드 (끄면 만들기만 하고 Artifacts 에 저장)"
         type: boolean
         default: false
+      reuse:
+        description: "고칠 때: 전에 만든 실행 번호. 그 그림과 목소리를 다시 쓰고 바뀐 장면만 그린다"
+        type: string
+        default: ""
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: health${{ (github.event_name == 'schedule' || inputs.upload) && '' || '-preview' }}
 jobs:
@@ -61,6 +66,13 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.HEALTH_YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.HEALTH_YT_REFRESH_TOKEN }}
         run: python -m health.publish login
+      - uses: actions/download-artifact@v4
+        if: steps.pick.outputs.topic != '' && inputs.reuse
+        with:
+          name: voice
+          path: health/voice/${{ steps.pick.outputs.topic }}
+          run-id: ${{ inputs.reuse }}
+          github-token: ${{ github.token }}
       - name: 내 목소리로 음성 만들기
         if: steps.pick.outputs.topic != ''
         env:
@@ -76,7 +88,7 @@ jobs:
         with:
           name: voice
           path: health/voice/${{ steps.pick.outputs.topic }}
-          retention-days: 7
+          retention-days: 14
   draw:
     needs: plan
     if: needs.plan.outputs.topic != ''
@@ -105,16 +117,30 @@ jobs:
         with:
           name: voice
           path: health/voice/${{ needs.plan.outputs.topic }}
+      - uses: actions/download-artifact@v4
+        if: inputs.reuse
+        with:
+          pattern: pics-*
+          path: old
+          merge-multiple: true
+          run-id: ${{ inputs.reuse }}
+          github-token: ${{ github.token }}
+      - if: inputs.reuse
+        run: mkdir -p "out/3d/$TOPIC" && cp old/*.webp "out/3d/$TOPIC/"
+        env:
+          TOPIC: ${{ needs.plan.outputs.topic }}
       - name: 3D 그리기
         env:
           TOPIC: ${{ needs.plan.outputs.topic }}
         run: python -m health.draw3d "$TOPIC" ${{ matrix.part }} 16 | grep -v -E '^(Fra|Saved| Time)' ; exit ${PIPESTATUS[0]}
+      - if: inputs.reuse && matrix.part != 0        # 전에 그린 것은 0번만 올린다
+        run: cd "out/3d/${{ needs.plan.outputs.topic }}" && for f in ../../../old/*.webp; do rm -f "$(basename "$f")"; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: pics-${{ matrix.part }}
           path: out/3d/${{ needs.plan.outputs.topic }}
-          retention-days: 3
+          retention-days: 14
           compression-level: 0
   redraw:                        # 컴퓨터 한 대가 끊겼을 때 빠진 그림만 다시 그린다
     needs: [plan, draw]
@@ -162,7 +188,7 @@ jobs:
         with:
           name: pics-re${{ matrix.part }}
           path: out/3d/${{ needs.plan.outputs.topic }}
-          retention-days: 3
+          retention-days: 14
           compression-level: 0
   make:
     needs: [plan, draw, redraw]

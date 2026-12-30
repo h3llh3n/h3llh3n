@@ -35,4 +35,5 @@ def part(f, n, m):
 
 if __name__ == "__main__":
     name, n, m = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+    print(len(missing(timeline.frames(name), Path("out/3d") / name)), "장을 새로 그린다", flush=True)
     run(part(missing(timeline.frames(name), Path("out/3d") / name), n, m), Path("out/3d") / name, float(sys.argv[4]) if len(sys.argv) > 4 else 1.0)

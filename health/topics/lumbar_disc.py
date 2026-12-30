@@ -93,7 +93,7 @@ LONG = [
          big=[dict(at=1, text="1. 누워만 있지 않기", sub="할 수 있는 만큼 조금씩 움직이기", x=1390, y=420, size=78)], src=[(1, "코크란 리뷰, 영국 NICE")],
          say=["마지막으로, 오늘부터 할 수 있는 일입니다.",
               "첫째, 계속 누워만 있지 마세요. 아주 아픈 며칠은 쉬더라도, 할 수 있는 만큼 조금씩 움직이는 편이 좋습니다."], youtube="오늘부터 할 수 있는 일"),
-    dict(view="figure", bg="green", walk=1, keys=[(-1, dict(cam=man(-66, 6, 52, 7.5, left=.2), ok=1)), (0.2, dict(cam=man(-122, 5, 52, 7.5, left=.2), over=2.6)), (2, dict(cam=man(-70, 5, 48, 7.4, left=.2), over=2.6))],
+    dict(view="figure", bg="green", walk=1, keys=[(-1, dict(cam=man(-66, 6, 52, 7.5, left=.2), ok=1)), (0.2, dict(cam=man(-122, 5, 52, 7.5, left=.2), over=7)), (2, dict(cam=man(-70, 5, 48, 7.4, left=.2), over=7))],
          big=[dict(at=0, till=1.35, text="2. 걷기", sub="", x=1390, y=420, size=96), dict(at=1.35, till=2, text="112일  →  208일", sub="허리가 다시 아플 때까지의 기간\n(절반이 재발한 시점)", x=1390, y=430, size=92, col=G), dict(at=2, text="2. 걷기", sub="평지에서 짧게, 조금씩 늘리기", x=1390, y=420, size=96)], src=[(1, "WalkBack 연구, Lancet 2024")],
          say=["둘째, 걷기입니다.",
               "허리 통증에서 회복한 701명을 살핀 연구에서, 걷기와 교육을 함께 한 쪽은 다시 아플 때까지의 기간이 거의 두 배였습니다.",
