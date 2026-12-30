@@ -70,6 +70,13 @@ def wrap(s, w=372):
     return [" ".join(ws[:k]), " ".join(ws[k:])]
 
 
+@lru_cache(None)
+def wave_bars(p, n=66):
+    """한 문장의 소리 크기를 n 칸으로 (0~1)"""
+    x = np.abs(voice.read(p)); r = np.array([np.sqrt((c ** 2).mean()) for c in np.array_split(x, n)])
+    return r / max(r.max(), 1e-6)
+
+
 def box(g, story, sc, L, t):
     """대화창: 조사관 얼굴과 타자기처럼 나오는 자막"""
     s, d = L.s(L.i), L.dur[L.i]
@@ -81,7 +88,12 @@ def box(g, story, sc, L, t):
     g.rect(12, FLOOR + 9, 42, 40, None, "#4a5f92")
     if s < 0:
         return
-    if is_bi(story): return                           # 말은 유튜브 자막으로 고른다. 이 자리는 자막이 놓이는 곳
+    if is_bi(story):                                  # 말은 유튜브 자막으로 고른다. 빈 창 대신 어느 언어에나 맞는 말소리 파형을 둔다
+        d = sc["say"]["en"][L.i][1]; talk = s <= d
+        for k, v in enumerate(wave_bars(voice.path(sc["lines"][L.i], story.ID, "en"))):
+            h = 1 + round(14 * v); on = k / 66 <= s / d
+            g.rect(66 + k * 6, FLOOR + 29 - h, 3, h * 2, (AMBER if talk and (k + 1) / 66 > s / d else TEAL) if on else "#2c3c68")
+        return
     x = sc["lines"][L.i]
     n = int(len(x) * min(1, s / (d * .9)) + 1)
     rows = wrap(x)
