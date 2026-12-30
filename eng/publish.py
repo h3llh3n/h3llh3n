@@ -88,7 +88,8 @@ def thumbnail(sid):
         return p
     g = G()
     art.thumb(g)
-    g.tag(f"{story.NO:03d} {story.SUBJECT}", 48, 158, RED, WHITE)
+    s = f"{story.NO:03d} {story.SUBJECT}"
+    g.tag(s, max(48, g.width(s) / 2 + 13), 158, RED, WHITE)
     g.im.crop((0, 0, 320, 180)).resize((1280, 720), 0).save(p, quality=93, subsampling=0)
     return p
 

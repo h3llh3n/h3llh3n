@@ -452,6 +452,6 @@ EVENTS = [("open", 0, 0, "thud"), ("open", 1, .2, "relays"), ("open", 2, .1, "pa
 
 
 def thumb(g):
-    g.back("#10263a", "#030507", 1400, 450, 1100, dust=False); knob(g, 1450, 390, 2.6, .9, 0, .8)
+    g.back("#10263a", "#030507", 1400, 450, 1100, dust=False); knob(g, 1530, 400, 2.4, .9, 0, .8)
     g.over.append(("bar", 66, 118, 760, 96, GOLD, 1)); g.hd("THE STORY OF AI  1", 96, 130, 64, "#10141c", "sub", shadow=False)
     for k, (s, c) in enumerate((("The Machine", WH), ("That", WH), ("Learned", "#ffd34d"))): g.hd(s, 80, 290 + k * 220, 190, c, "sub")
