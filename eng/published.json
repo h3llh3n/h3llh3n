@@ -93,10 +93,10 @@
     "status": "uploaded",
     "languages": {
       "captions_en": "ok",
-      "captions_ko": "404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"The video identified by the \\u003ccode\\u003evideoId\\u003c/code\\u003e parameter could not be found.\",\n    \"errors",
-      "title_ko": "ok"
+      "title_ko": "ok",
+      "captions_ko": "ok"
     },
     "thumbnail": "403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n        \"domain\": \"you",
-    "at": "2026-12-30T11:17:11+00:00"
+    "at": "2026-12-30T11:21:23+00:00"
   }
 }
