@@ -333,7 +333,7 @@ def s_radiation(c, t, L):
     x, y = 1370, 610; rect(c, x - 230, y - 210, 460, 380, "#0b1113", 1, 22); c.drawRoundRect(skia.Rect(x - 230, y - 210, x + 230, y + 170), 22, 22, stroke("#8aa9aa", 4, .6)); c.drawArc(skia.Rect(x - 170, y - 130, x + 170, y + 210), 200, 140, False, stroke(BONE, 5, .8))
     for i in range(9): u = math.radians(200 + i * 17.5); c.drawLine(x + 150 * cos(u), y + 40 + 150 * sin(u), x + 172 * cos(u), y + 40 + 172 * sin(u), stroke(BONE, 4, .9))
     u = math.radians(204 + a * (62 + 12 * sin(t * 13) + 8 * sin(t * 31))); line(c, [(x, y + 40), (x + 146 * cos(u), y + 40 + 146 * sin(u))], "#f0705c", 6); c.drawCircle(x, y + 40, 12, fill(BONE))
-    note(c, "Traces of radiation", 1370, 290, L.q(1, 1) * (1 - L.q(2, .5)), 58, "#a8e8b4"); note(c, "Nuclear facility work", 1370, 290, L.q(2, 1) * (1 - L.q(3, .5)), 58); note(c, "Never settled", 1370, 290, L.q(3, 1), 72, RED)
+    note(c, "Traces of radiation", 1370, 290, L.q(1, 1) * (1 - L.q(2, .5)), 58, "#a8e8b4"); note(c, "Nuclear facility work", 1370, 290, L.q(2, 1) * (1 - L.q(3, .5)), 58); note(c, "Never settled", 1370, 290, (L.s(3) - .5) / .8, 72, RED)
     if L.s(3) > 0: tag(c, "UNPROVEN", 0)
 
 
