@@ -1,0 +1,731 @@
+1
+00:00:00,550 --> 00:00:01,606
+Cairo, Egypt.
+
+2
+00:00:01,606 --> 00:00:03,311
+A thousand years ago.
+
+3
+00:00:03,824 --> 00:00:07,281
+A man sits alone in a dark room, with the door shut.
+
+4
+00:00:08,714 --> 00:00:12,395
+A thin beam of light slips in through a small hole in the wall.
+
+5
+00:00:12,908 --> 00:00:16,374
+But the light on the far wall looks wrong.
+
+6
+00:00:17,807 --> 00:00:19,312
+The hole is perfectly round.
+
+7
+00:00:19,312 --> 00:00:21,248
+The light is shaped like a crescent.
+
+8
+00:00:22,681 --> 00:00:24,877
+The man's name is Ibn al-Haytham.
+
+9
+00:00:25,390 --> 00:00:27,917
+In the West, they would call him Alhazen.
+
+10
+00:00:28,430 --> 00:00:32,605
+People outside, the story goes, believed he had lost his mind.
+
+11
+00:00:34,038 --> 00:00:35,378
+So why was he locked away?
+
+12
+00:00:35,891 --> 00:00:39,242
+And how did a man in a locked room work out the secret of light?
+
+13
+00:00:48,675 --> 00:00:51,802
+Our story begins in Basra, in what is now Iraq.
+
+14
+00:00:52,315 --> 00:00:56,019
+Ibn al-Haytham was born here around the year 965.
+
+15
+00:00:57,453 --> 00:00:59,919
+He was gifted in mathematics, in astronomy,
+
+16
+00:00:59,919 --> 00:01:01,755
+and in the engineering of water.
+
+17
+00:01:02,268 --> 00:01:05,411
+And when something puzzled him, he would not let it go.
+
+18
+00:01:06,844 --> 00:01:10,798
+In his day, people who copied and translated books were gathering in
+
+19
+00:01:10,798 --> 00:01:11,845
+Baghdad and Basra.
+
+20
+00:01:12,358 --> 00:01:15,447
+Greek works and Indian arithmetic were being put into Arabic,
+
+21
+00:01:15,447 --> 00:01:17,675
+and ended up side by side on the same shelf.
+
+22
+00:01:19,108 --> 00:01:22,143
+One day, it is said, he made a remark.
+
+23
+00:01:22,656 --> 00:01:25,897
+If I were in Egypt, I could bring the Nile under control.
+
+24
+00:01:27,330 --> 00:01:29,277
+Every year, the Nile flooded.
+
+25
+00:01:29,790 --> 00:01:32,321
+Too much water, and villages drowned.
+
+26
+00:01:32,321 --> 00:01:34,441
+Too little, and people starved.
+
+27
+00:01:35,874 --> 00:01:39,294
+In today's terms, he was talking about building a giant dam.
+
+28
+00:01:39,807 --> 00:01:44,737
+For a man living a thousand years ago, that took some confidence.
+
+29
+00:01:46,170 --> 00:01:50,363
+His words reached the ear of al-Hakim, the caliph who ruled Egypt.
+
+30
+00:01:50,876 --> 00:01:53,123
+A man who could tame the Nile?
+
+31
+00:01:53,123 --> 00:01:54,547
+He had to have him.
+
+32
+00:01:55,980 --> 00:01:58,122
+The caliph summoned him to Cairo.
+
+33
+00:01:58,635 --> 00:02:02,245
+From Basra to Cairo was a long road, across the desert.
+
+34
+00:02:07,078 --> 00:02:10,512
+He set off up the Nile with a team of builders.
+
+35
+00:02:11,025 --> 00:02:15,248
+They were heading far south, to the rough water near Aswan.
+
+36
+00:02:16,681 --> 00:02:19,232
+And the moment he saw the river for himself,
+
+37
+00:02:19,232 --> 00:02:19,696
+he knew.
+
+38
+00:02:20,209 --> 00:02:23,031
+This was not a river he could ever hold back.
+
+39
+00:02:24,464 --> 00:02:27,102
+On the banks stood enormous stone buildings,
+
+40
+00:02:27,102 --> 00:02:29,020
+raised by the ancient Egyptians.
+
+41
+00:02:29,533 --> 00:02:32,312
+Even people with skill like that had never managed it.
+
+42
+00:02:33,745 --> 00:02:37,491
+The trip back down the river must have felt much longer than the trip up.
+
+43
+00:02:38,005 --> 00:02:42,076
+He had to tell the most powerful man in Egypt that he could not keep his
+
+44
+00:02:42,076 --> 00:02:42,529
+promise.
+
+45
+00:02:43,962 --> 00:02:46,487
+He came back, lowered his head, and said it.
+
+46
+00:02:47,000 --> 00:02:48,243
+It could not be done.
+
+47
+00:02:48,756 --> 00:02:52,421
+For a man who had boasted so loudly, there could hardly be a more shameful
+
+48
+00:02:52,421 --> 00:02:52,768
+moment.
+
+49
+00:02:54,201 --> 00:02:58,488
+Al-Hakim was known as a ruler whose moods no one could predict.
+
+50
+00:02:59,001 --> 00:03:01,812
+Instead of a punishment, he got a government post.
+
+51
+00:03:01,812 --> 00:03:03,779
+But he could lose his life any day.
+
+52
+00:03:05,212 --> 00:03:08,865
+And so, the story says, he pretended to be mad.
+
+53
+00:03:09,378 --> 00:03:12,315
+His property was taken, and he was shut up in his house.
+
+54
+00:03:13,748 --> 00:03:15,584
+Let's stop here for a moment.
+
+55
+00:03:16,097 --> 00:03:19,432
+This story comes from a book written about two hundred years later.
+
+56
+00:03:19,945 --> 00:03:23,506
+Other books tell it differently, so we can't say that all of it is true.
+
+57
+00:03:24,939 --> 00:03:28,017
+One says he met the caliph briefly at an inn,
+
+58
+00:03:28,017 --> 00:03:29,248
+and then ran away.
+
+59
+00:03:29,761 --> 00:03:33,620
+Either way, he was a man who had been badly humbled by the Nile.
+
+60
+00:03:35,053 --> 00:03:36,834
+But this much is clear.
+
+61
+00:03:37,347 --> 00:03:40,491
+In these same years, he was writing a book about light,
+
+62
+00:03:40,491 --> 00:03:41,463
+in seven volumes.
+
+63
+00:03:46,296 --> 00:03:47,662
+How do we see things?
+
+64
+00:03:48,175 --> 00:03:50,649
+The great scholars of ancient Greece had an answer.
+
+65
+00:03:51,162 --> 00:03:55,602
+Rays go out from the eye, they said, and feel their way over the object.
+
+66
+00:03:57,035 --> 00:04:00,289
+It was an idea with the names of Euclid and Ptolemy attached.
+
+67
+00:04:00,802 --> 00:04:03,241
+Those were not names you argued with lightly.
+
+68
+00:04:04,675 --> 00:04:07,774
+On the other side stood the followers of Aristotle.
+
+69
+00:04:08,287 --> 00:04:10,735
+They said the form of a thing enters the eye,
+
+70
+00:04:10,735 --> 00:04:13,399
+but they could never quite explain how it got in.
+
+71
+00:04:13,913 --> 00:04:17,382
+For more than a thousand years, the two sides had been fighting with
+
+72
+00:04:17,382 --> 00:04:17,688
+words.
+
+73
+00:04:19,121 --> 00:04:21,500
+Ibn al-Haytham tilted his head.
+
+74
+00:04:22,013 --> 00:04:24,694
+Look straight at the sun, and your eyes hurt.
+
+75
+00:04:25,207 --> 00:04:28,034
+If the light is coming out of your eyes, why would they hurt?
+
+76
+00:04:29,467 --> 00:04:31,381
+The night sky was strange too.
+
+77
+00:04:31,894 --> 00:04:35,447
+Open your eyes, and at once you see a distant star.
+
+78
+00:04:35,961 --> 00:04:39,220
+In that one instant, did something leave your eye,
+
+79
+00:04:39,220 --> 00:04:41,176
+reach the star, and come back?
+
+80
+00:04:42,609 --> 00:04:44,065
+Maybe it's the other way around.
+
+81
+00:04:44,578 --> 00:04:48,196
+Light strikes an object, and then it comes into our eyes.
+
+82
+00:04:49,629 --> 00:04:53,051
+Light from the sun lands on the trees, on the river,
+
+83
+00:04:53,051 --> 00:04:54,236
+on people's faces.
+
+84
+00:04:54,749 --> 00:04:56,897
+From there it scatters in every direction,
+
+85
+00:04:56,897 --> 00:04:58,738
+and a little of it reaches our eyes.
+
+86
+00:04:59,252 --> 00:05:02,390
+That's why each of us can see the same tree from a different spot.
+
+87
+00:05:03,823 --> 00:05:06,548
+He was not the first person ever to think this way.
+
+88
+00:05:07,061 --> 00:05:10,075
+But he wove many ideas into one, and above all,
+
+89
+00:05:10,075 --> 00:05:11,422
+he wanted to test it.
+
+90
+00:05:11,935 --> 00:05:14,072
+So how do you test a thing like that?
+
+91
+00:05:18,905 --> 00:05:20,814
+He made a room completely dark.
+
+92
+00:05:21,328 --> 00:05:23,795
+Then he opened one small hole in the wall.
+
+93
+00:05:23,795 --> 00:05:24,324
+Just one.
+
+94
+00:05:25,757 --> 00:05:28,373
+He needed nothing you couldn't find in any house.
+
+95
+00:05:28,886 --> 00:05:33,095
+A dark room, a small hole in the wall, and a few oil lamps.
+
+96
+00:05:33,608 --> 00:05:37,285
+Instead of expensive tools, he had a very narrow question.
+
+97
+00:05:38,718 --> 00:05:42,500
+What happens if you line up several lamps outside the hole?
+
+98
+00:05:43,014 --> 00:05:46,990
+On the wall inside, you get one spot of light for every lamp.
+
+99
+00:05:48,423 --> 00:05:51,365
+Cover one lamp, and exactly one spot goes out.
+
+100
+00:05:51,878 --> 00:05:53,609
+The others don't change at all.
+
+101
+00:05:55,042 --> 00:05:59,228
+The lights met in that one narrow hole, and still they did not mix.
+
+102
+00:05:59,742 --> 00:06:01,872
+Each one had passed through in its own straight line.
+
+103
+00:06:03,305 --> 00:06:06,718
+What matters here is that he covered the lamps one at a time.
+
+104
+00:06:07,231 --> 00:06:11,384
+Change only one thing, and you can tell what caused what.
+
+105
+00:06:11,897 --> 00:06:15,861
+It's very close to what we now learn about experiments in science class.
+
+106
+00:06:17,294 --> 00:06:19,967
+And the crescent of light from the beginning?
+
+107
+00:06:19,967 --> 00:06:21,393
+That made sense now too.
+
+108
+00:06:21,906 --> 00:06:25,150
+On that day, the moon was covering a small part of the sun.
+
+109
+00:06:25,663 --> 00:06:28,545
+The shape on the wall was not the shape of the hole.
+
+110
+00:06:28,545 --> 00:06:30,707
+It was the shape of the sun in the sky.
+
+111
+00:06:32,140 --> 00:06:35,805
+It's the same principle that lies at the root of the modern camera.
+
+112
+00:06:36,318 --> 00:06:40,805
+People in China and Greece also knew that a small hole can cast an image.
+
+113
+00:06:41,319 --> 00:06:44,942
+But few had ever worked through it and written it down with such care.
+
+114
+00:06:46,375 --> 00:06:49,176
+He studied mirrors, glass and drops of water,
+
+115
+00:06:49,176 --> 00:06:50,981
+almost as if he were playing.
+
+116
+00:06:51,494 --> 00:06:54,833
+He asked why the moon looks bigger when it hangs near the horizon.
+
+117
+00:06:55,346 --> 00:06:57,397
+The moon doesn't grow, he decided.
+
+118
+00:06:57,397 --> 00:06:59,871
+It's our mind that judges it to be large.
+
+119
+00:07:01,304 --> 00:07:03,933
+The greatest gift he left us was not an answer.
+
+120
+00:07:04,446 --> 00:07:06,202
+Don't settle it by arguing.
+
+121
+00:07:06,202 --> 00:07:08,867
+Test it, in a way that anyone can repeat.
+
+122
+00:07:09,380 --> 00:07:10,364
+It was that method.
+
+123
+00:07:15,197 --> 00:07:19,531
+In 1021, Caliph al-Hakim went out one night and disappeared.
+
+124
+00:07:20,044 --> 00:07:23,739
+Only then, it is said, was Ibn al-Haytham free.
+
+125
+00:07:25,173 --> 00:07:28,416
+He didn't go looking for high office, or for a fortune.
+
+126
+00:07:28,929 --> 00:07:31,815
+He is said to have lived beside the al-Azhar mosque,
+
+127
+00:07:31,815 --> 00:07:33,425
+copying books of mathematics.
+
+128
+00:07:34,858 --> 00:07:38,668
+The man who was going to stop the Nile now copied out a few pages a day.
+
+129
+00:07:39,181 --> 00:07:42,497
+Each year, the story goes, he copied Euclid and Ptolemy,
+
+130
+00:07:42,497 --> 00:07:45,398
+sold the books, and lived on that until the next.
+
+131
+00:07:46,831 --> 00:07:50,210
+One book he copied with his own hand still survives,
+
+132
+00:07:50,210 --> 00:07:50,860
+in Turkey.
+
+133
+00:07:51,373 --> 00:07:53,780
+The date on it is 1024.
+
+134
+00:07:55,214 --> 00:07:58,133
+He died in Cairo, around the year 1040.
+
+135
+00:07:58,646 --> 00:08:01,457
+Nearly a hundred works are known by title,
+
+136
+00:08:01,457 --> 00:08:02,327
+perhaps more.
+
+137
+00:08:02,840 --> 00:08:06,233
+And the one that traveled farthest was his book about light.
+
+138
+00:08:07,666 --> 00:08:10,928
+More than a century after his death, it was put into Latin.
+
+139
+00:08:11,441 --> 00:08:12,905
+Bacon read it in England.
+
+140
+00:08:12,905 --> 00:08:15,834
+So did Witelo, who was born in what is now Poland.
+
+141
+00:08:17,267 --> 00:08:19,846
+Six hundred years later, Kepler, in the German lands,
+
+142
+00:08:19,846 --> 00:08:21,598
+stood on that book and went further.
+
+143
+00:08:22,111 --> 00:08:24,690
+And he solved a problem Ibn al-Haytham never could.
+
+144
+00:08:26,123 --> 00:08:29,331
+The image at the back of the eye is upside down.
+
+145
+00:08:29,844 --> 00:08:32,305
+Ibn al-Haytham never got that far.
+
+146
+00:08:32,818 --> 00:08:34,713
+He could be wrong too.
+
+147
+00:08:36,146 --> 00:08:38,406
+I doubt he would have minded.
+
+148
+00:08:38,919 --> 00:08:41,846
+After all, this is the man who wrote these words.
+
+149
+00:08:42,359 --> 00:08:45,788
+Whoever seeks the truth must make himself the enemy of everything he
+
+150
+00:08:45,788 --> 00:08:46,091
+reads.
+
+151
+00:08:47,524 --> 00:08:49,473
+And then he added one more thing.
+
+152
+00:08:49,986 --> 00:08:52,548
+He must be suspicious of himself, too.
+
+153
+00:08:57,381 --> 00:09:00,884
+Some fifteen hundred years earlier, the Analects of Confucius said
+
+154
+00:09:00,884 --> 00:09:02,158
+something close to this.
+
+155
+00:09:02,671 --> 00:09:05,447
+Listen to much, set aside what is doubtful,
+
+156
+00:09:05,447 --> 00:09:07,707
+and speak carefully about the rest.
+
+157
+00:09:07,707 --> 00:09:09,772
+Then you will make few mistakes.
+
+158
+00:09:11,205 --> 00:09:12,543
+It sounds a little odd.
+
+159
+00:09:12,543 --> 00:09:16,263
+Why set the doubtful things aside, instead of throwing them out?
+
+160
+00:09:16,776 --> 00:09:18,523
+One way to read it is this.
+
+161
+00:09:18,523 --> 00:09:21,692
+Don't rush to believe, and don't rush to dismiss.
+
+162
+00:09:23,125 --> 00:09:25,845
+Doubt isn't a way of putting other people down.
+
+163
+00:09:26,358 --> 00:09:29,494
+It's a way of marking what you don't know yet as something you don't know
+
+164
+00:09:29,494 --> 00:09:29,794
+yet.
+
+165
+00:09:31,099 --> 00:09:33,063
+Here are three things you can try today.
+
+166
+00:09:33,576 --> 00:09:37,886
+First, when you hear shocking news, sit on it for one day.
+
+167
+00:09:38,399 --> 00:09:42,062
+Just by not passing it on right away, you filter out half of it.
+
+168
+00:09:43,495 --> 00:09:45,859
+Second, make one small hole in the wall.
+
+169
+00:09:46,372 --> 00:09:47,840
+You can't check everything.
+
+170
+00:09:47,840 --> 00:09:49,852
+But you can check one thing yourself.
+
+171
+00:09:51,285 --> 00:09:52,471
+Is the rumor real?
+
+172
+00:09:52,471 --> 00:09:54,513
+Is that price really a bargain?
+
+173
+00:09:54,513 --> 00:09:57,083
+Did that person really say those words?
+
+174
+00:09:57,596 --> 00:10:01,051
+Check just one of them, and you start to see the rest differently.
+
+175
+00:10:02,484 --> 00:10:04,577
+Third, ask yourself the same question.
+
+176
+00:10:05,090 --> 00:10:08,239
+Do I know this, or do I just want to believe it?
+
+177
+00:10:09,673 --> 00:10:12,541
+He never kept his promise to stop the Nile.
+
+178
+00:10:13,054 --> 00:10:15,709
+But from a dark room, through one small hole,
+
+179
+00:10:15,709 --> 00:10:17,420
+he showed us the world again.
+
+180
+00:10:18,853 --> 00:10:22,151
+What's something you take for granted these days that you'd like to check
+
+181
+00:10:22,151 --> 00:10:22,738
+for yourself?
+
+182
+00:10:23,251 --> 00:10:24,742
+Tell me in the comments.
+
+183
+00:10:24,742 --> 00:10:26,667
+I'll see you in the next story.
