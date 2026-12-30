@@ -98,5 +98,9 @@
     },
     "thumbnail": "403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n        \"domain\": \"you",
     "at": "2026-12-30T11:21:23+00:00"
+  },
+  "semi3": {
+    "status": "uploading",
+    "at": "2026-12-30T12:24:44+00:00"
   }
 }
