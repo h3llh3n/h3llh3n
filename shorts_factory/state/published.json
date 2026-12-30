@@ -39,8 +39,14 @@
     "publish_at": "2026-12-30T07:00:00Z"
   },
   "007-marcus-10-16": {
-    "status": "uploading",
-    "at": "2026-12-30T18:34:12+00:00",
-    "publish_at": "2026-12-31T07:00:00Z"
+    "status": "published",
+    "at": "2026-12-30T18:34:23+00:00",
+    "video_id": "BHRwzjn8zqU",
+    "privacy": "private",
+    "publish_at": "2026-12-31T07:00:00Z",
+    "captions": "pending",
+    "srt": {
+      "BHRwzjn8zqU": "captions/007-marcus-10-16"
+    }
   }
 }
