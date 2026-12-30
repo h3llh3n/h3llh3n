@@ -121,12 +121,11 @@ jobs:
         if: inputs.reuse
         with:
           pattern: pics-*
-          path: old
-          merge-multiple: true
+          path: old              # 묶음마다 따로 받는다. 한 폴더에 함께 풀면 같은 이름의 그림이 깨질 수 있다
           run-id: ${{ inputs.reuse }}
           github-token: ${{ github.token }}
       - if: inputs.reuse
-        run: mkdir -p "out/3d/$TOPIC" && cp old/*.webp "out/3d/$TOPIC/"
+        run: mkdir -p "out/3d/$TOPIC" && find old -name '*.webp' -exec cp -t "out/3d/$TOPIC" {} +
         env:
           TOPIC: ${{ needs.plan.outputs.topic }}
       - name: 3D 그리기
@@ -134,7 +133,7 @@ jobs:
           TOPIC: ${{ needs.plan.outputs.topic }}
         run: python -m health.draw3d "$TOPIC" ${{ matrix.part }} 16 | grep -v -E '^(Fra|Saved| Time)' ; exit ${PIPESTATUS[0]}
       - if: inputs.reuse && matrix.part != 0        # 전에 그린 것은 0번만 올린다
-        run: cd "out/3d/${{ needs.plan.outputs.topic }}" && for f in ../../../old/*.webp; do rm -f "$(basename "$f")"; done
+        run: cd "out/3d/${{ needs.plan.outputs.topic }}" && for f in ../../../old/*/*.webp; do rm -f "$(basename "$f")"; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -174,15 +173,14 @@ jobs:
         with:
           pattern: pics-[0-9]*
           path: old
-          merge-multiple: true
-      - run: mkdir -p old "out/3d/$TOPIC" && cp -n old/*.webp "out/3d/$TOPIC/" || true
+      - run: mkdir -p old "out/3d/$TOPIC" && find old -name '*.webp' -exec cp -t "out/3d/$TOPIC" {} +
         env:
           TOPIC: ${{ needs.plan.outputs.topic }}
       - name: 3D 그리기
         env:
           TOPIC: ${{ needs.plan.outputs.topic }}
         run: python -m health.draw3d "$TOPIC" ${{ matrix.part }} 6 | grep -v -E '^(Fra|Saved| Time)' ; exit ${PIPESTATUS[0]}
-      - run: cd "out/3d/${{ needs.plan.outputs.topic }}" && for f in ../../../old/*.webp; do rm -f "$(basename "$f")"; done     # 새로 그린 것만 올린다
+      - run: cd "out/3d/${{ needs.plan.outputs.topic }}" && for f in ../../../old/*/*.webp; do rm -f "$(basename "$f")"; done     # 새로 그린 것만 올린다
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -217,10 +215,10 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           pattern: pics-*
-          path: out/3d/${{ needs.plan.outputs.topic }}
-          merge-multiple: true
+          path: parts
       - name: 영상 두 편과 썸네일
         run: |
+          mkdir -p "out/3d/$TOPIC" && find parts -name '*.webp' -exec cp -t "out/3d/$TOPIC" {} +
           python -c "import sys; from pathlib import Path; from health import draw3d as d, timeline as t; n = len(d.missing(t.frames(sys.argv[1]), Path('out/3d') / sys.argv[1])); print('빠진 그림', n, '장'); sys.exit(n > 0)" "$TOPIC"
           python -m health.compose "$TOPIC"
           python -m health.compose "$TOPIC" thumb

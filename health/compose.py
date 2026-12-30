@@ -83,7 +83,7 @@ class Film:
             y = H - ((i * 613 % 1000) / 1000 * H + t * (6 + i % 5 * 3)) % H
             c.drawCircle(x, y, 2 + i % 4, paint(WHITE, .05 + .02 * (i % 4)))
         if s["view"] == "figure":                    # 발밑 그림자
-            _, cam, _ = state(s, t)
+            _, cam, _ = state(s, bracket(s, t)[0])       # 그림과 같은 시각이라야 장면이 바뀔 때 어긋나지 않는다
             x, y = camera.project(cam, (0, 0, .2), W, H)
             c.drawOval(skia.Rect.MakeXYWH(x - W * .30, y - 22, W * .60, 54), paint(INK, .45))
 

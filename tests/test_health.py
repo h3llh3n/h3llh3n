@@ -146,3 +146,22 @@ def test_camera_numbers_do_not_depend_on_the_computer():
     for left in (-.22, .1, .12, .2):
         c = camera.aim(34, 7, 22, 0, .25, 9.9, 62, left=left, up=.03)
         assert all(x == round(x, 6) for x in c)        # 끝자리 오차가 3D 그림 이름에 들어가지 않는다
+
+
+def test_finds_a_single_broken_frame():
+    from health import glitch
+    def f(x, broken=False):
+        a = np.full((480, 480, 3), 40, np.uint8)
+        a[100:300, x:x + 80] = (200, 60, 90) if broken else (40, 150, 190)
+        return a
+    run = [f(100 + 2 * i, broken=i == 7) for i in range(15)]
+    assert [k for k, _ in glitch.odd(run)] == [7]
+    assert not glitch.odd([f(100 + 2 * i) for i in range(8)] + [f(300)] * 6)      # 장면이 바뀌는 것은 괜찮다
+
+
+def test_pose_change_has_no_jumping_frame():
+    for kind in timeline.SIZE:
+        for s in timeline.plan("lumbar_disc", kind)[0]:
+            for (_, ch) in s["keys"][1:]:
+                if "a" in ch:
+                    assert ch["over"] == 0             # 자세 이름은 바로 바뀌므로 k 도 바로 바뀌어야 한다

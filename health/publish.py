@@ -17,7 +17,7 @@ import requests
 
 from shorts_factory import slot, youtube
 
-from . import anatomy, timeline
+from . import anatomy, glitch, timeline
 
 ROOT = Path(__file__).parent
 STATE, CHANNEL, PLAN = ROOT / "published.json", ROOT / "channel.json", ROOT / "schedule.json"
@@ -108,6 +108,8 @@ def reasons(name):
         n = json.loads(out[out.rindex("{"):out.rindex("}") + 1])
         if not -18 < float(n["input_i"]) < -12:
             e.append(f"{kind}: 소리 크기가 벗어남 {n['input_i']} LUFS")
+        if bad := glitch.odd(glitch.read(f)):
+            e.append(f"{kind}: 한 장만 튀는 화면 " + ", ".join(f"{k / timeline.FPS:.2f}초" for k, _ in bad[:9]))
     return e
 
 
