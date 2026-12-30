@@ -222,8 +222,8 @@ def planar_(g, t, glass=1.0, win=0.0, metal=0.0, etch=1.0, bare=False, cam=None,
         xs.append(x0)
         for a, b in zip(xs[::2], xs[1::2]): B(a, b, -.26 * glass, 0, -1.2, 1.2, GLASS, .5 * glass, edge=.55 * glass)
     if metal > 0:
-        if etch > .02: B(-x0, x0, -.44, -.26, -1.2, 1.2, AL, metal * etch)
-        for a, b in WIN: B(a, b, -.28, 0, -1.2, 1.2, AL, metal)
+        if etch > .02: B(-x0, x0, -.44, -.26, -1.2, 1.2, AL, metal * etch, edge=.55 * metal * etch)
+        for a, b in WIN: B(a, b, -.28, 0, -1.2, 1.2, AL, metal, edge=.55 * metal)
         if etch < 1:
             for a, b in ((-4.9, -3.1), (-.65, .65), (1.35, 4.9)): B(a, b, -.44, -.26, -.7, .7, GOLD if etch < .1 else AL, metal)
     return cam
@@ -297,7 +297,7 @@ def die(g, x, y, w, h, t=0, seed=1, n=10, glow_=0, c="#1f5a5e"):
     if glow_: g.glow(x + w / 2, y + h / 2, max(w, h) * .9, "#4fd8c8", .35 * glow_)
     g.rr(x, y, w, h, 6, sh=lin((x, y), (x + w, y + h), [mix(c, "#ffffff", .25), c, mix(c, "#000000", .5)]), edge="#8fe0d8", ew=2); rng = np.random.default_rng(seed); m = w * .09
     for k in range(9):
-        for px, py in ((x + m * .3 + k * (w - m) / 8.4, y + m * .2), (x + m * .3 + k * (w - m) / 8.4, y + h - m * .75), (x + m * .2, y + m * .3 + k * (h - m) / 8.4), (x + w - m * .75, y + m * .3 + k * (h - m) / 8.4)): g.rr(px, py, m * .5, m * .5, 1, "#ffe08a")
+        for px, py in ((x + m * .3 + k * (w - m) / 8.4, y + m * .2), (x + m * .3 + k * (w - m) / 8.4, y + h - m * .75), *(((x + m * .2, y + m * .3 + k * (h - m) / 8.4), (x + w - m * .75, y + m * .3 + k * (h - m) / 8.4)) if 0 < k < 8 else ())): g.rr(px, py, m * .5, m * .5, 1, "#ffe08a")
     X = [0] + sorted(rng.uniform(.15, .85, 3)) + [1]; Y = [0] + sorted(rng.uniform(.2, .8, 2)) + [1]; iw, ih = w - 2 * m, h - 2 * m
     for a in range(4):
         for b in range(3):
@@ -354,7 +354,7 @@ def apollo(g, t, L):
         for m, x, h, c, d in (("Ordinary parts", 660, 190, "#8fa0bb", .2), ("The same circuit, on a chip", 1260, 470, GOLD, 1.0)): q = ease((s - d) / .7); g.rr(x - 130, 740 - h * q, 260, h * q, 6, sh=lin((x - 130, 0), (x + 130, 0), [mix(c, "#ffffff", .3), mix(c, "#000000", .35)])); lab(g, m, x, 770, 44, a=q)
         lab(g, "Price, around 1961 (illustrative)", CX, 170, 38, "#aeb8c9")
     elif i == 2: moon(g, t, 1500, 330, 190); craft(g, 420 + 70 * s, 600 - 26 * s, 1.0, -20); note(g, "Illustration")
-    elif i == 3: moon(g, t); craft(g, 520 + 26 * s, 540 - 9 * s, 1.35, -20); note(g, "Illustration"); [lab(g, m, 480, 190 + k * 86, 66, "#ffd98a", kind="serif", a=ease((s - d * L.d(3)) / .4)) for k, (m, d) in enumerate((("Small", .56), ("Light", .68), ("Reliable", .80)))]
+    elif i == 3: moon(g, t); craft(g, 480 + 26 * s, 690 - 9 * s, 1.25, -20); note(g, "Illustration"); [lab(g, m, 480, 190 + k * 86, 66, "#ffd98a", kind="serif", a=ease((s - d * L.d(3)) / .4)) for k, (m, d) in enumerate((("Small", .56), ("Light", .68), ("Reliable", .80)))]
     elif i == 4: g.back("#2a2118", t=t); g.hd("1962", CX, 190, 60, "#ffd98a", "serif", "c"); big(g, "200 chips", 290, 170, a=ease((s - 1.4) / .5)); g.hd("$29.10 each", CX, 560, 110, "#ffd98a", "serif", "c", ease((s - 4.4) / .5))
     elif i == 5:
         g.back(t=t); q = L.q(5, 1); n = int(1100 * q)
