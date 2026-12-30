@@ -33,4 +33,4 @@ def aim(az, el, d, x, y, z, lens, left=0.0, up=0.0):
     cam = (az, el, d, x, y, z, lens)
     _, r, u, _ = axes(cam)
     t = np.array((x, y, z), float) + (r * left - u * up) * d * SENSOR / lens
-    return (az, el, d, *map(float, t), lens)
+    return (az, el, d, *(round(float(x), 6) for x in t), lens)      # 컴퓨터마다 끝자리가 달라 그림 이름이 어긋나는 일을 막는다

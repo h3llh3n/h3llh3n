@@ -139,3 +139,10 @@ def test_between_moves_instead_of_ghosting(tmp_path):
     xs = np.where(m[100, :, 3] > 127)[0]
     assert abs((xs[0] + xs[-1]) / 2 - 126) <= 1.5 and abs(len(xs) - 81) <= 3
 
+
+
+def test_camera_numbers_do_not_depend_on_the_computer():
+    from health import camera
+    for left in (-.22, .1, .12, .2):
+        c = camera.aim(34, 7, 22, 0, .25, 9.9, 62, left=left, up=.03)
+        assert all(x == round(x, 6) for x in c)        # 끝자리 오차가 3D 그림 이름에 들어가지 않는다

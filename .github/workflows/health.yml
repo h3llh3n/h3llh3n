@@ -221,6 +221,7 @@ jobs:
           merge-multiple: true
       - name: 영상 두 편과 썸네일
         run: |
+          python -c "import sys; from pathlib import Path; from health import draw3d as d, timeline as t; n = len(d.missing(t.frames(sys.argv[1]), Path('out/3d') / sys.argv[1])); print('빠진 그림', n, '장'); sys.exit(n > 0)" "$TOPIC"
           python -m health.compose "$TOPIC"
           python -m health.compose "$TOPIC" thumb
       - uses: actions/upload-artifact@v4
