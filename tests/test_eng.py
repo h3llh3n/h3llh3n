@@ -109,3 +109,19 @@ def test_minutes_after_upload(tmp_path, monkeypatch):
     s = publish.status("semi1")
     left = datetime.fromisoformat(s["publishAt"].replace("Z", "+00:00")) - datetime.now(timezone.utc)
     assert s["privacyStatus"] == "private" and 590 < left.total_seconds() <= 600
+
+
+def test_fill_retries_missing_and_skips_done(monkeypatch, tmp_path):
+    from types import SimpleNamespace as N
+    from eng import make, publish
+    monkeypatch.setattr(make, "OUT", tmp_path); monkeypatch.setattr(publish.time, "sleep", lambda s: None)
+    monkeypatch.setattr(publish.youtube, "access_token", lambda: "t"); monkeypatch.setattr(publish, "metadata", lambda s: {"localizations": {}})
+    for g in ("en", "ko"): (tmp_path / f"x.{g}.srt").write_text("1")
+    calls = []
+    def post(*a, **k):
+        calls.append(k["data"]); return N(ok=len(calls) > 1, status_code=404, text="no")
+    monkeypatch.setattr(publish.requests, "post", post)
+    monkeypatch.setattr(publish.requests, "put", lambda *a, **k: N(ok=False, status_code=403, text="no"))
+    out = publish.languages("x", "v", {"captions_en": "ok", "captions_ko": "404"})
+    assert out["captions_en"] == out["captions_ko"] == "ok" and out["title_ko"].startswith("403")
+    assert len(calls) == 2 and all(b'"language": "ko"' in c for c in calls)

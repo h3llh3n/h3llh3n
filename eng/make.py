@@ -185,6 +185,11 @@ def srt(story, scs, lang):
 LOUD = "loudnorm=I=-15:TP=-1.5:LRA=11,alimiter=limit=0.8:level=false"
 
 
+def subtitles(sid):
+    story, scs = plan(sid); OUT.mkdir(parents=True, exist_ok=True)
+    for lang in ("en", "ko"): (OUT / f"{sid}.{lang}.srt").write_text(srt(story, scs, lang), "utf-8")
+
+
 def dub(sid):
     """한국어 더빙(음악과 효과음까지 섞은 것)과 두 언어 자막"""
     story, scs = plan(sid)
@@ -192,7 +197,7 @@ def dub(sid):
     r = music.mix(sid, scs, total, str(OUT / f"{sid}.ko.wav"), "ko")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(OUT / f"{sid}.ko.wav"), "-af", LOUD, "-ar", "48000", "-b:a", "192k", str(OUT / f"{sid}.ko.mp3")], check=True)
     (OUT / f"{sid}.ko.wav").unlink()
-    for lang in ("en", "ko"): (OUT / f"{sid}.{lang}.srt").write_text(srt(story, scs, lang), "utf-8")
+    subtitles(sid)
     return r
 
 

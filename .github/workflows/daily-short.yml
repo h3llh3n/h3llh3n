@@ -220,7 +220,7 @@ jobs:
           git diff --cached --quiet || { git commit -qm "chore: record edu result"; .github/push.sh; }
   eng:
     # 공대 사건 파일(eng-)과 DocuDocu(docu-): -login 은 로그인 확인만, -publish 는 eng/schedule.json 일정대로 한 번 올린다
-    if: github.event_name == 'workflow_dispatch' && contains(fromJSON('["eng-login","eng-publish","docu-login","docu-publish"]'), inputs.edu)
+    if: github.event_name == 'workflow_dispatch' && contains(fromJSON('["eng-login","eng-publish","eng-fill","docu-login","docu-publish","docu-fill"]'), inputs.edu)
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
@@ -269,6 +269,12 @@ jobs:
             .github/push.sh
             [ "$ok" = 1 ] || exit 1
           done
+      - name: 이미 올린 영상에 빠진 자막, 제목, 썸네일 넣기
+        if: endsWith(inputs.edu, '-fill')
+        run: |
+          for s in $SID; do python -m eng.publish fill "$s"; done
+          git add eng/published.json
+          git diff --cached --quiet || { git commit -qm "chore: record captions and thumbnails"; .github/push.sh; }
   run:
     # 저장소 변수 SHORTS_ENABLED=true 를 설정하기 전에는 예약 실행이 아무 일도 하지 않는다
     if: (github.event_name == 'workflow_dispatch' && inputs.voice == '' && inputs.publish == '' && inputs.preview == '' && inputs.edu == '') || (github.event_name == 'schedule' && vars.SHORTS_ENABLED == 'true')

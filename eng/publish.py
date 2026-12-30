@@ -5,6 +5,7 @@ python -m eng.publish prepare <이야기>      썸네일과 제목, 설명 만�
 python -m eng.publish check <이야기>        올려도 되는지 검사
 python -m eng.publish reserve <이야기>      중복 업로드 방지 기록
 python -m eng.publish upload <이야기>       업로드
+python -m eng.publish fill <이야기>         이미 올린 영상에서 빠진 자막, 한국어 제목, 썸네일만 다시 넣기
 """
 import importlib
 import json
@@ -12,6 +13,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -157,21 +159,53 @@ def reasons(sid):
     return e
 
 
-def languages(sid, vid):
+def languages(sid, vid, done=None):
     """방금 올린 영상에 자막 두 개와 한국어 제목, 설명을 넣는다. 권한이 없으면 까닭만 남기고 운영자가 스튜디오에서 넣는다.
+    올린 직후에는 영상을 못 찾는다는 404 가 잠깐 날 수 있어 조금씩 쉬며 다시 한다. done 에 ok 로 적힌 것은 건너뛴다.
     한국어 더빙 음성은 API 로 넣을 수 없어 언제나 스튜디오에서 넣는다."""
-    out = {}
+    out = {k: v for k, v in (done or {}).items() if v == "ok"}
+
+    def send(key, call):
+        if key in out: return
+        for wait in (10, 30, 60, 0):
+            t = call()
+            if t.ok or (t.status_code != 404 and t.status_code < 500) or not wait: break
+            time.sleep(wait)
+        out[key] = "ok" if t.ok else f"{t.status_code}: {t.text[:160]}"
+
     try:
         auth = {"Authorization": f"Bearer {youtube.access_token()}"}
-        say = lambda t: "ok" if t.ok else f"{t.status_code}: {t.text[:160]}"
         for lang in ("en", "ko"):
             head = json.dumps({"snippet": {"videoId": vid, "language": lang, "name": "", "isDraft": False}})
             body = f"--eng\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{head}\r\n--eng\r\nContent-Type: application/octet-stream\r\n\r\n".encode() + (make.OUT / f"{sid}.{lang}.srt").read_bytes() + b"\r\n--eng--"
-            out["captions_" + lang] = say(requests.post(CAPTIONS, params={"uploadType": "multipart", "part": "snippet"}, data=body, timeout=120, headers=auth | {"Content-Type": "multipart/related; boundary=eng"}))
-        out["title_ko"] = say(requests.put(VIDEOS, params={"part": "localizations"}, json={"id": vid, "localizations": metadata(sid)["localizations"]}, timeout=60, headers=auth))
+            send("captions_" + lang, lambda: requests.post(CAPTIONS, params={"uploadType": "multipart", "part": "snippet"}, data=body, timeout=120, headers=auth | {"Content-Type": "multipart/related; boundary=eng"}))
+        send("title_ko", lambda: requests.put(VIDEOS, params={"part": "localizations"}, json={"id": vid, "localizations": metadata(sid)["localizations"]}, timeout=60, headers=auth))
     except Exception as x:                       # 영상은 이미 올라갔으므로 멈추지 않는다
         out["error"] = str(x)[:200]
     return out
+
+
+def send_thumbnail(sid, vid):
+    try:
+        t = requests.post(THUMB, params={"videoId": vid, "uploadType": "media"}, data=thumbnail(sid).read_bytes(), timeout=120,
+                          headers={"Authorization": f"Bearer {youtube.access_token()}", "Content-Type": "image/jpeg"})
+        return "ok" if t.ok else f"{t.status_code}: {t.text[:300]}"
+    except Exception as x:                       # 영상은 이미 올라갔으므로 썸네일 실패로 멈추지 않는다
+        return str(x)[:300]
+
+
+def fill(sid):
+    """이미 올린 영상에서 빠진 자막, 한국어 제목, 썸네일만 다시 넣는다. 영상은 다시 올리지 않는다."""
+    e = state().get(sid, {})
+    if e.get("status") != "uploaded" or not channel() or e.get("channel_id") != channel():
+        raise SystemExit("이 채널에 올린 기록이 없습니다")
+    out = {}
+    if make.is_bi(make.plan(sid)[0]):
+        make.subtitles(sid)
+        out["languages"] = languages(sid, e["video_id"], e.get("languages"))
+    if e.get("thumbnail") != "ok": out["thumbnail"] = send_thumbnail(sid, e["video_id"])
+    record(sid, **e | out)
+    print(f"https://youtu.be/{e['video_id']}", out)
 
 
 def upload(sid):
@@ -192,12 +226,7 @@ def upload(sid):
     record(sid, **entry, thumbnail="pending")
     if not ok:
         raise SystemExit(f"채널이 다르거나 확인되지 않았습니다: {sn.get('channelTitle')} https://youtu.be/{r['id']}")
-    try:
-        t = requests.post(THUMB, params={"videoId": r["id"], "uploadType": "media"}, data=thumbnail(sid).read_bytes(), timeout=120,
-                          headers={"Authorization": f"Bearer {youtube.access_token()}", "Content-Type": "image/jpeg"})
-        result = "ok" if t.ok else f"{t.status_code}: {t.text[:300]}"
-    except Exception as x:                       # 영상은 이미 올라갔으므로 썸네일 실패로 멈추지 않는다
-        result = str(x)[:300]
+    result = send_thumbnail(sid, r["id"])
     if make.is_bi(make.plan(sid)[0]): entry["languages"] = languages(sid, r["id"])
     record(sid, **entry, thumbnail=result)
     print(f"https://youtu.be/{r['id']} ({entry['privacy']}, 예약 {entry['publish_at']}) 썸네일: {result} 자막: {entry.get('languages')}")
@@ -212,6 +241,8 @@ def main(cmd, sid=None):
         print(thumbnail(sid), m["snippet"]["title"], m["snippet"]["description"], sep="\n")
     elif cmd == "upload":
         upload(sid)
+    elif cmd == "fill":
+        fill(sid)
     elif cmd in ("check", "reserve"):
         if e := reasons(sid):
             raise SystemExit("업로드 차단\n- " + "\n- ".join(e))
