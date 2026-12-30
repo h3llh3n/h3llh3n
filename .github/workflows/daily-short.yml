@@ -231,6 +231,8 @@ jobs:
       YT_REFRESH_TOKEN: ${{ startsWith(inputs.edu, 'docu') && secrets.DOCU_YT_REFRESH_TOKEN || secrets.ENG_YT_REFRESH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}            # 기다리던 실행도 가장 새 기록에서 시작한다
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
