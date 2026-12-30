@@ -1,0 +1,336 @@
+1
+00:00:00,700 --> 00:00:02,518
+Hello! I'm Soso.
+
+2
+00:00:02,798 --> 00:00:06,345
+King Sejong created Hangul in 1443!
+
+3
+00:00:06,624 --> 00:00:08,971
+A book from 1446 says this.
+
+4
+00:00:09,251 --> 00:00:11,561
+A wise person can learn it in a morning,
+
+5
+00:00:11,841 --> 00:00:14,291
+and anyone can learn it in ten days!
+
+6
+00:00:14,571 --> 00:00:17,330
+So why is Hangul so easy to learn?
+
+7
+00:00:18,767 --> 00:00:20,603
+The first secret is shape.
+
+8
+00:00:20,883 --> 00:00:22,700
+Why does the letter ㄱ (g) look like this?
+
+9
+00:00:22,980 --> 00:00:24,648
+Is it just a random line?
+
+10
+00:00:24,928 --> 00:00:26,905
+No. It was drawn from something real!
+
+11
+00:00:27,185 --> 00:00:30,141
+Making letters from shapes is called sanghyeong.
+
+12
+00:00:30,421 --> 00:00:31,911
+Let's see what the letters copy.
+
+13
+00:00:33,367 --> 00:00:35,199
+Imagine a tiny photographer.
+
+14
+00:00:35,479 --> 00:00:37,068
+The photographer is inside your mouth.
+
+15
+00:00:37,348 --> 00:00:40,658
+The moment you say "g", click!
+
+16
+00:00:40,938 --> 00:00:43,925
+The moment you say "n", click again!
+
+17
+00:00:44,205 --> 00:00:45,991
+Sanghyeong is like a photo of your mouth.
+
+18
+00:00:46,270 --> 00:00:48,613
+The shape of making a sound became a letter.
+
+19
+00:00:50,067 --> 00:00:52,019
+ㄱ (g) shows the back of the tongue blocking the throat.
+
+20
+00:00:52,299 --> 00:00:54,917
+ㄴ (n) shows the tongue touching the upper gums.
+
+21
+00:00:55,197 --> 00:00:57,817
+ㅁ (m) is the mouth, and ㅅ (s) is a tooth.
+
+22
+00:00:58,097 --> 00:00:59,832
+ㅇ copies the round throat.
+
+23
+00:01:00,111 --> 00:01:01,718
+These five letters are the base.
+
+24
+00:01:01,999 --> 00:01:03,848
+Say them out loud and feel it!
+
+25
+00:01:05,300 --> 00:01:06,559
+Time for a quick quiz!
+
+26
+00:01:06,839 --> 00:01:09,040
+Repeat after me. "Na!"
+
+27
+00:01:09,320 --> 00:01:12,047
+Which letter copies your tongue now?
+
+28
+00:01:12,327 --> 00:01:13,756
+Is it ㄱ (g) or ㄴ (n)?
+
+29
+00:01:15,956 --> 00:01:17,698
+The answer is ㄴ (n)!
+
+30
+00:01:17,978 --> 00:01:19,933
+Your tongue tip touched the upper gums.
+
+31
+00:01:21,367 --> 00:01:23,882
+The second secret is strokes.
+
+32
+00:01:24,162 --> 00:01:26,233
+Strokes are the lines that make a letter.
+
+33
+00:01:26,513 --> 00:01:27,879
+What if we add one line to ㄱ (g)?
+
+34
+00:01:28,160 --> 00:01:30,293
+Ta-da! It becomes ㅋ (k).
+
+35
+00:01:30,573 --> 00:01:32,455
+Why were they made to look alike?
+
+36
+00:01:32,735 --> 00:01:34,651
+Adding a stroke is called gahoek.
+
+37
+00:01:36,100 --> 00:01:37,831
+Welcome to a tteokbokki (spicy rice cake) shop.
+
+38
+00:01:38,111 --> 00:01:40,579
+The menu has little chili peppers on it.
+
+39
+00:01:40,859 --> 00:01:42,641
+One chili means a little spicy!
+
+40
+00:01:42,921 --> 00:01:44,555
+More chilies mean more heat.
+
+41
+00:01:44,835 --> 00:01:46,058
+Gahoek works the same way.
+
+42
+00:01:46,339 --> 00:01:48,202
+More strokes mean a stronger sound.
+
+43
+00:01:49,667 --> 00:01:51,248
+Hold your palm in front of your mouth.
+
+44
+00:01:51,528 --> 00:01:54,562
+Say "g!" and then "k!"
+
+45
+00:01:54,843 --> 00:01:56,230
+Doesn't "k" feel stronger?
+
+46
+00:01:56,510 --> 00:01:59,184
+Add a stroke to ㄴ (n) and you get ㄷ (d).
+
+47
+00:01:59,464 --> 00:02:01,070
+Add one more and it becomes ㅌ (t).
+
+48
+00:02:01,350 --> 00:02:03,588
+ㅁ (m), ㅂ (b), and ㅍ (p) are a family too!
+
+49
+00:02:05,033 --> 00:02:07,523
+Quiz! Find the letter family.
+
+50
+00:02:07,803 --> 00:02:09,452
+Which letter sounds stronger than ㅂ (b)?
+
+51
+00:02:09,731 --> 00:02:11,848
+Number 1, ㅍ (p). Number 2, ㄴ (n).
+
+52
+00:02:12,128 --> 00:02:12,933
+Which one is it?
+
+53
+00:02:15,133 --> 00:02:17,182
+The answer is number 1, ㅍ (p)!
+
+54
+00:02:17,463 --> 00:02:19,273
+It's the stronger letter in the same family.
+
+55
+00:02:20,733 --> 00:02:22,628
+The last secret is vowels.
+
+56
+00:02:22,908 --> 00:02:26,490
+They are letters like a, o, u, and eo.
+
+57
+00:02:26,769 --> 00:02:28,303
+They start from just three shapes.
+
+58
+00:02:28,583 --> 00:02:31,013
+A round dot, a flat line, and a standing line.
+
+59
+00:02:31,294 --> 00:02:32,578
+What do they copy?
+
+60
+00:02:32,857 --> 00:02:36,099
+Heaven, earth, and person! That's cheonjiin.
+
+61
+00:02:37,533 --> 00:02:39,287
+Picture a theater stage.
+
+62
+00:02:39,567 --> 00:02:41,656
+Cheonjiin is a cast of three actors.
+
+63
+00:02:41,936 --> 00:02:44,980
+The round heaven, the flat earth,
+
+64
+00:02:45,259 --> 00:02:47,136
+and the standing person.
+
+65
+00:02:47,416 --> 00:02:48,943
+There are only three actors,
+
+66
+00:02:49,223 --> 00:02:51,056
+but when they move, a new scene begins!
+
+67
+00:02:52,500 --> 00:02:56,419
+Heaven above the earth makes ㅗ (o)!
+
+68
+00:02:56,699 --> 00:02:59,456
+Below the earth, it makes ㅜ (u)!
+
+69
+00:02:59,737 --> 00:03:03,299
+To the right of the person, ㅏ (a)!
+
+70
+00:03:03,578 --> 00:03:05,799
+To the left, it becomes ㅓ (eo).
+
+71
+00:03:06,080 --> 00:03:07,846
+Back then it was a round dot,
+
+72
+00:03:08,126 --> 00:03:09,712
+but today we write a short line.
+
+73
+00:03:11,167 --> 00:03:12,340
+One last quiz!
+
+74
+00:03:12,620 --> 00:03:14,054
+The person is standing on stage.
+
+75
+00:03:14,334 --> 00:03:15,777
+Heaven stands on the right.
+
+76
+00:03:16,056 --> 00:03:17,274
+Which vowel do they make?
+
+77
+00:03:19,474 --> 00:03:20,999
+The answer is ㅏ (a)!
+
+78
+00:03:21,278 --> 00:03:23,320
+A dot and a line met to make a vowel.
+
+79
+00:03:24,767 --> 00:03:26,382
+Shall we gather the three secrets?
+
+80
+00:03:26,662 --> 00:03:28,645
+Sanghyeong: photos of your mouth!
+
+81
+00:03:28,925 --> 00:03:31,322
+Gahoek: adding strokes like chilies!
+
+82
+00:03:31,602 --> 00:03:33,996
+Cheonjiin: a stage with three actors!
+
+83
+00:03:34,276 --> 00:03:36,305
+Sounds and shapes are connected.
+
+84
+00:03:36,585 --> 00:03:38,885
+Let's learn more the easy way with Soso!
+

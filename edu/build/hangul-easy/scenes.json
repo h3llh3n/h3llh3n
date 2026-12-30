@@ -1,0 +1,884 @@
+[
+  {
+    "scene_id": "S01",
+    "start": 0.0,
+    "narration": "안녕하세요! 저는 쏘쏘예요. 세종대왕이 1443년에 만든 한글! 1446년 책에 이렇게 쓰였어요. 슬기로운 사람은 아침나절에, 누구든 열흘이면 배운다고요! 한글은 왜 배우기 쉬울까요?",
+    "visual_description": "세종대왕과 쏘쏘가 인사하고 책과 글자가 나타난다.",
+    "motion": [
+      "bow",
+      "book",
+      "swarm"
+    ],
+    "duration_sec": 18.0667,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R5",
+      "R6",
+      "R7",
+      "R8"
+    ],
+    "part": "intro",
+    "lines": [
+      {
+        "text": "안녕하세요! 저는 쏘쏘예요.",
+        "at": 0.7,
+        "dur": 1.818,
+        "voice": true,
+        "en": "Hello! I'm Soso."
+      },
+      {
+        "text": "세종대왕이 1443년에 만든 한글!",
+        "at": 2.798,
+        "dur": 3.547,
+        "voice": true,
+        "en": "King Sejong created Hangul in 1443!"
+      },
+      {
+        "text": "1446년 책에 이렇게 쓰였어요.",
+        "at": 6.624,
+        "dur": 2.347,
+        "voice": true,
+        "en": "A book from 1446 says this."
+      },
+      {
+        "text": "슬기로운 사람은 아침나절에,",
+        "at": 9.251,
+        "dur": 2.31,
+        "voice": true,
+        "en": "A wise person can learn it in a morning,"
+      },
+      {
+        "text": "누구든 열흘이면 배운다고요!",
+        "at": 11.841,
+        "dur": 2.45,
+        "voice": true,
+        "en": "and anyone can learn it in ten days!"
+      },
+      {
+        "text": "한글은 왜 배우기 쉬울까요?",
+        "at": 14.571,
+        "dur": 2.759,
+        "voice": true,
+        "en": "So why is Hangul so easy to learn?"
+      }
+    ]
+  },
+  {
+    "scene_id": "S02",
+    "start": 18.0667,
+    "narration": "첫 번째 비밀은 모양이에요. 기역은 왜 이렇게 생겼을까요? 아무렇게나 그은 선일까요? 아니에요. 본뜬 것이 있어요! 본떠서 만드는 걸 상형이라 해요. 무엇을 본떴는지 볼까요?",
+    "visual_description": "커다란 ㄱ이 그려지고 용어 카드가 나온다.",
+    "motion": [
+      "draw",
+      "shake",
+      "unveil"
+    ],
+    "duration_sec": 14.6,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R7",
+      "R8"
+    ],
+    "part": "question",
+    "lines": [
+      {
+        "text": "첫 번째 비밀은 모양이에요.",
+        "at": 0.7,
+        "dur": 1.836,
+        "voice": true,
+        "en": "The first secret is shape."
+      },
+      {
+        "text": "기역은 왜 이렇게 생겼을까요?",
+        "at": 2.816,
+        "dur": 1.817,
+        "voice": true,
+        "en": "Why does the letter ㄱ (g) look like this?"
+      },
+      {
+        "text": "아무렇게나 그은 선일까요?",
+        "at": 4.913,
+        "dur": 1.668,
+        "voice": true,
+        "en": "Is it just a random line?"
+      },
+      {
+        "text": "아니에요. 본뜬 것이 있어요!",
+        "at": 6.861,
+        "dur": 1.977,
+        "voice": true,
+        "en": "No. It was drawn from something real!"
+      },
+      {
+        "text": "본떠서 만드는 걸 상형이라 해요.",
+        "at": 9.118,
+        "dur": 2.956,
+        "voice": true,
+        "en": "Making letters from shapes is called sanghyeong."
+      },
+      {
+        "text": "무엇을 본떴는지 볼까요?",
+        "at": 12.354,
+        "dur": 1.49,
+        "voice": true,
+        "en": "Let's see what the letters copy."
+      }
+    ]
+  },
+  {
+    "scene_id": "S03",
+    "start": 32.6667,
+    "narration": "작은 사진사를 떠올려 봐요. 우리 입속에 들어가 있어요. 그! 하는 순간, 찰칵! 느! 하는 순간, 또 찰칵! 상형은 입속 사진과 같아요. 소리 내는 모습이 글자가 됐죠.",
+    "visual_description": "입속에서 사진을 찍으면 ㄱ과 ㄴ 사진이 나온다.",
+    "motion": [
+      "enter",
+      "flash",
+      "develop"
+    ],
+    "duration_sec": 16.7,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R7",
+      "R8"
+    ],
+    "part": "metaphor",
+    "lines": [
+      {
+        "text": "작은 사진사를 떠올려 봐요.",
+        "at": 0.7,
+        "dur": 1.832,
+        "voice": true,
+        "en": "Imagine a tiny photographer."
+      },
+      {
+        "text": "우리 입속에 들어가 있어요.",
+        "at": 2.812,
+        "dur": 1.589,
+        "voice": true,
+        "en": "The photographer is inside your mouth."
+      },
+      {
+        "text": "그! 하는 순간, 찰칵!",
+        "at": 4.681,
+        "dur": 3.31,
+        "voice": true,
+        "en": "The moment you say \"g\", click!"
+      },
+      {
+        "text": "느! 하는 순간, 또 찰칵!",
+        "at": 8.271,
+        "dur": 2.987,
+        "voice": true,
+        "en": "The moment you say \"n\", click again!"
+      },
+      {
+        "text": "상형은 입속 사진과 같아요.",
+        "at": 11.538,
+        "dur": 1.786,
+        "voice": true,
+        "en": "Sanghyeong is like a photo of your mouth."
+      },
+      {
+        "text": "소리 내는 모습이 글자가 됐죠.",
+        "at": 13.603,
+        "dur": 2.343,
+        "voice": true,
+        "en": "The shape of making a sound became a letter."
+      }
+    ]
+  },
+  {
+    "scene_id": "S04",
+    "start": 49.3667,
+    "narration": "기역은 혀뿌리가 막는 모양, 니은은 혀가 윗잇몸에 닿는 모양. 미음은 입, 시옷은 이, 이응은 목구멍을 본떴어요. 이 다섯 글자가 바탕이에요. 직접 소리 내며 느껴 봐요!",
+    "visual_description": "혀 모양 위에 ㄱ, ㄴ이 겹치고 입, 이, 목구멍 그림이 나온다.",
+    "motion": [
+      "trace",
+      "deal",
+      "pulse"
+    ],
+    "duration_sec": 15.2333,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R7",
+      "R8"
+    ],
+    "part": "explain",
+    "lines": [
+      {
+        "text": "기역은 혀뿌리가 막는 모양,",
+        "at": 0.7,
+        "dur": 1.952,
+        "voice": true,
+        "en": "ㄱ (g) shows the back of the tongue blocking the throat."
+      },
+      {
+        "text": "니은은 혀가 윗잇몸에 닿는 모양.",
+        "at": 2.932,
+        "dur": 2.618,
+        "voice": true,
+        "en": "ㄴ (n) shows the tongue touching the upper gums."
+      },
+      {
+        "text": "미음은 입, 시옷은 이,",
+        "at": 5.83,
+        "dur": 2.62,
+        "voice": true,
+        "en": "ㅁ (m) is the mouth, and ㅅ (s) is a tooth."
+      },
+      {
+        "text": "이응은 목구멍을 본떴어요.",
+        "at": 8.73,
+        "dur": 1.735,
+        "voice": true,
+        "en": "ㅇ copies the round throat."
+      },
+      {
+        "text": "이 다섯 글자가 바탕이에요.",
+        "at": 10.744,
+        "dur": 1.607,
+        "voice": true,
+        "en": "These five letters are the base."
+      },
+      {
+        "text": "직접 소리 내며 느껴 봐요!",
+        "at": 12.632,
+        "dur": 1.849,
+        "voice": true,
+        "en": "Say them out loud and feel it!"
+      }
+    ]
+  },
+  {
+    "scene_id": "S05",
+    "start": 64.6,
+    "narration": "한 줄 퀴즈 나갑니다! 쏘쏘를 따라 해 봐요. 나! 이때 혀를 본뜬 글자는 뭘까요? 기역일까요, 니은일까요? 정답은, 니은이에요! 혀끝이 윗잇몸에 닿았죠.",
+    "visual_description": "나 소리를 따라 하고 ㄱ과 ㄴ 중에 고른다.",
+    "motion": [
+      "echo",
+      "think",
+      "reveal"
+    ],
+    "duration_sec": 16.0667,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R7",
+      "R8"
+    ],
+    "part": "quiz",
+    "lines": [
+      {
+        "text": "한 줄 퀴즈 나갑니다!",
+        "at": 0.7,
+        "dur": 1.259,
+        "voice": true,
+        "en": "Time for a quick quiz!"
+      },
+      {
+        "text": "쏘쏘를 따라 해 봐요. 나!",
+        "at": 2.239,
+        "dur": 2.201,
+        "voice": true,
+        "en": "Repeat after me. \"Na!\""
+      },
+      {
+        "text": "이때 혀를 본뜬 글자는 뭘까요?",
+        "at": 4.72,
+        "dur": 2.727,
+        "voice": true,
+        "en": "Which letter copies your tongue now?"
+      },
+      {
+        "text": "기역일까요, 니은일까요?",
+        "at": 7.727,
+        "dur": 1.429,
+        "voice": true,
+        "en": "Is it ㄱ (g) or ㄴ (n)?"
+      },
+      {
+        "text": "정답은, 니은이에요!",
+        "at": 11.356,
+        "dur": 1.742,
+        "voice": true,
+        "en": "The answer is ㄴ (n)!"
+      },
+      {
+        "text": "혀끝이 윗잇몸에 닿았죠.",
+        "at": 13.378,
+        "dur": 1.955,
+        "voice": true,
+        "en": "Your tongue tip touched the upper gums."
+      }
+    ]
+  },
+  {
+    "scene_id": "S06",
+    "start": 80.6667,
+    "narration": "두 번째 비밀은 획이에요. 획은 글자를 이루는 선이에요. 기역에 선 하나를 그으면? 짠! 키읔이 됐어요. 왜 비슷하게 만들었을까요? 획을 더하는 걸 가획이라 해요.",
+    "visual_description": "ㄱ에 획이 하나 더해져 ㅋ이 된다.",
+    "motion": [
+      "stroke",
+      "morph",
+      "stampdown"
+    ],
+    "duration_sec": 14.7333,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R3",
+      "R4",
+      "R7"
+    ],
+    "part": "question",
+    "lines": [
+      {
+        "text": "두 번째 비밀은 획이에요.",
+        "at": 0.7,
+        "dur": 2.515,
+        "voice": true,
+        "en": "The second secret is strokes."
+      },
+      {
+        "text": "획은 글자를 이루는 선이에요.",
+        "at": 3.495,
+        "dur": 2.071,
+        "voice": true,
+        "en": "Strokes are the lines that make a letter."
+      },
+      {
+        "text": "기역에 선 하나를 그으면?",
+        "at": 5.846,
+        "dur": 1.366,
+        "voice": true,
+        "en": "What if we add one line to ㄱ (g)?"
+      },
+      {
+        "text": "짠! 키읔이 됐어요.",
+        "at": 7.493,
+        "dur": 2.133,
+        "voice": true,
+        "en": "Ta-da! It becomes ㅋ (k)."
+      },
+      {
+        "text": "왜 비슷하게 만들었을까요?",
+        "at": 9.906,
+        "dur": 1.882,
+        "voice": true,
+        "en": "Why were they made to look alike?"
+      },
+      {
+        "text": "획을 더하는 걸 가획이라 해요.",
+        "at": 12.068,
+        "dur": 1.916,
+        "voice": true,
+        "en": "Adding a stroke is called gahoek."
+      }
+    ]
+  },
+  {
+    "scene_id": "S07",
+    "start": 95.4,
+    "narration": "떡볶이 가게에 왔어요. 차림표에 고추가 그려져 있네요. 고추가 하나면 조금 매콤! 고추가 늘면 더 매워지죠. 가획도 이와 같아요. 획이 늘면 소리가 더 세져요.",
+    "visual_description": "떡볶이 차림표에 고추 그림이 하나씩 늘어난다.",
+    "motion": [
+      "menu",
+      "sprinkle",
+      "steam"
+    ],
+    "duration_sec": 13.5667,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R3",
+      "R4",
+      "R7"
+    ],
+    "part": "metaphor",
+    "lines": [
+      {
+        "text": "떡볶이 가게에 왔어요.",
+        "at": 0.7,
+        "dur": 1.731,
+        "voice": true,
+        "en": "Welcome to a tteokbokki (spicy rice cake) shop."
+      },
+      {
+        "text": "차림표에 고추가 그려져 있네요.",
+        "at": 2.711,
+        "dur": 2.468,
+        "voice": true,
+        "en": "The menu has little chili peppers on it."
+      },
+      {
+        "text": "고추가 하나면 조금 매콤!",
+        "at": 5.459,
+        "dur": 1.782,
+        "voice": true,
+        "en": "One chili means a little spicy!"
+      },
+      {
+        "text": "고추가 늘면 더 매워지죠.",
+        "at": 7.521,
+        "dur": 1.634,
+        "voice": true,
+        "en": "More chilies mean more heat."
+      },
+      {
+        "text": "가획도 이와 같아요.",
+        "at": 9.435,
+        "dur": 1.223,
+        "voice": true,
+        "en": "Gahoek works the same way."
+      },
+      {
+        "text": "획이 늘면 소리가 더 세져요.",
+        "at": 10.939,
+        "dur": 1.863,
+        "voice": true,
+        "en": "More strokes mean a stronger sound."
+      }
+    ]
+  },
+  {
+    "scene_id": "S08",
+    "start": 108.9667,
+    "narration": "손바닥을 입 앞에 대 봐요. 그! 크! 하고 말해 봐요. 크가 더 세게 느껴지죠? 니은에 획을 더하면 디귿, 또 더하면 티읕이 돼요. 미음, 비읍, 피읖도 한 가족!",
+    "visual_description": "손바닥에 바람이 닿고 글자 가족이 차례로 자란다.",
+    "motion": [
+      "blow",
+      "grow",
+      "lineup"
+    ],
+    "duration_sec": 15.3667,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R3",
+      "R4",
+      "R7"
+    ],
+    "part": "explain",
+    "lines": [
+      {
+        "text": "손바닥을 입 앞에 대 봐요.",
+        "at": 0.7,
+        "dur": 1.581,
+        "voice": true,
+        "en": "Hold your palm in front of your mouth."
+      },
+      {
+        "text": "그! 크! 하고 말해 봐요.",
+        "at": 2.561,
+        "dur": 3.034,
+        "voice": true,
+        "en": "Say \"g!\" and then \"k!\""
+      },
+      {
+        "text": "크가 더 세게 느껴지죠?",
+        "at": 5.876,
+        "dur": 1.387,
+        "voice": true,
+        "en": "Doesn't \"k\" feel stronger?"
+      },
+      {
+        "text": "니은에 획을 더하면 디귿,",
+        "at": 7.543,
+        "dur": 2.674,
+        "voice": true,
+        "en": "Add a stroke to ㄴ (n) and you get ㄷ (d)."
+      },
+      {
+        "text": "또 더하면 티읕이 돼요.",
+        "at": 10.497,
+        "dur": 1.606,
+        "voice": true,
+        "en": "Add one more and it becomes ㅌ (t)."
+      },
+      {
+        "text": "미음, 비읍, 피읖도 한 가족!",
+        "at": 12.383,
+        "dur": 2.238,
+        "voice": true,
+        "en": "ㅁ (m), ㅂ (b), and ㅍ (p) are a family too!"
+      }
+    ]
+  },
+  {
+    "scene_id": "S09",
+    "start": 124.3333,
+    "narration": "퀴즈! 글자 가족을 찾아요. 비읍보다 소리가 센 글자는? 1번 피읖, 2번 니은. 어느 쪽일까요? 정답은, 1번 피읖이에요! 같은 가족에서 더 센 글자예요.",
+    "visual_description": "ㅂ보다 센 글자를 두 카드에서 고른다.",
+    "motion": [
+      "slidein",
+      "think",
+      "circle"
+    ],
+    "duration_sec": 15.7,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R3",
+      "R4",
+      "R7"
+    ],
+    "part": "quiz",
+    "lines": [
+      {
+        "text": "퀴즈! 글자 가족을 찾아요.",
+        "at": 0.7,
+        "dur": 2.49,
+        "voice": true,
+        "en": "Quiz! Find the letter family."
+      },
+      {
+        "text": "비읍보다 소리가 센 글자는?",
+        "at": 3.47,
+        "dur": 1.649,
+        "voice": true,
+        "en": "Which letter sounds stronger than ㅂ (b)?"
+      },
+      {
+        "text": "1번 피읖, 2번 니은.",
+        "at": 5.398,
+        "dur": 2.117,
+        "voice": true,
+        "en": "Number 1, ㅍ (p). Number 2, ㄴ (n)."
+      },
+      {
+        "text": "어느 쪽일까요?",
+        "at": 7.795,
+        "dur": 0.805,
+        "voice": true,
+        "en": "Which one is it?"
+      },
+      {
+        "text": "정답은, 1번 피읖이에요!",
+        "at": 10.8,
+        "dur": 2.049,
+        "voice": true,
+        "en": "The answer is number 1, ㅍ (p)!"
+      },
+      {
+        "text": "같은 가족에서 더 센 글자예요.",
+        "at": 13.13,
+        "dur": 1.81,
+        "voice": true,
+        "en": "It's the stronger letter in the same family."
+      }
+    ]
+  },
+  {
+    "scene_id": "S10",
+    "start": 140.0333,
+    "narration": "마지막 비밀은 모음이에요. 아, 오, 우, 어 같은 글자죠. 딱 세 가지로 시작해요. 점 하나, 누운 선, 서 있는 선. 무엇을 본떴을까요? 하늘, 땅, 사람! 천지인이에요.",
+    "visual_description": "점, 누운 선, 서 있는 선이 하늘, 땅, 사람이 된다.",
+    "motion": [
+      "bounce",
+      "lay",
+      "stand"
+    ],
+    "duration_sec": 16.8,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R1",
+      "R2",
+      "R9"
+    ],
+    "part": "question",
+    "lines": [
+      {
+        "text": "마지막 비밀은 모음이에요.",
+        "at": 0.7,
+        "dur": 1.895,
+        "voice": true,
+        "en": "The last secret is vowels."
+      },
+      {
+        "text": "아, 오, 우, 어 같은 글자죠.",
+        "at": 2.875,
+        "dur": 3.582,
+        "voice": true,
+        "en": "They are letters like a, o, u, and eo."
+      },
+      {
+        "text": "딱 세 가지로 시작해요.",
+        "at": 6.736,
+        "dur": 1.534,
+        "voice": true,
+        "en": "They start from just three shapes."
+      },
+      {
+        "text": "점 하나, 누운 선, 서 있는 선.",
+        "at": 8.55,
+        "dur": 2.43,
+        "voice": true,
+        "en": "A round dot, a flat line, and a standing line."
+      },
+      {
+        "text": "무엇을 본떴을까요?",
+        "at": 11.261,
+        "dur": 1.284,
+        "voice": true,
+        "en": "What do they copy?"
+      },
+      {
+        "text": "하늘, 땅, 사람! 천지인이에요.",
+        "at": 12.824,
+        "dur": 3.242,
+        "voice": true,
+        "en": "Heaven, earth, and person! That's cheonjiin."
+      }
+    ]
+  },
+  {
+    "scene_id": "S11",
+    "start": 156.8333,
+    "narration": "연극 무대를 떠올려 봐요. 천지인은 세 명의 배우예요. 둥근 하늘, 평평한 땅, 그리고 서 있는 사람이죠. 배우는 단 셋뿐이지만, 자리를 바꾸면 새 장면이 돼요!",
+    "visual_description": "무대 위에 하늘, 땅, 사람 배우가 나와 자리를 바꾼다.",
+    "motion": [
+      "curtainup",
+      "actors",
+      "swapseat"
+    ],
+    "duration_sec": 14.9667,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R1",
+      "R2",
+      "R9"
+    ],
+    "part": "metaphor",
+    "lines": [
+      {
+        "text": "연극 무대를 떠올려 봐요.",
+        "at": 0.7,
+        "dur": 1.754,
+        "voice": true,
+        "en": "Picture a theater stage."
+      },
+      {
+        "text": "천지인은 세 명의 배우예요.",
+        "at": 2.734,
+        "dur": 2.089,
+        "voice": true,
+        "en": "Cheonjiin is a cast of three actors."
+      },
+      {
+        "text": "둥근 하늘, 평평한 땅,",
+        "at": 5.103,
+        "dur": 3.044,
+        "voice": true,
+        "en": "The round heaven, the flat earth,"
+      },
+      {
+        "text": "그리고 서 있는 사람이죠.",
+        "at": 8.426,
+        "dur": 1.877,
+        "voice": true,
+        "en": "and the standing person."
+      },
+      {
+        "text": "배우는 단 셋뿐이지만,",
+        "at": 10.583,
+        "dur": 1.527,
+        "voice": true,
+        "en": "There are only three actors,"
+      },
+      {
+        "text": "자리를 바꾸면 새 장면이 돼요!",
+        "at": 12.39,
+        "dur": 1.833,
+        "voice": true,
+        "en": "but when they move, a new scene begins!"
+      }
+    ]
+  },
+  {
+    "scene_id": "S12",
+    "start": 171.8,
+    "narration": "하늘이 땅 위에 있으면 오! 땅 아래로 내려가면 우! 사람의 오른쪽이면 아! 왼쪽으로 가면 어가 돼요. 그때는 둥근 점이었는데, 지금은 짧은 선으로 써요.",
+    "visual_description": "점의 자리가 바뀌며 네 모음이 되고 점이 짧은 선으로 변한다.",
+    "motion": [
+      "orbit",
+      "label",
+      "shorten"
+    ],
+    "duration_sec": 18.6667,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R2",
+      "R9",
+      "R10"
+    ],
+    "part": "explain",
+    "lines": [
+      {
+        "text": "하늘이 땅 위에 있으면 오!",
+        "at": 0.7,
+        "dur": 3.919,
+        "voice": true,
+        "en": "Heaven above the earth makes ㅗ (o)!"
+      },
+      {
+        "text": "땅 아래로 내려가면 우!",
+        "at": 4.899,
+        "dur": 2.757,
+        "voice": true,
+        "en": "Below the earth, it makes ㅜ (u)!"
+      },
+      {
+        "text": "사람의 오른쪽이면 아!",
+        "at": 7.937,
+        "dur": 3.562,
+        "voice": true,
+        "en": "To the right of the person, ㅏ (a)!"
+      },
+      {
+        "text": "왼쪽으로 가면 어가 돼요.",
+        "at": 11.778,
+        "dur": 2.221,
+        "voice": true,
+        "en": "To the left, it becomes ㅓ (eo)."
+      },
+      {
+        "text": "그때는 둥근 점이었는데,",
+        "at": 14.28,
+        "dur": 1.766,
+        "voice": true,
+        "en": "Back then it was a round dot,"
+      },
+      {
+        "text": "지금은 짧은 선으로 써요.",
+        "at": 16.326,
+        "dur": 1.586,
+        "voice": true,
+        "en": "but today we write a short line."
+      }
+    ]
+  },
+  {
+    "scene_id": "S13",
+    "start": 190.4667,
+    "narration": "마지막 한 줄 퀴즈! 사람 배우가 서 있어요. 하늘이 오른쪽에 섰네요. 어떤 모음이 될까요? 정답은, 아예요! 점과 선이 만나 모음이 됐어요.",
+    "visual_description": "사람 오른쪽에 하늘이 서고 어떤 모음인지 맞힌다.",
+    "motion": [
+      "spot",
+      "think",
+      "connect"
+    ],
+    "duration_sec": 13.6,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R2",
+      "R9",
+      "R10"
+    ],
+    "part": "quiz",
+    "lines": [
+      {
+        "text": "마지막 한 줄 퀴즈!",
+        "at": 0.7,
+        "dur": 1.173,
+        "voice": true,
+        "en": "One last quiz!"
+      },
+      {
+        "text": "사람 배우가 서 있어요.",
+        "at": 2.153,
+        "dur": 1.434,
+        "voice": true,
+        "en": "The person is standing on stage."
+      },
+      {
+        "text": "하늘이 오른쪽에 섰네요.",
+        "at": 3.867,
+        "dur": 1.443,
+        "voice": true,
+        "en": "Heaven stands on the right."
+      },
+      {
+        "text": "어떤 모음이 될까요?",
+        "at": 5.589,
+        "dur": 1.218,
+        "voice": true,
+        "en": "Which vowel do they make?"
+      },
+      {
+        "text": "정답은, 아예요!",
+        "at": 9.007,
+        "dur": 1.525,
+        "voice": true,
+        "en": "The answer is ㅏ (a)!"
+      },
+      {
+        "text": "점과 선이 만나 모음이 됐어요.",
+        "at": 10.811,
+        "dur": 2.042,
+        "voice": true,
+        "en": "A dot and a line met to make a vowel."
+      }
+    ]
+  },
+  {
+    "scene_id": "S14",
+    "start": 204.0667,
+    "narration": "세 가지 비밀을 모아 볼까요? 상형은 입속 사진 찍기! 가획은 고추처럼 획 더하기! 천지인은 세 배우의 무대! 소리와 모양이 이어져 있네요. 쏘쏘와 또 쉽게 배워 봐요!",
+    "visual_description": "세 비밀을 모아 보여 주고 색종이가 날린다.",
+    "motion": [
+      "carousel",
+      "confetti",
+      "wave"
+    ],
+    "duration_sec": 15.5667,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R7",
+      "R8"
+    ],
+    "part": "outro",
+    "lines": [
+      {
+        "text": "세 가지 비밀을 모아 볼까요?",
+        "at": 0.7,
+        "dur": 1.615,
+        "voice": true,
+        "en": "Shall we gather the three secrets?"
+      },
+      {
+        "text": "상형은 입속 사진 찍기!",
+        "at": 2.595,
+        "dur": 1.983,
+        "voice": true,
+        "en": "Sanghyeong: photos of your mouth!"
+      },
+      {
+        "text": "가획은 고추처럼 획 더하기!",
+        "at": 4.858,
+        "dur": 2.397,
+        "voice": true,
+        "en": "Gahoek: adding strokes like chilies!"
+      },
+      {
+        "text": "천지인은 세 배우의 무대!",
+        "at": 7.535,
+        "dur": 2.394,
+        "voice": true,
+        "en": "Cheonjiin: a stage with three actors!"
+      },
+      {
+        "text": "소리와 모양이 이어져 있네요.",
+        "at": 10.209,
+        "dur": 2.029,
+        "voice": true,
+        "en": "Sounds and shapes are connected."
+      },
+      {
+        "text": "쏘쏘와 또 쉽게 배워 봐요!",
+        "at": 12.518,
+        "dur": 2.3,
+        "voice": true,
+        "en": "Let's learn more the easy way with Soso!"
+      }
+    ]
+  }
+]

@@ -106,13 +106,13 @@ class Video(Stage):
         self.at(0, self.flap(o), t=1.5)
         k = king(4.0).move_to([2.7, -.75, 0])
         self.at(1, FadeIn(k, shift=U), t=.9)
-        n = card("세종대왕", RED, 42, WHITE).move_to([2.7, -3.2, 0])
-        y = card("1443년", YELLOW, 50).move_to([-1.9, 2.8, 0])
+        n = card("세종대왕", RED, 42, WHITE).move_to([2.7, 2.62, 0])
+        y = card("1443년", YELLOW, 50).move_to([-2.75, 2.8, 0])
         self.play(self.pop(n, y), run_time=.9)
-        b = VGroup(cut(RoundedRectangle(corner_radius=.05, width=1.7, height=2.2), "#D9B878"), paper(Rectangle(width=.5, height=1.5), CREAM).move_to([-.35, .15, 0]), *[Line([.62, yy, 0], [.85, yy, 0], color=RED, stroke_width=5) for yy in (-.8, -.4, 0, .4, .8)]).move_to([-1.9, .3, 0])
-        self.at(2, FadeIn(b, shift=R_), FadeOut(y), FadeIn(card("1446년", YELLOW, 50).move_to([-1.9, 2.8, 0])), t=.8)
-        self.at(3, self.pop(card("아침나절", ORANGE, 44, WHITE).move_to([-1.9, -1.45, 0])), t=.8)
-        self.at(4, self.pop(card("열흘", VIO, 52, WHITE).move_to([-1.9, -2.6, 0])), t=.8)
+        b = VGroup(cut(RoundedRectangle(corner_radius=.05, width=1.7, height=2.2), "#D9B878"), paper(Rectangle(width=.5, height=1.5), CREAM).move_to([-.35, .15, 0]), *[Line([.62, yy, 0], [.85, yy, 0], color=RED, stroke_width=5) for yy in (-.8, -.4, 0, .4, .8)]).move_to([-1.9, .6, 0])
+        self.at(2, FadeIn(b, shift=R_), FadeOut(y), FadeIn(card("1446년", YELLOW, 50).move_to([-2.75, 2.8, 0])), t=.8)
+        self.at(3, self.pop(card("아침나절", ORANGE, 44, WHITE).move_to([-1.9, -1.15, 0])), t=.8)
+        self.at(4, self.pop(card("열흘", VIO, 52, WHITE).move_to([-1.9, -2.32, 0])), t=.8)
         ts = [tile(c, q, .95).move_to(p) for c, q, p in (("ㄱ", YELLOW, [4.7, 1.0, 0]), ("ㅏ", WHITE, [5.1, -.2, 0]), ("ㅎ", PINK, [4.8, -1.4, 0]), ("ㅗ", WHITE, [.6, .95, 0]))]
         self.at(5, LaggedStart(*[GrowFromCenter(t, rate_func=rf.ease_out_back) for t in ts], lag_ratio=.25), t=1.4)
 
@@ -120,8 +120,8 @@ class Video(Stage):
         self.yard()
         o = self.host([-5.3, -1.1, 0], 2.6)
         t = self.title("비밀 1", BLUE)
-        self.add(cut(RoundedRectangle(corner_radius=.2, width=4.4, height=4.2), WHITE).move_to([1.2, -.25, 0]))
-        g = VMobject().set_points_as_corners([[-.1, .95, 0], [2.45, .95, 0], [2.45, -1.7, 0]]).set_stroke(INK, 46)
+        self.add(cut(RoundedRectangle(corner_radius=.2, width=4.4, height=4.2), WHITE).move_to([.5, -.25, 0]))
+        g = VMobject().set_points_as_corners([[-.8, .95, 0], [1.75, .95, 0], [1.75, -1.7, 0]]).set_stroke(INK, 46)
         self.at(1, Create(g), t=1.2)
         q = VGroup(*[txt("?", 100, c).move_to(p) for c, p in ((ORANGE, [4.6, 1.3, 0]), (RED, [5.5, -.2, 0]), (VIO, [4.6, -1.6, 0]))])
         self.at(2, self.pop(*q), t=1.1)
@@ -135,16 +135,16 @@ class Video(Stage):
     def s03(self):
         self.yard("#FBE3DC", "#E79C86", "#F2BFAF")
         o = self.host([-5.7, -1.3, 0], 2.1)
-        m = mouth("g", 4.6).move_to([-1.0, .1, 0])
-        m2 = mouth("n", 4.6).move_to([-1.0, .1, 0])
+        m = mouth("g", 4.6).move_to([-1.95, .1, 0])
+        m2 = mouth("n", 4.6).move_to([-1.95, .1, 0])
         for q in (m, m2):
             q.parts["shape"].set_stroke(opacity=0)
         c = camera(.9).move_to([-4.6, 2.6, 0]).set_z_index(3)
         self.at(0, self.pop(c), t=.8)
         self.at(1, FadeIn(m), t=.4)
-        self.play(c.animate(rate_func=rf.ease_in_out_sine).move_to([-1.05, -.3, 0]).scale(.55), run_time=.9)
+        self.play(c.animate(rate_func=rf.ease_in_out_sine).move_to([-2.0, -.3, 0]).scale(.55), run_time=.9)
         out = {}
-        for i, (old, kind, lab, x) in enumerate(((m, "g", "ㄱ", 2.4), (m2, "n", "ㄴ", 5.3)), 2):
+        for i, (old, kind, lab, x) in enumerate(((m, "g", "ㄱ", 2.4), (m2, "n", "ㄴ", 5.45)), 2):
             if i == 3:
                 self.at(3, FadeOut(m), FadeIn(m2), t=.3)
                 fl = Rectangle(width=16, height=9).set_fill(WHITE, .9).set_stroke(width=0).set_z_index(9)
@@ -181,7 +181,7 @@ class Video(Stage):
         self.at(3, FadeIn(rows[2], shift=L), t=.7)
         T = [m for m in self.mobjects if isinstance(m, VGroup) and len(m) == 2 and m.width < 1.3 and m.width > 1.0]
         self.at(4, LaggedStart(*[Indicate(t, 1.25, color=None) for t in [*T, *[r[2] for r in rows]]], lag_ratio=.2), t=1.5)
-        o = owl(1.7).move_to([-6.6, -2.0, 0])
+        o = owl(1.7).move_to([-6.25, -2.1, 0])
         self.at(5, FadeIn(o, shift=U), t=.5)
         self.play(self.flap(o, 2), run_time=.8)
 
@@ -191,14 +191,14 @@ class Video(Stage):
         self.quiz()
         s = VGroup(cut(RoundedRectangle(corner_radius=.3, width=2.0, height=1.5), WHITE), paper(Polygon([-.9, -.3, 0], [-.9, .2, 0], [-1.5, -.2, 0]), WHITE), txt("나!", 90, ORANGE)).move_to([-1.3, .9, 0])
         self.at(1, self.pop(s), t=.7)
-        m = mouth("n", 3.6).move_to([2.2, .75, 0])
+        m = mouth("n", 3.2).move_to([2.4, .6, 0])
         m.parts["shape"].set_stroke(opacity=0)
         self.at(2, FadeIn(m, shift=L), t=.7)
-        a, b = tile("ㄱ", WHITE, 1.7).move_to([1.1, -2.15, 0]), tile("ㄴ", WHITE, 1.7).move_to([3.7, -2.15, 0])
+        a, b = tile("ㄱ", WHITE, 1.7).move_to([1.1, -2.05, 0]), tile("ㄴ", WHITE, 1.7).move_to([3.7, -2.05, 0])
         self.at(3, self.pop(a), t=.6)
         self.play(self.pop(b), run_time=.6)
         self.think(3, [5.9, 1.3, 0])
-        self.at(4, b.animate(rate_func=rf.ease_out_back).scale(1.2), b[0][1].animate.set_fill(YELLOW), a.animate.set_opacity(.3), self.hop(o, .6), t=.9)
+        self.at(4, ReplacementTransform(b, tile("ㄴ", YELLOW, 1.9).move_to(b)), a.animate.set_opacity(.3), self.hop(o, .6), t=.9)
         line = m.parts["shape"].copy().set_stroke(YELLOW, 18, 1)
         self.at(5, Create(line), t=1.0)
 
@@ -206,12 +206,12 @@ class Video(Stage):
         self.yard("#FFF0C9", "#F0B544", "#F6CC78")
         o = self.host([-5.4, -1.1, 0], 2.5)
         t = self.title("비밀 2", ORANGE)
-        self.add(cut(RoundedRectangle(corner_radius=.2, width=4.4, height=4.2), WHITE).move_to([.8, -.3, 0]))
-        g = VMobject().set_points_as_corners([[-.5, .9, 0], [2.1, .9, 0], [2.1, -1.8, 0]]).set_stroke(INK, 42)
+        self.add(cut(RoundedRectangle(corner_radius=.2, width=4.4, height=4.2), WHITE).move_to([.3, -.3, 0]))
+        g = VMobject().set_points_as_corners([[-1.0, .9, 0], [1.6, .9, 0], [1.6, -1.8, 0]]).set_stroke(INK, 42)
         brush = VGroup(paper(Rectangle(width=.2, height=1.8), BROWN).shift(1.2 * U), paper(Polygon([-.17, .3, 0], [.17, .3, 0], [0, -.35, 0]), INK)).rotate(-.4).scale(.9)
         self.at(1, Create(g), t=1.3)
-        bar = Line([-.5, -.35, 0], [2.0, -.35, 0]).set_stroke(RED, 42)
-        brush.move_to([.0, .5, 0]).set_z_index(3)
+        bar = Line([-1.0, -.35, 0], [1.5, -.35, 0]).set_stroke(RED, 42)
+        brush.move_to([-.5, .5, 0]).set_z_index(3)
         self.at(2, FadeIn(brush), t=.3)
         self.play(Create(bar), brush.animate.shift(2.5 * R_), run_time=1.0, rate_func=linear)
         self.play(FadeOut(brush), run_time=.2)
@@ -240,8 +240,8 @@ class Video(Stage):
         st.add_updater(steam)
         self.add(st)
         bd = cut(RoundedRectangle(corner_radius=.2, width=7.0, height=4.6), CREAM).move_to([3.2, .45, 0])
-        rows = VGroup(*[txt(s, 46).move_to([.9, y, 0]) for s, y in (("순한 맛", 2.0), ("매운맛", .5), ("더 매운맛", -1.0))])
-        C = lambda i, y: chili(.95).move_to([2.6 + i * .6, y, 0])
+        rows = VGroup(*[txt(s, 46).move_to([.1, y, 0], aligned_edge=L) for s, y in (("순한 맛", 2.0), ("매운맛", .5), ("더 매운맛", -1.0))])
+        C = lambda i, y: chili(.95).move_to([2.95 + i * .6, y, 0])
         self.at(1, FadeIn(bd, rows, shift=D), t=.8)
         self.at(2, self.pop(C(0, .5)), Indicate(rows[1], 1.15, color=None), t=.8)
         self.at(3, self.pop(C(0, -1.0), C(1, -1.0)), Indicate(rows[2], 1.15, color=None), t=1.0)
@@ -279,11 +279,11 @@ class Video(Stage):
         self.play(FadeIn(txt("더 센 글자는?", 44, NAVY).move_to([-1.6, -.75, 0])), run_time=.4)
         c = []
         for i, (s, col, x) in enumerate((("ㅍ", TEAL, 2.0), ("ㄴ", VIO, 5.0))):
-            c.append(VGroup(tile(s, WHITE, 2.2).move_to([x, .2, 0]), card(str(i + 1), col, 46, WHITE).move_to([x, 1.75, 0])))
+            c.append(VGroup(tile(s, WHITE, 2.2).move_to([x, 0, 0]), card(str(i + 1), col, 42, WHITE).move_to([x, 1.85, 0])))
         self.at(2, FadeIn(c[0], shift=2 * L), t=.7)
         self.play(FadeIn(c[1], shift=2 * L), run_time=.7)
         self.think(3, [3.5, -2.1, 0])
-        ring = RoundedRectangle(corner_radius=.3, width=2.75, height=2.75, color=RED, stroke_width=14).move_to(c[0][0])
+        ring = RoundedRectangle(corner_radius=.3, width=2.55, height=2.55, color=RED, stroke_width=14).move_to(c[0][0])
         self.at(4, Create(ring), c[1].animate.set_opacity(.3), self.hop(o, .6), t=.9)
         f = VGroup(*[tile(s, q, .95) for s, q in zip("ㅁㅂㅍ", (WHITE, "#FFE08A", YELLOW))]).arrange(R_, buff=.25).move_to([2.0, -2.15, 0])
         self.at(5, self.pop(*f), t=1.0)
@@ -323,9 +323,8 @@ class Video(Stage):
         o = self.host([-5.7, -1.2, 0], 2.3)
         o.set_z_index(6)
         for c, k in zip(cs, (-1, 1)):
-            c.generate_target()
-            c.target.stretch(.14, 0).move_to([1.6 + k * 4.75, .5, 0])
-        self.at(0, *[c.animate(rate_func=rf.ease_in_out_sine).become(c.target) for c in cs], t=1.3)
+            c.k = k
+        self.at(0, *[c.animate(rate_func=rf.ease_in_out_sine).stretch(.14, 0).move_to([1.6 + c.k * 4.75, .5, 0]) for c in cs], t=1.3)
         t = card("천지인", VIO, 60, WHITE).move_to([1.6, 2.6, 0])
         self.at(1, self.pop(t), t=.7)
         s, g, m = sun(.6).move_to([-1.3, .5, 0]), ground(2.6).move_to([1.6, -1.9, 0]), man(2.9).move_to([4.6, -.75, 0])
@@ -359,7 +358,6 @@ class Video(Stage):
             v = np.array([*d, 0.]) / .55
             new.append(paper(Rectangle(width=.3 if flat else .8, height=.8 if flat else .3), INK).move_to([x, Y, 0] + v * .5))
         self.at(5, *[ReplacementTransform(a, b) for a, b in zip(dots, new)], *[b.animate.set_fill(INK).set_stroke(INK) for b in bars], t=1.1)
-        o = owl(1.8).move_to([0, -2.75, 0])
 
     def s13(self):
         cs = self.theater()
