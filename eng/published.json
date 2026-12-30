@@ -85,7 +85,18 @@
     "at": "2026-12-30T10:57:22+00:00"
   },
   "ai1": {
-    "status": "uploading",
-    "at": "2026-12-30T11:16:56+00:00"
+    "video_id": "bI2t__mqDPM",
+    "channel": "DocuDocu",
+    "channel_id": "UC1pc2QZ9hZySWaOf4qeJ_FA",
+    "privacy": "private",
+    "publish_at": "2026-12-30T23:00:00Z",
+    "status": "uploaded",
+    "languages": {
+      "captions_en": "ok",
+      "captions_ko": "404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"The video identified by the \\u003ccode\\u003evideoId\\u003c/code\\u003e parameter could not be found.\",\n    \"errors",
+      "title_ko": "ok"
+    },
+    "thumbnail": "403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n        \"domain\": \"you",
+    "at": "2026-12-30T11:17:11+00:00"
   }
 }
