@@ -1,0 +1,481 @@
+{
+ "id": "hangul-easy",
+ "title": "한글은 왜 배우기 쉬울까?",
+ "author": "AI 가 대화에서 작성",
+ "metaphors": {
+  "상형": "작은 사진사가 입속에서 찍은 사진",
+  "가획": "떡볶이 차림표에 하나씩 늘어나는 고추 그림",
+  "천지인": "자리를 바꿔 새 장면을 만드는 세 명의 배우"
+ },
+ "examples": [
+  "나 하고 말할 때 혀끝이 닿는 곳",
+  "손바닥을 입 앞에 대고 그와 크를 말해 보기",
+  "비읍보다 소리가 센 글자 고르기",
+  "사람 배우 오른쪽에 선 하늘 배우"
+ ],
+ "info": {
+  "opening": "누구든 열흘이면 배우는 글자",
+  "summary": "한글은 왜 배우기 쉬울까요? 부엉이 쏘쏘와 함께 상형, 가획, 천지인을 쉽게 알아봐요.",
+  "note": "글자 모양의 설명은 1446년에 나온 훈민정음 해례본을 바탕으로 했어요. 이 원리에서 벗어난 글자(ㄹ 등)와 지금은 쓰지 않는 글자도 있어요.",
+  "tags": [
+   "한글",
+   "세종대왕",
+   "훈민정음",
+   "초등국어",
+   "한글공부"
+  ]
+ },
+ "en": {
+  "title": "Why Is Hangul So Easy to Learn?",
+  "opening": "An alphabet anyone can learn in ten days",
+  "summary": "Why is Hangul, the Korean alphabet, so easy to learn? Join Soso the owl to discover its three secrets: letters shaped like the mouth, added strokes, and heaven, earth, and person.",
+  "note": "The letter shapes are explained as in the Hunminjeongeum Haerye, a book from 1446. A few letters, such as ㄹ, are exceptions, and some old letters are no longer used.",
+  "names": [
+   "Letter Shapes",
+   "Added Strokes",
+   "Heaven, Earth, Person"
+  ]
+ },
+ "thumb": [
+  "한글은",
+  "왜 배우기",
+  "쉬울까?"
+ ],
+ "segments": [
+  {
+   "scene_id": "S01",
+   "concept_id": "C1",
+   "part": "intro",
+   "claims": [
+    "C1.F1",
+    "C1.F4"
+   ],
+   "motion": [
+    "bow",
+    "book",
+    "swarm"
+   ],
+   "visual_description": "세종대왕과 쏘쏘가 인사하고 책과 글자가 나타난다.",
+   "sentences": [
+    "안녕하세요! 저는 쏘쏘예요.",
+    "세종대왕을 만나러 왔어요!",
+    "1443년에 새 글자를 만드셨죠.",
+    "1446년 책에 이렇게 쓰였어요.",
+    "슬기로운 사람은 아침나절에,",
+    "누구든 열흘이면 배운다고요!",
+    "한글은 왜 배우기 쉬울까요?"
+   ],
+   "en": [
+    "Hello! I'm Soso.",
+    "I'm here to meet King Sejong!",
+    "He created a new alphabet in 1443.",
+    "A book from 1446 says this.",
+    "A wise person can learn it in a morning,",
+    "and anyone can learn it in ten days!",
+    "So why is Hangul so easy to learn?"
+   ]
+  },
+  {
+   "scene_id": "S02",
+   "concept_id": "C1",
+   "part": "question",
+   "claims": [
+    "C1.definition"
+   ],
+   "motion": [
+    "draw",
+    "shake",
+    "unveil"
+   ],
+   "visual_description": "커다란 ㄱ이 그려지고 용어 카드가 나온다.",
+   "sentences": [
+    "첫 번째 비밀은 모양이에요.",
+    "기역은 왜 이렇게 생겼을까요?",
+    "아무렇게나 그은 선일까요?",
+    "아니에요. 본뜬 것이 있어요!",
+    "본떠서 만드는 걸 상형이라 해요.",
+    "무엇을 본떴는지 볼까요?"
+   ],
+   "en": [
+    "The first secret is shape.",
+    "Why does the letter ㄱ (g) look like this?",
+    "Is it just a random line?",
+    "No. It was drawn from something real!",
+    "Making letters from shapes is called sanghyeong.",
+    "Let's see what the letters copy."
+   ]
+  },
+  {
+   "scene_id": "S03",
+   "concept_id": "C1",
+   "part": "metaphor",
+   "claims": [
+    "C1.definition",
+    "C1.F2"
+   ],
+   "motion": [
+    "enter",
+    "flash",
+    "develop"
+   ],
+   "visual_description": "입속에서 사진을 찍으면 ㄱ과 ㄴ 사진이 나온다.",
+   "sentences": [
+    "작은 사진사를 떠올려 봐요.",
+    "우리 입속에 들어가 있어요.",
+    "그! 하는 순간, 찰칵!",
+    "느! 하는 순간, 또 찰칵!",
+    "상형은 입속 사진과 같아요.",
+    "소리 내는 모습이 글자가 됐죠."
+   ],
+   "en": [
+    "Imagine a tiny photographer.",
+    "The photographer is inside your mouth.",
+    "The moment you say \"g\", click!",
+    "The moment you say \"n\", click again!",
+    "Sanghyeong is like a photo of your mouth.",
+    "The shape of making a sound became a letter."
+   ]
+  },
+  {
+   "scene_id": "S04",
+   "concept_id": "C1",
+   "part": "explain",
+   "claims": [
+    "C1.F2",
+    "C1.F3"
+   ],
+   "motion": [
+    "trace",
+    "deal",
+    "pulse"
+   ],
+   "visual_description": "혀 모양 위에 ㄱ, ㄴ이 겹치고 입, 이, 목구멍 그림이 나온다.",
+   "sentences": [
+    "기역은 혀뿌리가 막는 모양,",
+    "니은은 혀가 윗잇몸에 닿는 모양.",
+    "미음은 입, 시옷은 이,",
+    "이응은 목구멍을 본떴어요.",
+    "이 다섯 글자가 바탕이에요.",
+    "직접 소리 내며 느껴 봐요!"
+   ],
+   "en": [
+    "ㄱ (g) shows the back of the tongue blocking the throat.",
+    "ㄴ (n) shows the tongue touching the upper gums.",
+    "ㅁ (m) is the mouth, and ㅅ (s) is a tooth.",
+    "ㅇ copies the round throat.",
+    "These five letters are the base.",
+    "Say them out loud and feel it!"
+   ]
+  },
+  {
+   "scene_id": "S05",
+   "concept_id": "C1",
+   "part": "quiz",
+   "claims": [
+    "C1.F2"
+   ],
+   "motion": [
+    "echo",
+    "think",
+    "reveal"
+   ],
+   "visual_description": "나 소리를 따라 하고 ㄱ과 ㄴ 중에 고른다.",
+   "sentences": [
+    "한 줄 퀴즈 나갑니다!",
+    "쏘쏘를 따라 해 봐요. 나!",
+    "이때 혀를 본뜬 글자는 뭘까요?",
+    "기역일까요, 니은일까요?",
+    "정답은, 니은이에요!",
+    "혀끝이 윗잇몸에 닿았죠."
+   ],
+   "en": [
+    "Time for a quick quiz!",
+    "Repeat after me. \"Na!\"",
+    "Which letter copies your tongue now?",
+    "Is it ㄱ (g) or ㄴ (n)?",
+    "The answer is ㄴ (n)!",
+    "Your tongue tip touched the upper gums."
+   ]
+  },
+  {
+   "scene_id": "S06",
+   "concept_id": "C2",
+   "part": "question",
+   "claims": [
+    "C2.definition",
+    "C2.F1"
+   ],
+   "motion": [
+    "stroke",
+    "morph",
+    "stampdown"
+   ],
+   "visual_description": "ㄱ에 획이 하나 더해져 ㅋ이 된다.",
+   "sentences": [
+    "두 번째 비밀은 획이에요.",
+    "획은 글자를 이루는 선이에요.",
+    "기역에 선 하나를 그으면?",
+    "짠! 키읔이 됐어요.",
+    "왜 비슷하게 만들었을까요?",
+    "획을 더하는 걸 가획이라 해요."
+   ],
+   "en": [
+    "The second secret is strokes.",
+    "Strokes are the lines that make a letter.",
+    "What if we add one line to ㄱ (g)?",
+    "Ta-da! It becomes ㅋ (k).",
+    "Why were they made to look alike?",
+    "Adding a stroke is called gahoek."
+   ]
+  },
+  {
+   "scene_id": "S07",
+   "concept_id": "C2",
+   "part": "metaphor",
+   "claims": [
+    "C2.F2",
+    "C2.definition"
+   ],
+   "motion": [
+    "menu",
+    "sprinkle",
+    "steam"
+   ],
+   "visual_description": "떡볶이 차림표에 고추 그림이 하나씩 늘어난다.",
+   "sentences": [
+    "떡볶이 가게에 왔어요.",
+    "차림표에 고추가 그려져 있네요.",
+    "고추가 하나면 조금 매콤!",
+    "고추가 늘면 더 매워지죠.",
+    "가획도 이와 같아요.",
+    "획이 늘면 소리가 더 세져요."
+   ],
+   "en": [
+    "Welcome to a tteokbokki (spicy rice cake) shop.",
+    "The menu has little chili peppers on it.",
+    "One chili means a little spicy!",
+    "More chilies mean more heat.",
+    "Gahoek works the same way.",
+    "More strokes mean a stronger sound."
+   ]
+  },
+  {
+   "scene_id": "S08",
+   "concept_id": "C2",
+   "part": "explain",
+   "claims": [
+    "C2.F1",
+    "C2.F2"
+   ],
+   "motion": [
+    "blow",
+    "grow",
+    "lineup"
+   ],
+   "visual_description": "손바닥에 바람이 닿고 글자 가족이 차례로 자란다.",
+   "sentences": [
+    "손바닥을 입 앞에 대 봐요.",
+    "그! 크! 하고 말해 봐요.",
+    "크가 더 세게 느껴지죠?",
+    "니은에 획을 더하면 디귿,",
+    "또 더하면 티읕이 돼요.",
+    "미음, 비읍, 피읖도 한 가족!"
+   ],
+   "en": [
+    "Hold your palm in front of your mouth.",
+    "Say \"g!\" and then \"k!\"",
+    "Doesn't \"k\" feel stronger?",
+    "Add a stroke to ㄴ (n) and you get ㄷ (d).",
+    "Add one more and it becomes ㅌ (t).",
+    "ㅁ (m), ㅂ (b), and ㅍ (p) are a family too!"
+   ]
+  },
+  {
+   "scene_id": "S09",
+   "concept_id": "C2",
+   "part": "quiz",
+   "claims": [
+    "C2.F1",
+    "C2.F2"
+   ],
+   "motion": [
+    "slidein",
+    "think",
+    "circle"
+   ],
+   "visual_description": "ㅂ보다 센 글자를 두 카드에서 고른다.",
+   "sentences": [
+    "퀴즈! 글자 가족을 찾아요.",
+    "비읍보다 소리가 센 글자는?",
+    "1번 피읖, 2번 니은.",
+    "어느 쪽일까요?",
+    "정답은, 1번 피읖이에요!",
+    "같은 가족에서 더 센 글자예요."
+   ],
+   "en": [
+    "Quiz! Find the letter family.",
+    "Which letter sounds stronger than ㅂ (b)?",
+    "Number 1, ㅍ (p). Number 2, ㄴ (n).",
+    "Which one is it?",
+    "The answer is number 1, ㅍ (p)!",
+    "It's the stronger letter in the same family."
+   ]
+  },
+  {
+   "scene_id": "S10",
+   "concept_id": "C3",
+   "part": "question",
+   "claims": [
+    "C3.definition",
+    "C3.F1"
+   ],
+   "motion": [
+    "bounce",
+    "lay",
+    "stand"
+   ],
+   "visual_description": "점, 누운 선, 서 있는 선이 하늘, 땅, 사람이 된다.",
+   "sentences": [
+    "마지막 비밀은 모음이에요.",
+    "아, 오, 우, 어 같은 글자죠.",
+    "딱 세 가지로 시작해요.",
+    "동그란 점, 누운 선, 선 선.",
+    "무엇을 본떴을까요?",
+    "하늘, 땅, 사람! 천지인이에요."
+   ],
+   "en": [
+    "The last secret is vowels.",
+    "They are letters like a, o, u, and eo.",
+    "They start from just three shapes.",
+    "A round dot, a flat line, and a standing line.",
+    "What do they copy?",
+    "Heaven, earth, and person! That's cheonjiin."
+   ]
+  },
+  {
+   "scene_id": "S11",
+   "concept_id": "C3",
+   "part": "metaphor",
+   "claims": [
+    "C3.definition",
+    "C3.F1"
+   ],
+   "motion": [
+    "curtainup",
+    "actors",
+    "swapseat"
+   ],
+   "visual_description": "무대 위에 하늘, 땅, 사람 배우가 나와 자리를 바꾼다.",
+   "sentences": [
+    "연극 무대를 떠올려 봐요.",
+    "천지인은 세 명의 배우예요.",
+    "둥근 하늘, 평평한 땅,",
+    "그리고 서 있는 사람이죠.",
+    "배우는 단 셋뿐이지만,",
+    "자리를 바꾸면 새 장면이 돼요!"
+   ],
+   "en": [
+    "Picture a theater stage.",
+    "Cheonjiin is a cast of three actors.",
+    "The round heaven, the flat earth,",
+    "and the standing person.",
+    "There are only three actors,",
+    "but when they move, a new scene begins!"
+   ]
+  },
+  {
+   "scene_id": "S12",
+   "concept_id": "C3",
+   "part": "explain",
+   "claims": [
+    "C3.F2",
+    "C3.F3"
+   ],
+   "motion": [
+    "orbit",
+    "label",
+    "shorten"
+   ],
+   "visual_description": "점의 자리가 바뀌며 네 모음이 되고 점이 짧은 선으로 변한다.",
+   "sentences": [
+    "하늘이 땅 위에 있으면 오!",
+    "땅 아래로 내려가면 우!",
+    "사람의 오른쪽이면 아!",
+    "왼쪽으로 가면 어가 돼요.",
+    "그때는 둥근 점이었는데,",
+    "지금은 짧은 선으로 써요."
+   ],
+   "en": [
+    "Heaven above the earth makes ㅗ (o)!",
+    "Below the earth, it makes ㅜ (u)!",
+    "To the right of the person, ㅏ (a)!",
+    "To the left, it becomes ㅓ (eo).",
+    "Back then it was a round dot,",
+    "but today we write a short line."
+   ]
+  },
+  {
+   "scene_id": "S13",
+   "concept_id": "C3",
+   "part": "quiz",
+   "claims": [
+    "C3.F2",
+    "C3.F3"
+   ],
+   "motion": [
+    "spot",
+    "think",
+    "connect"
+   ],
+   "visual_description": "사람 오른쪽에 하늘이 서고 어떤 모음인지 맞힌다.",
+   "sentences": [
+    "마지막 한 줄 퀴즈!",
+    "사람 배우가 서 있어요.",
+    "하늘이 오른쪽에 섰네요.",
+    "어떤 모음이 될까요?",
+    "정답은, 아예요!",
+    "점과 선이 만나 모음이 됐어요."
+   ],
+   "en": [
+    "One last quiz!",
+    "The person is standing on stage.",
+    "Heaven stands on the right.",
+    "Which vowel do they make?",
+    "The answer is ㅏ (a)!",
+    "A dot and a line met to make a vowel."
+   ]
+  },
+  {
+   "scene_id": "S14",
+   "concept_id": "C2",
+   "part": "outro",
+   "claims": [
+    "C1.definition",
+    "C2.definition",
+    "C3.definition"
+   ],
+   "motion": [
+    "carousel",
+    "confetti",
+    "wave"
+   ],
+   "visual_description": "세 비밀을 모아 보여 주고 색종이가 날린다.",
+   "sentences": [
+    "세 가지 비밀을 모아 볼까요?",
+    "상형은 입속 사진 찍기!",
+    "가획은 고추처럼 획 더하기!",
+    "천지인은 세 배우의 무대!",
+    "소리와 모양이 이어져 있네요.",
+    "쏘쏘와 또 쉽게 배워 봐요!"
+   ],
+   "en": [
+    "Shall we gather the three secrets?",
+    "Sanghyeong: photos of your mouth!",
+    "Gahoek: adding strokes like chilies!",
+    "Cheonjiin: a stage with three actors!",
+    "Sounds and shapes are connected.",
+    "Let's learn more the easy way with Soso!"
+   ]
+  }
+ ]
+}
