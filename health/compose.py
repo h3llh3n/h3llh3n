@@ -13,8 +13,8 @@ import skia
 import bilingual
 from longform import render as lf
 
-from . import camera, tunes
-from .timeline import FPS, FPS3D, ROOT, SIZE, at, clamp, ease, key, plan, snap, split, state, topic
+from . import between, camera, tunes
+from .timeline import FPS, ROOT, SIZE, at, bracket, clamp, ease, key, plan, split, state, topic
 
 XF = .45
 BG = {"navy": ("#24506b", "#0b1722"), "red": ("#6b2430", "#1c0a10"), "green": ("#1f6355", "#081c1a"), "warm": ("#6a5230", "#1b1309")}
@@ -88,23 +88,20 @@ class Film:
             c.drawOval(skia.Rect.MakeXYWH(x - W * .30, y - 22, W * .60, 54), paint(INK, .45))
 
     def model(self, c, s, t):
-        u = snap(min(t, s["dur"]))
-        ks = [key(state(s, u), self.kind), key(state(s, min(u + 1 / FPS3D, s["dur"])), self.kind)]
-        r = skia.Rect(0, 0, self.W, self.H)
-        def one(k, a):
-            f = self.pics / f"{k}.webp"
+        a, b, k = bracket(s, t)
+        fs = [self.pics / f"{key(state(s, u), self.kind)}.webp" for u in (a, b)]
+        for f in fs:
             if not f.exists():
                 raise SystemExit(f"3D 그림이 빠졌습니다: {self.name} {f.name}")
-            c.drawImageRect(picture(str(f)), r, LIN, skia.Paint(Color=skia.Color(255, 255, 255, int(255 * a))))
-        one(ks[0], 1)
-        if ks[1] != ks[0] and t - u > .5 / FPS3D:    # 12장 사이를 메워 24장으로
-            c.saveLayerAlpha(None, 128)
-            one(ks[1], 1)
-            c.restore()
+        if fs[0] == fs[1]:
+            im = picture(str(fs[0]))
+        else:
+            im = skia.Image.fromarray(between.middle(str(fs[0]), str(fs[1]), k), colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType)
+        c.drawImageRect(im, skia.Rect(0, 0, self.W, self.H), LIN)
 
     # ---- 얹는 것들
     def labels(self, c, s, t):
-        view, cam, _ = state(s, snap(min(t, s["dur"])))
+        view, cam, _ = state(s, min(t, s["dur"]))
         big = self.kind == "short"
         for l in s.get("labels", []):
             t0, t1 = at(s, l.get("at", 0)) + l.get("wait", 0), at(s, l["till"]) if "till" in l else s["dur"] + 9

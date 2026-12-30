@@ -81,7 +81,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.topic != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       matrix:
@@ -120,7 +120,7 @@ jobs:
     needs: [plan, draw]
     if: always() && needs.plan.outputs.topic != '' && needs.draw.result == 'failure'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       matrix:
@@ -168,7 +168,7 @@ jobs:
     needs: [plan, draw, redraw]
     if: always() && needs.plan.outputs.topic != '' && (needs.draw.result == 'success' || needs.redraw.result == 'success')
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     env:
       TOPIC: ${{ needs.plan.outputs.topic }}
       PUBLISH_AT: ${{ needs.plan.outputs.at }}

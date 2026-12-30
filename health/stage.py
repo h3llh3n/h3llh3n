@@ -5,7 +5,7 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 
-from . import anatomy, camera
+from . import anatomy, camera, man
 
 lin = lambda c: c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4
 rgb = lambda h: tuple(lin(int(h[i:i + 2], 16) / 255) for i in (1, 3, 5))
@@ -349,102 +349,148 @@ class Muscle(View):
                 o.hide_render = k not in show.split()
 
 
-# ---- 자세를 보여 주는 인형 (직접 만든 것). 각도는 도, + 는 앞으로 굽힘
-STAND = dict(x=0, z=0, pitch=0, waist=0, chest=0, neck=0, hipL=0, hipR=0, kneeL=0, kneeR=0, armL=8, armR=8, elbL=12, elbR=12, ankL=0, ankR=0, box=0, chair=0, bed=0)
+# ---- 자세를 보여 주는 사람 (man.py: 180cm 남성). 각도는 도, + 는 앞으로 굽힘
+STAND = dict(pitch=0, waist=0, chest=0, neck=0, hipL=0, hipR=0, kneeL=0, kneeR=0, armL=2, armR=2, elbL=9, elbR=9, ankL=0, ankR=0, out=0, curl=1.25, plant=1, box=0, chair=0, bed=0)
+STAND["in"] = 0
 POSES = {
     "stand": {},
-    "walk1": dict(hipL=28, hipR=-20, kneeL=8, kneeR=22, armL=-24, armR=30, elbL=22, elbR=40, z=-.22, ankR=-18, ankL=10),
-    "walk2": dict(hipL=2, hipR=14, kneeL=2, kneeR=52, armL=2, armR=6, elbL=22, elbR=26, z=0),
-    "walk3": dict(hipL=-20, hipR=28, kneeL=22, kneeR=8, armL=30, armR=-24, elbL=40, elbR=22, z=-.22, ankL=-18, ankR=10),
-    "walk4": dict(hipL=14, hipR=2, kneeL=52, kneeR=2, armL=6, armR=2, elbL=26, elbR=22, z=0),
-    "slump": dict(chair=1, z=-4.05, pitch=-14, waist=30, chest=26, neck=-16, hipL=76, hipR=76, kneeL=90, kneeR=90, armL=42, armR=42, elbL=60, elbR=60),
-    "sit": dict(chair=1, z=-4.05, pitch=0, waist=0, chest=2, neck=0, hipL=90, hipR=90, kneeL=90, kneeR=90, armL=30, armR=30, elbL=62, elbR=62),
-    "badlift": dict(pitch=52, waist=34, chest=24, neck=-20, hipL=50, hipR=50, kneeL=8, kneeR=8, armL=92, armR=92, elbL=6, elbR=6, box=1, z=-.05),
-    "goodlift": dict(z=-3.0, x=0, pitch=38, waist=2, chest=2, neck=-18, hipL=118, hipR=118, kneeL=112, kneeR=112, armL=62, armR=62, elbL=14, elbR=14, ankL=32, ankR=32, box=1),
-    "lift2": dict(pitch=0, waist=0, armL=22, armR=22, elbL=72, elbR=72, box=1),
-    "lie": dict(bed=1, pitch=-90, z=-6.55, hipL=38, hipR=38, kneeL=62, kneeR=62, armL=6, armR=6, elbL=8, elbR=8),
-    "bend": dict(pitch=-3, waist=4, hipL=0, hipR=0, armL=-28, armR=8, elbL=70, elbR=12, kneeR=14, hipR_=0),
+    "slump": dict(chair=1, pitch=-16, waist=34, chest=24, neck=-8, hipL=74, hipR=74, kneeL=90, kneeR=90, armL=38, armR=38, elbL=52, elbR=52),
+    "sit": dict(chair=1, pitch=0, waist=0, chest=0, neck=2, hipL=90, hipR=90, kneeL=90, kneeR=90, armL=26, armR=26, elbL=62, elbR=62),
+    "badlift": dict(pitch=58, waist=36, chest=22, neck=-18, hipL=56, hipR=56, kneeL=6, kneeR=6, ankL=8, ankR=8, armL=104, armR=104, elbL=6, elbR=6, box=1),
+    "goodlift": dict(pitch=36, waist=4, chest=2, neck=-14, hipL=112, hipR=112, kneeL=108, kneeR=108, ankL=32, ankR=32, armL=52, armR=52, elbL=22, elbR=22, out=.05, box=1),
+    "lift2": dict(armL=14, armR=14, elbL=82, elbR=82, box=1),
+    "lie": dict(bed=1, plant=0, pitch=-90, hipL=48, hipR=48, kneeL=92, kneeR=92, armL=2, armR=2, elbL=8, elbR=8, ankL=-40, ankR=-40),
 }
 
 
 def pose(name):
-    return STAND | {k: v for k, v in POSES[name].items() if k in STAND}
+    """walk0.25: 한 걸음 주기(두 걸음)의 1/4 지점"""
+    if not name.startswith("walk"):
+        return STAND | POSES[name]
+    u, q = float(name[4:]), dict(STAND, plant=0, pitch=3, chest=-1)
+    for L, o in (("L", 0.0), ("R", .5)):
+        w = (u + o) % 1
+        for n, k in (("hip", HIP), ("knee", KNEE), ("ank", ANKLE)):
+            q[n + L] = wave(k, w)
+        q["arm" + L] = -17 * math.cos(2 * math.pi * w)
+        q["elb" + L] = 19 - 9 * math.cos(2 * math.pi * w)
+    return q
+
+
+CHAIR = [((0, 3.2, 3.42), (1.6, 1.8, .2)), ((0, 5.1, 6.0), (1.5, .16, 1.9))] + [((x, y, 1.65), (.12, .12, 1.65)) for x in (-1.3, 1.3) for y in (1.7, 4.8)]
+BED = [((0, 1.0, .85), (2.6, 9.2, .55)), ((0, 6.6, 1.62), (1.3, .9, .26))]
+# 사람이 걸을 때의 관절 각도 (한 주기를 10 등분, 0 = 뒤꿈치가 닿는 때)
+HIP = (28, 23, 14, 4, -6, -11, 1, 18, 28, 30)
+KNEE = (4, 15, 13, 7, 6, 14, 42, 58, 40, 10)
+ANKLE = (0, -4, 5, 9, 11, 4, -16, -4, 1, 1)
+
+
+def wave(k, u):
+    """한 바퀴를 부드럽게 잇는다."""
+    n = len(k)
+    i, t = int(u * n) % n, u * n % 1
+    a, b, c, d = (k[(i + j) % n] for j in (-1, 0, 1, 2))
+    return .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3)
+
+
+def strands(p, r):
+    """털: (가닥, 4점, 3) 을 끝이 가늘어지는 세모기둥으로."""
+    n, m = p.shape[:2]
+    d = np.gradient(p, axis=1)
+    a = np.cross(d, (.3, .5, .81))
+    a /= np.linalg.norm(a, axis=2)[..., None] + 1e-9
+    b = np.cross(d, a)
+    b /= np.linalg.norm(b, axis=2)[..., None] + 1e-9
+    w = (r * np.linspace(1, .25, m))[None, :, None]
+    v = np.stack([p + w * (a * math.cos(k) + b * math.sin(k)) for k in (0, 2.094, 4.189)], 2).reshape(-1, 3)
+    return v
+
+
+def strand_faces(n, m):
+    q = np.array([(i * 3 + j, i * 3 + (j + 1) % 3, i * 3 + 3 + (j + 1) % 3, i * 3 + 3 + j) for i in range(m - 1) for j in range(3)])
+    return (q[None] + np.arange(n)[:, None, None] * m * 3).reshape(-1, 4)
 
 
 class Figure(View):
-    """a 자세에서 b 자세로 k 만큼 움직인 인형. ache: 허리 통증 표시, ok: 허리를 초록으로"""
+    """a 자세에서 b 자세로 k 만큼 움직인 사람. ache: 허리 통증 표시, ok: 허리를 초록으로"""
     LIGHT, SIZE = (0, 0, 8), 5.0
 
     def __init__(self):
-        self.skin, self.joint = material("fig", rgb("#dfe8ee"), .55, .05, .15), material("joint", rgb("#8fa6b5"), .5)
-        self.shirt, self.pants = material("shirt", rgb("#3f8fb0"), .7), material("pants", rgb("#33485c"), .75)
+        d = man.data()
+        cloth = lambda n, c: material(n, rgb(c), .82, bump=9)
         self.spine = material("spine", HOT, .4, emit=2)
         self.wood, self.pad = material("wood", rgb("#b98a55"), .6), material("pad", rgb("#54708a"), .8)
-        self.o = {}
+        face = material("skin", (.5, .3, .2), .46, .16, .06, bump=30)
+        n = face.node_tree
+        a = n.nodes.new("ShaderNodeAttribute")
+        a.attribute_name = "col"
+        n.links.new(a.outputs["Color"], n.nodes["Principled BSDF"].inputs["Base Color"])
+        hair, shoe = material("hair", rgb("#1d1512"), .38, coat=.15), material("shoe", rgb("#e9edf0"), .6, attr=True)
+        eye = material("eye", (1, 1, 1), .08, coat=1, attr=True)
+        self.o, self.f = {}, {}
+        for k, m, thick in (("skin", face, 0), ("shirt", cloth("shirt", "#2f86ad"), .05), ("shorts", cloth("shorts", "#26384a"), .06)):
+            self.make(k, m, d[k], d[k + "_f"])
+            if thick:                                    # 옷감 두께
+                t = self.o[k].modifiers.new("t", "SOLIDIFY")
+                t.thickness, t.offset = thick, -1
+            u = self.o[k].modifiers.new("s", "SUBSURF")
+            u.levels = u.render_levels = 1
+        c = self.o["skin"].data.color_attributes.new("col", "FLOAT_COLOR", "POINT")
+        c.data.foreach_set("color", np.c_[d["skin_col"], np.ones(len(d["skin_col"]))].astype(np.float32).ravel())
+        for s in "LR":
+            self.make("shoe" + s, shoe, d["shoe"], d["shoe_f"] if s == "L" else d["shoe_f"][:, ::-1])
+            z, y = d["shoe"][:, 2], d["shoe"][:, 1]
+            sole, lace = np.clip((.20 - z) / .07, 0, 1), (z > .42) & (y > -1.05) & (y < -.15) & (np.abs(d["shoe"][:, 0] - 1.62 - .10 * (y + .6)) < .17) & (np.sin(y * 30) > .1)
+            k = np.array((.045, .065, .095)) + np.maximum(sole, lace)[:, None] * (.70, .70, .68)
+            self.o["shoe" + s].data.color_attributes.new("col", "FLOAT_COLOR", "POINT").data.foreach_set("color", np.c_[k, np.zeros(len(z))].astype(np.float32).ravel())
+            v, f = ball((0, 0, 0), 1, 44)                 # 눈: 앞(+z)을 보는 공에 동자를 칠한다
+            o = self.make("eye" + s, eye, v, f)
+            t = np.degrees(np.arccos(np.clip(v[:, 2], -1, 1)))
+            k = np.where(t[:, None] < 13, (.004, .003, .003), np.where(t[:, None] < 29, (.075, .035, .017), (.62, .60, .57)))
+            o.data.color_attributes.new("col", "FLOAT_COLOR", "POINT").data.foreach_set("color", np.c_[k, np.zeros(len(v))].astype(np.float32).ravel())
+        self.ball = v
+        for k in ("hair", "brow"):
+            self.make(k, hair, strands(d[k].astype(float), .008), strand_faces(*d[k].shape[:2]))
 
-    def cap(self, key, mat, a, b, r0, r1, sq=1.0):
-        s = np.linspace(0, 1, 9)
-        path = np.array(a) + (np.array(b) - np.array(a)) * s[:, None]
-        v, f = join(tube(path, r0 + (r1 - r0) * s, 20), ball(a, r0, 20), ball(b, r1, 20))
-        if key not in self.o:
-            self.o[key] = obj(key, mat)
-        put(self.o[key], v, f)
+    def make(self, k, mat, v, f):
+        """모양은 한 번만 만들고 그림마다 꼭짓점만 옮긴다."""
+        o = self.o[k] = bpy.data.objects.new(k, bpy.data.meshes.new(k))
+        bpy.context.scene.collection.objects.link(o)
+        f = [q[:3] if len(q) == 4 and q[3] == q[2] else q for q in np.asarray(f).tolist()] if k in ("skin", "shirt", "shorts") else np.asarray(f).tolist() if not isinstance(f, list) else f
+        return put(o, v, f, mat)
+
+    def move(self, k, v):
+        me = self.o[k].data
+        me.vertices.foreach_set("co", np.asarray(v, np.float32).ravel())
+        me.update()
 
     def set(self, a="stand", b="stand", k=0, ache=0, ok=0):
         A, B = pose(a), pose(b)
         q = {n: A[n] + (B[n] - A[n]) * k for n in A}
-        rot = lambda d: np.array(Matrix.Rotation(math.radians(d), 3, "X"))
-        base = np.array((0, q["x"], 9.0 + q["z"]))
-        R = rot(q["pitch"])
-        at = lambda R, o, v: o + R @ np.array(v, float)
-        W = at(R, base, (0, 0, .9))
-        R1 = R @ rot(q["waist"])
-        C = at(R1, W, (0, 0, 1.35))
-        R2 = R1 @ rot(q["chest"])
-        N = at(R2, C, (0, 0, 1.75))
-        R3 = R2 @ rot(q["neck"])
-        H = at(R3, N, (0, -.12, .95))
-        self.cap("pelvis", self.pants, at(R, base, (-.42, 0, .1)), at(R, base, (.42, 0, .1)), .78, .78)
-        self.cap("waist", self.shirt, at(R, base, (0, 0, .55)), W, .92, .86)
-        self.cap("belly", self.shirt, W, C, .86, 1.0)
-        self.cap("chest", self.shirt, at(R2, C, (-.35, 0, .55)), at(R2, C, (.35, 0, .55)), 1.02, 1.02)
-        self.cap("shoulder", self.shirt, at(R2, C, (-1.12, 0, 1.25)), at(R2, C, (1.12, 0, 1.25)), .52, .52)
-        self.cap("neck", self.skin, at(R2, C, (0, 0, 1.4)), N, .42, .36)
-        self.cap("head", self.skin, at(R3, N, (0, -.05, .55)), H, .62, .72)
-        hands = []
-        for s, L in ((-1, "R"), (1, "L")):
-            hip = at(R, base, (s * .55, 0, -.1))
-            T = R @ rot(-q["hip" + L])
-            kn = at(T, hip, (0, 0, -4.1))
-            S = T @ rot(q["knee" + L])
-            an = at(S, kn, (0, 0, -3.95))
-            F = S @ rot(-q["ank" + L])
-            self.cap("thigh" + L, self.pants, hip, kn, .66, .46)
-            self.cap("shin" + L, self.pants, kn, an, .45, .27)
-            self.cap("foot" + L, self.joint, at(F, an, (0, .15, -.28)), at(F, an, (0, -1.15, -.42)), .30, .22)
-            sh = at(R2, C, (s * 1.42, 0, 1.2))
-            U = R2 @ rot(-q["arm" + L])
-            el = at(U, sh, (s * .12, 0, -2.5))
-            D = U @ rot(-q["elb" + L])
-            ha = at(D, el, (0, 0, -2.3))
-            self.cap("up" + L, self.shirt, sh, el, .40, .31)
-            self.cap("low" + L, self.skin, el, ha, .30, .21)
-            self.cap("hand" + L, self.skin, ha, at(D, ha, (0, 0, -.42)), .25, .2)
-            hands.append(at(D, ha, (0, 0, -.5)))
+        g = man.shape(q)
+        for n in ("skin", "shirt", "shorts", "shoeL", "shoeR"):
+            self.move(n, g[n])
+        d = man.data()
+        for n, r in (("hair", .0085), ("brow", .0055)):
+            self.move(n, strands(g[n].reshape(d[n].shape), r))
+        z = g["gaze"][0]
+        x = np.cross((0, 0, 1) if abs(z[2]) < .9 else (0, 1, 0), z)
+        x /= np.linalg.norm(x)
+        for s in "LR":
+            self.move("eye" + s, g["eye" + s] + self.ball @ np.array([x, np.cross(z, x), z]) * float(d["eye"][3]))
         # 등에 드러나 보이는 척추
-        pts = [at(R, base, (0, .80, .15)), at(R, base, (0, .93, .7)), at(R1, W, (0, .92, .6)), at(R2, C, (0, 1.03, .3)), at(R2, C, (0, .95, 1.0)), at(R2, C, (0, .55, 1.7))]
-        p = curve(pts, 17)
-        m = [ball(x, (.15, .15, .13), 12) for x in p]
+        p = g["spine"]
         if "sp" not in self.o:
             self.o["sp"], self.o["hot"] = obj("sp", material("bone", BONE, .4, emit=.25)), obj("hot", self.spine)
-        put(self.o["sp"], *join(*m))
-        put(self.o["hot"], *join(*[ball(x, .23 * max(.001, ache, ok), 14) for x in p[2:6]]))
+        put(self.o["sp"], *join(*[ball(x, (.13, .13, .11), 12) for x in p]))
+        put(self.o["hot"], *join(*[ball(x, .20 * max(.001, ache, ok), 14) for x in p[1:5]]))
         b_ = self.spine.node_tree.nodes["Principled BSDF"].inputs
         b_["Base Color"].default_value = b_["Emission Color"].default_value = (*(rgb("#3fe08f") if ok > ache else HOT), 1)
         self.o["hot"].hide_render = max(ache, ok) < .02
-        self.thing("box", q["box"], self.wood, [(np.mean(hands, 0) + (0, -.55, -.35), (.95, .62, .62))])
-        self.thing("chair", q["chair"], self.pad, [((0, -.3, 3.9), (1.5, 1.7, .22)), ((0, 1.55, 6.3), (1.4, .16, 1.7)), ((-1.2, -1.6, 1.9), (.12, .12, 1.9)), ((1.2, -1.6, 1.9), (.12, .12, 1.9)), ((-1.2, 1.3, 1.9), (.12, .12, 1.9)), ((1.2, 1.3, 1.9), (.12, .12, 1.9))])
-        self.thing("bed", q["bed"], self.pad, [((0, 1.0, .85), (2.6, 8.6, .55)), ((0, 5.9, 1.65), (1.2, .8, .28))])
+        L, R = g["handL"][0], g["handR"][0]
+        self.thing("box", q["box"], self.wood, [((L + R) / 2 + (0, -.05, -.25), (max(.3, abs(L[0] - R[0]) / 2 - .16), .62, .62))])
+        self.thing("chair", q["chair"], self.pad, CHAIR)
+        self.thing("bed", q["bed"], self.pad, BED)
 
     def thing(self, key, k, mat, boxes):
         if key not in self.o:

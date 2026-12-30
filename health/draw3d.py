@@ -30,7 +30,7 @@ def missing(f, out):
 
 
 def part(f, n, m):
-    return f[len(f) * n // m:len(f) * (n + 1) // m]
+    return f[n::m]              # 오래 걸리는 장면이 한 대에 몰리지 않게 번갈아 나눈다
 
 
 if __name__ == "__main__":

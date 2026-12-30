@@ -17,7 +17,7 @@ from shorts_factory import tts
 ROOT = Path(__file__).parent
 VOICE = ROOT / "voice"
 CFG = {"voice": "ko-KR-Chirp3-HD-Charon", "elevenlabs_model": "eleven_multilingual_v2", "speaking_rate": 1.0, "chars_per_second": 6.4}
-FPS, FPS3D = 24, 12
+FPS, SLOW = 60, 15                      # 영상은 60장. 천천히 도는 해부 장면은 3D 를 15장만 그리고 사이는 움직임을 계산해 채운다 (between.py)
 SIZE = {"long": (1920, 1080), "short": (1080, 1920)}
 SIZE3D = {"long": (1600, 900), "short": (900, 1600)}
 GAP, LEAD, TAIL = {"long": .34, "short": .16}, {"long": .5, "short": .12}, {"long": .55, "short": .22}
@@ -119,15 +119,24 @@ def state(s, t):
             if n not in ("cam", "over"):
                 o = val.get(n, 0)
                 val[n] = v if isinstance(v, str) or isinstance(o, str) else o + (v - o) * k
-    if "walk" in s:                                  # 네 자세를 이어 걷는다
-        steps = ("walk1", "walk2", "walk3", "walk4")
-        q = (int(t * FPS3D) % FPS3D) / FPS3D * 4 / 1.0
-        val.update(a=steps[int(q) % 4], b=steps[(int(q) + 1) % 4], k=q % 1)
-    return s["view"], tuple(round(x, 3) for x in cam), {k: v if isinstance(v, str) else round(v, 2) for k, v in sorted(val.items())}
+    if "walk" in s:                                  # 57장(0.95초)에 두 걸음. 딱 떨어져야 같은 그림을 다시 쓴다
+        w = f"walk{round(round(t * FPS) % 57 / 57, 4)}"
+        val.update(a=w, b=w, k=0)
+    return s["view"], tuple(round(x, 3) for x in cam), {k: v if isinstance(v, str) else round(v, 3) for k, v in sorted(val.items())}
 
 
-def snap(t):
-    return int(t * FPS3D + 1e-6) / FPS3D
+def bracket(s, t):
+    """시각 t 의 화면을 만들 두 3D 그림의 시각과 그 사이 비율. 사람이 움직이거나 모양이 빨리 변하면 60장을 모두 그린다."""
+    d = s["dur"]
+    n = round(min(max(t, 0), d) * FPS)
+    m = n // (FPS // SLOW) * (FPS // SLOW)
+    a, b = min(m / FPS, d), min((m + FPS // SLOW) / FPS, d)
+    if n == m:
+        return a, a, 0.0
+    A, B = state(s, a)[2], state(s, b)[2]
+    if s["view"] == "figure" or sum(1.0 if isinstance(v, str) and v != B.get(k) else 0.0 if isinstance(v, str) else abs(v - B.get(k, 0)) for k, v in A.items()) > .05:
+        return min(n / FPS, d), min(n / FPS, d), 0.0
+    return a, b, (n - m) / (FPS // SLOW)
 
 
 def key(st, kind):
@@ -139,9 +148,10 @@ def frames(name):
     seen = {}
     for kind in SIZE:
         for s in plan(name, kind)[0]:
-            for n in range(int(s["dur"] * FPS3D) + 2):
-                st = state(s, min(n / FPS3D, s["dur"]))
-                seen.setdefault(key(st, kind), (kind, st))
+            for n in range(int(s["dur"] * FPS) + 2):
+                for u in bracket(s, n / FPS)[:2]:
+                    st = state(s, u)
+                    seen.setdefault(key(st, kind), (kind, st))
     st = topic(name).THUMB["state"]
     seen.setdefault(key(st, "long"), ("long", st))
     return sorted(((k, *v) for k, v in seen.items()), key=lambda x: (x[2][0], x[1]))

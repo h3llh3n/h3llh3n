@@ -57,8 +57,8 @@ def test_frames_are_shared_between_jobs(name):
     for kind in timeline.SIZE:                      # 합성할 때 찾을 그림이 모두 목록에 있다
         for s in timeline.plan(name, kind)[0]:
             for n in range(int(s["dur"] * timeline.FPS) + 1):
-                u = timeline.snap(min(n / timeline.FPS, s["dur"]))
-                for q in (u, min(u + 1 / timeline.FPS3D, s["dur"])):
+                pair = timeline.bracket(s, n / timeline.FPS)[:2]
+                for q in pair:
                     assert timeline.key(timeline.state(s, q), kind) in keys, (kind, s["view"], n)
 
 
@@ -104,7 +104,8 @@ def test_only_missing_pictures_are_redrawn(tmp_path):
     for k, *_ in f[:900]:
         (tmp_path / f"{k}.webp").touch()
     left = draw3d.missing(f, tmp_path)
-    assert left == f[900:] and [x for n in range(6) for x in draw3d.part(left, n, 6)] == left
+    parts = [x for n in range(6) for x in draw3d.part(left, n, 6)]
+    assert left == f[900:] and len(parts) == len(left) and {k for k, *_ in parts} == {k for k, *_ in left}
 
 
 def test_music_is_softer_during_emergency_signs():
@@ -113,3 +114,28 @@ def test_music_is_softer_during_emergency_signs():
     size = lambda z, a, b: np.sqrt((z[int(a * tunes.SR):int(b * tunes.SR)] ** 2).mean())
     assert len(x) == 60 * tunes.SR + 1 and .1 < np.abs(x).max() < .5
     assert abs(size(x, 21, 39) / size(y, 21, 39) - .4) < .01 and abs(size(x, 5, 15) / size(y, 5, 15) - 1) < .01
+
+
+def test_man_is_180_cm_and_stands_on_the_floor():
+    from health import man
+    base = dict(pitch=0, waist=0, chest=0, neck=0, out=0, curl=1, plant=1, bed=0) | {"in": 0} | {k + s: 0 for k in ("hip", "knee", "arm", "elb", "ank") for s in "LR"}
+    g = man.shape(base)
+    floor = min(g["shoeL"][:, 2].min(), g["shoeR"][:, 2].min())
+    assert abs(floor) < 1e-6 and abs(g["skin"][:, 2].max() - 15.1) < .05        # 15 = 180cm, 밑창 1.2cm
+    h = man.shape(base | {"pitch": 40, "hipL": 100, "hipR": 100, "kneeL": 90, "kneeR": 90})
+    assert h["skin"][:, 2].max() < 13 and all(np.isfinite(v).all() for v in h.values())
+
+
+def test_between_moves_instead_of_ghosting(tmp_path):
+    import cv2
+    from health import between
+    def dot(x):
+        a = np.zeros((200, 300, 4), np.uint8)
+        cv2.circle(a, (x, 100), 40, (60, 120, 220, 255), -1)
+        cv2.circle(a, (x + 12, 90), 9, (240, 240, 240, 255), -1)
+        cv2.imwrite(str(tmp_path / f"{x}.png"), a)
+        return str(tmp_path / f"{x}.png")
+    m = between.middle(dot(120), dot(132), .5)
+    xs = np.where(m[100, :, 3] > 127)[0]
+    assert abs((xs[0] + xs[-1]) / 2 - 126) <= 1.5 and abs(len(xs) - 81) <= 3
+

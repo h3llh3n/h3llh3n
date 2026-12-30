@@ -1,6 +1,7 @@
 anthropic==2.25.0
 google-auth-oauthlib==1.6.0
 numpy==2.5.5
+opencv-python-headless==5.1.0.95
 pydantic==2.14.4
 requests==2.34.2
 skia-python==144.1
