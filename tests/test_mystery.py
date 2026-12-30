@@ -26,19 +26,28 @@ def test_story(sid):
         assert im.shape == (1080, 1920, 4) and im[..., :3].std() > 3
 
 
-def test_english_matches_korean():
-    ko, en = voice.script("celeste"), voice.story("celeste_en")
+LONG = [s for s in STORIES if s.endswith("_en")]
+SHORT = [p.stem for p in Path("mystery/stories").glob("*_short.py")]
+
+
+@pytest.mark.parametrize("sid", LONG)
+def test_english_matches_korean(sid):
+    base = sid.removesuffix("_en"); ko, en = voice.script(base), voice.story(sid)
     assert [(n, len(x), [y[0] == "*" for y in x]) for n, x in ko] == [(n, len(x), [y[0] == "*" for y in x]) for n, x in en.SCENES]
-    make.art_of("celeste_en")
-    for q in re.findall(r'(?<![f"])"([^"\n]*[가-힣][^"\n]*)"(?!")', Path("mystery/stories/celeste_art.py").read_text("utf-8")):
+    make.art_of(sid)
+    for q in re.findall(r'(?<![f"])"([^"\n]*[가-힣][^"\n]*)"(?!")', Path(f"mystery/stories/{base}_art.py").read_text("utf-8")):
         assert not re.search("[가-힣]", make.tr(q)[0])
     assert all(make.font(41).measureText(x.lstrip("*")) < 1700 for _, ls in en.SCENES for x in ls)
+
+
+def test_korean_screen_text_is_kept():
     make.art_of("celeste")
     assert make.tr("뉴욕") == ("뉴욕", 1)
 
 
-def test_dub_shares_one_timeline():
-    en, ko = make.plan("celeste_en"), make.plan("celeste_en", "celeste")
+@pytest.mark.parametrize("sid", LONG)
+def test_dub_shares_one_timeline(sid):
+    en, ko = make.plan(sid), make.plan(sid, sid.removesuffix("_en"))
     for a, b in zip(en, ko, strict=True):
         assert (a["at"], a["start"], a["len"]) == (b["at"], b["start"], b["len"]) and a["lines"] != b["lines"]
         for s in (a, b):                                     # 어느 언어든 다음 문장이나 다음 장면과 겹치지 않는다
@@ -56,9 +65,10 @@ def test_other_voice_is_refused(monkeypatch):
         voice.main("celeste")
 
 
-def test_publish_metadata_and_wrong_channel(monkeypatch, tmp_path):
+@pytest.mark.parametrize("sid", LONG)
+def test_publish_metadata_and_wrong_channel(sid, monkeypatch, tmp_path):
     from mystery import login, publish
-    m = publish.metadata("celeste_en")
+    m = publish.metadata(sid)
     assert m["status"]["privacyStatus"] == "private" and set(m["localizations"]) == {"ko"} and "{chapters}" not in str(m)
     t = [int(a) * 60 + int(b) for a, b in re.findall(r"^(\d+):(\d\d) ", m["snippet"]["description"], re.M)]
     assert t[0] == 0 and len(t) >= 3 and np.diff(t).min() >= 10
@@ -67,16 +77,28 @@ def test_publish_metadata_and_wrong_channel(monkeypatch, tmp_path):
     with pytest.raises(SystemExit, match="다른 채널"): publish.check_channel()
 
 
-def test_short(monkeypatch):
+@pytest.mark.parametrize("sid", SHORT)
+def test_short(sid, monkeypatch):
     from mystery import publish, short
-    st, art, scs = short.prepare("celeste_short")
+    st, art, scs = short.prepare(sid)
     assert [s["name"] for s in scs] == list(st.SHOTS) and len(st.KO) == len(scs) and sum(s["len"] for s in scs) < 60
     for s in scs:
         cs = short.chunks(s["lines"][0])
         assert " ".join(cs) == s["lines"][0].lstrip("*") and max(map(len, cs)) < 30 and len(cs[-1]) > 5
-    assert all(voice.path(s["lines"][0], "celeste_short").exists() for s in scs)
+    assert all(voice.path(s["lines"][0], sid).exists() for s in scs)
     monkeypatch.setattr(publish, "state", lambda: {})
-    assert "{long}" in str(publish.metadata("celeste_short"))          # 긴 영상이 없으면 올리지 않는다
-    monkeypatch.setattr(publish, "state", lambda: {"celeste_en": {"video_id": "abc"}})
-    m = publish.metadata("celeste_short")
+    assert "{long}" in str(publish.metadata(sid))          # 긴 영상이 없으면 올리지 않는다
+    monkeypatch.setattr(publish, "state", lambda: {st.LONG: {"video_id": "abc"}})
+    m = publish.metadata(sid)
     assert "https://youtu.be/abc" in m["snippet"]["description"] and "{" not in m["snippet"]["description"]
+
+
+def test_schedule(monkeypatch):
+    from datetime import datetime
+    from mystery import publish, schedule as sc
+    p = sc.plan()
+    assert len(set(p.values())) == len(p) and all(v in LONG for v in p.values())
+    monkeypatch.setattr(sc, "plan", lambda: {"2027-01-02": "celeste_en"})
+    assert publish.metadata("celeste_en")["status"]["publishAt"] == "2027-01-01T22:00:00Z"
+    assert (sc.publish_at("celeste_short") - sc.publish_at("celeste_en")).seconds == 3600 and sc.publish_at("other_en") is None
+    assert sc.empty(1, datetime(2027, 1, 1, 9, tzinfo=sc.KST)) == [] and sc.empty(1, datetime(2027, 1, 2, 9, tzinfo=sc.KST)) == ["2027-01-03"]

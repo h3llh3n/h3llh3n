@@ -106,8 +106,23 @@ def sea_noise(dur, seed):
     return x
 
 
+def wind_noise(dur, seed):
+    """산바람: 세졌다 약해지는 낮은 바람과 가끔 우는 소리"""
+    n = int(dur * SR); r = np.random.default_rng(seed); t = np.arange(n) / SR; k = np.interp(t, np.arange(0, dur + 3, 1.7), r.uniform(.25, 1, len(np.arange(0, dur + 3, 1.7))))
+    x = np.stack([lowpass(r.normal(0, 1, n), 420) for _ in range(2)]) * k
+    w = lowpass(r.normal(0, 1, n), 9); w /= np.abs(w).max(); x += np.sin(2 * np.pi * np.cumsum(360 + 90 * w + 60 * k) / SR) * k ** 4 * .05 * np.abs(x).max()
+    f = min(n // 2, SR); x[:, :f] *= np.linspace(0, 1, f); x[:, -f:] *= np.linspace(1, 0, f)
+    return x
+
+
 def one(kind, seed=0):
     r = np.random.default_rng(seed)
+    if kind == "rip":                                    # 천이 찢어지는 소리
+        t = np.arange(int(1.1 * SR)) / SR; w = r.normal(0, 1, len(t)); return np.diff(w, prepend=0) * (.4 + .6 * (np.sin(2 * np.pi * (30 * t + 34 * t * t)) > 0)) * np.sin(np.pi * t / 1.1) ** .6 * .3
+    if kind == "rumble":                                 # 눈이 무너지는 울림
+        t = np.arange(int(4.5 * SR)) / SR; return lowpass(r.normal(0, 1, len(t)), 130) * np.minimum(1, t / .5) * np.exp(-np.clip(t - 1, 0, None) * 1.1) * 3.2
+    if kind == "crack":
+        t = np.arange(int(1.6 * SR)) / SR; return lowpass(r.normal(0, 1, len(t)), 2400) * np.exp(-t * 22) * 1.1 + np.sin(2 * np.pi * (48 * t + 8 * (1 - np.exp(-t * 14)))) * np.exp(-t * 3) * .6
     if kind == "creak":                                  # 나무 배가 삐걱
         t = np.arange(int(1.6 * SR)) / SR; f = 95 + 60 * np.sin(t * 2.3) + 25 * np.sin(t * 7)
         return lowpass(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * np.hanning(len(t)) * (r.random(len(t)) * .5 + .5), 900) * .16
@@ -146,6 +161,7 @@ def mix(sid, scs, total, path, art=None):
     for i, (k, t, d) in enumerate(blocks): put(m, bed(k, d + .8, i), t)
     for i, s in enumerate(scs):
         if s["name"] in art.SEA: put(a, sea_noise(s["len"] + .5, i), s["start"])
+        if s["name"] in getattr(art, "WIND", ()): put(a, wind_noise(s["len"] + .5, i), s["start"])
     for i, t in enumerate(keys):
         put(s2, swell(i), t - HUSH)
         p, q, z, e = (int((t + o) * SR) for o in (-HUSH - .35, -HUSH, 2.6, 5.2))      # 바탕 음악을 끊었다가 천천히 되돌린다

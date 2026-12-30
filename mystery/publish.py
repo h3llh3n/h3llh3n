@@ -1,9 +1,10 @@
-"""python -m mystery.publish <preflight|reserve|upload> <이야기>   「기묘한 기록」 채널에 비공개로 한 번만 올린다.
+"""python -m mystery.publish <preflight|reserve|upload> <이야기>   「기묘한 기록」 채널에 비공개로 한 번만 올린다. schedule.json 에 날짜가 있으면 그 시각에 공개되도록 예약한다.
 
 영어가 기본이고 한국어 제목, 설명, 자막을 함께 올린다. 한국어 더빙 파일(-dub.mp3)은 YouTube 스튜디오의 언어 화면에서 사람이 올린다."""
 import json
 import subprocess
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
@@ -11,7 +12,7 @@ import requests
 from shorts_factory import youtube
 from shorts_factory.__main__ import now
 
-from . import login, make, short, voice
+from . import login, make, schedule, short, voice
 
 ROOT = Path(__file__).parent
 STATE, CHANNEL = ROOT / "published.json", ROOT / "channel.json"
@@ -37,9 +38,10 @@ def metadata(sid):
     for i, v in enumerate((m["en"], m["ko"])):
         v["description"] = v["description"].replace("{chapters}", "\n".join(f"{at[c[0]] // 60}:{at[c[0]] % 60:02d} {c[1 + i]}" for c in m.get("chapters", ())))
         assert v["title"] and len(v["title"]) <= 100 and len(v["description"].encode()) <= 5000 and not set("<>") & set(v["title"] + v["description"])
+    t = schedule.publish_at(sid)
     return {"snippet": {**m["en"], "tags": m["tags"], "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "en"},
             "localizations": {"ko": m["ko"]},
-            "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False}}
+            "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False} | ({"publishAt": t.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")} if t else {})}
 
 
 def check_channel():
@@ -82,6 +84,8 @@ def main():
     if cmd in ("preflight", "reserve"):
         if sid in state(): raise SystemExit(f"{sid} 은 이미 처리됨: {state()[sid]}")
         assert all(voice.path(x, s).exists() for s in filter(None, (sid, getattr(voice.story(sid), "DUB", None))) for _, ls in voice.script(s) for x in ls)
+        t = schedule.publish_at(sid)
+        if t and t < datetime.now(timezone.utc) + timedelta(minutes=20): raise SystemExit(f"공개 시각 {t:%m-%d %H:%M} 이 지났거나 너무 가깝습니다. schedule.json 을 고치세요")
         if cmd == "preflight": return check_channel()
         check_files(sid); return record(sid, status="uploading")
     if state().get(sid, {}).get("status") != "uploading": raise SystemExit("먼저 reserve 를 실행하세요")
@@ -89,7 +93,7 @@ def main():
     try: r = youtube.upload(make.OUT / f"{sid}.mp4", body)
     except Exception as e:
         record(sid, status="failed", error=str(e)[:300]); raise
-    entry = {"status": "published", "video_id": r["id"], "privacy": r.get("status", {}).get("privacyStatus")}
+    entry = {"status": "published", "video_id": r["id"], "privacy": r.get("status", {}).get("privacyStatus"), "publish_at": r.get("status", {}).get("publishAt")}
     record(sid, **entry)
     entry |= attach({"Authorization": f"Bearer {youtube.access_token()}"}, r["id"], sid)
     record(sid, **entry); print(f"https://youtu.be/{r['id']}", entry)

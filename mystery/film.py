@@ -259,7 +259,7 @@ def proj(v, lon, lat): return W / 2 + (np.asarray(lon, float) - v[0]) * v[2], H 
 
 def _map(c, *v):
     vgrad(c, ((0, "#0d2028"), (1, "#081319")))
-    for lon in range(-100, 50, 10):
+    for lon in range(-180, 181, 10):
         x = float(proj(v, lon, 0)[0]); c.drawLine(x, 0, x, H, stroke("#4d7680", 1, .28))
     for lat in range(-20, 76, 10):
         y = float(proj(v, 0, lat)[1]); c.drawLine(0, y, W, y, stroke("#4d7680", 1, .28))

@@ -110,7 +110,7 @@ def stills(sid, out):
 def main(sid):
     make.OUT.mkdir(parents=True, exist_ok=True); scs, st = plan(sid), voice.story(sid); total = sum(s["len"] for s in scs); assert total < 60
     if miss := [x for s in scs for x in s["lines"] if not voice.path(x, sid).exists()]: raise SystemExit(f"음성 없음: {miss}")
-    art = SimpleNamespace(MOOD={n: v[5] for n, v in st.SHOTS.items()}, SEA=[n for n, v in st.SHOTS.items() if v[5] == "sea"], EVENTS=[("food", 0, 0, "creak"), ("sword", 0, 0, "hit"), ("barrels", 0, 0, "hit")])
+    art = SimpleNamespace(MOOD={n: v[5] for n, v in st.SHOTS.items()}, SEA=[n for n, v in st.SHOTS.items() if v[5] == "sea"], EVENTS=st.EVENTS)
     wav, lst = make.OUT / f"{sid}.wav", make.OUT / f"{sid}.txt"; print(music.mix(sid, scs, total, str(wav), art), flush=True)
     with ProcessPoolExecutor(4) as ex: parts = list(ex.map(render, [(sid, k) for k in range(len(scs))]))
     lst.write_text("".join(f"file '{p.name}'\n" for p in parts))
