@@ -62,7 +62,7 @@ def verdict(g, t, s, side, say, ok, d1=1.0, d2=2.0):
 
 def open_(g, t, L):
     i, s = L.i, L.s(L.i)
-    if i <= 1: room(g, t, i == 1); note(g, "Illustration"); g.place("July 1958", "Washington, D.C.", s - .3, 110, 130) if i == 0 else None
+    if i <= 1: room(g, t, i == 1); note(g, "Illustration"); g.place("July 1958", "Washington, D.C.", s - .3, 110, 730) if i == 0 else None
     elif i == 2:
         g.back(t=t); card(g, CX, 380, 1.9, 0, 1, 3 * sin(t * .8)); [lab(g, m, 560 + k * 800, 690, 80, "#ffd98a", kind="serif", a=ease((s - L.d(2) * d) / .4)) for k, (m, d) in enumerate((("Left?", .55), ("Right?", .78)))]
     elif i == 3: verdict(g, t, s + .6, 0, "Right", False, .9, 1.9)
@@ -131,7 +131,7 @@ def turing(g, t, L):
         if lit is False: g.glow(1615, 520, 330, "#ffcf8a", .35)
         q = (s * .5) % 1; sd = int(s * .5) % 2; x = 560 + 540 * (q if sd == 0 else 1 - q); g.rr(x - 60, 236, 120, 76, 8, sh=lin((0, 236), (0, 312), ["#fffaf0", "#d8caa6"])); [g.rr(x - 42, 254 + r * 18, 84 - r * 22, 6, 2, "#4a4234") for r in range(3)]
         lab(g, "Person", 1190, 190, 48, "#cfe0f7"); lab(g, "Machine", 1615, 190, 48, "#cfe0f7")
-        if i == 3: lab(g, "Which one?", 380, 160, 70, "#ffd98a", kind="serif", a=ease((s - .6) / .5))
+        if i == 3: lab(g, "Which one?", 610, 116, 70, "#ffd98a", kind="serif", a=ease((s - .6) / .5))
         note(g, "Illustration")
     elif i == 4: solo(g, t, 1300); likeness(g)
     else:
@@ -152,7 +152,7 @@ def name(g, t, L):
     else:
         hall(g, t); note(g, "Illustration")
         if i == 3: g.place("Summer 1956", "Dartmouth College, New Hampshire", s - .3, 110, 130)
-        else: [lab(g, m, x, 640, 90, c, kind="serif", a=ease((s - d) / .5)) for m, x, d, c in (("One summer", 520, .6, "#ffd98a"), ("Decades", 1400, L.d(4) * .66, WH))]
+        else: g.c.drawPaint(K(Color=col("#05070c", .62 * ease(s / .6)))); [lab(g, m, x, 420, 120, c, kind="serif", a=ease((s - d) / .5)) for m, x, d, c in (("One summer", 520, .6, "#ffd98a"), ("Decades", 1400, L.d(4) * .66, WH))]
 
 
 def cat(g, x, y, k, ears=0, fur=True, c="#d99a5b", a=1.0, t=0):
@@ -194,13 +194,13 @@ def rules(g, t, L):
         lab(g, m, CX, 130, 96, "#ffd98a", kind="serif", a=ease(u / .3)); q = ease((u - 1.2) / .3); lab(g, "Rule broken", CX, 770, 64, MINUS, kind="serif", a=q)
     elif i == 5:
         for k in range(8): a = ease((s - k * .22) / .4); cat(g, 300 + k % 4 * 440, 300 + k // 4 * 330, .58, k in (2, 5), k != 6, ("#d99a5b", "#6b7688", "#e8dcc4", "#8a5a3a", "#aab4c4", "#3f4654", "#d9a9a0", "#c98a4a")[k], a, t + k) if a > 0 else None
-    elif i == 6: cat(g, 480, 420, 1.0, t=t); g.arrow(720, 430, 880, 430, "#59627a", 9); cabinet(g, 960, 240, 620, 460, t, 1); lab(g, "?", 1740, 330, 220, GOLD, kind="serif", a=ease((s - .8) / .4))
+    elif i == 6: cat(g, 480, 420, 1.0, t=t); g.arrow(780, 430, 920, 430, "#59627a", 9); cabinet(g, 960, 240, 620, 460, t, 1); lab(g, "?", 1740, 330, 220, GOLD, kind="serif", a=ease((s - .8) / .4))
     chap(g, L, 1, "Rules or Examples")
 
 
 def board(g, t, n, sh=1.0):
     """체커 판"""
-    cam = Cam(.55, -.78, 118, CX, 380, 5200); g.box(cam, -4.4, 4.4, 0, .5, -4.4, 4.4, "#7a4a2a")
+    cam = Cam(.55, -.78, 92, CX, 440, 5200); g.box(cam, -4.4, 4.4, 0, .5, -4.4, 4.4, "#7a4a2a")
     for r in range(8):
         for c in range(8): p = cam([(c - 4, -.01, r - 4), (c - 3, -.01, r - 4), (c - 3, -.01, r - 3), (c - 4, -.01, r - 3)])[:, :2]; g.poly(p, "#e8d6ae" if (r + c) % 2 else "#5a2f22")
     M = [(1, 0, 0), (3, 0, 0), (0, 1, 0), (6, 1, 0), (5, 2, 0), (2, 5, 1), (4, 5, 1), (7, 6, 1), (1, 6, 1), (6, 7, 1), (3, 4, 1)]
@@ -208,7 +208,7 @@ def board(g, t, n, sh=1.0):
         dx = dz = 0
         if j == n % len(M): q = ease((t * .8) % 1 * 1.6); dx, dz = q * (1 if c < 7 else -1), q * (1 if w == 0 else -1)
         if (r + c) % 2 == 0: c = min(7, c + 1)
-        x, y = cam([(c - 3.5 + dx, -.12, r - 3.5 + dz)])[0][:2]; k = 1; g.oval(x, y + 12, 46, 30, "#14100c", a=.9); g.oval(x, y, 46, 30, sh=lin((x - 46, y - 30), (x + 46, y + 30), ["#fff6e0", "#c8b48a"] if w else ["#d8545c", "#5a1018"]), edge="#ffffff" if w else "#ff9aa2", ew=2)
+        x, y = cam([(c - 3.5 + dx, -.12, r - 3.5 + dz)])[0][:2]; k = 1; g.oval(x, y + 9, 36, 24, "#14100c", a=.9); g.oval(x, y, 36, 24, sh=lin((x - 36, y - 24), (x + 36, y + 24), ["#fff6e0", "#c8b48a"] if w else ["#d8545c", "#5a1018"]), edge="#ffffff" if w else "#ff9aa2", ew=2)
 
 
 def samuel(g, t, L):
@@ -260,7 +260,7 @@ def neuron(g, t, L):
             u = (t * .5 + k * .23) % 1; cell(g, x, y, .55, max(0, 1 - u * 4), t, k + 3); g.line([(x + 30, y), (1080, 450)], "#4a6fa8", 6, .6); g.glow(x + (1080 - x) * u, y + (450 - y) * u, 50, "#ffe9b0", .9)
         g.line([(1130, 450), (1800, 450)], mix("#4a6fa8", "#ffd98a", f), 14, 1, f); cell(g, 1100, 450, 1.1, f, t, 1); note(g, "Schematic")
     elif i == 3: cell(g, 480, 440, 1.2, .5 + .5 * sin(t * 2), t, 1); g.arrow(800, 440, 960, 440, "#59627a", 10); g.oval(1360, 440, 150, 150, sh=rad(1320, 400, 220, ["#5f7fb8", "#1c2a44"]), edge=GOLD, ew=7); lab(g, "+", 1360, 330, 170, kind="serif"); [g.line([(1080, 440 + d), (1214, 440 + d * .4)], PLUS_, 8) for d in (-160, 0, 160)]; g.line([(1512, 440), (1700, 440)], GOLD, 10, 1, .5)
-    elif i == 4: percep(g, t, (1, 1, .0), (.9, .35, -.6), thr=99, bulb=False); [lab(g, m, 660, y, 50, c, kind="sub", a=ease((s - 1.2 - k * .4) / .3)) for k, (m, y, c) in enumerate((("× 0.9", 230, PLUS_), ("× 0.3", 370, PLUS_), ("× −0.6", 570, MINUS)))]
+    elif i == 4: percep(g, t, (1, 1, .0), (.9, .35, -.6), thr=99, bulb=False); [lab(g, m, 660, y, 50, c, kind="sub", a=ease((s - 1.2 - k * .4) / .3)) for k, (m, y, c) in enumerate((("× 0.9", 210, PLUS_), ("× 0.3", 464, PLUS_), ("× −0.6", 600, MINUS)))]
     elif i == 5: v = s % 3.4 < 1.8; percep(g, t, (1, 1, 0) if v else (0, 1, 1), (.9, .35, -.6))
     elif i == 6:
         q = s > L.d(6) * .42; percep(g, t, (1, 1, 0), (.9, .35, -.6)); g.c.drawPaint(K(Color=col("#05070c", .7))) if q else None
@@ -289,7 +289,7 @@ def weights(g, t, L):
         g.back(t=t)
         if i in (2, 3, 4):
             q = ease((s - .8) / 1.4); u = .5 + .5 * sin(t * 1.3); a, b = {2: (.3 + .6 * q, .5), 3: (.55, .3 + .6 * q), 4: (.25 + .7 * u, .85 - .5 * u)}[i]
-            percep(g, t, (1, 1), (a, -b), y=360, x=900); lab(g, "Sunshine", 400, 130, 44); lab(g, "Wind", 400, 520, 44); slider(g, 560, 780, a, "Weight: sunshine", PLUS_); slider(g, 1260, 780, b, "Weight: wind", MINUS)
+            percep(g, t, (1, 1), (a, -b), y=360, x=900); lab(g, "Sunshine", 480, 136, 44); lab(g, "Wind", 400, 520, 44); slider(g, 560, 780, a, "Weight: sunshine", PLUS_); slider(g, 1260, 780, b, "Weight: wind", MINUS)
         elif i == 5: q = min(1, s / 2.6); [knob(g, 420 + k * 270, 400, 1.1, -2.2 + 3.6 * ((k * .37) % 1) + (1 - ease(q * 1.3 - k * .06)) * 3 * sin(k * 2 + 1), k) for k in range(5)]; lab(g, "Learning = finding the right weights", CX, 660, 68, "#ffd98a", kind="serif", a=ease((s - .8) / .5))
     chap(g, L, 3, "Weights")
 
@@ -325,7 +325,7 @@ def mark(g, t, L):
         lamp_room(g, t, "#33302c"); g.rr(980, 130, 760, 720, 10, sh=lin((980, 130), (1740, 850), ["#6b7688", "#2a313d", "#12161d"]), edge="#9aa6b8")
         for r in range(6):
             for c in range(7): knob(g, 1060 + c * 100, 200 + r * 112, .36, 2 * sin(c * 2 + r * 3 + t * .5 * ((c + r) % 3 == 0)), 0)
-        bust(g, 520, 640, 1.35, t, "#ffcf94", 1, 2, .8); note(g, "Illustration"); g.name("Mark I Perceptron", "Cornell Aeronautical Laboratory", s - 1.4, 90, 140)
+        bust(g, 640, 680, 1.25, t, "#ffcf94", 1, 2, .8); note(g, "Illustration"); g.name("Mark I Perceptron", "Cornell Aeronautical Laboratory", s - 1.4, 90, 140)
     elif i == 1:
         g.back(t=t); lt = [(8, 3), (9, 3), (10, 3), (11, 3)]
         for r in range(20):
@@ -426,7 +426,7 @@ def close(g, t, L):
             elif k == 2: knob(g, cx, cy, 1.0, 1.4 * sin(t * 1.2), 0, .4)
             else: [dot(g, cx + u, cy + v, y_, 14) for u, v, y_ in ((-110, -60, 1), (-80, 30, 1), (-120, 80, 1), (80, -70, 0), (110, 20, 0), (70, 90, 0))]; g.line([(cx - 20, cy - 120), (cx + 10, cy + 120)], WH, 6, 1, .6)
             lab(g, a, cx, y + 324, 52, kind="serif", a=q); [lab(g, r, cx, y + 430 + j * 48, 33, "#cdd6e6", a=q) for j, r in enumerate(b.split("\n"))]
-    elif i == 5: g.back("#0f2236", t=t); net(g, t, (8, 10, 10, 10, 10, 10, 6), 160, 1760, 490, 74, 13, w=.8); lab(g, "Billions of weights", CX, 806, 60, "#ffd98a", kind="serif", a=ease((s - 1) / .5))
+    elif i == 5: g.back("#0f2236", t=t); net(g, t, (8, 10, 10, 10, 10, 10, 6), 160, 1760, 440, 70, 13, w=.8); lab(g, "Billions of weights", CX, 812, 60, "#ffd98a", kind="serif", a=ease((s - 1) / .5))
     elif i == 6:
         g.back("#1a1016", t=t); net(g, t, (4, 6, 6, 6, 3), 260, 1560, 430, 110, 20, .8); g.glow(1560, 430, 200, MINUS, .9); lab(g, "Wrong", 1740, 400, 62, MINUS, kind="serif"); k = int(s * 2.2); x, y = (585, 910, 1235)[k % 3], 155 + 110 * ((k * 5) % 6); g.oval(x, y, 44, 44, None, edge=GOLD, ew=6); lab(g, "Which one is to blame?", CX, 780, 70, "#ffd98a", kind="serif", a=ease((s - L.d(6) * .5) / .5))
     elif i == 7: lab_winter(g, t); note(g, "Illustration")

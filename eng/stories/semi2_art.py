@@ -253,7 +253,7 @@ def adder(g, t, L):
             lab(g, str(A[r]), x - 60, 150, 90, "#ffd98a" if A[r] else "#9fb0cc", kind="sub"); lab(g, str(B[r]), x + 60, 150, 90, "#ffd98a" if B[r] else "#9fb0cc", kind="sub"); wire(g, [(x - 60, 270), (x - 60, 336)], A[r]); wire(g, [(x + 60, 270), (x + 60, 336)], B[r])
             wire(g, [(x, 534), (x, 610)], done and S[r]); lab(g, str(S[r]) if done else "·", x, 620, 110, "#ffd98a" if S[r] else "#9fb0cc", kind="sub")
             if r: cv = done and c[k + 1]; g.arrow(x - 134, 435, x - 244, 435, GOLD if cv else "#4a5a7a", 9)
-        lab(g, "7 + 1 = 8", CX, 780, 60, WH, kind="serif", a=ease((s - 4.4) / .4))
+        lab(g, "7 + 1 = 8", CX, 780, 60, WH, kind="serif", a=ease((s - 4.0) / .3))
     tag(g, 2, "Logic")
 
 
@@ -519,7 +519,7 @@ EVENTS = [("open", 0, 0, "thud"), ("open", 1, .4, "relay"), ("open", 1, 1.5, "st
           ("recap", 0, 1.9, "whoosh"), ("recap", 1, 2, "relay"), ("recap", 1, 3.2, "relay"), ("stibitz", 1, 1.0, "whoosh"), ("stibitz", 2, .5, "current"), ("stibitz", 2, 1.6, "relay"), ("stibitz", 3, 1.3, "relay"), ("stibitz", 4, 0, "stamp"), ("stibitz", 5, .4, "relays"),
           ("binary", 0, 0, "thud"), ("binary", 2, 2.2, "relay"), ("binary", 2, 3.4, "relay"), ("binary", 3, 2.6, "tick"), ("binary", 4, 1.2, "relays"), ("binary", 4, -.7, "ding"), ("binary", 5, .1, "whoosh"),
           ("shannon", 0, 0, "thud"), ("shannon", 1, 0, "paper"), ("shannon", 2, .2, "relays"), ("shannon", 3, 0, "paper"), ("shannon", 4, 1.8, "relay"), ("shannon", 4, 2.7, "relay"), ("shannon", 5, 2, "ding"),
-          ("gates", 0, .3, "relay"), ("gates", 0, -1.2, "lamp"), ("gates", 1, 1.3, "lamp"), ("gates", 2, 1.3, "relay"), ("gates", 3, 1.2, "stamp"), ("gates", 4, .1, "relays"), ("adder", 0, 0, "whoosh"), ("adder", 1, 2, "lamp"), ("adder", 1, 4.2, "lamp"), ("adder", 2, 1.2, "relay"), ("adder", 3, 1.2, "relay"), ("adder", 4, 1.4, "tick"), ("adder", 4, 4.4, "ding"),
+          ("gates", 0, .3, "relay"), ("gates", 0, -1.2, "lamp"), ("gates", 1, 1.3, "lamp"), ("gates", 2, 1.3, "relay"), ("gates", 3, 1.2, "stamp"), ("gates", 4, .1, "relays"), ("adder", 0, 0, "whoosh"), ("adder", 1, 2, "lamp"), ("adder", 1, 4.2, "lamp"), ("adder", 2, 1.2, "relay"), ("adder", 3, 1.2, "relay"), ("adder", 4, 1.4, "tick"), ("adder", 4, 4.0, "ding"),
           ("remote", 0, 0, "thud"), ("remote", 1, .1, "typing"), ("remote", 2, .1, "relays"), ("remote", 2, -2.2, "typing"), ("remote", 3, 0, "relay"), ("remote", 3, 1.4, "relay"), ("remote", 3, 2.6, "thud"), ("remote", 4, .7, "whoosh"),
           ("oxide", 1, 1.2, "thud"), ("oxide", 2, .1, "rise"), ("oxide", 3, 3.6, "fire"), ("oxide", 4, .1, "steam"), ("oxide", 4, 2.6, "ding"), ("oxide", 5, 0, "stamp"), ("oxide", 6, 2.6, "whoosh"), ("oxide", 7, 0, "boom"),
           ("mosfet", 0, 0, "thud"), ("mosfet", 1, 2.2, "whoosh"), ("mosfet", 2, .8, "stamp"), ("mosfet", 3, .3, "whoosh"), ("mosfet", 4, 1.4, "current"), ("mosfet", 5, 1.2, "lamp"), ("mosfet", 6, .7, "down"), ("mosfet", 7, .2, "current"),
