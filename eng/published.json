@@ -53,5 +53,9 @@
     },
     "thumbnail": "403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n        \"domain\": \"you",
     "at": "2026-12-29T23:51:03+00:00"
+  },
+  "bitflip": {
+    "status": "uploading",
+    "at": "2026-12-30T04:56:09+00:00"
   }
 }
