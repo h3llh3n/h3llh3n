@@ -1,6 +1,12 @@
 name: login-check
-# Life is learning 로그인이 살아 있는지, 어느 채널인지, 자막 권한이 있는지만 본다. 아무것도 올리지 않는다
-on: workflow_dispatch
+# Life is learning 또는 건강 채널의 로그인이 살아 있는지, 어느 채널인지, 자막 권한이 있는지만 본다. 아무것도 올리지 않는다
+on:
+  workflow_dispatch:
+    inputs:
+      health:
+        description: "건강 채널을 확인"
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -9,9 +15,9 @@ jobs:
     timeout-minutes: 5
     steps:
       - env:
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_CLIENT_ID: ${{ inputs.health && secrets.HEALTH_YT_CLIENT_ID || !inputs.health && secrets.YT_CLIENT_ID || '' }}
+          YT_CLIENT_SECRET: ${{ inputs.health && secrets.HEALTH_YT_CLIENT_SECRET || !inputs.health && secrets.YT_CLIENT_SECRET || '' }}
+          YT_REFRESH_TOKEN: ${{ inputs.health && secrets.HEALTH_YT_REFRESH_TOKEN || !inputs.health && secrets.YT_REFRESH_TOKEN || '' }}
         run: |
           python3 - <<'PY'
           import json, os, sys, urllib.error, urllib.parse, urllib.request
