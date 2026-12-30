@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-30T11:05:06+00:00",
+  "at": "2026-12-30T11:08:58+00:00",
   "video": "hangul-easy",
   "input_sha256": {
     "concepts.json": "72677fcb2dbbc99568af098d9f8f5f7d0fe3c8aabf523373e50e65fc8366a447",
@@ -247,8 +247,8 @@
     "standing_instruction": true,
     "subject_sha256": "80243e9096d640ed0d797eb49f1c20b0c53b8ce473b3892f906fcac757932d7a",
     "ok": true,
-    "at": "2026-12-30T11:05:05+00:00"
+    "at": "2026-12-30T11:08:58+00:00"
   },
   "original_material_used": false,
-  "final_sha256": "dad9f8251e0b93044cf94e3a7aec3bb1db03c8c2ebe40c549ee231d360292e98"
+  "final_sha256": "b103a14884d5f5e5675e7d508a5c4beabe7963570cf2e521c4b62f5acb5a6150"
 }
