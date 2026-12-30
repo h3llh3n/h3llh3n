@@ -2,7 +2,7 @@
 
 **공대 사건 파일이 아닌 다른 채널(DocuDocu)에 올린다** (운영자 결정, 2026-12-30).
 
-**채널:** 새 채널 **DocuDocu** (운영자 결정, 2026-12-30). 로고는 2번(DD), 프로필과 배너는 `python -m eng.docu_logo`. 로그인은 `py -u -m eng.login client_secret.json DOCU_`, 비밀값 `DOCU_YT_*`, 확인은 워크플로 `edu=docu-login`, 올리기는 `edu=docu-publish`. **운영자가 공개 일정을 정하기 전에는 `eng/schedule.json` 에 넣지 않는다.**
+**채널:** 새 채널 **DocuDocu** (운영자 결정, 2026-12-30). 로고는 2번(DD), 프로필과 배너는 `python -m eng.docu_logo`. 로그인은 `py -u -m eng.login client_secret.json DOCU_`, 비밀값 `DOCU_YT_*`, 확인은 워크플로 `edu=docu-login`, 올리기는 `edu=docu-publish`. 공개는 하루 1편, 오전 8시(한국 시간), 반도체와 AI 를 번갈아 (운영자 결정).
 
 **언어:** 영어가 기본이고, 한국어 더빙과 자막은 유튜브에서 골라 본다 (운영자 결정, 2026-12-30). 만드는 법은 `eng/AUTHORING.md` 의 "영어 기본 + 한국어".
 
