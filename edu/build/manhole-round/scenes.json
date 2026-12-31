@@ -1,0 +1,892 @@
+[
+  {
+    "scene_id": "S01",
+    "start": 0.0,
+    "narration": "안녕하세요! 저는 쏘쏘예요. 길에서 이 뚜껑 본 적 있나요? 땅속 길의 문, 맨홀 뚜껑이에요. 열지 말고 눈으로만 봐야 해요! 그런데 대부분 동그래요. 맨홀 뚜껑은 왜 동그랄까요?",
+    "visual_description": "길 위의 맨홀 뚜껑을 쏘쏘가 가리킨다.",
+    "motion": [
+      "wave",
+      "street",
+      "lift"
+    ],
+    "duration_sec": 15.9,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R4",
+      "R11"
+    ],
+    "part": "intro",
+    "lines": [
+      {
+        "text": "안녕하세요! 저는 쏘쏘예요.",
+        "at": 0.7,
+        "dur": 2.577,
+        "voice": true,
+        "en": "Hello! I'm Soso."
+      },
+      {
+        "text": "길에서 이 뚜껑 본 적 있나요?",
+        "at": 3.557,
+        "dur": 1.728,
+        "voice": true,
+        "en": "Have you seen this lid on the street?"
+      },
+      {
+        "text": "땅속 길의 문, 맨홀 뚜껑이에요.",
+        "at": 5.566,
+        "dur": 2.547,
+        "voice": true,
+        "en": "It's a manhole cover, a door to underground tunnels."
+      },
+      {
+        "text": "열지 말고 눈으로만 봐야 해요!",
+        "at": 8.393,
+        "dur": 2.149,
+        "voice": true,
+        "en": "Never open one. Just look!"
+      },
+      {
+        "text": "그런데 대부분 동그래요.",
+        "at": 10.822,
+        "dur": 1.801,
+        "voice": true,
+        "en": "But most of them are round."
+      },
+      {
+        "text": "맨홀 뚜껑은 왜 동그랄까요?",
+        "at": 12.902,
+        "dur": 2.25,
+        "voice": true,
+        "en": "Why are manhole covers round?"
+      }
+    ]
+  },
+  {
+    "scene_id": "S02",
+    "start": 15.9,
+    "narration": "먼저 네모 뚜껑을 상상해요. 네모 구멍에 꼭 맞게 덮었어요. 안전해 보이죠? 그런데 쏙 빠질 수 있대요! 범인은 바로 대각선이에요. 대각선이 무엇일까요?",
+    "visual_description": "네모 뚜껑이 돌아가다 구멍으로 빠진다.",
+    "motion": [
+      "cover",
+      "turn",
+      "drop"
+    ],
+    "duration_sec": 13.3333,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R1",
+      "R2",
+      "R4",
+      "R5"
+    ],
+    "part": "question",
+    "lines": [
+      {
+        "text": "먼저 네모 뚜껑을 상상해요.",
+        "at": 0.7,
+        "dur": 2.577,
+        "voice": true,
+        "en": "First, imagine a square lid."
+      },
+      {
+        "text": "네모 구멍에 꼭 맞게 덮었어요.",
+        "at": 3.557,
+        "dur": 2.17,
+        "voice": true,
+        "en": "It covers a square hole neatly."
+      },
+      {
+        "text": "안전해 보이죠?",
+        "at": 6.008,
+        "dur": 0.877,
+        "voice": true,
+        "en": "It looks safe, right?"
+      },
+      {
+        "text": "그런데 쏙 빠질 수 있대요!",
+        "at": 7.164,
+        "dur": 1.814,
+        "voice": true,
+        "en": "But it can fall right in!"
+      },
+      {
+        "text": "범인은 바로 대각선이에요.",
+        "at": 9.258,
+        "dur": 1.493,
+        "voice": true,
+        "en": "The culprit is the diagonal."
+      },
+      {
+        "text": "대각선이 무엇일까요?",
+        "at": 11.032,
+        "dur": 1.543,
+        "voice": true,
+        "en": "So what is a diagonal?"
+      }
+    ]
+  },
+  {
+    "scene_id": "S03",
+    "start": 29.2333,
+    "narration": "네모난 식빵을 떠올려 봐요. 세모 샌드위치를 만들 거예요. 모서리에서 맞은편으로 싹둑! 칼이 지나간 길이 보이죠? 대각선은 바로 이 칼의 길! 식빵의 옆면보다 더 길어요.",
+    "visual_description": "식빵을 모서리에서 모서리로 자른다.",
+    "motion": [
+      "slice",
+      "split",
+      "compare"
+    ],
+    "duration_sec": 13.9667,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "part": "metaphor",
+    "lines": [
+      {
+        "text": "네모난 식빵을 떠올려 봐요.",
+        "at": 0.7,
+        "dur": 1.773,
+        "voice": true,
+        "en": "Picture a square slice of bread."
+      },
+      {
+        "text": "세모 샌드위치를 만들 거예요.",
+        "at": 2.753,
+        "dur": 1.749,
+        "voice": true,
+        "en": "We're making triangle sandwiches."
+      },
+      {
+        "text": "모서리에서 맞은편으로 싹둑!",
+        "at": 4.782,
+        "dur": 2.457,
+        "voice": true,
+        "en": "Cut from one corner to the opposite corner!"
+      },
+      {
+        "text": "칼이 지나간 길이 보이죠?",
+        "at": 7.519,
+        "dur": 1.671,
+        "voice": true,
+        "en": "Can you see the path of the knife?"
+      },
+      {
+        "text": "대각선은 바로 이 칼의 길!",
+        "at": 9.47,
+        "dur": 1.716,
+        "voice": true,
+        "en": "A diagonal is that knife path!"
+      },
+      {
+        "text": "식빵의 옆면보다 더 길어요.",
+        "at": 11.466,
+        "dur": 1.761,
+        "voice": true,
+        "en": "It is longer than the side of the bread."
+      }
+    ]
+  },
+  {
+    "scene_id": "S04",
+    "start": 43.2,
+    "narration": "이웃하지 않는 두 꼭짓점을 이은 선분이 대각선이에요. 정사각형 대각선은 변보다 길죠. 변 길이의 약 1.4배예요. 그래서 뚜껑을 세워 돌리면, 긴 대각선 쪽으로 쏙 빠져요!",
+    "visual_description": "정사각형에 대각선을 긋고 변과 견준 뒤 구멍에 빠뜨린다.",
+    "motion": [
+      "connect",
+      "stretch",
+      "tilt"
+    ],
+    "duration_sec": 17.1,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "part": "explain",
+    "lines": [
+      {
+        "text": "이웃하지 않는 두 꼭짓점을",
+        "at": 0.7,
+        "dur": 2.167,
+        "voice": true,
+        "en": "Take two corners that are not neighbors"
+      },
+      {
+        "text": "이은 선분이 대각선이에요.",
+        "at": 3.147,
+        "dur": 1.755,
+        "voice": true,
+        "en": "and join them. That line is a diagonal."
+      },
+      {
+        "text": "정사각형 대각선은 변보다 길죠.",
+        "at": 5.182,
+        "dur": 3.11,
+        "voice": true,
+        "en": "In a square, it is longer than the side."
+      },
+      {
+        "text": "변 길이의 약 1.4배예요.",
+        "at": 8.572,
+        "dur": 2.9,
+        "voice": true,
+        "en": "It's about 1.4 times the side."
+      },
+      {
+        "text": "그래서 뚜껑을 세워 돌리면,",
+        "at": 11.751,
+        "dur": 2.359,
+        "voice": true,
+        "en": "So if you stand the lid up and turn it,"
+      },
+      {
+        "text": "긴 대각선 쪽으로 쏙 빠져요!",
+        "at": 14.39,
+        "dur": 1.947,
+        "voice": true,
+        "en": "it slips through along the long diagonal!"
+      }
+    ]
+  },
+  {
+    "scene_id": "S05",
+    "start": 60.3,
+    "narration": "한 줄 퀴즈 나갑니다! 한 변이 10센티미터인 색종이! 대각선으로 반듯하게 접었어요. 접은 선은 10센티보다 길까요? 정답은, 더 길어요! 약 14센티미터랍니다.",
+    "visual_description": "색종이를 대각선으로 접고 길이를 견준다.",
+    "motion": [
+      "fold",
+      "think",
+      "measure"
+    ],
+    "duration_sec": 15.6667,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R3",
+      "R4"
+    ],
+    "part": "quiz",
+    "lines": [
+      {
+        "text": "한 줄 퀴즈 나갑니다!",
+        "at": 0.7,
+        "dur": 1.286,
+        "voice": true,
+        "en": "Time for a quick quiz!"
+      },
+      {
+        "text": "한 변이 10센티미터인 색종이!",
+        "at": 2.266,
+        "dur": 2.286,
+        "voice": true,
+        "en": "Here is square paper, 10 centimeters on each side."
+      },
+      {
+        "text": "대각선으로 반듯하게 접었어요.",
+        "at": 4.832,
+        "dur": 2.073,
+        "voice": true,
+        "en": "We fold it neatly along the diagonal."
+      },
+      {
+        "text": "접은 선은 10센티보다 길까요?",
+        "at": 7.185,
+        "dur": 2.056,
+        "voice": true,
+        "en": "Is the fold longer than 10 centimeters?"
+      },
+      {
+        "text": "정답은, 더 길어요!",
+        "at": 11.441,
+        "dur": 1.668,
+        "voice": true,
+        "en": "The answer is yes, it's longer!"
+      },
+      {
+        "text": "약 14센티미터랍니다.",
+        "at": 13.389,
+        "dur": 1.534,
+        "voice": true,
+        "en": "It's about 14 centimeters."
+      }
+    ]
+  },
+  {
+    "scene_id": "S06",
+    "start": 75.9667,
+    "narration": "이번엔 동그란 뚜껑이에요. 이리 돌리고, 저리 돌리고! 어? 아무리 해도 안 빠져요. 원에는 어떤 비밀이 있을까요? 열쇠는 바로 지름이에요!",
+    "visual_description": "둥근 뚜껑이 구멍 위에서 돌아도 빠지지 않는다.",
+    "motion": [
+      "roll",
+      "spin",
+      "bounce"
+    ],
+    "duration_sec": 11.1667,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R6",
+      "R8",
+      "R11"
+    ],
+    "part": "question",
+    "lines": [
+      {
+        "text": "이번엔 동그란 뚜껑이에요.",
+        "at": 0.7,
+        "dur": 1.748,
+        "voice": true,
+        "en": "Now let's try a round lid."
+      },
+      {
+        "text": "이리 돌리고, 저리 돌리고!",
+        "at": 2.728,
+        "dur": 1.424,
+        "voice": true,
+        "en": "Turn it this way, turn it that way!"
+      },
+      {
+        "text": "어? 아무리 해도 안 빠져요.",
+        "at": 4.432,
+        "dur": 1.78,
+        "voice": true,
+        "en": "Huh? It never falls in."
+      },
+      {
+        "text": "원에는 어떤 비밀이 있을까요?",
+        "at": 6.492,
+        "dur": 1.929,
+        "voice": true,
+        "en": "What secret does a circle have?"
+      },
+      {
+        "text": "열쇠는 바로 지름이에요!",
+        "at": 8.701,
+        "dur": 1.729,
+        "voice": true,
+        "en": "The key is the diameter!"
+      }
+    ]
+  },
+  {
+    "scene_id": "S07",
+    "start": 87.1333,
+    "narration": "둥근 연못을 떠올려 봐요. 한가운데에 작은 섬이 있어요. 섬을 지나 곧게 다리를 놓아요. 동쪽에서 놓아도, 북쪽에서도, 다리 길이는 늘 똑같아요! 지름은 바로 이 다리예요.",
+    "visual_description": "연못 한가운데 섬을 지나는 다리가 빙 돌아도 길이가 같다.",
+    "motion": [
+      "ripple",
+      "bridge",
+      "sweep"
+    ],
+    "duration_sec": 16.1667,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R6",
+      "R7",
+      "R8",
+      "R11"
+    ],
+    "part": "metaphor",
+    "lines": [
+      {
+        "text": "둥근 연못을 떠올려 봐요.",
+        "at": 0.7,
+        "dur": 1.798,
+        "voice": true,
+        "en": "Imagine a round pond."
+      },
+      {
+        "text": "한가운데에 작은 섬이 있어요.",
+        "at": 2.778,
+        "dur": 2.09,
+        "voice": true,
+        "en": "There's a tiny island right in the center."
+      },
+      {
+        "text": "섬을 지나 곧게 다리를 놓아요.",
+        "at": 5.147,
+        "dur": 2.722,
+        "voice": true,
+        "en": "Build a straight bridge across the island."
+      },
+      {
+        "text": "동쪽에서 놓아도, 북쪽에서도,",
+        "at": 8.149,
+        "dur": 2.93,
+        "voice": true,
+        "en": "Start from the east or from the north,"
+      },
+      {
+        "text": "다리 길이는 늘 똑같아요!",
+        "at": 11.359,
+        "dur": 2.125,
+        "voice": true,
+        "en": "and the bridge is always the same length!"
+      },
+      {
+        "text": "지름은 바로 이 다리예요.",
+        "at": 13.764,
+        "dur": 1.662,
+        "voice": true,
+        "en": "A diameter is that bridge."
+      }
+    ]
+  },
+  {
+    "scene_id": "S08",
+    "start": 103.3,
+    "narration": "지름은 원의 중심을 지나는 선분! 한 원에서 지름은 모두 같아요. 구멍에는 뚜껑을 받치는 턱이 있죠. 그래서 구멍이 조금 더 작아요. 뚜껑을 어떻게 돌려도 구멍보다 넓으니 못 빠져요!",
+    "visual_description": "원의 지름 여러 개와 턱이 있는 구멍의 옆모습을 보여 준다.",
+    "motion": [
+      "draw",
+      "fan",
+      "section"
+    ],
+    "duration_sec": 14.5333,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R6",
+      "R7",
+      "R8",
+      "R9",
+      "R10",
+      "R11"
+    ],
+    "part": "explain",
+    "lines": [
+      {
+        "text": "지름은 원의 중심을 지나는 선분!",
+        "at": 0.7,
+        "dur": 2.395,
+        "voice": true,
+        "en": "A diameter passes through the center of a circle!"
+      },
+      {
+        "text": "한 원에서 지름은 모두 같아요.",
+        "at": 3.375,
+        "dur": 1.895,
+        "voice": true,
+        "en": "All diameters of one circle are equal."
+      },
+      {
+        "text": "구멍에는 뚜껑을 받치는 턱이 있죠.",
+        "at": 5.55,
+        "dur": 2.201,
+        "voice": true,
+        "en": "The hole has a ledge that holds the lid."
+      },
+      {
+        "text": "그래서 구멍이 조금 더 작아요.",
+        "at": 8.031,
+        "dur": 1.864,
+        "voice": true,
+        "en": "So the hole is a little smaller."
+      },
+      {
+        "text": "뚜껑을 어떻게 돌려도",
+        "at": 10.175,
+        "dur": 1.761,
+        "voice": true,
+        "en": "No matter how you turn the lid,"
+      },
+      {
+        "text": "구멍보다 넓으니 못 빠져요!",
+        "at": 12.217,
+        "dur": 1.578,
+        "voice": true,
+        "en": "it's wider than the hole, so it can't fall in!"
+      }
+    ]
+  },
+  {
+    "scene_id": "S09",
+    "start": 117.8333,
+    "narration": "퀴즈! 둥근 접시를 재 볼게요. 한가운데를 재니 20센티미터! 접시를 빙글 돌려 다시 재면? 더 길까요, 그대로일까요? 정답은, 그대로예요! 지름은 어디서 재도 같으니까요.",
+    "visual_description": "접시를 돌려 다시 재 본다.",
+    "motion": [
+      "plate",
+      "think",
+      "rotate"
+    ],
+    "duration_sec": 17.0,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R6",
+      "R8",
+      "R11"
+    ],
+    "part": "quiz",
+    "lines": [
+      {
+        "text": "퀴즈! 둥근 접시를 재 볼게요.",
+        "at": 0.7,
+        "dur": 2.407,
+        "voice": true,
+        "en": "Quiz! Let's measure a round plate."
+      },
+      {
+        "text": "한가운데를 재니 20센티미터!",
+        "at": 3.387,
+        "dur": 2.24,
+        "voice": true,
+        "en": "Across the center, it's 20 centimeters!"
+      },
+      {
+        "text": "접시를 빙글 돌려 다시 재면?",
+        "at": 5.907,
+        "dur": 2.279,
+        "voice": true,
+        "en": "What if we spin the plate and measure again?"
+      },
+      {
+        "text": "더 길까요, 그대로일까요?",
+        "at": 8.465,
+        "dur": 1.577,
+        "voice": true,
+        "en": "Is it longer, or the same?"
+      },
+      {
+        "text": "정답은, 그대로예요!",
+        "at": 12.242,
+        "dur": 1.481,
+        "voice": true,
+        "en": "The answer is, the same!"
+      },
+      {
+        "text": "지름은 어디서 재도 같으니까요.",
+        "at": 14.004,
+        "dur": 2.254,
+        "voice": true,
+        "en": "A diameter is the same wherever you measure."
+      }
+    ]
+  },
+  {
+    "scene_id": "S10",
+    "start": 134.8333,
+    "narration": "그럼 원만 안 빠질까요? 놀랍게도 아니에요! 통통한 세모도 안 빠져요. 어느 쪽으로 재도 폭이 같거든요. 이런 도형이 정폭도형이에요. 폭이 일정하다는 뜻이죠.",
+    "visual_description": "통통한 세모가 구멍 위에서 돌고 폭을 재 본다.",
+    "motion": [
+      "sneak",
+      "wobble",
+      "squeeze"
+    ],
+    "duration_sec": 13.1667,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R5",
+      "R12",
+      "R14"
+    ],
+    "part": "question",
+    "lines": [
+      {
+        "text": "그럼 원만 안 빠질까요?",
+        "at": 0.7,
+        "dur": 1.455,
+        "voice": true,
+        "en": "So is a circle the only shape that works?"
+      },
+      {
+        "text": "놀랍게도 아니에요!",
+        "at": 2.435,
+        "dur": 1.485,
+        "voice": true,
+        "en": "Surprisingly, no!"
+      },
+      {
+        "text": "통통한 세모도 안 빠져요.",
+        "at": 4.2,
+        "dur": 1.448,
+        "voice": true,
+        "en": "This chubby triangle won't fall in either."
+      },
+      {
+        "text": "어느 쪽으로 재도 폭이 같거든요.",
+        "at": 5.928,
+        "dur": 2.013,
+        "voice": true,
+        "en": "It has the same width in every direction."
+      },
+      {
+        "text": "이런 도형이 정폭도형이에요.",
+        "at": 8.221,
+        "dur": 2.249,
+        "voice": true,
+        "en": "It's called a shape of constant width."
+      },
+      {
+        "text": "폭이 일정하다는 뜻이죠.",
+        "at": 10.749,
+        "dur": 1.675,
+        "voice": true,
+        "en": "That means its width never changes."
+      }
+    ]
+  },
+  {
+    "scene_id": "S11",
+    "start": 148.0,
+    "narration": "좁은 복도의 춤꾼을 떠올려요. 몸이 양쪽 벽에 딱 닿아요. 빙글빙글 돌아 볼까요? 돌아도 돌아도 딱 닿아요! 벽에 끼지도, 틈이 생기지도 않죠. 정폭도형은 이런 춤꾼이에요.",
+    "visual_description": "두 벽 사이에서 통통한 세모 춤꾼이 돈다.",
+    "motion": [
+      "hall",
+      "twirl",
+      "touch"
+    ],
+    "duration_sec": 16.2,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R5",
+      "R12",
+      "R14"
+    ],
+    "part": "metaphor",
+    "lines": [
+      {
+        "text": "좁은 복도의 춤꾼을 떠올려요.",
+        "at": 0.7,
+        "dur": 2.488,
+        "voice": true,
+        "en": "Picture a dancer in a narrow hallway."
+      },
+      {
+        "text": "몸이 양쪽 벽에 딱 닿아요.",
+        "at": 3.468,
+        "dur": 2.792,
+        "voice": true,
+        "en": "The dancer's body touches both walls."
+      },
+      {
+        "text": "빙글빙글 돌아 볼까요?",
+        "at": 6.54,
+        "dur": 1.427,
+        "voice": true,
+        "en": "Shall we spin round and round?"
+      },
+      {
+        "text": "돌아도 돌아도 딱 닿아요!",
+        "at": 8.246,
+        "dur": 2.618,
+        "voice": true,
+        "en": "Every turn, still touching both walls!"
+      },
+      {
+        "text": "벽에 끼지도, 틈이 생기지도 않죠.",
+        "at": 11.144,
+        "dur": 1.998,
+        "voice": true,
+        "en": "Never stuck, and never a gap."
+      },
+      {
+        "text": "정폭도형은 이런 춤꾼이에요.",
+        "at": 13.422,
+        "dur": 2.042,
+        "voice": true,
+        "en": "A constant-width shape is just like this dancer."
+      }
+    ]
+  },
+  {
+    "scene_id": "S12",
+    "start": 164.2,
+    "narration": "이 세모는 뢸로 삼각형이에요. 정삼각형의 한 꼭짓점을 중심으로 나머지 두 점을 둥글게 이어요. 세 번 그리면 완성! 영국 동전에도 정폭도형이 있어요. 일곱 변이지만 폭은 늘 같아요.",
+    "visual_description": "정삼각형에서 둥근 선 세 개를 그리고 동전이 구른다.",
+    "motion": [
+      "compass",
+      "arcs",
+      "coin"
+    ],
+    "duration_sec": 17.4,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R13",
+      "R14",
+      "R15",
+      "R16"
+    ],
+    "part": "explain",
+    "lines": [
+      {
+        "text": "이 세모는 뢸로 삼각형이에요.",
+        "at": 0.7,
+        "dur": 2.637,
+        "voice": true,
+        "en": "This one is called a Reuleaux triangle."
+      },
+      {
+        "text": "정삼각형의 한 꼭짓점을 중심으로",
+        "at": 3.617,
+        "dur": 2.966,
+        "voice": true,
+        "en": "Put your compass on one corner of a triangle"
+      },
+      {
+        "text": "나머지 두 점을 둥글게 이어요.",
+        "at": 6.864,
+        "dur": 2.031,
+        "voice": true,
+        "en": "and draw a curve joining the other two."
+      },
+      {
+        "text": "세 번 그리면 완성!",
+        "at": 9.174,
+        "dur": 1.692,
+        "voice": true,
+        "en": "Do it three times, and it's done!"
+      },
+      {
+        "text": "영국 동전에도 정폭도형이 있어요.",
+        "at": 11.146,
+        "dur": 2.76,
+        "voice": true,
+        "en": "Some British coins have constant width too."
+      },
+      {
+        "text": "일곱 변이지만 폭은 늘 같아요.",
+        "at": 14.186,
+        "dur": 2.465,
+        "voice": true,
+        "en": "They have seven sides, but always the same width."
+      }
+    ]
+  },
+  {
+    "scene_id": "S13",
+    "start": 181.6,
+    "narration": "마지막 한 줄 퀴즈! 폭이 늘 같은 도형은 무엇일까요? 1번 정사각형, 2번 뢸로 삼각형. 어느 쪽일까요? 정답은, 2번 뢸로 삼각형! 정사각형은 대각선이 더 길었죠.",
+    "visual_description": "정사각형과 뢸로 삼각형 가운데 고른다.",
+    "motion": [
+      "cards",
+      "think",
+      "rotate"
+    ],
+    "duration_sec": 18.1333,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R3",
+      "R4",
+      "R5",
+      "R12",
+      "R14"
+    ],
+    "part": "quiz",
+    "lines": [
+      {
+        "text": "마지막 한 줄 퀴즈!",
+        "at": 0.7,
+        "dur": 1.174,
+        "voice": true,
+        "en": "One last quiz!"
+      },
+      {
+        "text": "폭이 늘 같은 도형은 무엇일까요?",
+        "at": 2.154,
+        "dur": 2.239,
+        "voice": true,
+        "en": "Which shape always has the same width?"
+      },
+      {
+        "text": "1번 정사각형, 2번 뢸로 삼각형.",
+        "at": 4.673,
+        "dur": 3.948,
+        "voice": true,
+        "en": "Number 1, the square. Number 2, the Reuleaux triangle."
+      },
+      {
+        "text": "어느 쪽일까요?",
+        "at": 8.901,
+        "dur": 0.998,
+        "voice": true,
+        "en": "Which one is it?"
+      },
+      {
+        "text": "정답은, 2번 뢸로 삼각형!",
+        "at": 12.098,
+        "dur": 2.399,
+        "voice": true,
+        "en": "The answer is number 2, the Reuleaux triangle!"
+      },
+      {
+        "text": "정사각형은 대각선이 더 길었죠.",
+        "at": 14.777,
+        "dur": 2.623,
+        "voice": true,
+        "en": "In a square, the diagonal was longer."
+      }
+    ]
+  },
+  {
+    "scene_id": "S14",
+    "start": 199.7333,
+    "narration": "세 가지 비밀을 모아 볼까요? 대각선은 식빵을 자르는 길! 지름은 둥근 연못의 다리! 정폭도형은 복도의 춤꾼! 원은 굴려 옮기기도 쉽답니다. 쏘쏘와 또 쉽게 배워 봐요!",
+    "visual_description": "세 비밀을 모으고 색종이가 날린다.",
+    "motion": [
+      "collect",
+      "confetti",
+      "wave"
+    ],
+    "duration_sec": 14.9667,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R1",
+      "R2",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R11",
+      "R12",
+      "R14"
+    ],
+    "part": "outro",
+    "lines": [
+      {
+        "text": "세 가지 비밀을 모아 볼까요?",
+        "at": 0.7,
+        "dur": 1.653,
+        "voice": true,
+        "en": "Shall we gather the three secrets?"
+      },
+      {
+        "text": "대각선은 식빵을 자르는 길!",
+        "at": 2.633,
+        "dur": 1.975,
+        "voice": true,
+        "en": "Diagonal: the knife path across the bread!"
+      },
+      {
+        "text": "지름은 둥근 연못의 다리!",
+        "at": 4.887,
+        "dur": 1.709,
+        "voice": true,
+        "en": "Diameter: the bridge over the round pond!"
+      },
+      {
+        "text": "정폭도형은 복도의 춤꾼!",
+        "at": 6.877,
+        "dur": 2.333,
+        "voice": true,
+        "en": "Constant width: the dancer in the hallway!"
+      },
+      {
+        "text": "원은 굴려 옮기기도 쉽답니다.",
+        "at": 9.489,
+        "dur": 2.147,
+        "voice": true,
+        "en": "And a round lid is easy to roll along, too."
+      },
+      {
+        "text": "쏘쏘와 또 쉽게 배워 봐요!",
+        "at": 11.916,
+        "dur": 2.298,
+        "voice": true,
+        "en": "Let's learn more the easy way with Soso!"
+      }
+    ]
+  }
+]

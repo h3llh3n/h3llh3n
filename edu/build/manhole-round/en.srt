@@ -1,0 +1,332 @@
+1
+00:00:00,700 --> 00:00:03,277
+Hello! I'm Soso.
+
+2
+00:00:03,557 --> 00:00:05,285
+Have you seen this lid on the street?
+
+3
+00:00:05,566 --> 00:00:08,113
+It's a manhole cover, a door to underground tunnels.
+
+4
+00:00:08,393 --> 00:00:10,542
+Never open one. Just look!
+
+5
+00:00:10,822 --> 00:00:12,623
+But most of them are round.
+
+6
+00:00:12,902 --> 00:00:15,152
+Why are manhole covers round?
+
+7
+00:00:16,600 --> 00:00:19,177
+First, imagine a square lid.
+
+8
+00:00:19,457 --> 00:00:21,627
+It covers a square hole neatly.
+
+9
+00:00:21,908 --> 00:00:22,785
+It looks safe, right?
+
+10
+00:00:23,064 --> 00:00:24,878
+But it can fall right in!
+
+11
+00:00:25,158 --> 00:00:26,651
+The culprit is the diagonal.
+
+12
+00:00:26,932 --> 00:00:28,475
+So what is a diagonal?
+
+13
+00:00:29,933 --> 00:00:31,706
+Picture a square slice of bread.
+
+14
+00:00:31,986 --> 00:00:33,735
+We're making triangle sandwiches.
+
+15
+00:00:34,015 --> 00:00:36,472
+Cut from one corner to the opposite corner!
+
+16
+00:00:36,752 --> 00:00:38,423
+Can you see the path of the knife?
+
+17
+00:00:38,703 --> 00:00:40,419
+A diagonal is that knife path!
+
+18
+00:00:40,699 --> 00:00:42,460
+It is longer than the side of the bread.
+
+19
+00:00:43,900 --> 00:00:46,067
+Take two corners that are not neighbors
+
+20
+00:00:46,347 --> 00:00:48,102
+and join them. That line is a diagonal.
+
+21
+00:00:48,382 --> 00:00:51,492
+In a square, it is longer than the side.
+
+22
+00:00:51,772 --> 00:00:54,672
+It's about 1.4 times the side.
+
+23
+00:00:54,951 --> 00:00:57,310
+So if you stand the lid up and turn it,
+
+24
+00:00:57,590 --> 00:00:59,537
+it slips through along the long diagonal!
+
+25
+00:01:01,000 --> 00:01:02,286
+Time for a quick quiz!
+
+26
+00:01:02,566 --> 00:01:04,852
+Here is square paper, 10 centimeters on each side.
+
+27
+00:01:05,132 --> 00:01:07,205
+We fold it neatly along the diagonal.
+
+28
+00:01:07,485 --> 00:01:09,541
+Is the fold longer than 10 centimeters?
+
+29
+00:01:11,741 --> 00:01:13,409
+The answer is yes, it's longer!
+
+30
+00:01:13,689 --> 00:01:15,223
+It's about 14 centimeters.
+
+31
+00:01:16,667 --> 00:01:18,415
+Now let's try a round lid.
+
+32
+00:01:18,695 --> 00:01:20,119
+Turn it this way, turn it that way!
+
+33
+00:01:20,399 --> 00:01:22,179
+Huh? It never falls in.
+
+34
+00:01:22,459 --> 00:01:24,388
+What secret does a circle have?
+
+35
+00:01:24,668 --> 00:01:26,397
+The key is the diameter!
+
+36
+00:01:27,833 --> 00:01:29,631
+Imagine a round pond.
+
+37
+00:01:29,911 --> 00:01:32,001
+There's a tiny island right in the center.
+
+38
+00:01:32,280 --> 00:01:35,002
+Build a straight bridge across the island.
+
+39
+00:01:35,282 --> 00:01:38,212
+Start from the east or from the north,
+
+40
+00:01:38,492 --> 00:01:40,617
+and the bridge is always the same length!
+
+41
+00:01:40,897 --> 00:01:42,559
+A diameter is that bridge.
+
+42
+00:01:44,000 --> 00:01:46,395
+A diameter passes through the center of a circle!
+
+43
+00:01:46,675 --> 00:01:48,570
+All diameters of one circle are equal.
+
+44
+00:01:48,850 --> 00:01:51,051
+The hole has a ledge that holds the lid.
+
+45
+00:01:51,331 --> 00:01:53,195
+So the hole is a little smaller.
+
+46
+00:01:53,475 --> 00:01:55,236
+No matter how you turn the lid,
+
+47
+00:01:55,517 --> 00:01:57,095
+it's wider than the hole, so it can't fall in!
+
+48
+00:01:58,533 --> 00:02:00,940
+Quiz! Let's measure a round plate.
+
+49
+00:02:01,220 --> 00:02:03,460
+Across the center, it's 20 centimeters!
+
+50
+00:02:03,740 --> 00:02:06,019
+What if we spin the plate and measure again?
+
+51
+00:02:06,298 --> 00:02:07,875
+Is it longer, or the same?
+
+52
+00:02:10,075 --> 00:02:11,556
+The answer is, the same!
+
+53
+00:02:11,837 --> 00:02:14,091
+A diameter is the same wherever you measure.
+
+54
+00:02:15,533 --> 00:02:16,988
+So is a circle the only shape that works?
+
+55
+00:02:17,268 --> 00:02:18,753
+Surprisingly, no!
+
+56
+00:02:19,033 --> 00:02:20,481
+This chubby triangle won't fall in either.
+
+57
+00:02:20,761 --> 00:02:22,774
+It has the same width in every direction.
+
+58
+00:02:23,054 --> 00:02:25,303
+It's called a shape of constant width.
+
+59
+00:02:25,582 --> 00:02:27,257
+That means its width never changes.
+
+60
+00:02:28,700 --> 00:02:31,188
+Picture a dancer in a narrow hallway.
+
+61
+00:02:31,468 --> 00:02:34,260
+The dancer's body touches both walls.
+
+62
+00:02:34,540 --> 00:02:35,967
+Shall we spin round and round?
+
+63
+00:02:36,246 --> 00:02:38,864
+Every turn, still touching both walls!
+
+64
+00:02:39,144 --> 00:02:41,142
+Never stuck, and never a gap.
+
+65
+00:02:41,422 --> 00:02:43,464
+A constant-width shape is just like this dancer.
+
+66
+00:02:44,900 --> 00:02:47,537
+This one is called a Reuleaux triangle.
+
+67
+00:02:47,817 --> 00:02:50,783
+Put your compass on one corner of a triangle
+
+68
+00:02:51,064 --> 00:02:53,095
+and draw a curve joining the other two.
+
+69
+00:02:53,374 --> 00:02:55,066
+Do it three times, and it's done!
+
+70
+00:02:55,346 --> 00:02:58,106
+Some British coins have constant width too.
+
+71
+00:02:58,386 --> 00:03:00,851
+They have seven sides, but always the same width.
+
+72
+00:03:02,300 --> 00:03:03,474
+One last quiz!
+
+73
+00:03:03,754 --> 00:03:05,993
+Which shape always has the same width?
+
+74
+00:03:06,273 --> 00:03:10,221
+Number 1, the square. Number 2, the Reuleaux triangle.
+
+75
+00:03:10,501 --> 00:03:11,499
+Which one is it?
+
+76
+00:03:13,698 --> 00:03:16,097
+The answer is number 2, the Reuleaux triangle!
+
+77
+00:03:16,377 --> 00:03:19,000
+In a square, the diagonal was longer.
+
+78
+00:03:20,433 --> 00:03:22,086
+Shall we gather the three secrets?
+
+79
+00:03:22,366 --> 00:03:24,341
+Diagonal: the knife path across the bread!
+
+80
+00:03:24,620 --> 00:03:26,329
+Diameter: the bridge over the round pond!
+
+81
+00:03:26,610 --> 00:03:28,943
+Constant width: the dancer in the hallway!
+
+82
+00:03:29,222 --> 00:03:31,369
+And a round lid is easy to roll along, too.
+
+83
+00:03:31,649 --> 00:03:33,947
+Let's learn more the easy way with Soso!
+
