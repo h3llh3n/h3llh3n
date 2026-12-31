@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T00:54:18+00:00",
+  "at": "2026-12-31T00:59:58+00:00",
   "video": "manhole-round",
   "input_sha256": {
     "concepts.json": "406b1de1be950d7b9a7d0215a0bc86c5348d52e327c80504d8bff05ca18dfb86",
@@ -271,8 +271,8 @@
     "standing_instruction": true,
     "subject_sha256": "b7c1b769a4b638209bfabfeddee48739ab356935d4ab1f1ac9bc43d421b2fa19",
     "ok": true,
-    "at": "2026-12-31T00:54:18+00:00"
+    "at": "2026-12-31T00:59:58+00:00"
   },
   "original_material_used": false,
-  "final_sha256": "d464e904ef120d78723837644b4cc56ecdd773e935e7b5953afb950e4060fa3d"
+  "final_sha256": "348965abcba29ee27c77850f96d765d7ceae3429621a54ee8126e6efb4db498c"
 }

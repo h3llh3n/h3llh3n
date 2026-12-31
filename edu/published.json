@@ -40,7 +40,12 @@
     "at": "2026-12-30T11:09:12+00:00"
   },
   "manhole-round": {
-    "status": "uploading",
-    "at": "2026-12-31T00:59:59+00:00"
+    "video_id": "MseJ5ZdEW3o",
+    "privacy": "private",
+    "publish_at": "2026-12-31T23:00:00Z",
+    "status": "published",
+    "captions_en": "ok",
+    "thumbnail": "ok",
+    "at": "2026-12-31T01:00:11+00:00"
   }
 }
