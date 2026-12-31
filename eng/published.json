@@ -115,7 +115,18 @@
     "at": "2026-12-30T12:25:00+00:00"
   },
   "lander": {
-    "status": "uploading",
-    "at": "2026-12-31T04:40:39+00:00"
+    "video_id": "UnlQ5U4XHvA",
+    "channel": "공대 사건 파일",
+    "channel_id": "UCCcWyL84X62iUyXSGq2K4UQ",
+    "privacy": "private",
+    "publish_at": "2027-01-02T23:00:00Z",
+    "status": "uploaded",
+    "languages": {
+      "captions_en": "403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permi",
+      "captions_ko": "403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permi",
+      "title_ko": "403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permi"
+    },
+    "thumbnail": "ok",
+    "at": "2026-12-31T04:40:57+00:00"
   }
 }
