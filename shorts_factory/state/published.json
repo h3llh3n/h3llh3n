@@ -50,8 +50,14 @@
     }
   },
   "008-tao-33": {
-    "status": "uploading",
-    "at": "2026-12-31T18:53:31+00:00",
-    "publish_at": "2027-01-01T07:00:00Z"
+    "status": "published",
+    "at": "2026-12-31T18:53:45+00:00",
+    "video_id": "QJ1DvlvcjqQ",
+    "privacy": "private",
+    "publish_at": "2027-01-01T07:00:00Z",
+    "captions": "pending",
+    "srt": {
+      "QJ1DvlvcjqQ": "captions/008-tao-33"
+    }
   }
 }
