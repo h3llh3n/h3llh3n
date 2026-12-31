@@ -50,8 +50,15 @@
     "publish_at": "2026-12-31T07:00:00Z"
   },
   "ino": {
-    "status": "uploading",
-    "at": "2026-12-31T19:14:56+00:00",
+    "status": "published",
+    "video_id": "ysxs_PKrfEA",
+    "privacy": "private",
+    "captions": "pending",
+    "srt": {
+      "ysxs_PKrfEA": "captions/ino"
+    },
+    "thumbnail": "ok",
+    "at": "2026-12-31T19:15:45+00:00",
     "publish_at": "2027-01-01T07:00:00Z"
   }
 }
