@@ -149,7 +149,7 @@ def words(script, sid, source):
     tags = " ".join("#" + re.sub(r"[^A-Za-z0-9]", "", t.title()) for t in script.tags[:3])
     quote = next((f"“{b.text}”\n— {source}" for b in script.beats if b.role == "quote"), "")
     return "\n\n".join(x for x in (quote, script.title, f"👉 {script.question}",
-                                   f"Watch the Short: https://youtube.com/shorts/{vid}" if vid else "", tags) if x) + "\n"
+                                   f"Watch the Short: https://youtube.com/shorts/{vid}" if vid else "Watch the Short on our channel, Life is learning.", tags) if x) + "\n"
 
 
 def make(sid, out=None):
