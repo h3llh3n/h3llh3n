@@ -87,8 +87,8 @@ def open_(g, t, L):
     elif i == 2:
         g.back(t=t)
         for k in range(4):
-            a = ease((s - 1.2 - k * .55) / .4); w = (760, 680, 820, 700)[k]; g.rr(500, 180 + k * 140, 920, 106, 16, sh=lin((500, 0), (1420, 0), ["#22314a", "#0f192b"]), a=a, edge="#33456b"); g.rr(620, 224 + k * 140, w - 140, 18, 9, "#59709a", a=a); lab(g, str(k + 1), 560, 202 + k * 140, 46, "#ffd98a", a=a)
-            if s > 3.0 + k * .12: g.line([(600, 233 + k * 140), (1380, 233 + k * 140)], MINUS, 7, .9, .3)
+            a = ease((s - L.d(2) * (.3 + k * .1)) / .3); w = (760, 680, 820, 700)[k]; g.rr(500, 180 + k * 140, 920, 106, 16, sh=lin((500, 0), (1420, 0), ["#22314a", "#0f192b"]), a=a, edge="#33456b"); g.rr(620, 224 + k * 140, w - 140, 18, 9, "#59709a", a=a); lab(g, str(k + 1), 560, 202 + k * 140, 46, "#ffd98a", a=a)
+            if s > L.d(2) * .74 + k * .09: g.line([(600, 233 + k * 140), (1380, 233 + k * 140)], MINUS, 7, .9, .3)
     elif i == 3:
         g.back("#2a2118", t=t); d = L.d(3)
         for k, (p, q, u) in enumerate((("4", "4b", .02), ("7", "7b", .42), ("2", "2b", .7))):
@@ -209,7 +209,7 @@ def blame(g, t, L):
     i, s = L.i, L.s(L.i)
     if i == 0: g.back("#1a1016", t=t)
     elif i == 1:
-        lamp_room(g, t, "#33302c"); g.poly([(0, 600), (1920, 600), (1920, 940), (0, 940)], sh=lin((0, 600), (0, 900), ["#5a3d28", "#150d08"])); x = 1900 - 940 * ease(s / 1.4); bowl(g, x, 510, 1.25, t); lab(g, "Too salty!", 960, 150, 120, "#ff9a9e", kind="serif", a=ease((s - L.d(1) * .72) / .25))
+        lamp_room(g, t, "#33302c"); g.poly([(0, 600), (1920, 600), (1920, 940), (0, 940)], sh=lin((0, 600), (0, 900), ["#5a3d28", "#150d08"])); x = 1900 - 940 * ease(s / 1.4); bowl(g, x, 510, 1.25, t); lab(g, "Too salty!", 960, 150, 120, "#ff9a9e", kind="serif", a=ease((s - L.d(1) * .66) / .25))
     elif i == 2: chain(g, t, s); [lab(g, "?", x, 165, 120, GOLD, kind="serif", a=ease((s - L.d(2) * .62 - k * .25) / .3)) for k, x in enumerate((1170, 740, 310))]
     elif i == 3: chain(g, t, s, True)
     elif i == 4: chain(g, t, s + .9, True, True)
@@ -488,9 +488,9 @@ SCENES = {"open": open_, "title": title, "recap": recap, "layer": layer, "blame"
 MOOD = {"open": [(0, "drive"), (1, "doubt"), (5, "suspense")], "title": "drive", "recap": [(0, "record"), (3, "suspense")], "layer": "record", "blame": [(0, "record"), (3, "suspense"), (5, "drive")], "down": [(0, "suspense"), (3, "record")], "who": [(0, "doubt"), (4, "dawn")], "nature": "dawn", "talk": "drive", "zip": [(0, "record"), (3, "suspense")],
         "window": "record", "steps": "drive", "bank": "dawn", "winter": [(0, "doubt"), (1, "suspense"), (3, "doubt")], "close": [(0, "dawn"), (6, "suspense"), (8, "dawn")]}
 HUSH = []
-EVENTS = [("open", 0, 0, "thud"), ("open", 0, .8, "paper"), ("open", 0, 2.4, "paper"), ("open", 1, .1, "paper"), ("open", 2, 3.0, "stamp"), ("open", 3, .1, "paper"), ("open", 3, -2.4, "paper"), ("open", 4, .1, "whoosh"), ("open", 5, .2, "relays"), ("open", 6, .1, "rise"), ("title", 0, -.8, "boom"),
+EVENTS = [("open", 0, 0, "thud"), ("open", 0, .8, "paper"), ("open", 0, 2.4, "paper"), ("open", 1, .1, "paper"), ("open", 2, lambda d: d * .74, "stamp"), ("open", 3, .1, "paper"), ("open", 3, -2.4, "paper"), ("open", 4, .1, "whoosh"), ("open", 5, .2, "relays"), ("open", 6, .1, "rise"), ("title", 0, -.8, "boom"),
           ("recap", 0, .3, "tick"), ("recap", 1, .5, "whoosh"), ("recap", 2, .1, "thud"), ("recap", 3, .3, "whoosh"), ("recap", 4, -1.6, "thud"), ("layer", 0, 0, "thud"), ("layer", 1, .1, "relay"), ("layer", 1, lambda d: d * .67, "lamp"), ("layer", 2, lambda d: d * .36, "relay"), ("layer", 2, lambda d: d * .68, "stamp"), ("layer", 3, .1, "lamp"), ("layer", 3, lambda d: d * .36, "relay"), ("layer", 4, .1, "relays"), ("layer", 5, .2, "whoosh"),
-          ("blame", 0, 0, "thud"), ("blame", 1, .1, "whoosh"), ("blame", 1, lambda d: d * .72, "stamp"), ("blame", 2, 0, "steam"), ("blame", 3, .6, "whoosh"), ("blame", 3, 1.4, "whoosh"), ("blame", 3, 2.2, "whoosh"), ("blame", 4, .4, "tick"), ("blame", 5, lambda d: d * .35, "current"), ("blame", 6, -2, "boom"),
+          ("blame", 0, 0, "thud"), ("blame", 1, .1, "whoosh"), ("blame", 1, lambda d: d * .66, "stamp"), ("blame", 2, 0, "steam"), ("blame", 3, .6, "whoosh"), ("blame", 3, 1.4, "whoosh"), ("blame", 3, 2.2, "whoosh"), ("blame", 4, .4, "tick"), ("blame", 5, lambda d: d * .35, "current"), ("blame", 6, -2, "boom"),
           ("down", 0, 0, "thud"), ("down", 1, .1, "steam"), ("down", 2, 1.7, "relay"), ("down", 2, 2.45, "relay"), ("down", 2, 3.2, "relay"), ("down", 3, .2, "down"), ("down", 4, .8, "relays"), ("down", 5, .1, "tick"), ("down", 5, -.8, "ding"), ("who", 0, .3, "thud"), ("who", 1, .1, "paper"), ("who", 2, .1, "paper"), ("who", 3, .1, "steam"), ("who", 4, .2, "ding"), ("who", 5, .2, "whoosh"),
           ("nature", 0, 0, "paper"), ("nature", 0, .5, "stamp"), ("nature", 1, .3, "whoosh"), ("nature", 2, .3, "current"), ("nature", 3, lambda d: d * .3, "lamp"), ("nature", 4, -2, "boom"), ("talk", 0, .2, "typing"), ("talk", 1, .3, "relays"), ("talk", 2, .1, "static"), ("talk", 3, .1, "rise"), ("talk", 4, .5, "paper"),
           ("zip", 0, .1, "paper"), ("zip", 0, .9, "paper"), ("zip", 1, 1.5, "relays"), ("zip", 2, 1.2, "typing"), ("zip", 3, .6, "whoosh"), ("zip", 3, lambda d: d * .6, "thud"), ("zip", 4, .2, "ding"), ("window", 0, 0, "thud"), ("window", 1, 1, "static"), ("window", 2, .3, "whoosh"), ("window", 3, .1, "current"), ("window", 4, .2, "tick"), ("window", 4, 2.6, "tick"), ("window", 5, .2, "whoosh"), ("window", 6, .4, "boom"),
