@@ -14,6 +14,10 @@ on:
         description: "YouTube 에 업로드 (끄면 만들기만 하고 Artifacts 에 저장)"
         type: boolean
         default: false
+      now:
+        description: "오전 8시를 기다리지 않고, 올린 뒤 15분쯤 지나 바로 공개 (upload 와 함께)"
+        type: boolean
+        default: false
       reuse:
         description: "고칠 때: 전에 만든 실행 번호. 그 그림과 목소리를 다시 쓰고 바뀐 장면만 그린다"
         type: string
@@ -49,10 +53,11 @@ jobs:
         env:
           TOPIC: ${{ inputs.topic }}
           UPLOAD: ${{ github.event_name == 'schedule' || inputs.upload }}
+          NOW: ${{ inputs.now }}
         run: |
           [[ "$TOPIC" =~ ^[a-z0-9_]*$ ]] || { echo "주제 이름이 잘못됐습니다"; exit 1; }
           at=""
-          if [ "$UPLOAD" = true ]; then
+          if [ "$UPLOAD" = true ] && [ "$NOW" != true ]; then
             at=$(python -m shorts_factory.slot health)
             [ -n "$at" ] || { echo "다음 공개 시각의 영상이 이미 준비됐습니다"; exit 0; }
           fi
@@ -253,7 +258,10 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.HEALTH_YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.HEALTH_YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.HEALTH_YT_REFRESH_TOKEN }}
-        run: python -m health.publish upload "$TOPIC"
+          NOW: ${{ inputs.now }}
+        run: |      # 바로 공개할 때도 썸네일과 자막이 먼저 들어가도록 15분을 둔다
+          if [ "$NOW" = true ]; then export PUBLISH_AT=$(date -u -d '+15 minutes' +%Y-%m-%dT%H:%M:00Z); fi
+          python -m health.publish upload "$TOPIC"
       - name: 결과 기록
         if: always() && needs.plan.outputs.upload == 'true'
         run: |
