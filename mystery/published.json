@@ -36,7 +36,13 @@
     "at": "2026-12-31T00:02:20+00:00"
   },
   "roanoke_en": {
-    "status": "uploading",
-    "at": "2026-12-31T03:33:33+00:00"
+    "status": "published",
+    "video_id": "mqb-mVcC-A0",
+    "privacy": "private",
+    "publish_at": "2027-01-01T22:00:00Z",
+    "thumbnail": "403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n        \"domain\": \"you",
+    "captions_en": "ok",
+    "captions_ko": "ok",
+    "at": "2026-12-31T03:34:00+00:00"
   }
 }
