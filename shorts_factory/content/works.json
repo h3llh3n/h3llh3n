@@ -1,0 +1,9 @@
+{
+  "Meditations": {"author": "Marcus Aurelius", "who": "Roman emperor & Stoic philosopher, AD 121–180", "about": "Private notes he wrote to himself", "color": "#7a2e2e"},
+  "Tao Te Ching": {"author": "Lao Tzu", "who": "Ancient Chinese sage, by tradition its author", "about": "The founding text of Taoism", "color": "#2f5d50"},
+  "Analects": {"author": "Confucius", "who": "Chinese teacher & philosopher, 551–479 BC", "about": "His sayings, collected by his followers", "color": "#8a5a22"},
+  "On the Shortness of Life": {"author": "Seneca", "who": "Roman Stoic philosopher, c. 4 BC – AD 65", "about": "An essay on how we waste our time", "color": "#39406e"},
+  "Enchiridion": {"author": "Epictetus", "who": "Born a slave, became a Stoic teacher, c. AD 50–135", "about": "His short handbook, written down by a student", "color": "#4d3a63"},
+  "The Doctrine of the Mean": {"author": "Zisi", "who": "Grandson of Confucius, by tradition its author", "about": "One of the Four Books of Confucianism", "color": "#24566b"},
+  "Walden": {"author": "Henry David Thoreau", "who": "American writer, 1817–1862", "about": "His two years in a cabin by a pond", "color": "#3f6136"}
+}

@@ -313,3 +313,14 @@ def test_post_pictures_and_text(tmp_path, monkeypatch):
     assert len(pics) == 7 and all(skia.Image.open(str(p)).width() == skia.Image.open(str(p)).height() == 1080 for p in pics)
     words = (out / "text.txt").read_text("utf-8")
     assert "youtube.com/shorts/BHRwzjn8zqU" in words and "*" not in words and not any("가" <= x <= "힣" for x in words)
+
+
+def test_every_english_quote_has_author_and_book_for_the_first_picture():
+    from shorts_factory import english, post, schema
+    q = schema.load_quotes()
+    scripts = schema.load_scripts(q)
+    for f in english.DIR.glob("*.txt"):
+        script, _, source = english.film(scripts[f.stem], q)
+        if any(b.role == "quote" for b in script.beats):
+            assert {"author", "who", "about", "color"} <= set(post.work(source)[1])
+            assert post.words(script, f.stem, source).startswith("“")
