@@ -130,7 +130,18 @@
     "at": "2026-12-31T04:40:57+00:00"
   },
   "ai2": {
-    "status": "uploading",
-    "at": "2026-12-31T12:30:34+00:00"
+    "video_id": "kOr7BNh-YeE",
+    "channel": "DocuDocu",
+    "channel_id": "UC1pc2QZ9hZySWaOf4qeJ_FA",
+    "privacy": "private",
+    "publish_at": "2027-01-01T23:00:00Z",
+    "status": "uploaded",
+    "languages": {
+      "captions_en": "ok",
+      "captions_ko": "ok",
+      "title_ko": "ok"
+    },
+    "thumbnail": "403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n        \"domain\": \"you",
+    "at": "2026-12-31T12:30:56+00:00"
   }
 }
