@@ -302,3 +302,14 @@ def test_custom_scenes(sid):
 def test_custom_scenes_are_not_reused():
     names = [f.__name__ for _, fns in OWN.values() for f in fns]
     assert len(names) == len(set(names))
+
+
+def test_post_pictures_and_text(tmp_path, monkeypatch):
+    import skia
+    from shorts_factory import post
+    monkeypatch.setattr(post, "SCALE", 1)
+    out = post.make("007-marcus-10-16", tmp_path)
+    pics = sorted(out.glob("*.jpg"))
+    assert len(pics) == 7 and all(skia.Image.open(str(p)).width() == skia.Image.open(str(p)).height() == 1080 for p in pics)
+    words = (out / "text.txt").read_text("utf-8")
+    assert "youtube.com/shorts/BHRwzjn8zqU" in words and "*" not in words and not any("가" <= x <= "힣" for x in words)
