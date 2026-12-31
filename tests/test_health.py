@@ -9,7 +9,7 @@ import bilingual
 from health import publish, timeline, tunes
 
 TOPICS = json.loads(publish.PLAN.read_text("utf-8"))["order"]
-VIEWS = {"spine", "disc", "body", "muscle", "figure"}
+VIEWS = {"spine", "disc", "body", "muscle", "figure", "knee", "joint", "kneebody", "leg"}
 
 
 @pytest.mark.parametrize("name", TOPICS)

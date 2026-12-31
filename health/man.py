@@ -101,6 +101,7 @@ def shape(q):
         out["shoe" + s] = fixed(d["shoe"] * (k, 1, 1), "ft" + s)
         out["eye" + s] = fixed(d["eye"][:3] * (k, 1, 1), "head")
         out["hand" + s] = H[n["f31" + s]][None]
+        out["knee" + s] = H[n["sh" + s]][None]
     out["hair"], out["brow"] = fixed(d["hair"], "head"), fixed(d["brow"], "head")
     out["gaze"] = (R[n["head"]] @ (0, -1, 0))[None]
     if q["bed"] > .5:

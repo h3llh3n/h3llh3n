@@ -201,7 +201,8 @@ class Film:
             on = i == now
             h = (GREEN, GOLD, "#ffab5e", RED, RED)[min(i, 4)]
             box(c, x0 + i * (w + 16), y, w, 74, .92 if on else .55, h if on else INK, 16, None if on else h)
-            text(c, f"{i + 1}  {nm}", x0 + i * (w + 16) + w / 2, y + 50, 36, INK if on else SOFT, 1, align=.5)
+            size = min(36, int(36 * (w - 24) / font(36).measureText(f"{i + 1}  {nm}")))
+            text(c, f"{i + 1}  {nm}", x0 + i * (w + 16) + w / 2, y + 50, size, INK if on else SOFT, 1, align=.5)
 
     def head(self, c, s, t):
         """장 제목과 출처."""

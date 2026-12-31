@@ -359,6 +359,9 @@ POSES = {
     "badlift": dict(pitch=58, waist=36, chest=22, neck=-18, hipL=56, hipR=56, kneeL=6, kneeR=6, ankL=8, ankR=8, armL=104, armR=104, elbL=6, elbR=6, box=1),
     "goodlift": dict(pitch=36, waist=4, chest=2, neck=-14, hipL=112, hipR=112, kneeL=108, kneeR=108, ankL=32, ankR=32, armL=52, armR=52, elbL=22, elbR=22, out=.05, box=1),
     "lift2": dict(armL=14, armR=14, elbL=82, elbR=82, box=1),
+    "flat": dict(bed=1, plant=0, pitch=-90, hipL=48, hipR=2, kneeL=92, kneeR=0, armL=2, armR=2, elbL=8, elbR=8, ankL=-40, ankR=8),
+    "raise": dict(bed=1, plant=0, pitch=-90, hipL=48, hipR=44, kneeL=92, kneeR=0, armL=2, armR=2, elbL=8, elbR=8, ankL=-40, ankR=12),
+    "cane": dict(armL=24, elbL=26),
     "lie": dict(bed=1, plant=0, pitch=-90, hipL=48, hipR=48, kneeL=92, kneeR=92, armL=2, armR=2, elbL=8, elbR=8, ankL=-40, ankR=-40),
 }
 
@@ -464,7 +467,7 @@ class Figure(View):
         me.vertices.foreach_set("co", np.asarray(v, np.float32).ravel())
         me.update()
 
-    def set(self, a="stand", b="stand", k=0, ache=0, ok=0):
+    def set(self, a="stand", b="stand", k=0, ache=0, ok=0, part="spine", cane=0):
         A, B = pose(a), pose(b)
         q = {n: A[n] + (B[n] - A[n]) * k for n in A}
         g = man.shape(q)
@@ -483,12 +486,25 @@ class Figure(View):
         if "sp" not in self.o:
             self.o["sp"], self.o["hot"] = obj("sp", material("bone", BONE, .4, emit=.25)), obj("hot", self.spine)
         put(self.o["sp"], *join(*[ball(x, (.13, .13, .11), 12) for x in p]))
-        put(self.o["hot"], *join(*[ball(x, .20 * max(.001, ache, ok), 14) for x in p[1:5]]))
+        self.o["sp"].hide_render = part != "spine"
+        if part == "knee":                                   # 무릎에 빛나는 공
+            if "halo" not in self.o:
+                self.o["halo"] = obj("halo", glass("halo", HOT, 1.6, 1.2))
+            put(self.o["halo"], *join(*[ball(g["knee" + s][0], .72 * max(.001, ache, ok), 28) for s in ("R" if ache > ok else "LR")]))
+            self.o["halo"].data.materials[0].node_tree.nodes["Emission"].inputs[0].default_value = (*(rgb("#3fe08f") if ok > ache else HOT), 1)
+            self.o["halo"].hide_render = max(ache, ok) < .02
+        else:
+            put(self.o["hot"], *join(*[ball(x, .20 * max(.001, ache, ok), 14) for x in p[1:5]]))
         b_ = self.spine.node_tree.nodes["Principled BSDF"].inputs
         b_["Base Color"].default_value = b_["Emission Color"].default_value = (*(rgb("#3fe08f") if ok > ache else HOT), 1)
-        self.o["hot"].hide_render = max(ache, ok) < .02
+        self.o["hot"].hide_render = max(ache, ok) < .02 or part != "spine"
         L, R = g["handL"][0], g["handR"][0]
         self.thing("box", q["box"], self.wood, [((L + R) / 2 + (0, -.05, -.25), (max(.3, abs(L[0] - R[0]) / 2 - .16), .62, .62))])
+        if cane > .5 or "cane" in self.o:                    # 아픈 무릎의 반대쪽 손에 짚은 지팡이
+            if "cane" not in self.o:
+                self.o["cane"] = obj("cane", self.wood)
+            put(self.o["cane"], *join(tube([L + (0, .02, -.03), (L[0] + .10, L[1] - .15, .04)], .10, 16), tube([L + (0, -.55, 0), L + (0, .55, 0)], .13, 16)))
+            self.o["cane"].hide_render = cane < .5
         self.thing("chair", q["chair"], self.pad, CHAIR)
         self.thing("bed", q["bed"], self.pad, BED)
 
@@ -556,3 +572,8 @@ class Stage:
             o.rotation_euler = (T - o.location).to_track_quat("-Z", "Y").to_euler()
         self.sc.render.filepath = str(out)
         bpy.ops.render.render(write_still=True)
+
+
+from . import knee  # noqa: E402  (위의 도구를 쓰는 부위별 무대)
+
+VIEWS |= knee.VIEWS
