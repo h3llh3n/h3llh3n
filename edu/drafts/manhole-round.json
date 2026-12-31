@@ -1,0 +1,476 @@
+{
+ "id": "manhole-round",
+ "title": "맨홀 뚜껑은 왜 동그랄까?",
+ "author": "AI 가 대화에서 작성",
+ "metaphors": {
+  "대각선": "네모 식빵을 세모로 자르는 칼의 길",
+  "지름": "둥근 연못 한가운데 섬을 지나는 다리",
+  "정폭도형": "좁은 복도에서 두 벽에 닿은 채 도는 춤꾼"
+ },
+ "examples": [
+  "한 변이 10센티미터인 색종이를 대각선으로 접기",
+  "20센티미터 접시를 돌려서 다시 재기",
+  "정사각형과 뢸로 삼각형 가운데 폭이 같은 도형 고르기"
+ ],
+ "info": {
+  "opening": "네모 뚜껑은 빠질 수 있다고요?",
+  "summary": "맨홀 뚜껑은 왜 동그랄까요? 부엉이 쏘쏘와 함께 대각선, 지름, 정폭도형을 쉽게 알아봐요.",
+  "note": "맨홀 뚜껑이 모두 둥근 것은 아니에요. 둥근 까닭도 빠지지 않는 것 말고 굴리기 쉬움 등 여러 가지예요. 맨홀은 위험하니 열거나 밟지 마세요.",
+  "tags": [
+   "맨홀뚜껑",
+   "초등수학",
+   "도형",
+   "지름",
+   "대각선",
+   "정폭도형"
+  ]
+ },
+ "en": {
+  "title": "Why Are Manhole Covers Round?",
+  "opening": "A square lid can fall right in?",
+  "summary": "Why are manhole covers round? Join Soso the owl to discover the secret with diagonals, diameters, and shapes of constant width.",
+  "note": "Not every manhole cover is round, and there are other reasons for the shape, such as being easy to roll. Manholes are dangerous: never open or step on one.",
+  "names": [
+   "Diagonal",
+   "Diameter",
+   "Constant Width"
+  ]
+ },
+ "thumb": [
+  "맨홀 뚜껑은",
+  "왜",
+  "동그랄까?"
+ ],
+ "segments": [
+  {
+   "scene_id": "S01",
+   "concept_id": "C2",
+   "part": "intro",
+   "claims": [
+    "C2.F3"
+   ],
+   "motion": [
+    "wave",
+    "street",
+    "lift"
+   ],
+   "visual_description": "길 위의 맨홀 뚜껑을 쏘쏘가 가리킨다.",
+   "sentences": [
+    "안녕하세요! 저는 쏘쏘예요.",
+    "길에서 이 뚜껑 본 적 있나요?",
+    "땅속 길의 문, 맨홀 뚜껑이에요.",
+    "열지 말고 눈으로만 봐야 해요!",
+    "그런데 대부분 동그래요.",
+    "맨홀 뚜껑은 왜 동그랄까요?"
+   ],
+   "en": [
+    "Hello! I'm Soso.",
+    "Have you seen this lid on the street?",
+    "It's a manhole cover, a door to underground tunnels.",
+    "Never open one. Just look!",
+    "But most of them are round.",
+    "Why are manhole covers round?"
+   ]
+  },
+  {
+   "scene_id": "S02",
+   "concept_id": "C1",
+   "part": "question",
+   "claims": [
+    "C1.F2",
+    "C1.definition"
+   ],
+   "motion": [
+    "cover",
+    "turn",
+    "drop"
+   ],
+   "visual_description": "네모 뚜껑이 돌아가다 구멍으로 빠진다.",
+   "sentences": [
+    "먼저 네모 뚜껑을 상상해요.",
+    "네모 구멍에 꼭 맞게 덮었어요.",
+    "안전해 보이죠?",
+    "그런데 쏙 빠질 수 있대요!",
+    "범인은 바로 대각선이에요.",
+    "대각선이 무엇일까요?"
+   ],
+   "en": [
+    "First, imagine a square lid.",
+    "It covers a square hole neatly.",
+    "It looks safe, right?",
+    "But it can fall right in!",
+    "The culprit is the diagonal.",
+    "So what is a diagonal?"
+   ]
+  },
+  {
+   "scene_id": "S03",
+   "concept_id": "C1",
+   "part": "metaphor",
+   "claims": [
+    "C1.definition",
+    "C1.F1"
+   ],
+   "motion": [
+    "slice",
+    "split",
+    "compare"
+   ],
+   "visual_description": "식빵을 모서리에서 모서리로 자른다.",
+   "sentences": [
+    "네모난 식빵을 떠올려 봐요.",
+    "세모 샌드위치를 만들 거예요.",
+    "모서리에서 맞은편으로 싹둑!",
+    "칼이 지나간 길이 보이죠?",
+    "대각선은 바로 이 칼의 길!",
+    "식빵의 옆면보다 더 길어요."
+   ],
+   "en": [
+    "Picture a square slice of bread.",
+    "We're making triangle sandwiches.",
+    "Cut from one corner to the opposite corner!",
+    "Can you see the path of the knife?",
+    "A diagonal is that knife path!",
+    "It is longer than the side of the bread."
+   ]
+  },
+  {
+   "scene_id": "S04",
+   "concept_id": "C1",
+   "part": "explain",
+   "claims": [
+    "C1.definition",
+    "C1.F1",
+    "C1.F2"
+   ],
+   "motion": [
+    "connect",
+    "stretch",
+    "tilt"
+   ],
+   "visual_description": "정사각형에 대각선을 긋고 변과 견준 뒤 구멍에 빠뜨린다.",
+   "sentences": [
+    "이웃하지 않는 두 꼭짓점을",
+    "이은 선분이 대각선이에요.",
+    "정사각형 대각선은 변보다 길죠.",
+    "변 길이의 약 1.4배예요.",
+    "그래서 뚜껑을 세워 돌리면,",
+    "긴 대각선 쪽으로 쏙 빠져요!"
+   ],
+   "en": [
+    "Take two corners that are not neighbors",
+    "and join them. That line is a diagonal.",
+    "In a square, it is longer than the side.",
+    "It's about 1.4 times the side.",
+    "So if you stand the lid up and turn it,",
+    "it slips through along the long diagonal!"
+   ]
+  },
+  {
+   "scene_id": "S05",
+   "concept_id": "C1",
+   "part": "quiz",
+   "claims": [
+    "C1.F1"
+   ],
+   "motion": [
+    "fold",
+    "think",
+    "measure"
+   ],
+   "visual_description": "색종이를 대각선으로 접고 길이를 견준다.",
+   "sentences": [
+    "한 줄 퀴즈 나갑니다!",
+    "한 변이 10센티미터인 색종이!",
+    "대각선으로 반듯하게 접었어요.",
+    "접은 선은 10센티보다 길까요?",
+    "정답은, 더 길어요!",
+    "약 14센티미터랍니다."
+   ],
+   "en": [
+    "Time for a quick quiz!",
+    "Here is square paper, 10 centimeters on each side.",
+    "We fold it neatly along the diagonal.",
+    "Is the fold longer than 10 centimeters?",
+    "The answer is yes, it's longer!",
+    "It's about 14 centimeters."
+   ]
+  },
+  {
+   "scene_id": "S06",
+   "concept_id": "C2",
+   "part": "question",
+   "claims": [
+    "C2.F1"
+   ],
+   "motion": [
+    "roll",
+    "spin",
+    "bounce"
+   ],
+   "visual_description": "둥근 뚜껑이 구멍 위에서 돌아도 빠지지 않는다.",
+   "sentences": [
+    "이번엔 동그란 뚜껑이에요.",
+    "이리 돌리고, 저리 돌리고!",
+    "어? 아무리 해도 안 빠져요.",
+    "원에는 어떤 비밀이 있을까요?",
+    "열쇠는 바로 지름이에요!"
+   ],
+   "en": [
+    "Now let's try a round lid.",
+    "Turn it this way, turn it that way!",
+    "Huh? It never falls in.",
+    "What secret does a circle have?",
+    "The key is the diameter!"
+   ]
+  },
+  {
+   "scene_id": "S07",
+   "concept_id": "C2",
+   "part": "metaphor",
+   "claims": [
+    "C2.definition",
+    "C2.F1"
+   ],
+   "motion": [
+    "ripple",
+    "bridge",
+    "sweep"
+   ],
+   "visual_description": "연못 한가운데 섬을 지나는 다리가 빙 돌아도 길이가 같다.",
+   "sentences": [
+    "둥근 연못을 떠올려 봐요.",
+    "한가운데에 작은 섬이 있어요.",
+    "섬을 지나 곧게 다리를 놓아요.",
+    "동쪽에서 놓아도, 북쪽에서도,",
+    "다리 길이는 늘 똑같아요!",
+    "지름은 바로 이 다리예요."
+   ],
+   "en": [
+    "Imagine a round pond.",
+    "There's a tiny island right in the center.",
+    "Build a straight bridge across the island.",
+    "Start from the east or from the north,",
+    "and the bridge is always the same length!",
+    "A diameter is that bridge."
+   ]
+  },
+  {
+   "scene_id": "S08",
+   "concept_id": "C2",
+   "part": "explain",
+   "claims": [
+    "C2.definition",
+    "C2.F1",
+    "C2.F2"
+   ],
+   "motion": [
+    "draw",
+    "fan",
+    "section"
+   ],
+   "visual_description": "원의 지름 여러 개와 턱이 있는 구멍의 옆모습을 보여 준다.",
+   "sentences": [
+    "지름은 원의 중심을 지나는 선분!",
+    "한 원에서 지름은 모두 같아요.",
+    "구멍에는 뚜껑을 받치는 턱이 있죠.",
+    "그래서 구멍이 조금 더 작아요.",
+    "뚜껑을 어떻게 돌려도",
+    "구멍보다 넓으니 못 빠져요!"
+   ],
+   "en": [
+    "A diameter passes through the center of a circle!",
+    "All diameters of one circle are equal.",
+    "The hole has a ledge that holds the lid.",
+    "So the hole is a little smaller.",
+    "No matter how you turn the lid,",
+    "it's wider than the hole, so it can't fall in!"
+   ]
+  },
+  {
+   "scene_id": "S09",
+   "concept_id": "C2",
+   "part": "quiz",
+   "claims": [
+    "C2.F1"
+   ],
+   "motion": [
+    "plate",
+    "think",
+    "rotate"
+   ],
+   "visual_description": "접시를 돌려 다시 재 본다.",
+   "sentences": [
+    "퀴즈! 둥근 접시를 재 볼게요.",
+    "한가운데를 재니 20센티미터!",
+    "접시를 빙글 돌려 다시 재면?",
+    "더 길까요, 그대로일까요?",
+    "정답은, 그대로예요!",
+    "지름은 어디서 재도 같으니까요."
+   ],
+   "en": [
+    "Quiz! Let's measure a round plate.",
+    "Across the center, it's 20 centimeters!",
+    "What if we spin the plate and measure again?",
+    "Is it longer, or the same?",
+    "The answer is, the same!",
+    "A diameter is the same wherever you measure."
+   ]
+  },
+  {
+   "scene_id": "S10",
+   "concept_id": "C3",
+   "part": "question",
+   "claims": [
+    "C3.definition"
+   ],
+   "motion": [
+    "sneak",
+    "wobble",
+    "squeeze"
+   ],
+   "visual_description": "통통한 세모가 구멍 위에서 돌고 폭을 재 본다.",
+   "sentences": [
+    "그럼 원만 안 빠질까요?",
+    "놀랍게도 아니에요!",
+    "통통한 세모도 안 빠져요.",
+    "어느 쪽으로 재도 폭이 같거든요.",
+    "이런 도형이 정폭도형이에요.",
+    "폭이 일정하다는 뜻이죠."
+   ],
+   "en": [
+    "So is a circle the only shape that works?",
+    "Surprisingly, no!",
+    "This chubby triangle won't fall in either.",
+    "It has the same width in every direction.",
+    "It's called a shape of constant width.",
+    "That means its width never changes."
+   ]
+  },
+  {
+   "scene_id": "S11",
+   "concept_id": "C3",
+   "part": "metaphor",
+   "claims": [
+    "C3.definition"
+   ],
+   "motion": [
+    "hall",
+    "twirl",
+    "touch"
+   ],
+   "visual_description": "두 벽 사이에서 통통한 세모 춤꾼이 돈다.",
+   "sentences": [
+    "좁은 복도의 춤꾼을 떠올려요.",
+    "몸이 양쪽 벽에 딱 닿아요.",
+    "빙글빙글 돌아 볼까요?",
+    "돌아도 돌아도 딱 닿아요!",
+    "벽에 끼지도, 틈이 생기지도 않죠.",
+    "정폭도형은 이런 춤꾼이에요."
+   ],
+   "en": [
+    "Picture a dancer in a narrow hallway.",
+    "The dancer's body touches both walls.",
+    "Shall we spin round and round?",
+    "Every turn, still touching both walls!",
+    "Never stuck, and never a gap.",
+    "A constant-width shape is just like this dancer."
+   ]
+  },
+  {
+   "scene_id": "S12",
+   "concept_id": "C3",
+   "part": "explain",
+   "claims": [
+    "C3.F1",
+    "C3.F2"
+   ],
+   "motion": [
+    "compass",
+    "arcs",
+    "coin"
+   ],
+   "visual_description": "정삼각형에서 둥근 선 세 개를 그리고 동전이 구른다.",
+   "sentences": [
+    "이 세모는 뢸로 삼각형이에요.",
+    "정삼각형의 한 꼭짓점을 중심으로",
+    "나머지 두 점을 둥글게 이어요.",
+    "세 번 그리면 완성!",
+    "영국 동전에도 정폭도형이 있어요.",
+    "일곱 변이지만 폭은 늘 같아요."
+   ],
+   "en": [
+    "This one is called a Reuleaux triangle.",
+    "Put your compass on one corner of a triangle",
+    "and draw a curve joining the other two.",
+    "Do it three times, and it's done!",
+    "Some British coins have constant width too.",
+    "They have seven sides, but always the same width."
+   ]
+  },
+  {
+   "scene_id": "S13",
+   "concept_id": "C3",
+   "part": "quiz",
+   "claims": [
+    "C3.definition",
+    "C1.F1"
+   ],
+   "motion": [
+    "cards",
+    "think",
+    "rotate"
+   ],
+   "visual_description": "정사각형과 뢸로 삼각형 가운데 고른다.",
+   "sentences": [
+    "마지막 한 줄 퀴즈!",
+    "폭이 늘 같은 도형은 무엇일까요?",
+    "1번 정사각형, 2번 뢸로 삼각형.",
+    "어느 쪽일까요?",
+    "정답은, 2번 뢸로 삼각형!",
+    "정사각형은 대각선이 더 길었죠."
+   ],
+   "en": [
+    "One last quiz!",
+    "Which shape always has the same width?",
+    "Number 1, the square. Number 2, the Reuleaux triangle.",
+    "Which one is it?",
+    "The answer is number 2, the Reuleaux triangle!",
+    "In a square, the diagonal was longer."
+   ]
+  },
+  {
+   "scene_id": "S14",
+   "concept_id": "C2",
+   "part": "outro",
+   "claims": [
+    "C1.definition",
+    "C2.definition",
+    "C3.definition",
+    "C2.F3"
+   ],
+   "motion": [
+    "collect",
+    "confetti",
+    "wave"
+   ],
+   "visual_description": "세 비밀을 모으고 색종이가 날린다.",
+   "sentences": [
+    "세 가지 비밀을 모아 볼까요?",
+    "대각선은 식빵을 자르는 길!",
+    "지름은 둥근 연못의 다리!",
+    "정폭도형은 복도의 춤꾼!",
+    "원은 굴려 옮기기도 쉽답니다.",
+    "쏘쏘와 또 쉽게 배워 봐요!"
+   ],
+   "en": [
+    "Shall we gather the three secrets?",
+    "Diagonal: the knife path across the bread!",
+    "Diameter: the bridge over the round pond!",
+    "Constant width: the dancer in the hallway!",
+    "And a round lid is easy to roll along, too.",
+    "Let's learn more the easy way with Soso!"
+   ]
+  }
+ ]
+}
