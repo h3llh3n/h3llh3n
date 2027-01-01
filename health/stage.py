@@ -350,7 +350,7 @@ class Muscle(View):
 
 
 # ---- 자세를 보여 주는 사람 (man.py: 180cm 남성). 각도는 도, + 는 앞으로 굽힘
-STAND = dict(pitch=0, waist=0, chest=0, neck=0, hipL=0, hipR=0, kneeL=0, kneeR=0, armL=2, armR=2, elbL=9, elbR=9, ankL=0, ankR=0, out=0, curl=1.25, plant=1, box=0, chair=0, bed=0)
+STAND = dict(pitch=0, waist=0, chest=0, neck=0, hipL=0, hipR=0, kneeL=0, kneeR=0, armL=2, armR=2, elbL=9, elbR=9, ankL=0, ankR=0, out=0, curl=1.25, plant=1, box=0, chair=0, bed=0, head=0, phone=0, desk=0, screen=0)
 STAND["in"] = 0
 POSES = {
     "stand": {},
@@ -362,6 +362,15 @@ POSES = {
     "flat": dict(bed=1, plant=0, pitch=-90, hipL=48, hipR=2, kneeL=92, kneeR=0, armL=2, armR=2, elbL=8, elbR=8, ankL=-40, ankR=8),
     "raise": dict(bed=1, plant=0, pitch=-90, hipL=48, hipR=44, kneeL=92, kneeR=0, armL=2, armR=2, elbL=8, elbR=8, ankL=-40, ankR=12),
     "cane": dict(armL=24, elbL=26),
+    # 목: neck 은 목 전체, head 는 머리만. 거북목은 목이 앞으로 가고 얼굴은 앞을 본다
+    "phone": dict(pitch=2, chest=10, neck=34, head=6, armL=24, armR=24, elbL=92, elbR=92, phone=1) | {"in": 26},
+    "phoneup": dict(neck=8, head=2, armL=50, armR=50, elbL=98, elbR=98, phone=1) | {"in": 24},
+    "poke": dict(chair=1, pitch=-4, waist=14, chest=16, neck=26, head=-34, hipL=86, hipR=86, kneeL=90, kneeR=90, armL=44, armR=44, elbL=74, elbR=74, desk=1, screen=0),
+    "tall": dict(chair=1, neck=2, hipL=90, hipR=90, kneeL=90, kneeR=90, armL=30, armR=30, elbL=78, elbR=78, desk=1, screen=1),
+    "ahead": dict(neck=18, head=-20),
+    "tuck": dict(neck=-9, head=13),
+    "elbows": dict(armL=8, armR=8, elbL=92, elbR=92),
+    "squeeze": dict(chest=-5, armL=-24, armR=-24, elbL=96, elbR=96, out=.10),
     "lie": dict(bed=1, plant=0, pitch=-90, hipL=48, hipR=48, kneeL=92, kneeR=92, armL=2, armR=2, elbL=8, elbR=8, ankL=-40, ankR=-40),
 }
 
@@ -422,6 +431,7 @@ class Figure(View):
         d = man.data()
         cloth = lambda n, c: material(n, rgb(c), .82, bump=9)
         self.spine = material("spine", HOT, .4, emit=2)
+        self.glassy = material("glassy", rgb("#18242e"), .25, coat=.5)
         self.wood, self.pad = material("wood", rgb("#b98a55"), .6), material("pad", rgb("#54708a"), .8)
         face = material("skin", (.5, .3, .2), .46, .16, .06, bump=30)
         n = face.node_tree
@@ -498,7 +508,17 @@ class Figure(View):
         b_ = self.spine.node_tree.nodes["Principled BSDF"].inputs
         b_["Base Color"].default_value = b_["Emission Color"].default_value = (*(rgb("#3fe08f") if ok > ache else HOT), 1)
         self.o["hot"].hide_render = max(ache, ok) < .02 or part != "spine"
+        if part == "neck":                                   # 목에 빛나는 공
+            if "halo" not in self.o:
+                self.o["halo"] = obj("halo", glass("halo", HOT, 1.6, 1.2))
+            put(self.o["halo"], *ball(g["neck"][0], .92 * max(.001, ache, ok), 32))
+            self.o["halo"].data.materials[0].node_tree.nodes["Emission"].inputs[0].default_value = (*(rgb("#3fe08f") if ok > ache else HOT), 1)
+            self.o["halo"].hide_render = max(ache, ok) < .02
         L, R = g["handL"][0], g["handR"][0]
+        self.thing("phone", q["phone"], self.glassy, [((L + R) / 2 + (0, .04, .16), (.36, .05, .62))])
+        up = 1.75 * q["screen"]
+        self.thing("desk", q["desk"], self.wood, [((0, -4.0, 5.55), (3.4, 1.7, .09))] + [((x, y, 2.73), (.1, .1, 2.73)) for x in (-3.2, 3.2) for y in (-5.5, -2.5)])
+        self.thing("screen", q["desk"], self.glassy, [((0, -5.1, 7.1 + up), (1.9, .07, 1.15)), ((0, -5.15, 5.8 + up / 2), (.14, .07, .25 + up / 2)), ((0, -5.1, 5.68), (.6, .4, .04))])
         self.thing("box", q["box"], self.wood, [((L + R) / 2 + (0, -.05, -.25), (max(.3, abs(L[0] - R[0]) / 2 - .16), .62, .62))])
         if cane > .5 or "cane" in self.o:                    # 아픈 무릎의 반대쪽 손에 짚은 지팡이
             if "cane" not in self.o:
@@ -574,6 +594,6 @@ class Stage:
         bpy.ops.render.render(write_still=True)
 
 
-from . import knee  # noqa: E402  (위의 도구를 쓰는 부위별 무대)
+from . import knee, neck  # noqa: E402  (위의 도구를 쓰는 부위별 무대)
 
-VIEWS |= knee.VIEWS
+VIEWS |= knee.VIEWS | neck.VIEWS

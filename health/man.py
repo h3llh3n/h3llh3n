@@ -46,7 +46,7 @@ def bones(q):
         G[s] = g
     a, last = q["pitch"], "pelvis"
     for s, more in (("sp5", q["waist"] * .34), ("sp4", q["waist"] * .33), ("sp3", q["waist"] * .33), ("sp2", q["chest"] * .5), ("sp1", q["chest"] * .5),
-                    ("nk1", q["neck"] * .25), ("nk2", q["neck"] * .25), ("nk3", q["neck"] * .25), ("head", q["neck"] * .25)):
+                    ("nk1", q["neck"] * .25), ("nk2", q["neck"] * .25), ("nk3", q["neck"] * .25), ("head", q["neck"] * .25 + q.get("head", 0))):
         a += more
         put(s, last, X(a))
         last = s
@@ -102,6 +102,7 @@ def shape(q):
         out["eye" + s] = fixed(d["eye"][:3] * (k, 1, 1), "head")
         out["hand" + s] = H[n["f31" + s]][None]
         out["knee" + s] = H[n["sh" + s]][None]
+    out["neck"] = (H[n["nk2"]] + H[n["nk3"]])[None] / 2
     out["hair"], out["brow"] = fixed(d["hair"], "head"), fixed(d["brow"], "head")
     out["gaze"] = (R[n["head"]] @ (0, -1, 0))[None]
     if q["bed"] > .5:

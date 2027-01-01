@@ -9,7 +9,7 @@ import bilingual
 from health import publish, timeline, tunes
 
 TOPICS = json.loads(publish.PLAN.read_text("utf-8"))["order"]
-VIEWS = {"spine", "disc", "body", "muscle", "figure", "knee", "joint", "kneebody", "leg"}
+VIEWS = {"spine", "disc", "body", "muscle", "figure", "knee", "joint", "kneebody", "leg", "neck", "neckdisc", "neckbody", "neckmuscle"}
 
 
 @pytest.mark.parametrize("name", TOPICS)
@@ -165,3 +165,13 @@ def test_pose_change_has_no_jumping_frame():
             for (_, ch) in s["keys"][1:]:
                 if "a" in ch:
                     assert ch["over"] == 0             # 자세 이름은 바로 바뀌므로 k 도 바로 바뀌어야 한다
+
+
+@pytest.mark.parametrize("name", TOPICS)
+def test_thumbnail_words_fit(name):
+    """썸네일 글자가 왼쪽으로 잘리지 않는다 (오른쪽 끝 1830)."""
+    compose = pytest.importorskip("health.compose")
+    t = compose.topic(name).THUMB
+    for size, words in ((190, [t["top"]]), (160, t["main"])):
+        for w in words:
+            assert compose.font(size).measureText(w) < 1400, w
