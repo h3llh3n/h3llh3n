@@ -15,8 +15,18 @@
     "publish_at": "2026-12-31T16:54:00Z"
   },
   "knee_oa": {
-    "status": "uploading",
-    "at": "2027-01-01T09:36:29+00:00",
+    "long": "baufnTClCpY",
+    "channel_id": "UCXDaIUBrrZKMVwmr7j0x50w",
+    "privacy": "private",
+    "short": "K53fJiFYNak",
+    "status": "published",
+    "thumbnail": "403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n        \"domain\": \"you",
+    "captions": "pending",
+    "srt": {
+      "baufnTClCpY": "captions/knee_oa-long",
+      "K53fJiFYNak": "captions/knee_oa-short"
+    },
+    "at": "2027-01-01T09:36:54+00:00",
     "publish_at": "2027-01-02T07:00:00Z"
   }
 }
