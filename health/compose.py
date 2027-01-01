@@ -132,7 +132,7 @@ class Film:
         p = s.get("panel")
         if not p:
             return
-        k = ease((t - at(s, p.get("at", 0))) / .5)
+        k = min(ease((t - at(s, p.get("at", 0))) / .5), ease((at(s, p["till"]) - t) / .3) if "till" in p else 1)
         if k <= 0:
             return
         short = self.kind == "short"
@@ -264,6 +264,11 @@ class Film:
         c.scale(z, z)
         c.translate(-self.W / 2, -self.H / 2)
         self.model(c, s, t)
+        if s.get("veil"):                            # 화면을 꽉 채우는 그림 위에서 글자가 읽히게 어둡게 깐다
+            short, p = self.kind == "short", skia.Paint(Dither=True)
+            a, b = ((0, self.H * .40), (0, self.H * .16)) if short else ((self.W * .40, 0), (self.W * .60, 0))
+            p.setShader(skia.GradientShader.MakeLinear([skia.Point(*a), skia.Point(*b)], [col(INK, 0), col(INK, .78)]))
+            c.drawPaint(p)
         self.labels(c, s, t)
         c.restore()
         for f in (self.steps, self.panel, self.people, self.big, self.head):

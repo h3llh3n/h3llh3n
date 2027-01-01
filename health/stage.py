@@ -301,6 +301,14 @@ class Disc(View):
         self.tool.hide_render = tool <= 0
 
 
+def skin():
+    """가장자리만 보이는 투명한 피부. 사타구니 앞쪽은 그리지 않는다."""
+    v, f = anatomy.mesh(anatomy.parts("^Skin$")[0])
+    m = v[f].mean(1)
+    front = (np.abs(m[:, 0]) < .62) & (m[:, 2] > 7.6) & (m[:, 2] < 9.25) & (m[:, 1] < .1)
+    return obj("skin", glass("skin", rgb("#7fc8ff"), .75, 2.2), v, f[~front])
+
+
 class Body(View):
     """투명한 몸 안의 뼈와 다리로 내려가는 신경. hl: 허리 강조, pain: 다리로 번진 정도"""
     LIGHT, SIZE = (0, 0, 10), 4.5
@@ -313,10 +321,7 @@ class Body(View):
                 continue
             n = p["name"]
             part(p, self.sick if n == "Intervertebral disk of fourth lumbar vertebra" else self.disc if "disk" in n else self.bone)
-        v, f = anatomy.mesh(anatomy.parts("^Skin$")[0])
-        m = v[f].mean(1)
-        front = (np.abs(m[:, 0]) < .62) & (m[:, 2] > 7.6) & (m[:, 2] < 9.25) & (m[:, 1] < .1)      # 사타구니 앞쪽은 그리지 않는다
-        obj("skin", glass("skin", rgb("#7fc8ff"), .75, 2.2), v, f[~front])
+        skin()
         self.sac, self.sci = obj("sac", self.nm), obj("sci", self.nm)
 
     def set(self, hl=0, pain=0):
@@ -594,6 +599,6 @@ class Stage:
         bpy.ops.render.render(write_still=True)
 
 
-from . import knee, neck  # noqa: E402  (위의 도구를 쓰는 부위별 무대)
+from . import knee, liver, neck  # noqa: E402  (위의 도구를 쓰는 부위별 무대)
 
-VIEWS |= knee.VIEWS | neck.VIEWS
+VIEWS |= knee.VIEWS | neck.VIEWS | liver.VIEWS
