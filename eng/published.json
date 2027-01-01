@@ -143,5 +143,9 @@
     },
     "thumbnail": "403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n        \"domain\": \"you",
     "at": "2026-12-31T12:30:56+00:00"
+  },
+  "turbinia": {
+    "status": "uploading",
+    "at": "2027-01-01T04:39:00+00:00"
   }
 }
