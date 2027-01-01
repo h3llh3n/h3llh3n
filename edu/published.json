@@ -49,7 +49,12 @@
     "at": "2026-12-31T01:00:11+00:00"
   },
   "ai-wrong": {
-    "status": "uploading",
-    "at": "2027-01-01T00:59:03+00:00"
+    "video_id": "XfMeoyy4uTU",
+    "privacy": "private",
+    "publish_at": "2027-01-01T23:00:00Z",
+    "status": "published",
+    "captions_en": "ok",
+    "thumbnail": "ok",
+    "at": "2027-01-01T00:59:21+00:00"
   }
 }
