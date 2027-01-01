@@ -16,6 +16,8 @@ def gray(a):
 def load(p):
     """알파를 곱해 둔 BGRA."""
     a = cv2.imread(p, cv2.IMREAD_UNCHANGED).astype(np.float32) / 255
+    if a.shape[2] == 3:                      # 화면을 꽉 채운 그림은 투명도 없이 저장된다
+        a = np.dstack([a, np.ones(a.shape[:2], np.float32)])
     a[..., :3] *= a[..., 3:]
     return a
 

@@ -175,3 +175,18 @@ def test_thumbnail_words_fit(name):
     for size, words in ((190, [t["top"]]), (160, t["main"])):
         for w in words:
             assert compose.font(size).measureText(w) < 1400, w
+
+
+def test_between_accepts_pictures_without_transparency(tmp_path):
+    """화면을 꽉 채운 그림은 webp 가 투명도를 빼고 저장한다."""
+    import numpy as np
+    from PIL import Image
+    from health import between
+    fs = [str(tmp_path / f"{n}.webp") for n in ("full", "part")]
+    a = np.full((60, 80, 4), (200, 90, 40, 255), np.uint8)
+    Image.fromarray(a, "RGBA").save(fs[0])
+    a[:30] = 0
+    Image.fromarray(a, "RGBA").save(fs[1])
+    for p, q in (fs, fs[::-1], fs[:1] * 2):
+        m = between.middle(p, q, .5)
+        assert m.shape == (60, 80, 4) and m[50, 40, 3] == 255
