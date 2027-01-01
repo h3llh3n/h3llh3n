@@ -1,0 +1,887 @@
+[
+  {
+    "scene_id": "S01",
+    "start": 0.0,
+    "narration": "안녕하세요! 저는 쏘쏘예요. AI에게 질문해 본 적 있나요? 무엇이든 척척 대답하죠. 그런데 가끔 엉뚱한 말을 해요! 아주 자신 있게 틀리기도 하죠. AI는 왜 가끔 틀린 말을 할까요?",
+    "visual_description": "쏘쏘가 로봇과 이야기하고 로봇이 엉뚱한 답을 한다.",
+    "motion": [
+      "wave",
+      "ask",
+      "glitch"
+    ],
+    "duration_sec": 15.6333,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R11",
+      "R13"
+    ],
+    "part": "intro",
+    "lines": [
+      {
+        "text": "안녕하세요! 저는 쏘쏘예요.",
+        "at": 0.7,
+        "dur": 2.761,
+        "voice": true,
+        "en": "Hello! I'm Soso."
+      },
+      {
+        "text": "AI에게 질문해 본 적 있나요?",
+        "at": 3.741,
+        "dur": 2.0,
+        "voice": true,
+        "en": "Have you ever asked an AI a question?"
+      },
+      {
+        "text": "무엇이든 척척 대답하죠.",
+        "at": 6.022,
+        "dur": 1.954,
+        "voice": true,
+        "en": "It answers just about anything."
+      },
+      {
+        "text": "그런데 가끔 엉뚱한 말을 해요!",
+        "at": 8.256,
+        "dur": 2.03,
+        "voice": true,
+        "en": "But sometimes it says something silly!"
+      },
+      {
+        "text": "아주 자신 있게 틀리기도 하죠.",
+        "at": 10.566,
+        "dur": 1.794,
+        "voice": true,
+        "en": "It can even be wrong with great confidence."
+      },
+      {
+        "text": "AI는 왜 가끔 틀린 말을 할까요?",
+        "at": 12.64,
+        "dur": 2.244,
+        "voice": true,
+        "en": "Why does AI sometimes get things wrong?"
+      }
+    ]
+  },
+  {
+    "scene_id": "S02",
+    "start": 15.6333,
+    "narration": "먼저 AI의 어린 시절로 가요. 처음에는 아무것도 몰랐어요. 고양이가 무엇인지도 몰랐죠. 그런데 어떻게 똑똑해졌을까요? 비밀은 바로 학습 데이터! AI가 보고 배우는 자료예요.",
+    "visual_description": "아기 로봇이 자료를 보고 배운다.",
+    "motion": [
+      "shrink",
+      "blank",
+      "load"
+    ],
+    "duration_sec": 14.8333,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R1",
+      "R2"
+    ],
+    "part": "question",
+    "lines": [
+      {
+        "text": "먼저 AI의 어린 시절로 가요.",
+        "at": 0.7,
+        "dur": 2.29,
+        "voice": true,
+        "en": "First, let's visit the AI when it was little."
+      },
+      {
+        "text": "처음에는 아무것도 몰랐어요.",
+        "at": 3.27,
+        "dur": 1.556,
+        "voice": true,
+        "en": "In the beginning, it knew nothing."
+      },
+      {
+        "text": "고양이가 무엇인지도 몰랐죠.",
+        "at": 5.106,
+        "dur": 1.701,
+        "voice": true,
+        "en": "It didn't even know what a cat was."
+      },
+      {
+        "text": "그런데 어떻게 똑똑해졌을까요?",
+        "at": 7.088,
+        "dur": 2.29,
+        "voice": true,
+        "en": "So how did it get so smart?"
+      },
+      {
+        "text": "비밀은 바로 학습 데이터!",
+        "at": 9.658,
+        "dur": 2.352,
+        "voice": true,
+        "en": "The secret is training data!"
+      },
+      {
+        "text": "AI가 보고 배우는 자료예요.",
+        "at": 12.29,
+        "dur": 1.795,
+        "voice": true,
+        "en": "That's the material an AI learns from."
+      }
+    ]
+  },
+  {
+    "scene_id": "S03",
+    "start": 30.4667,
+    "narration": "꼬마 제빵사를 떠올려 봐요. 상자에서 빵을 꺼내 맛봤어요. 그런데 모두 동그란 빵이네요! 그럼 빵은 다 동그랗다고 믿겠죠? 길쭉한 빵을 보면 깜짝 놀라요! 학습 데이터는 이 빵 상자예요.",
+    "visual_description": "꼬마 제빵사가 동그란 빵만 맛보고 바게트에 놀란다.",
+    "motion": [
+      "open",
+      "taste",
+      "surprise"
+    ],
+    "duration_sec": 15.8667,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R1",
+      "R2",
+      "R5",
+      "R6"
+    ],
+    "part": "metaphor",
+    "lines": [
+      {
+        "text": "꼬마 제빵사를 떠올려 봐요.",
+        "at": 0.7,
+        "dur": 1.676,
+        "voice": true,
+        "en": "Picture a little baker."
+      },
+      {
+        "text": "상자에서 빵을 꺼내 맛봤어요.",
+        "at": 2.656,
+        "dur": 2.09,
+        "voice": true,
+        "en": "The baker tastes the breads in a box."
+      },
+      {
+        "text": "그런데 모두 동그란 빵이네요!",
+        "at": 5.026,
+        "dur": 2.172,
+        "voice": true,
+        "en": "But every one of them is round!"
+      },
+      {
+        "text": "그럼 빵은 다 동그랗다고 믿겠죠?",
+        "at": 7.478,
+        "dur": 2.367,
+        "voice": true,
+        "en": "So the baker thinks all bread is round."
+      },
+      {
+        "text": "길쭉한 빵을 보면 깜짝 놀라요!",
+        "at": 10.125,
+        "dur": 2.554,
+        "voice": true,
+        "en": "A long loaf would be a big surprise!"
+      },
+      {
+        "text": "학습 데이터는 이 빵 상자예요.",
+        "at": 12.959,
+        "dur": 2.172,
+        "voice": true,
+        "en": "Training data is this box of bread."
+      }
+    ]
+  },
+  {
+    "scene_id": "S04",
+    "start": 46.3333,
+    "narration": "AI는 수많은 자료를 살펴봐요. 사람이 일일이 알려 주지 않아도 자료에서 스스로 규칙을 찾아요. 이것을 기계 학습이라고 해요. 그런데 자료가 치우치거나 틀리면 AI의 답도 틀릴 수 있어요!",
+    "visual_description": "자료가 로봇으로 들어가 규칙이 되고, 치우친 자료는 저울을 기울인다.",
+    "motion": [
+      "stream",
+      "sort",
+      "tilt"
+    ],
+    "duration_sec": 17.1,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "part": "explain",
+    "lines": [
+      {
+        "text": "AI는 수많은 자료를 살펴봐요.",
+        "at": 0.7,
+        "dur": 1.899,
+        "voice": true,
+        "en": "An AI looks through lots and lots of data."
+      },
+      {
+        "text": "사람이 일일이 알려 주지 않아도",
+        "at": 2.879,
+        "dur": 2.548,
+        "voice": true,
+        "en": "Even if people don't spell out every rule,"
+      },
+      {
+        "text": "자료에서 스스로 규칙을 찾아요.",
+        "at": 5.707,
+        "dur": 2.571,
+        "voice": true,
+        "en": "it finds the patterns in the data by itself."
+      },
+      {
+        "text": "이것을 기계 학습이라고 해요.",
+        "at": 8.558,
+        "dur": 1.932,
+        "voice": true,
+        "en": "This is called machine learning."
+      },
+      {
+        "text": "그런데 자료가 치우치거나 틀리면",
+        "at": 10.77,
+        "dur": 3.385,
+        "voice": true,
+        "en": "But if the data is lopsided or wrong,"
+      },
+      {
+        "text": "AI의 답도 틀릴 수 있어요!",
+        "at": 14.435,
+        "dur": 1.915,
+        "voice": true,
+        "en": "the AI's answers can be wrong too!"
+      }
+    ]
+  },
+  {
+    "scene_id": "S05",
+    "start": 63.4333,
+    "narration": "한 줄 퀴즈 나갑니다! 빨간 사과 사진만 배운 AI예요. 이번엔 초록 사과를 보여 줬어요. AI가 틀릴 수도 있을까요? 정답은, 틀릴 수 있어요! 초록 사과는 배운 적이 없거든요.",
+    "visual_description": "빨간 사과만 배운 로봇에게 초록 사과를 보여 준다.",
+    "motion": [
+      "deal",
+      "think",
+      "reveal"
+    ],
+    "duration_sec": 16.4333,
+    "concept_id": "C1",
+    "reference_ids": [
+      "R5",
+      "R6"
+    ],
+    "part": "quiz",
+    "lines": [
+      {
+        "text": "한 줄 퀴즈 나갑니다!",
+        "at": 0.7,
+        "dur": 1.253,
+        "voice": true,
+        "en": "Time for a quick quiz!"
+      },
+      {
+        "text": "빨간 사과 사진만 배운 AI예요.",
+        "at": 2.233,
+        "dur": 2.798,
+        "voice": true,
+        "en": "This AI learned only from photos of red apples."
+      },
+      {
+        "text": "이번엔 초록 사과를 보여 줬어요.",
+        "at": 5.311,
+        "dur": 2.168,
+        "voice": true,
+        "en": "Now we show it a green apple."
+      },
+      {
+        "text": "AI가 틀릴 수도 있을까요?",
+        "at": 7.759,
+        "dur": 1.647,
+        "voice": true,
+        "en": "Could the AI get it wrong?"
+      },
+      {
+        "text": "정답은, 틀릴 수 있어요!",
+        "at": 11.606,
+        "dur": 1.706,
+        "voice": true,
+        "en": "The answer is yes, it could!"
+      },
+      {
+        "text": "초록 사과는 배운 적이 없거든요.",
+        "at": 13.593,
+        "dur": 2.106,
+        "voice": true,
+        "en": "It never learned about green apples."
+      }
+    ]
+  },
+  {
+    "scene_id": "S06",
+    "start": 79.8667,
+    "narration": "이번엔 말하는 AI를 만나요. 질문하면 술술 대답하죠. 정답이 적힌 책을 읽는 걸까요? 사실은 조금 달라요! 다음에 올 말을 예측한답니다. 이런 AI가 언어 모델이에요.",
+    "visual_description": "로봇의 대답이 한 낱말씩 나온다.",
+    "motion": [
+      "chat",
+      "book",
+      "type"
+    ],
+    "duration_sec": 16.2667,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R8",
+      "R9"
+    ],
+    "part": "question",
+    "lines": [
+      {
+        "text": "이번엔 말하는 AI를 만나요.",
+        "at": 0.7,
+        "dur": 2.791,
+        "voice": true,
+        "en": "Now let's meet an AI that talks."
+      },
+      {
+        "text": "질문하면 술술 대답하죠.",
+        "at": 3.771,
+        "dur": 1.632,
+        "voice": true,
+        "en": "Ask a question, and it answers smoothly."
+      },
+      {
+        "text": "정답이 적힌 책을 읽는 걸까요?",
+        "at": 7.603,
+        "dur": 1.721,
+        "voice": true,
+        "en": "Is it reading from a book of answers?"
+      },
+      {
+        "text": "사실은 조금 달라요!",
+        "at": 9.604,
+        "dur": 1.417,
+        "voice": true,
+        "en": "Actually, it's a little different!"
+      },
+      {
+        "text": "다음에 올 말을 예측한답니다.",
+        "at": 11.301,
+        "dur": 2.068,
+        "voice": true,
+        "en": "It predicts which word comes next."
+      },
+      {
+        "text": "이런 AI가 언어 모델이에요.",
+        "at": 13.65,
+        "dur": 1.861,
+        "voice": true,
+        "en": "This kind of AI is a language model."
+      }
+    ]
+  },
+  {
+    "scene_id": "S07",
+    "start": 96.1333,
+    "narration": "넓은 개울을 건너 볼까요? 발 앞에 징검돌을 하나 놓아요. 돌을 놓고, 한 걸음! 또 하나 놓고, 또 한 걸음! 돌 하나가 낱말 하나예요. 언어 모델은 이렇게 말을 이어요.",
+    "visual_description": "개울에 낱말 징검돌을 하나씩 놓으며 건넌다.",
+    "motion": [
+      "place",
+      "step",
+      "cross"
+    ],
+    "duration_sec": 13.5667,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R8",
+      "R9",
+      "R10"
+    ],
+    "part": "metaphor",
+    "lines": [
+      {
+        "text": "넓은 개울을 건너 볼까요?",
+        "at": 0.7,
+        "dur": 1.647,
+        "voice": true,
+        "en": "Shall we cross a wide stream?"
+      },
+      {
+        "text": "발 앞에 징검돌을 하나 놓아요.",
+        "at": 2.627,
+        "dur": 1.805,
+        "voice": true,
+        "en": "Put one stepping stone in front of you."
+      },
+      {
+        "text": "돌을 놓고, 한 걸음!",
+        "at": 4.712,
+        "dur": 1.449,
+        "voice": true,
+        "en": "Place a stone, take a step!"
+      },
+      {
+        "text": "또 하나 놓고, 또 한 걸음!",
+        "at": 6.44,
+        "dur": 1.976,
+        "voice": true,
+        "en": "Place another, take another step!"
+      },
+      {
+        "text": "돌 하나가 낱말 하나예요.",
+        "at": 8.696,
+        "dur": 1.877,
+        "voice": true,
+        "en": "Each stone is one word."
+      },
+      {
+        "text": "언어 모델은 이렇게 말을 이어요.",
+        "at": 10.854,
+        "dur": 1.971,
+        "voice": true,
+        "en": "That's how a language model builds a sentence."
+      }
+    ]
+  },
+  {
+    "scene_id": "S08",
+    "start": 109.7,
+    "narration": "언어 모델은 아주 많은 글로 배워요. 그리고 다음 말을 예측하죠. 밤하늘에 별이, 다음은 뭘까요? 반짝여요는 높고, 짖어요는 낮아요. 하나를 골라 붙이고, 또 골라요. 그렇게 긴 글도 쓸 수 있답니다.",
+    "visual_description": "책으로 배운 로봇이 다음 말의 확률을 막대로 견준다.",
+    "motion": [
+      "read",
+      "bars",
+      "chain"
+    ],
+    "duration_sec": 18.8333,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R7",
+      "R8",
+      "R9",
+      "R10"
+    ],
+    "part": "explain",
+    "lines": [
+      {
+        "text": "언어 모델은 아주 많은 글로 배워요.",
+        "at": 0.7,
+        "dur": 2.552,
+        "voice": true,
+        "en": "A language model learns from huge amounts of text."
+      },
+      {
+        "text": "그리고 다음 말을 예측하죠.",
+        "at": 3.532,
+        "dur": 1.743,
+        "voice": true,
+        "en": "Then it predicts what comes next."
+      },
+      {
+        "text": "밤하늘에 별이, 다음은 뭘까요?",
+        "at": 5.555,
+        "dur": 2.696,
+        "voice": true,
+        "en": "In the night sky, the stars... what's next?"
+      },
+      {
+        "text": "반짝여요는 높고, 짖어요는 낮아요.",
+        "at": 8.531,
+        "dur": 3.687,
+        "voice": true,
+        "en": "'Twinkle' is likely. 'Bark' is not!"
+      },
+      {
+        "text": "하나를 골라 붙이고, 또 골라요.",
+        "at": 12.498,
+        "dur": 3.102,
+        "voice": true,
+        "en": "It picks one, adds it, and picks again."
+      },
+      {
+        "text": "그렇게 긴 글도 쓸 수 있답니다.",
+        "at": 15.88,
+        "dur": 2.218,
+        "voice": true,
+        "en": "That's how it can write long texts."
+      }
+    ]
+  },
+  {
+    "scene_id": "S09",
+    "start": 128.5333,
+    "narration": "퀴즈! 빈칸을 채워 볼게요. 비가 와서 무엇을 썼을까요? 1번 우산, 2번 냉장고! 언어 모델은 어느 쪽을 고를까요? 정답은, 1번 우산! 뒤에 올 확률이 더 높으니까요.",
+    "visual_description": "빈칸에 우산과 냉장고 가운데 하나를 넣는다.",
+    "motion": [
+      "blank",
+      "think",
+      "fill"
+    ],
+    "duration_sec": 16.8333,
+    "concept_id": "C2",
+    "reference_ids": [
+      "R8",
+      "R9"
+    ],
+    "part": "quiz",
+    "lines": [
+      {
+        "text": "퀴즈! 빈칸을 채워 볼게요.",
+        "at": 0.7,
+        "dur": 2.383,
+        "voice": true,
+        "en": "Quiz! Let's fill in the blank."
+      },
+      {
+        "text": "비가 와서 무엇을 썼을까요?",
+        "at": 3.363,
+        "dur": 1.655,
+        "voice": true,
+        "en": "It was raining, so I opened my... what?"
+      },
+      {
+        "text": "1번 우산, 2번 냉장고!",
+        "at": 5.298,
+        "dur": 2.438,
+        "voice": true,
+        "en": "Number 1, umbrella. Number 2, refrigerator!"
+      },
+      {
+        "text": "언어 모델은 어느 쪽을 고를까요?",
+        "at": 8.015,
+        "dur": 1.849,
+        "voice": true,
+        "en": "Which would a language model likely pick?"
+      },
+      {
+        "text": "정답은, 1번 우산!",
+        "at": 12.065,
+        "dur": 1.963,
+        "voice": true,
+        "en": "The answer is number 1, umbrella!"
+      },
+      {
+        "text": "뒤에 올 확률이 더 높으니까요.",
+        "at": 14.308,
+        "dur": 1.788,
+        "voice": true,
+        "en": "It's much more likely to come next."
+      }
+    ]
+  },
+  {
+    "scene_id": "S10",
+    "start": 145.3667,
+    "narration": "그런데 여기 함정이 있어요. 그럴듯한 말은 모두 진짜일까요? 아니에요! 틀린 말도 있어요. AI가 틀린 말을 진짜처럼 하는 일, 이것을 환각이라고 불러요. 왜 이런 일이 생길까요?",
+    "visual_description": "그럴듯한 말풍선이 벗겨지며 틀린 말이 드러난다.",
+    "motion": [
+      "trap",
+      "mask",
+      "shake"
+    ],
+    "duration_sec": 14.9333,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R11",
+      "R13"
+    ],
+    "part": "question",
+    "lines": [
+      {
+        "text": "그런데 여기 함정이 있어요.",
+        "at": 0.7,
+        "dur": 1.878,
+        "voice": true,
+        "en": "But here's a trap."
+      },
+      {
+        "text": "그럴듯한 말은 모두 진짜일까요?",
+        "at": 2.858,
+        "dur": 2.346,
+        "voice": true,
+        "en": "Is everything that sounds right really true?"
+      },
+      {
+        "text": "아니에요! 틀린 말도 있어요.",
+        "at": 5.484,
+        "dur": 1.637,
+        "voice": true,
+        "en": "No! Some of it is wrong."
+      },
+      {
+        "text": "AI가 틀린 말을 진짜처럼 하는 일,",
+        "at": 7.401,
+        "dur": 2.467,
+        "voice": true,
+        "en": "When an AI says something false as if it were true,"
+      },
+      {
+        "text": "이것을 환각이라고 불러요.",
+        "at": 10.148,
+        "dur": 2.146,
+        "voice": true,
+        "en": "we call it a hallucination."
+      },
+      {
+        "text": "왜 이런 일이 생길까요?",
+        "at": 12.574,
+        "dur": 1.61,
+        "voice": true,
+        "en": "Why does this happen?"
+      }
+    ]
+  },
+  {
+    "scene_id": "S11",
+    "start": 160.3,
+    "narration": "퍼즐을 거의 다 맞췄어요. 어? 딱 한 조각이 없네요! 색종이를 오려 쏙 메웠어요. 멀리서 보면 감쪽같죠? 하지만 진짜 조각은 아니에요. 환각은 바로 이 색종이예요!",
+    "visual_description": "빠진 퍼즐 조각 자리를 색종이로 메운다.",
+    "motion": [
+      "fit",
+      "fill",
+      "zoom"
+    ],
+    "duration_sec": 13.9,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R11",
+      "R12",
+      "R13"
+    ],
+    "part": "metaphor",
+    "lines": [
+      {
+        "text": "퍼즐을 거의 다 맞췄어요.",
+        "at": 0.7,
+        "dur": 1.418,
+        "voice": true,
+        "en": "We've almost finished a puzzle."
+      },
+      {
+        "text": "어? 딱 한 조각이 없네요!",
+        "at": 2.398,
+        "dur": 2.274,
+        "voice": true,
+        "en": "Oh? Just one piece is missing!"
+      },
+      {
+        "text": "색종이를 오려 쏙 메웠어요.",
+        "at": 4.952,
+        "dur": 1.912,
+        "voice": true,
+        "en": "So we cut colored paper to fill the gap."
+      },
+      {
+        "text": "멀리서 보면 감쪽같죠?",
+        "at": 7.144,
+        "dur": 1.804,
+        "voice": true,
+        "en": "From far away, it looks perfect, right?"
+      },
+      {
+        "text": "하지만 진짜 조각은 아니에요.",
+        "at": 9.229,
+        "dur": 1.625,
+        "voice": true,
+        "en": "But it's not the real piece."
+      },
+      {
+        "text": "환각은 바로 이 색종이예요!",
+        "at": 11.134,
+        "dur": 2.007,
+        "voice": true,
+        "en": "A hallucination is this bit of colored paper!"
+      }
+    ]
+  },
+  {
+    "scene_id": "S12",
+    "start": 174.2,
+    "narration": "잘 모르는 것을 물어보면 모른다고 말하는 대신 추측해서 답하기도 해요. 일부러 속이려는 건 아니에요. 그래서 중요한 내용은 꼭 믿을 만한 자료로 확인해요!",
+    "visual_description": "로봇이 추측으로 답하고 쏘쏘가 책으로 확인한다.",
+    "motion": [
+      "ponder",
+      "guess",
+      "check"
+    ],
+    "duration_sec": 13.9667,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R11",
+      "R12",
+      "R13",
+      "R14"
+    ],
+    "part": "explain",
+    "lines": [
+      {
+        "text": "잘 모르는 것을 물어보면",
+        "at": 0.7,
+        "dur": 1.705,
+        "voice": true,
+        "en": "When you ask about something it doesn't know,"
+      },
+      {
+        "text": "모른다고 말하는 대신",
+        "at": 2.685,
+        "dur": 1.882,
+        "voice": true,
+        "en": "instead of saying 'I don't know,'"
+      },
+      {
+        "text": "추측해서 답하기도 해요.",
+        "at": 4.847,
+        "dur": 1.559,
+        "voice": true,
+        "en": "an AI may answer with a guess."
+      },
+      {
+        "text": "일부러 속이려는 건 아니에요.",
+        "at": 6.687,
+        "dur": 1.802,
+        "voice": true,
+        "en": "It isn't trying to trick you."
+      },
+      {
+        "text": "그래서 중요한 내용은 꼭",
+        "at": 8.769,
+        "dur": 2.412,
+        "voice": true,
+        "en": "So when something is important,"
+      },
+      {
+        "text": "믿을 만한 자료로 확인해요!",
+        "at": 11.46,
+        "dur": 1.742,
+        "voice": true,
+        "en": "always check it with a source you can trust!"
+      }
+    ]
+  },
+  {
+    "scene_id": "S13",
+    "start": 188.1667,
+    "narration": "마지막 한 줄 퀴즈! 도서관 여는 시간을 물었어요. AI는 아침 7시라고 답했죠. 바로 갈까요, 확인하고 갈까요? 정답은, 확인하고 가기! 도서관 안내를 직접 보면 되죠.",
+    "visual_description": "도서관 여는 시각을 AI에게 묻고 확인한다.",
+    "motion": [
+      "clock",
+      "think",
+      "check"
+    ],
+    "duration_sec": 16.4667,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R13",
+      "R14"
+    ],
+    "part": "quiz",
+    "lines": [
+      {
+        "text": "마지막 한 줄 퀴즈!",
+        "at": 0.7,
+        "dur": 1.171,
+        "voice": true,
+        "en": "One last quiz!"
+      },
+      {
+        "text": "도서관 여는 시간을 물었어요.",
+        "at": 2.151,
+        "dur": 1.842,
+        "voice": true,
+        "en": "We asked what time the library opens."
+      },
+      {
+        "text": "AI는 아침 7시라고 답했죠.",
+        "at": 4.273,
+        "dur": 2.959,
+        "voice": true,
+        "en": "The AI said 7 in the morning."
+      },
+      {
+        "text": "바로 갈까요, 확인하고 갈까요?",
+        "at": 7.512,
+        "dur": 1.685,
+        "voice": true,
+        "en": "Should we just go, or check first?"
+      },
+      {
+        "text": "정답은, 확인하고 가기!",
+        "at": 11.397,
+        "dur": 1.923,
+        "voice": true,
+        "en": "The answer is, check first!"
+      },
+      {
+        "text": "도서관 안내를 직접 보면 되죠.",
+        "at": 13.599,
+        "dur": 2.102,
+        "voice": true,
+        "en": "Just look at the library's own notice."
+      }
+    ]
+  },
+  {
+    "scene_id": "S14",
+    "start": 204.6333,
+    "narration": "세 가지 비밀을 모아 볼까요? 학습 데이터는 맛본 빵 상자! 언어 모델은 징검돌 놓기! 환각은 퍼즐을 메운 색종이! AI의 답은 한 번 더 확인해요. 쏘쏘와 또 쉽게 배워 봐요!",
+    "visual_description": "세 비밀을 모으고 색종이가 날린다.",
+    "motion": [
+      "collect",
+      "confetti",
+      "wave"
+    ],
+    "duration_sec": 16.8667,
+    "concept_id": "C3",
+    "reference_ids": [
+      "R1",
+      "R2",
+      "R8",
+      "R9",
+      "R11",
+      "R13",
+      "R14"
+    ],
+    "part": "outro",
+    "lines": [
+      {
+        "text": "세 가지 비밀을 모아 볼까요?",
+        "at": 0.7,
+        "dur": 1.656,
+        "voice": true,
+        "en": "Shall we gather the three secrets?"
+      },
+      {
+        "text": "학습 데이터는 맛본 빵 상자!",
+        "at": 2.636,
+        "dur": 2.62,
+        "voice": true,
+        "en": "Training data: the box of bread we tasted!"
+      },
+      {
+        "text": "언어 모델은 징검돌 놓기!",
+        "at": 5.536,
+        "dur": 2.315,
+        "voice": true,
+        "en": "Language model: laying stepping stones!"
+      },
+      {
+        "text": "환각은 퍼즐을 메운 색종이!",
+        "at": 8.131,
+        "dur": 2.42,
+        "voice": true,
+        "en": "Hallucination: colored paper in the puzzle!"
+      },
+      {
+        "text": "AI의 답은 한 번 더 확인해요.",
+        "at": 10.831,
+        "dur": 2.642,
+        "voice": true,
+        "en": "Always double-check what an AI tells you."
+      },
+      {
+        "text": "쏘쏘와 또 쉽게 배워 봐요!",
+        "at": 13.753,
+        "dur": 2.36,
+        "voice": true,
+        "en": "Let's learn more the easy way with Soso!"
+      }
+    ]
+  }
+]

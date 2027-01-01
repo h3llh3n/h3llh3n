@@ -1,0 +1,565 @@
+{
+  "id": "ai-wrong",
+  "title": "AI는 왜 가끔 틀린 말을 할까?",
+  "author": "AI 가 대화에서 작성",
+  "metaphors": {
+    "학습 데이터": "꼬마 제빵사가 맛본 빵 상자",
+    "언어 모델": "개울에 징검돌을 하나씩 놓으며 건너기",
+    "환각": "빠진 퍼즐 조각 자리를 메운 색종이"
+  },
+  "examples": [
+    "빨간 사과만 배운 AI에게 초록 사과 보여 주기",
+    "비가 와서 쓴 것이 우산인지 냉장고인지 고르기",
+    "AI가 알려 준 도서관 여는 시간 확인하기"
+  ],
+  "info": {
+    "opening": "AI도 자신 있게 틀린다고요?",
+    "summary": "AI는 왜 가끔 틀린 말을 할까요? 부엉이 쏘쏘와 함께 학습 데이터, 언어 모델, 환각을 쉽게 알아봐요.",
+    "note": "실제 AI는 영상보다 훨씬 복잡하고, 검색으로 자료를 찾아 답하는 AI도 있어요. 틀리는 까닭도 여러 가지예요. AI를 쓸 때는 이름, 주소 같은 개인 정보를 넣지 말고 어른과 함께 확인하세요.",
+    "tags": [
+      "인공지능",
+      "AI",
+      "초등과학",
+      "학습데이터",
+      "언어모델",
+      "환각"
+    ]
+  },
+  "en": {
+    "title": "Why Does AI Sometimes Get Things Wrong?",
+    "opening": "AI can be wrong and still sound sure?",
+    "summary": "Why does AI sometimes get things wrong? Join Soso the owl to learn about training data, language models, and hallucinations.",
+    "note": "Real AI is far more complex than this video, and some AI tools look things up before answering. There are many reasons for mistakes. Never share personal information with an AI, and check answers with a grown-up.",
+    "names": [
+      "Training Data",
+      "Language Model",
+      "Hallucination"
+    ]
+  },
+  "thumb": [
+    "AI는 왜",
+    "가끔",
+    "틀릴까?"
+  ],
+  "segments": [
+    {
+      "scene_id": "S01",
+      "concept_id": "C3",
+      "part": "intro",
+      "claims": [
+        "C3.definition"
+      ],
+      "motion": [
+        "wave",
+        "ask",
+        "glitch"
+      ],
+      "visual_description": "쏘쏘가 로봇과 이야기하고 로봇이 엉뚱한 답을 한다.",
+      "sentences": [
+        "안녕하세요! 저는 쏘쏘예요.",
+        "AI에게 질문해 본 적 있나요?",
+        "무엇이든 척척 대답하죠.",
+        "그런데 가끔 엉뚱한 말을 해요!",
+        "아주 자신 있게 틀리기도 하죠.",
+        "AI는 왜 가끔 틀린 말을 할까요?"
+      ],
+      "en": [
+        "Hello! I'm Soso.",
+        "Have you ever asked an AI a question?",
+        "It answers just about anything.",
+        "But sometimes it says something silly!",
+        "It can even be wrong with great confidence.",
+        "Why does AI sometimes get things wrong?"
+      ],
+      "reference_ids": [
+        "R11",
+        "R13"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S02",
+      "concept_id": "C1",
+      "part": "question",
+      "claims": [
+        "C1.definition"
+      ],
+      "motion": [
+        "shrink",
+        "blank",
+        "load"
+      ],
+      "visual_description": "아기 로봇이 자료를 보고 배운다.",
+      "sentences": [
+        "먼저 AI의 어린 시절로 가요.",
+        "처음에는 아무것도 몰랐어요.",
+        "고양이가 무엇인지도 몰랐죠.",
+        "그런데 어떻게 똑똑해졌을까요?",
+        "비밀은 바로 학습 데이터!",
+        "AI가 보고 배우는 자료예요."
+      ],
+      "en": [
+        "First, let's visit the AI when it was little.",
+        "In the beginning, it knew nothing.",
+        "It didn't even know what a cat was.",
+        "So how did it get so smart?",
+        "The secret is training data!",
+        "That's the material an AI learns from."
+      ],
+      "reference_ids": [
+        "R1",
+        "R2"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S03",
+      "concept_id": "C1",
+      "part": "metaphor",
+      "claims": [
+        "C1.definition",
+        "C1.F2"
+      ],
+      "motion": [
+        "open",
+        "taste",
+        "surprise"
+      ],
+      "visual_description": "꼬마 제빵사가 동그란 빵만 맛보고 바게트에 놀란다.",
+      "sentences": [
+        "꼬마 제빵사를 떠올려 봐요.",
+        "상자에서 빵을 꺼내 맛봤어요.",
+        "그런데 모두 동그란 빵이네요!",
+        "그럼 빵은 다 동그랗다고 믿겠죠?",
+        "길쭉한 빵을 보면 깜짝 놀라요!",
+        "학습 데이터는 이 빵 상자예요."
+      ],
+      "en": [
+        "Picture a little baker.",
+        "The baker tastes the breads in a box.",
+        "But every one of them is round!",
+        "So the baker thinks all bread is round.",
+        "A long loaf would be a big surprise!",
+        "Training data is this box of bread."
+      ],
+      "reference_ids": [
+        "R1",
+        "R2",
+        "R5",
+        "R6"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S04",
+      "concept_id": "C1",
+      "part": "explain",
+      "claims": [
+        "C1.definition",
+        "C1.F1",
+        "C1.F2"
+      ],
+      "motion": [
+        "stream",
+        "sort",
+        "tilt"
+      ],
+      "visual_description": "자료가 로봇으로 들어가 규칙이 되고, 치우친 자료는 저울을 기울인다.",
+      "sentences": [
+        "AI는 수많은 자료를 살펴봐요.",
+        "사람이 일일이 알려 주지 않아도",
+        "자료에서 스스로 규칙을 찾아요.",
+        "이것을 기계 학습이라고 해요.",
+        "그런데 자료가 치우치거나 틀리면",
+        "AI의 답도 틀릴 수 있어요!"
+      ],
+      "en": [
+        "An AI looks through lots and lots of data.",
+        "Even if people don't spell out every rule,",
+        "it finds the patterns in the data by itself.",
+        "This is called machine learning.",
+        "But if the data is lopsided or wrong,",
+        "the AI's answers can be wrong too!"
+      ],
+      "reference_ids": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S05",
+      "concept_id": "C1",
+      "part": "quiz",
+      "claims": [
+        "C1.F2"
+      ],
+      "motion": [
+        "deal",
+        "think",
+        "reveal"
+      ],
+      "visual_description": "빨간 사과만 배운 로봇에게 초록 사과를 보여 준다.",
+      "sentences": [
+        "한 줄 퀴즈 나갑니다!",
+        "빨간 사과 사진만 배운 AI예요.",
+        "이번엔 초록 사과를 보여 줬어요.",
+        "AI가 틀릴 수도 있을까요?",
+        "정답은, 틀릴 수 있어요!",
+        "초록 사과는 배운 적이 없거든요."
+      ],
+      "en": [
+        "Time for a quick quiz!",
+        "This AI learned only from photos of red apples.",
+        "Now we show it a green apple.",
+        "Could the AI get it wrong?",
+        "The answer is yes, it could!",
+        "It never learned about green apples."
+      ],
+      "reference_ids": [
+        "R5",
+        "R6"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S06",
+      "concept_id": "C2",
+      "part": "question",
+      "claims": [
+        "C2.definition"
+      ],
+      "motion": [
+        "chat",
+        "book",
+        "type"
+      ],
+      "visual_description": "로봇의 대답이 한 낱말씩 나온다.",
+      "sentences": [
+        "이번엔 말하는 AI를 만나요.",
+        "질문하면 술술 대답하죠.",
+        "정답이 적힌 책을 읽는 걸까요?",
+        "사실은 조금 달라요!",
+        "다음에 올 말을 예측한답니다.",
+        "이런 AI가 언어 모델이에요."
+      ],
+      "en": [
+        "Now let's meet an AI that talks.",
+        "Ask a question, and it answers smoothly.",
+        "Is it reading from a book of answers?",
+        "Actually, it's a little different!",
+        "It predicts which word comes next.",
+        "This kind of AI is a language model."
+      ],
+      "reference_ids": [
+        "R8",
+        "R9"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S07",
+      "concept_id": "C2",
+      "part": "metaphor",
+      "claims": [
+        "C2.definition",
+        "C2.F2"
+      ],
+      "motion": [
+        "place",
+        "step",
+        "cross"
+      ],
+      "visual_description": "개울에 낱말 징검돌을 하나씩 놓으며 건넌다.",
+      "sentences": [
+        "넓은 개울을 건너 볼까요?",
+        "발 앞에 징검돌을 하나 놓아요.",
+        "돌을 놓고, 한 걸음!",
+        "또 하나 놓고, 또 한 걸음!",
+        "돌 하나가 낱말 하나예요.",
+        "언어 모델은 이렇게 말을 이어요."
+      ],
+      "en": [
+        "Shall we cross a wide stream?",
+        "Put one stepping stone in front of you.",
+        "Place a stone, take a step!",
+        "Place another, take another step!",
+        "Each stone is one word.",
+        "That's how a language model builds a sentence."
+      ],
+      "reference_ids": [
+        "R8",
+        "R9",
+        "R10"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S08",
+      "concept_id": "C2",
+      "part": "explain",
+      "claims": [
+        "C2.definition",
+        "C2.F1",
+        "C2.F2"
+      ],
+      "motion": [
+        "read",
+        "bars",
+        "chain"
+      ],
+      "visual_description": "책으로 배운 로봇이 다음 말의 확률을 막대로 견준다.",
+      "sentences": [
+        "언어 모델은 아주 많은 글로 배워요.",
+        "그리고 다음 말을 예측하죠.",
+        "밤하늘에 별이, 다음은 뭘까요?",
+        "반짝여요는 높고, 짖어요는 낮아요.",
+        "하나를 골라 붙이고, 또 골라요.",
+        "그렇게 긴 글도 쓸 수 있답니다."
+      ],
+      "en": [
+        "A language model learns from huge amounts of text.",
+        "Then it predicts what comes next.",
+        "In the night sky, the stars... what's next?",
+        "'Twinkle' is likely. 'Bark' is not!",
+        "It picks one, adds it, and picks again.",
+        "That's how it can write long texts."
+      ],
+      "reference_ids": [
+        "R7",
+        "R8",
+        "R9",
+        "R10"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S09",
+      "concept_id": "C2",
+      "part": "quiz",
+      "claims": [
+        "C2.definition"
+      ],
+      "motion": [
+        "blank",
+        "think",
+        "fill"
+      ],
+      "visual_description": "빈칸에 우산과 냉장고 가운데 하나를 넣는다.",
+      "sentences": [
+        "퀴즈! 빈칸을 채워 볼게요.",
+        "비가 와서 무엇을 썼을까요?",
+        "1번 우산, 2번 냉장고!",
+        "언어 모델은 어느 쪽을 고를까요?",
+        "정답은, 1번 우산!",
+        "뒤에 올 확률이 더 높으니까요."
+      ],
+      "en": [
+        "Quiz! Let's fill in the blank.",
+        "It was raining, so I opened my... what?",
+        "Number 1, umbrella. Number 2, refrigerator!",
+        "Which would a language model likely pick?",
+        "The answer is number 1, umbrella!",
+        "It's much more likely to come next."
+      ],
+      "reference_ids": [
+        "R8",
+        "R9"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S10",
+      "concept_id": "C3",
+      "part": "question",
+      "claims": [
+        "C3.definition"
+      ],
+      "motion": [
+        "trap",
+        "mask",
+        "shake"
+      ],
+      "visual_description": "그럴듯한 말풍선이 벗겨지며 틀린 말이 드러난다.",
+      "sentences": [
+        "그런데 여기 함정이 있어요.",
+        "그럴듯한 말은 모두 진짜일까요?",
+        "아니에요! 틀린 말도 있어요.",
+        "AI가 틀린 말을 진짜처럼 하는 일,",
+        "이것을 환각이라고 불러요.",
+        "왜 이런 일이 생길까요?"
+      ],
+      "en": [
+        "But here's a trap.",
+        "Is everything that sounds right really true?",
+        "No! Some of it is wrong.",
+        "When an AI says something false as if it were true,",
+        "we call it a hallucination.",
+        "Why does this happen?"
+      ],
+      "reference_ids": [
+        "R11",
+        "R13"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S11",
+      "concept_id": "C3",
+      "part": "metaphor",
+      "claims": [
+        "C3.definition",
+        "C3.F1"
+      ],
+      "motion": [
+        "fit",
+        "fill",
+        "zoom"
+      ],
+      "visual_description": "빠진 퍼즐 조각 자리를 색종이로 메운다.",
+      "sentences": [
+        "퍼즐을 거의 다 맞췄어요.",
+        "어? 딱 한 조각이 없네요!",
+        "색종이를 오려 쏙 메웠어요.",
+        "멀리서 보면 감쪽같죠?",
+        "하지만 진짜 조각은 아니에요.",
+        "환각은 바로 이 색종이예요!"
+      ],
+      "en": [
+        "We've almost finished a puzzle.",
+        "Oh? Just one piece is missing!",
+        "So we cut colored paper to fill the gap.",
+        "From far away, it looks perfect, right?",
+        "But it's not the real piece.",
+        "A hallucination is this bit of colored paper!"
+      ],
+      "reference_ids": [
+        "R11",
+        "R12",
+        "R13"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S12",
+      "concept_id": "C3",
+      "part": "explain",
+      "claims": [
+        "C3.F1",
+        "C3.F2"
+      ],
+      "motion": [
+        "ponder",
+        "guess",
+        "check"
+      ],
+      "visual_description": "로봇이 추측으로 답하고 쏘쏘가 책으로 확인한다.",
+      "sentences": [
+        "잘 모르는 것을 물어보면",
+        "모른다고 말하는 대신",
+        "추측해서 답하기도 해요.",
+        "일부러 속이려는 건 아니에요.",
+        "그래서 중요한 내용은 꼭",
+        "믿을 만한 자료로 확인해요!"
+      ],
+      "en": [
+        "When you ask about something it doesn't know,",
+        "instead of saying 'I don't know,'",
+        "an AI may answer with a guess.",
+        "It isn't trying to trick you.",
+        "So when something is important,",
+        "always check it with a source you can trust!"
+      ],
+      "reference_ids": [
+        "R11",
+        "R12",
+        "R13",
+        "R14"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S13",
+      "concept_id": "C3",
+      "part": "quiz",
+      "claims": [
+        "C3.F2"
+      ],
+      "motion": [
+        "clock",
+        "think",
+        "check"
+      ],
+      "visual_description": "도서관 여는 시각을 AI에게 묻고 확인한다.",
+      "sentences": [
+        "마지막 한 줄 퀴즈!",
+        "도서관 여는 시간을 물었어요.",
+        "AI는 아침 7시라고 답했죠.",
+        "바로 갈까요, 확인하고 갈까요?",
+        "정답은, 확인하고 가기!",
+        "도서관 안내를 직접 보면 되죠."
+      ],
+      "en": [
+        "One last quiz!",
+        "We asked what time the library opens.",
+        "The AI said 7 in the morning.",
+        "Should we just go, or check first?",
+        "The answer is, check first!",
+        "Just look at the library's own notice."
+      ],
+      "reference_ids": [
+        "R13",
+        "R14"
+      ],
+      "review": []
+    },
+    {
+      "scene_id": "S14",
+      "concept_id": "C3",
+      "part": "outro",
+      "claims": [
+        "C1.definition",
+        "C2.definition",
+        "C3.definition",
+        "C3.F2"
+      ],
+      "motion": [
+        "collect",
+        "confetti",
+        "wave"
+      ],
+      "visual_description": "세 비밀을 모으고 색종이가 날린다.",
+      "sentences": [
+        "세 가지 비밀을 모아 볼까요?",
+        "학습 데이터는 맛본 빵 상자!",
+        "언어 모델은 징검돌 놓기!",
+        "환각은 퍼즐을 메운 색종이!",
+        "AI의 답은 한 번 더 확인해요.",
+        "쏘쏘와 또 쉽게 배워 봐요!"
+      ],
+      "en": [
+        "Shall we gather the three secrets?",
+        "Training data: the box of bread we tasted!",
+        "Language model: laying stepping stones!",
+        "Hallucination: colored paper in the puzzle!",
+        "Always double-check what an AI tells you.",
+        "Let's learn more the easy way with Soso!"
+      ],
+      "reference_ids": [
+        "R1",
+        "R2",
+        "R8",
+        "R9",
+        "R11",
+        "R13",
+        "R14"
+      ],
+      "review": []
+    }
+  ],
+  "prompt_version": "edu-script-1"
+}

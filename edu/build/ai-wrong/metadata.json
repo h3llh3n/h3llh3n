@@ -1,0 +1,33 @@
+{
+  "snippet": {
+    "title": "AI는 왜 가끔 틀린 말을 할까? | 학습 데이터, 언어 모델, 환각",
+    "description": "AI는 왜 가끔 틀린 말을 할까요? 부엉이 쏘쏘와 함께 학습 데이터, 언어 모델, 환각을 쉽게 알아봐요.\n초등 고학년(만 10~12세)을 위한 영상이에요.\n\n0:00 AI도 자신 있게 틀린다고요?\n0:15 학습 데이터\n1:19 언어 모델\n2:25 환각\n3:24 정리\n\n참고자료 (사실 확인용)\n- Appen, 고품질 학습데이터가 AI 모델의 성공을 만듭니다\n  https://kr.appen.com/blog/training-data/\n- 그로운베터, AI의 핵심 학습 데이터\n  https://www.grownbetter.com/article/244\n- 소프트웨어야 놀자, 학습하는 인공지능\n  https://www.playsw.or.kr/artificial/textbook/detail/22\n- 나무위키, 기계학습\n  https://namu.wiki/w/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5\n- IBM, What Is AI Bias?\n  https://www.ibm.com/think/topics/ai-bias\n- arXiv 2304.07683, Fairness and Bias in Artificial Intelligence\n  https://arxiv.org/pdf/2304.07683\n- Stanford HAI, What is a Large Language Model?\n  https://hai.stanford.edu/ai-definitions/what-is-a-llm\n- ratsgo's NLPBOOK, 언어 모델\n  https://ratsgo.github.io/nlpbook/docs/language_model/semantics/\n- TILNOTE, 언어 모델은 어떻게 글을 쓰는가\n  https://tilnote.io/en/pages/69f3fc9e36eba86170b6c8b5\n- 자연어처리 1강 정리, 다음 토큰 예측\n  https://blog.adletcloud.org/blog/nlp-intro-language-models\n- arXiv 2509.04664, Why Language Models Hallucinate\n  https://arxiv.org/pdf/2509.04664\n- Science, AI hallucinates because it's trained to fake answers\n  https://www.science.org/content/article/ai-hallucinates-because-it-s-trained-fake-answers-it-doesn-t-know\n- 디지털마케터, 할루시네이션 뜻과 어원\n  https://www.digitalmarketer.co.kr/class/claude-fundamentals/what-is-hallucination\n- ordinarylab, AI 할루시네이션이란?\n  https://ordinarylab.kr/ai-hallucination-causes-examples-fact-check/\n\n실제 AI는 영상보다 훨씬 복잡하고, 검색으로 자료를 찾아 답하는 AI도 있어요. 틀리는 까닭도 여러 가지예요. AI를 쓸 때는 이름, 주소 같은 개인 정보를 넣지 말고 어른과 함께 확인하세요.\n내레이션은 AI 음성이고, 대본은 AI 의 도움을 받아 썼어요. 그림과 음악은 직접 만들었어요. 글꼴: Jua (SIL OFL)\n\n#인공지능 #AI #초등과학",
+    "tags": [
+      "인공지능",
+      "AI",
+      "초등과학",
+      "학습데이터",
+      "언어모델",
+      "환각",
+      "쏘이지",
+      "It's So Easy",
+      "교육 애니메이션",
+      "초등 교육"
+    ],
+    "categoryId": "27",
+    "defaultLanguage": "ko",
+    "defaultAudioLanguage": "ko"
+  },
+  "status": {
+    "privacyStatus": "private",
+    "selfDeclaredMadeForKids": true,
+    "containsSyntheticMedia": false,
+    "publishAt": "2027-01-01T23:00:00Z"
+  },
+  "localizations": {
+    "en": {
+      "title": "Why Does AI Sometimes Get Things Wrong? | Training Data, Language Model, Hallucination",
+      "description": "Why does AI sometimes get things wrong? Join Soso the owl to learn about training data, language models, and hallucinations.\nMade for curious kids, ages 10 to 12. Korean narration with English subtitles.\n\n0:00 AI can be wrong and still sound sure?\n0:15 Training Data\n1:19 Language Model\n2:25 Hallucination\n3:24 Wrap-up\n\nReferences (for fact-checking)\n- Appen, 고품질 학습데이터가 AI 모델의 성공을 만듭니다\n  https://kr.appen.com/blog/training-data/\n- 그로운베터, AI의 핵심 학습 데이터\n  https://www.grownbetter.com/article/244\n- 소프트웨어야 놀자, 학습하는 인공지능\n  https://www.playsw.or.kr/artificial/textbook/detail/22\n- 나무위키, 기계학습\n  https://namu.wiki/w/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5\n- IBM, What Is AI Bias?\n  https://www.ibm.com/think/topics/ai-bias\n- arXiv 2304.07683, Fairness and Bias in Artificial Intelligence\n  https://arxiv.org/pdf/2304.07683\n- Stanford HAI, What is a Large Language Model?\n  https://hai.stanford.edu/ai-definitions/what-is-a-llm\n- ratsgo's NLPBOOK, 언어 모델\n  https://ratsgo.github.io/nlpbook/docs/language_model/semantics/\n- TILNOTE, 언어 모델은 어떻게 글을 쓰는가\n  https://tilnote.io/en/pages/69f3fc9e36eba86170b6c8b5\n- 자연어처리 1강 정리, 다음 토큰 예측\n  https://blog.adletcloud.org/blog/nlp-intro-language-models\n- arXiv 2509.04664, Why Language Models Hallucinate\n  https://arxiv.org/pdf/2509.04664\n- Science, AI hallucinates because it's trained to fake answers\n  https://www.science.org/content/article/ai-hallucinates-because-it-s-trained-fake-answers-it-doesn-t-know\n- 디지털마케터, 할루시네이션 뜻과 어원\n  https://www.digitalmarketer.co.kr/class/claude-fundamentals/what-is-hallucination\n- ordinarylab, AI 할루시네이션이란?\n  https://ordinarylab.kr/ai-hallucination-causes-examples-fact-check/\n\nReal AI is far more complex than this video, and some AI tools look things up before answering. There are many reasons for mistakes. Never share personal information with an AI, and check answers with a grown-up.\nThe narration is AI-generated, and the script was written with AI assistance. Animation and music are original. Font: Jua (SIL OFL)\n\n#LearnForKids #KidsEducation #ItsSoEasy"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "checked": false,
+  "overlap": null,
+  "hits": [],
+  "same_examples": [],
+  "limit": 0.05,
+  "human_approved": false,
+  "standing_instruction": true,
+  "subject_sha256": "0e3a1595866f0b54715a179dc935309a665b716e5bd6859f661fbef4501f83a7",
+  "ok": true,
+  "at": "2027-01-01T00:54:25+00:00"
+}

@@ -1,0 +1,250 @@
+{
+  "at": "2027-01-01T00:54:25+00:00",
+  "video": "ai-wrong",
+  "input_sha256": {
+    "concepts.json": "eaaeb81eed50fabd3cb92a26618f640ac19b9e0d6e679e599b17c8e125dbe501",
+    "references.json": "5c5970b2869559fa13fc11e84d2a4512a084a90a55e3129306222ee66b8aff29"
+  },
+  "script": {
+    "author": "AI 가 대화에서 작성",
+    "prompt_version": "edu-script-1",
+    "model": "Claude (대화형 세션에서 작성, API 호출 없음)",
+    "concepts": "운영자의 요청으로 AI 가 초안을 쓰고 운영자가 확정함"
+  },
+  "voice": {
+    "voice": "운영자 본인 음색 (바탕 ko-KR-Chirp3-HD-Charon)",
+    "ai_voice": true,
+    "sentences": 84,
+    "max_diff_sec": 0.05
+  },
+  "renderer": "Manim Community 0.22.1",
+  "references": [
+    {
+      "title": "Appen, 고품질 학습데이터가 AI 모델의 성공을 만듭니다",
+      "url": "https://kr.appen.com/blog/training-data/",
+      "license": "저작권 있음(이용 조건 추가 확인 필요). 사실 확인에만 쓰고 문장, 그림, 예시는 쓰지 않음",
+      "used_for": [
+        "C1.definition"
+      ]
+    },
+    {
+      "title": "그로운베터, AI의 핵심 학습 데이터",
+      "url": "https://www.grownbetter.com/article/244",
+      "license": "저작권 있음(이용 조건 추가 확인 필요). 사실 확인에만 쓰고 문장, 그림, 예시는 쓰지 않음",
+      "used_for": [
+        "C1.definition"
+      ]
+    },
+    {
+      "title": "소프트웨어야 놀자, 학습하는 인공지능",
+      "url": "https://www.playsw.or.kr/artificial/textbook/detail/22",
+      "license": "저작권 있음(이용 조건 추가 확인 필요). 사실 확인에만 쓰고 문장, 그림, 예시는 쓰지 않음",
+      "used_for": [
+        "C1.F1"
+      ]
+    },
+    {
+      "title": "나무위키, 기계학습",
+      "url": "https://namu.wiki/w/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5",
+      "license": "저작권 있음(이용 조건 추가 확인 필요). 사실 확인에만 쓰고 문장, 그림, 예시는 쓰지 않음",
+      "used_for": [
+        "C1.F1"
+      ]
+    },
+    {
+      "title": "IBM, What Is AI Bias?",
+      "url": "https://www.ibm.com/think/topics/ai-bias",
+      "license": "저작권 있음(이용 조건 추가 확인 필요). 사실 확인에만 쓰고 문장, 그림, 예시는 쓰지 않음",
+      "used_for": [
+        "C1.F2"
+      ]
+    },
+    {
+      "title": "arXiv 2304.07683, Fairness and Bias in Artificial Intelligence",
+      "url": "https://arxiv.org/pdf/2304.07683",
+      "license": "저작권 있음(이용 조건 추가 확인 필요). 사실 확인에만 쓰고 문장, 그림, 예시는 쓰지 않음",
+      "used_for": [
+        "C1.F2"
+      ]
+    },
+    {
+      "title": "Stanford HAI, What is a Large Language Model?",
+      "url": "https://hai.stanford.edu/ai-definitions/what-is-a-llm",
+      "license": "저작권 있음(이용 조건 추가 확인 필요). 사실 확인에만 쓰고 문장, 그림, 예시는 쓰지 않음",
+      "used_for": [
+        "C2.F1"
+      ]
+    },
+    {
+      "title": "ratsgo's NLPBOOK, 언어 모델",
+      "url": "https://ratsgo.github.io/nlpbook/docs/language_model/semantics/",
+      "license": "저작권 있음(이용 조건 추가 확인 필요). 사실 확인에만 쓰고 문장, 그림, 예시는 쓰지 않음",
+      "used_for": [
+        "C2.definition"
+      ]
+    },
+    {
+      "title": "TILNOTE, 언어 모델은 어떻게 글을 쓰는가",
+      "url": "https://tilnote.io/en/pages/69f3fc9e36eba86170b6c8b5",
+      "license": "저작권 있음(이용 조건 추가 확인 필요). 사실 확인에만 쓰고 문장, 그림, 예시는 쓰지 않음",
+      "used_for": [
+        "C2.definition",
+        "C2.F2"
+      ]
+    },
+    {
+      "title": "자연어처리 1강 정리, 다음 토큰 예측",
+      "url": "https://blog.adletcloud.org/blog/nlp-intro-language-models",
+      "license": "저작권 있음(이용 조건 추가 확인 필요). 사실 확인에만 쓰고 문장, 그림, 예시는 쓰지 않음",
+      "used_for": [
+        "C2.F1",
+        "C2.F2"
+      ]
+    },
+    {
+      "title": "arXiv 2509.04664, Why Language Models Hallucinate",
+      "url": "https://arxiv.org/pdf/2509.04664",
+      "license": "저작권 있음(이용 조건 추가 확인 필요). 사실 확인에만 쓰고 문장, 그림, 예시는 쓰지 않음",
+      "used_for": [
+        "C3.definition",
+        "C3.F1"
+      ]
+    },
+    {
+      "title": "Science, AI hallucinates because it's trained to fake answers",
+      "url": "https://www.science.org/content/article/ai-hallucinates-because-it-s-trained-fake-answers-it-doesn-t-know",
+      "license": "저작권 있음(이용 조건 추가 확인 필요). 사실 확인에만 쓰고 문장, 그림, 예시는 쓰지 않음",
+      "used_for": [
+        "C3.F1"
+      ]
+    },
+    {
+      "title": "디지털마케터, 할루시네이션 뜻과 어원",
+      "url": "https://www.digitalmarketer.co.kr/class/claude-fundamentals/what-is-hallucination",
+      "license": "저작권 있음(이용 조건 추가 확인 필요). 사실 확인에만 쓰고 문장, 그림, 예시는 쓰지 않음",
+      "used_for": [
+        "C3.definition",
+        "C3.F2"
+      ]
+    },
+    {
+      "title": "ordinarylab, AI 할루시네이션이란?",
+      "url": "https://ordinarylab.kr/ai-hallucination-causes-examples-fact-check/",
+      "license": "저작권 있음(이용 조건 추가 확인 필요). 사실 확인에만 쓰고 문장, 그림, 예시는 쓰지 않음",
+      "used_for": [
+        "C3.F2"
+      ]
+    }
+  ],
+  "reference_check": "검색 결과 발췌로 확인. 원문 페이지는 직접 열지 못함",
+  "claims": {
+    "C1.definition": {
+      "text": "학습 데이터는 인공지능을 가르칠 때 쓰는 자료이다.",
+      "reference_ids": [
+        "R1",
+        "R2"
+      ],
+      "status": "확인"
+    },
+    "C1.F1": {
+      "text": "기계 학습은 인공지능이 데이터에서 규칙을 스스로 찾아내는 방법이다.",
+      "reference_ids": [
+        "R3",
+        "R4"
+      ],
+      "status": "확인"
+    },
+    "C1.F2": {
+      "text": "학습 데이터가 치우치거나 부족하거나 틀리면 결과도 치우치거나 틀릴 수 있다.",
+      "reference_ids": [
+        "R5",
+        "R6"
+      ],
+      "status": "확인"
+    },
+    "C2.definition": {
+      "text": "언어 모델은 앞에 나온 말을 보고 다음에 올 말의 확률을 예측하는 모델이다.",
+      "reference_ids": [
+        "R8",
+        "R9"
+      ],
+      "status": "확인"
+    },
+    "C2.F1": {
+      "text": "거대 언어 모델은 아주 많은 글로 학습한다.",
+      "reference_ids": [
+        "R10",
+        "R7"
+      ],
+      "status": "확인"
+    },
+    "C2.F2": {
+      "text": "다음 말을 고르고 붙이는 일을 되풀이해 긴 글을 만든다.",
+      "reference_ids": [
+        "R10",
+        "R9"
+      ],
+      "status": "확인"
+    },
+    "C3.definition": {
+      "text": "환각은 인공지능이 사실과 다르거나 근거 없는 내용을 그럴듯하게 말하는 현상이다.",
+      "reference_ids": [
+        "R11",
+        "R13"
+      ],
+      "status": "확인"
+    },
+    "C3.F1": {
+      "text": "언어 모델은 모를 때 모른다고 하는 대신 추측해서 답하기도 한다.",
+      "reference_ids": [
+        "R11",
+        "R12"
+      ],
+      "status": "확인"
+    },
+    "C3.F2": {
+      "text": "중요한 내용은 공식 자료처럼 믿을 만한 자료와 견주어 확인하는 것이 좋다.",
+      "reference_ids": [
+        "R13",
+        "R14"
+      ],
+      "status": "확인"
+    }
+  },
+  "assets_log": [
+    {
+      "asset": "캐릭터, 배경, 소품, 전환 (edu/pipeline/props.py, stage.py)",
+      "source": "이 프로젝트에서 코드로 직접 그림",
+      "license": "자체 제작"
+    },
+    {
+      "asset": "배경음악, 효과음 (edu/pipeline/bgm.py, compose.py)",
+      "source": "코드로 직접 합성",
+      "license": "자체 제작"
+    },
+    {
+      "asset": "글꼴 Jua (edu/assets/Jua.ttf)",
+      "source": "https://www.npmjs.com/package/@fontsource/jua (한글과 영문 파일을 하나로 합침)",
+      "license": "SIL Open Font License 1.1 (상업 이용 허용, Jua-OFL.txt)"
+    },
+    {
+      "asset": "내레이션 (운영자 본인 음색 (바탕 ko-KR-Chirp3-HD-Charon))",
+      "source": "Google Cloud Text-to-Speech 로 자체 대본을 읽음, OpenVoice V2 로 운영자 본인 음색을 입힘",
+      "license": "Google Cloud 서비스 약관에 따름, OpenVoice V2 는 MIT"
+    }
+  ],
+  "similarity": {
+    "checked": false,
+    "overlap": null,
+    "hits": [],
+    "same_examples": [],
+    "limit": 0.05,
+    "human_approved": false,
+    "standing_instruction": true,
+    "subject_sha256": "0e3a1595866f0b54715a179dc935309a665b716e5bd6859f661fbef4501f83a7",
+    "ok": true,
+    "at": "2027-01-01T00:54:25+00:00"
+  },
+  "original_material_used": false,
+  "final_sha256": "c0e08a1ff7849b3c6ce2507f9887f7f3a25242705849d9e307cfd6c48a41a1eb"
+}

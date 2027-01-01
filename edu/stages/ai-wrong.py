@@ -204,7 +204,7 @@ class Video(Stage):
         x = self.mobjects[-1]
         self.at(2, FadeOut(h, x), LaggedStart(*[m.animate(rate_func=rf.ease_in_sine).move_to([-.1, .5, 0]).scale(.15) for m in ps], lag_ratio=.12), t=1.2)
         self.remove(*ps)
-        rule = VGroup(card("뾰족한 귀 + 수염", WHITE, 36), card("= 고양이", YELLOW, 40)).arrange(D, buff=.2).move_to([4.4, 1.0, 0])
+        rule = VGroup(card("뾰족한 귀 + 수염", WHITE, 36), card("= 고양이", YELLOW, 40)).arrange(D, buff=.2).move_to([4.4, .75, 0])
         self.play(r.lamp.animate.set_fill(YELLOW), FadeIn(rule, shift=R_), run_time=.5)
         self.at(3, self.pop(card("기계 학습", VIO, 60, WHITE).move_to([4.4, 2.7, 0])), t=.7)
         few = VGroup(*[photo(apple(), 1.15, 1.15).move_to([-5.9 + i * 1.3, 2.4, 0]) for i in range(3)], photo(cat(), 1.15, 1.15).move_to([-4.6, 1.1, 0]))
@@ -212,8 +212,8 @@ class Video(Stage):
         self.at(4, FadeIn(few, shift=D), t=.7)
         self.play(FadeIn(odd, scale=.4), run_time=.3)
         m = Arc(.3, PI * .15, PI * .7, color=YELLOW, stroke_width=7).move_to(r.mouth)
-        self.at(5, FadeOut(r.mouth), FadeIn(m), rule.animate.set_opacity(.25), t=.4)
-        self.play(FadeIn(cross(.8).move_to([4.4, .95, 0]), scale=.4), run_time=.4)
+        self.at(5, FadeOut(r.mouth), FadeIn(m), t=.4)
+        self.play(FadeIn(cross(.8).move_to([4.4, .75, 0]), scale=.4), run_time=.4)
 
     def s05(self):
         self.lab("#EDE4FA", "#A998DE", "#C6BAEC")
@@ -221,15 +221,15 @@ class Video(Stage):
         self.quiz()
         r = robot(3.3).move_to([.4, -1.1, 0])
         self.add(r)
-        ps = VGroup(*[photo(apple(), 1.25, 1.25).move_to([-1.6 + i * 1.35, 1.6, 0]) for i in range(4)])
+        ps = VGroup(*[photo(apple(), 1.25, 1.25).move_to([-2.9 + i * 1.35, 1.6, 0]) for i in range(4)])
         self.at(1, self.pop(*ps), t=1.1)
         g = photo(apple("#7BBF3A"), 2.2, 2.2, "#FFF3D1").move_to([4.9, -.6, 0])
-        self.at(2, FadeIn(g, shift=3 * L), ps.animate.set_opacity(.45), t=.8)
-        b = bubble("공인가요?", WHITE, 42, side=-1).move_to([2.9, 1.1, 0])
+        self.at(2, FadeIn(g, shift=3 * L), t=.8)
+        b = bubble("공인가요?", WHITE, 34, side=-1).move_to([2.9, 1.1, 0])
         self.at(3, r.animate(rate_func=there_and_back).rotate(.12), t=.7)
         self.think(3, [5.0, 1.75, 0])
-        self.at(4, self.pop(card("틀릴 수 있어요!", RED, 54, WHITE).move_to([4.5, 2.1, 0])), self.hop(o, .6), t=.8)
-        self.play(FadeIn(b.move_to([2.5, .9, 0]), scale=.5), run_time=.4)
+        self.at(4, self.pop(card("틀릴 수 있어요!", RED, 50, WHITE).move_to([4.5, 2.0, 0])), self.hop(o, .6), t=.8)
+        self.play(FadeIn(b.move_to([2.8, .4, 0]), scale=.5), run_time=.4)
         self.at(5, Indicate(g, 1.15, color=None), t=1.0)
 
     def s06(self):
@@ -263,20 +263,20 @@ class Video(Stage):
         self.at(0, r.animate(rate_func=there_and_back).shift(.3 * U), t=.8)
         names = ("오늘은", "날씨가", "참", "좋아요")
         X = [-3.5, -1.1, 1.3, 3.7]
-        st = [stone(s, 1.9).move_to([x, -1.0 - .25 * (i % 2), 0]) for i, (s, x) in enumerate(zip(names, X))]
+        st = [VGroup(stone('', 1.9), card(s, CREAM, 38, pad=.2).move_to([0, -.95, 0])).move_to([x, -1.3 - .25 * (i % 2), 0]) for i, (s, x) in enumerate(zip(names, X))]
 
         def drop(i):
             st[i].shift(4 * U)
             return st[i].animate(rate_func=rf.ease_out_bounce).shift(4 * D)
 
         def step(i):
-            q = [X[i], st[i].get_y() + 1.3, 0]
+            q = [X[i], st[i][0].get_y() + 1.2, 0]
             return MoveAlongPath(r, ArcBetweenPoints(r.get_center(), q, angle=-1.3))
         self.at(1, drop(0), t=.8)
         self.at(2, step(0), t=.7)
         self.at(3, drop(1), t=.5)
         self.play(step(1), run_time=.6)
-        self.at(4, *[Indicate(s[2], 1.3, color=RED) for s in st[:2]], t=.9)
+        self.at(4, *[Indicate(s[1], 1.25, color=None) for s in st[:2]], t=.9)
         self.play(drop(2), run_time=.35)
         self.play(step(2), run_time=.4)
         self.at(5, drop(3), t=.4)
@@ -296,7 +296,7 @@ class Video(Stage):
         self.play(LaggedStart(*[m.animate(rate_func=rf.ease_in_sine).move_to([-3.3, -.5, 0]).scale(.15) for m in bk], lag_ratio=.25), run_time=.9)
         self.remove(*bk)
         W = [card(s, CREAM, 48) for s in ("밤하늘에", "별이")]
-        VGroup(*W).arrange(R_, buff=.2).move_to([.6, 2.5, 0])
+        VGroup(*W).arrange(R_, buff=.2).move_to([-1.0, 2.5, 0])
         q = card("?", ORANGE, 48, WHITE).next_to(W[1], R_, .2)
         self.at(1, r.lamp.animate.set_fill(YELLOW), t=.5)
         self.at(2, self.pop(*W, q), t=1.2)
@@ -338,7 +338,7 @@ class Video(Stage):
         row = VGroup(a, bl, c).arrange(R_, buff=.25).move_to([1.75, 1.6, 0])
         self.at(1, self.pop(a, bl, c), t=1.2)
         u, f = umbrella(1.9).move_to([.3, -.9, 0]), fridge(2.1).move_to([4.5, -.9, 0])
-        self.at(2, self.pop(card("1", BLUE, 46, WHITE).move_to([-1.35, -.9, 0]), u), t=.8)
+        self.at(2, self.pop(card("1", BLUE, 46, WHITE).move_to([-1.65, -.9, 0]), u), t=.8)
         self.play(self.pop(card("2", VIO, 46, WHITE).move_to([3.1, -.9, 0]), f), run_time=.7)
         self.think(3, [2.35, -.9, 0])
         t = txt("우산을", 54, RED).move_to(bl)
@@ -352,12 +352,12 @@ class Video(Stage):
         r = robot(3.0).move_to([-1.8, -1.1, 0])
         self.at(0, FadeIn(r, shift=U), FadeIn(txt("!", 120, RED).move_to([.1, .2, 0])), t=.7)
         ex = self.mobjects[-1]
-        a = bubble("토끼는 풀을 먹어요", WHITE, 42).move_to([3.4, 1.7, 0])
-        b = bubble("토끼는 바다에 살아요", WHITE, 42).move_to([3.4, -.05, 0])
+        a = bubble("토끼는 풀을 먹어요", WHITE, 42).move_to([3.4, 1.4, 0])
+        b = bubble("토끼는 바다에 살아요", WHITE, 42).move_to([3.4, -.25, 0])
         self.at(1, FadeOut(ex), self.pop(a, b), t=1.0)
-        self.at(2, FadeIn(check_mark(.35).move_to([6.35, 1.75, 0]), scale=.4), t=.35)
-        self.play(FadeIn(cross(.35).move_to([6.5, 0, 0]), scale=.4), Wiggle(b), run_time=.7)
-        self.at(3, a.animate.set_opacity(.35), b.animate.scale(1.08), r.lamp.animate.set_fill(YELLOW), t=.8)
+        self.at(2, FadeIn(check_mark(.35).move_to([6.4, 1.45, 0]), scale=.4), t=.35)
+        self.play(FadeIn(cross(.35).move_to([6.6, -.2, 0]), scale=.4), Wiggle(b), run_time=.7)
+        self.at(3, b.animate.scale(1.08), r.lamp.animate.set_fill(YELLOW), t=.8)
         self.at(4, self.pop(card("환각", VIO, 90, WHITE).move_to([3.5, -2.1, 0])), t=.8)
         self.at(5, FadeIn(self.qmark([.35, -2.0, 0], 120), scale=.4), self.hop(o), t=.9)
 
@@ -409,14 +409,14 @@ class Video(Stage):
         self.at(4, FadeOut(q), FadeIn(k, shift=U), t=.7)
         g = glass(1.7).move_to([2.9, -.6, 0]).set_z_index(4)
         self.at(5, FadeIn(g), t=.25)
-        self.play(g.animate.move_to([5.2, -1.0, 0]), run_time=.7)
+        self.play(g.animate.move_to([5.75, -1.3, 0]), run_time=.7)
         self.play(FadeIn(check_mark(.55).move_to([6.35, -2.3, 0]).set_z_index(5), scale=.4), self.hop(o), run_time=.6)
 
     def s13(self):
         self.lab("#D5E9F7", "#8FB9DD", "#B4D2EA")
         o = self.host([-5.3, -1.1, 0], 2.7)
         self.quiz("마지막 퀴즈")
-        lib = bank(3.6, "도서관").move_to([-.6, -.75, 0])
+        lib = bank(3.1, "도서관").move_to([-1.15, -1.0, 0])
         self.at(1, self.pop(lib), t=.8)
         r = robot(2.5).move_to([5.4, -1.3, 0])
         b = bubble("아침 7시에 열어요!", WHITE, 42, side=1).move_to([3.9, 1.5, 0])
@@ -425,7 +425,7 @@ class Video(Stage):
         self.at(3, self.pop(go, ck), t=1.0)
         self.think(3, [-3.0, 1.9, 0])
         self.at(4, go.animate.set_opacity(.25), Indicate(ck, 1.25, color=None), self.hop(o, .6), t=.9)
-        s = VGroup(cut(RoundedRectangle(corner_radius=.1, width=3.3, height=1.5), YELLOW), txt("도서관 안내", 36).shift(.4 * U), txt("여는 시간 9시", 46, RED).shift(.22 * D)).move_to([-.6, 1.75, 0])
+        s = VGroup(cut(RoundedRectangle(corner_radius=.1, width=3.9, height=1.5), YELLOW), txt("도서관 안내", 36).shift(.4 * U), txt("여는 시간 9시", 46, RED).shift(.22 * D)).move_to([-1.1, 1.65, 0])
         self.at(5, FadeIn(s, shift=D), t=.6)
         self.play(FadeIn(cross(.5).move_to(b), scale=.4), run_time=.4)
 
@@ -433,8 +433,8 @@ class Video(Stage):
         self.lab("#EDE4FA", "#A998DE", "#C6BAEC")
         a = VGroup(*[bun(.42).move_to([x, .4, 0]) for x in (-.6, .15, .8)], cut(RoundedRectangle(corner_radius=.1, width=2.5, height=.85), "#C98A4B"))
         b = VGroup(*[stone(s, 1.3).move_to([i * 1.0 - 1.0, i * .42 - .42, 0]) for i, s in enumerate(("말", "을", "이어"))])
-        p = puzzle(.55)
-        p[4].become(VGroup(paper(Rectangle(width=.55, height=.55), CREAM, NAVY, 4), paper(Star(5, outer_radius=.18, inner_radius=.08), VIO)).move_to(p[4]))
+        p = puzzle(.44)
+        p[4].become(VGroup(paper(Rectangle(width=.44, height=.44), CREAM, NAVY, 4), paper(Star(5, outer_radius=.15, inner_radius=.07), VIO)).move_to(p[4]))
         self.outro([(a, "학습 데이터", BLUE), (b, "언어 모델", GREEN), (p, "환각", VIO)], "세 가지 비밀")
 
     def thumb_props(self):

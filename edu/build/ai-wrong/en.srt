@@ -1,0 +1,336 @@
+1
+00:00:00,700 --> 00:00:03,461
+Hello! I'm Soso.
+
+2
+00:00:03,741 --> 00:00:05,741
+Have you ever asked an AI a question?
+
+3
+00:00:06,022 --> 00:00:07,976
+It answers just about anything.
+
+4
+00:00:08,256 --> 00:00:10,286
+But sometimes it says something silly!
+
+5
+00:00:10,566 --> 00:00:12,360
+It can even be wrong with great confidence.
+
+6
+00:00:12,640 --> 00:00:14,884
+Why does AI sometimes get things wrong?
+
+7
+00:00:16,333 --> 00:00:18,623
+First, let's visit the AI when it was little.
+
+8
+00:00:18,903 --> 00:00:20,459
+In the beginning, it knew nothing.
+
+9
+00:00:20,739 --> 00:00:22,440
+It didn't even know what a cat was.
+
+10
+00:00:22,721 --> 00:00:25,011
+So how did it get so smart?
+
+11
+00:00:25,291 --> 00:00:27,643
+The secret is training data!
+
+12
+00:00:27,923 --> 00:00:29,718
+That's the material an AI learns from.
+
+13
+00:00:31,167 --> 00:00:32,843
+Picture a little baker.
+
+14
+00:00:33,123 --> 00:00:35,213
+The baker tastes the breads in a box.
+
+15
+00:00:35,493 --> 00:00:37,665
+But every one of them is round!
+
+16
+00:00:37,945 --> 00:00:40,312
+So the baker thinks all bread is round.
+
+17
+00:00:40,592 --> 00:00:43,146
+A long loaf would be a big surprise!
+
+18
+00:00:43,426 --> 00:00:45,598
+Training data is this box of bread.
+
+19
+00:00:47,033 --> 00:00:48,932
+An AI looks through lots and lots of data.
+
+20
+00:00:49,212 --> 00:00:51,760
+Even if people don't spell out every rule,
+
+21
+00:00:52,040 --> 00:00:54,611
+it finds the patterns in the data by itself.
+
+22
+00:00:54,891 --> 00:00:56,823
+This is called machine learning.
+
+23
+00:00:57,103 --> 00:01:00,488
+But if the data is lopsided or wrong,
+
+24
+00:01:00,768 --> 00:01:02,683
+the AI's answers can be wrong too!
+
+25
+00:01:04,133 --> 00:01:05,386
+Time for a quick quiz!
+
+26
+00:01:05,666 --> 00:01:08,464
+This AI learned only from photos of red apples.
+
+27
+00:01:08,744 --> 00:01:10,912
+Now we show it a green apple.
+
+28
+00:01:11,192 --> 00:01:12,839
+Could the AI get it wrong?
+
+29
+00:01:15,039 --> 00:01:16,745
+The answer is yes, it could!
+
+30
+00:01:17,026 --> 00:01:19,132
+It never learned about green apples.
+
+31
+00:01:20,567 --> 00:01:23,358
+Now let's meet an AI that talks.
+
+32
+00:01:23,638 --> 00:01:25,270
+Ask a question, and it answers smoothly.
+
+33
+00:01:27,470 --> 00:01:29,191
+Is it reading from a book of answers?
+
+34
+00:01:29,471 --> 00:01:30,888
+Actually, it's a little different!
+
+35
+00:01:31,168 --> 00:01:33,236
+It predicts which word comes next.
+
+36
+00:01:33,517 --> 00:01:35,378
+This kind of AI is a language model.
+
+37
+00:01:36,833 --> 00:01:38,480
+Shall we cross a wide stream?
+
+38
+00:01:38,760 --> 00:01:40,565
+Put one stepping stone in front of you.
+
+39
+00:01:40,845 --> 00:01:42,294
+Place a stone, take a step!
+
+40
+00:01:42,573 --> 00:01:44,549
+Place another, take another step!
+
+41
+00:01:44,829 --> 00:01:46,706
+Each stone is one word.
+
+42
+00:01:46,987 --> 00:01:48,958
+That's how a language model builds a sentence.
+
+43
+00:01:50,400 --> 00:01:52,952
+A language model learns from huge amounts of text.
+
+44
+00:01:53,232 --> 00:01:54,975
+Then it predicts what comes next.
+
+45
+00:01:55,255 --> 00:01:57,951
+In the night sky, the stars... what's next?
+
+46
+00:01:58,231 --> 00:02:01,918
+'Twinkle' is likely. 'Bark' is not!
+
+47
+00:02:02,198 --> 00:02:05,300
+It picks one, adds it, and picks again.
+
+48
+00:02:05,580 --> 00:02:07,798
+That's how it can write long texts.
+
+49
+00:02:09,233 --> 00:02:11,616
+Quiz! Let's fill in the blank.
+
+50
+00:02:11,896 --> 00:02:13,551
+It was raining, so I opened my... what?
+
+51
+00:02:13,831 --> 00:02:16,269
+Number 1, umbrella. Number 2, refrigerator!
+
+52
+00:02:16,548 --> 00:02:18,397
+Which would a language model likely pick?
+
+53
+00:02:20,598 --> 00:02:22,561
+The answer is number 1, umbrella!
+
+54
+00:02:22,841 --> 00:02:24,629
+It's much more likely to come next.
+
+55
+00:02:26,067 --> 00:02:27,945
+But here's a trap.
+
+56
+00:02:28,225 --> 00:02:30,571
+Is everything that sounds right really true?
+
+57
+00:02:30,851 --> 00:02:32,488
+No! Some of it is wrong.
+
+58
+00:02:32,768 --> 00:02:35,235
+When an AI says something false as if it were true,
+
+59
+00:02:35,515 --> 00:02:37,661
+we call it a hallucination.
+
+60
+00:02:37,941 --> 00:02:39,551
+Why does this happen?
+
+61
+00:02:41,000 --> 00:02:42,418
+We've almost finished a puzzle.
+
+62
+00:02:42,698 --> 00:02:44,972
+Oh? Just one piece is missing!
+
+63
+00:02:45,252 --> 00:02:47,164
+So we cut colored paper to fill the gap.
+
+64
+00:02:47,444 --> 00:02:49,248
+From far away, it looks perfect, right?
+
+65
+00:02:49,529 --> 00:02:51,154
+But it's not the real piece.
+
+66
+00:02:51,434 --> 00:02:53,441
+A hallucination is this bit of colored paper!
+
+67
+00:02:54,900 --> 00:02:56,605
+When you ask about something it doesn't know,
+
+68
+00:02:56,885 --> 00:02:58,767
+instead of saying 'I don't know,'
+
+69
+00:02:59,047 --> 00:03:00,606
+an AI may answer with a guess.
+
+70
+00:03:00,887 --> 00:03:02,689
+It isn't trying to trick you.
+
+71
+00:03:02,969 --> 00:03:05,381
+So when something is important,
+
+72
+00:03:05,660 --> 00:03:07,402
+always check it with a source you can trust!
+
+73
+00:03:08,867 --> 00:03:10,038
+One last quiz!
+
+74
+00:03:10,318 --> 00:03:12,160
+We asked what time the library opens.
+
+75
+00:03:12,440 --> 00:03:15,399
+The AI said 7 in the morning.
+
+76
+00:03:15,679 --> 00:03:17,364
+Should we just go, or check first?
+
+77
+00:03:19,564 --> 00:03:21,487
+The answer is, check first!
+
+78
+00:03:21,766 --> 00:03:23,868
+Just look at the library's own notice.
+
+79
+00:03:25,333 --> 00:03:26,989
+Shall we gather the three secrets?
+
+80
+00:03:27,269 --> 00:03:29,889
+Training data: the box of bread we tasted!
+
+81
+00:03:30,169 --> 00:03:32,484
+Language model: laying stepping stones!
+
+82
+00:03:32,764 --> 00:03:35,184
+Hallucination: colored paper in the puzzle!
+
+83
+00:03:35,464 --> 00:03:38,106
+Always double-check what an AI tells you.
+
+84
+00:03:38,386 --> 00:03:40,746
+Let's learn more the easy way with Soso!
+
