@@ -168,8 +168,10 @@ class Film:
             c.translate(x, y)
             c.scale(.85 + .15 * k, .85 + .15 * k)
             text(c, b["text"], 0, 0, size, b.get("col", GOLD), k, align=.5, shade=True)
-            for i, l in enumerate(b.get("sub", "").split("\n")):
-                text(c, l, 0, 74 + i * 54, 42, WHITE, k, False, .5, True)
+            subs, edge = b.get("sub", "").split("\n"), 2 * min(x, self.W - x) - 80       # 화면 밖으로 잘리지 않게 줄인다
+            small = min(42, int(42 * edge / max(1, *(font(42, False).measureText(l) for l in subs), 1)))
+            for i, l in enumerate(subs):
+                text(c, l, 0, 74 + i * 54, small, WHITE, k, False, .5, True)
             c.restore()
 
     def people(self, c, s, t):
