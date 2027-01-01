@@ -354,7 +354,7 @@ def zero(g, t, L):
     if i == 0: line_(g, t); lab(g, "Made by VLSI Technology", CX, 150, 66, "#ffd98a", kind="serif", a=ease((s - .8) / .5)); note(g, "Illustration")
     elif i == 1: g.back(t=t); die(g, 280, 200, 520, 520, t, 41, 7, 1); lab(g, "about 25,000", 1330, 290, 120, "#ffd98a", kind="serif", a=ease((s - .3) / .5)); lab(g, "transistors", 1330, 450, 60, a=ease((s - .6) / .5)); lab(g, "Worked the first time", 1330, 600, 64, "#a8f0b8", kind="serif", a=ease((s - d * .65) / .5)); lab(g, "Chip drawing is illustrative", 44, 868, 24, "#8f9bb0", "l")
     elif i == 2: bench(g, t); g.meter(CX, 470, 1.9 + .03 * s, .01 * abs(sin(t * 2))); note(g, "Illustration")
-    elif i == 3: bench(g, t); q = ease((s - 1) / 1.2); board(g, t, CX - 440 * q, 470 + 230 * q, 1.2 + .5 * q, 1, False, 0, s > d * .5); lab(g, "No main power", 1160, 125, 72, "#ff9aa9", kind="serif", a=ease((s - d * .62) / .4)); note(g, "Schematic")
+    elif i == 3: bench(g, t); q = ease((s - 1) / 1.2); board(g, t, CX - 440 * q, 470 + 230 * q, 1.2 + .5 * q, 1, False, 0, s > d * .5); lab(g, "No main power", 1160, 98, 60, "#ff9aa9", kind="serif", a=ease((s - d * .62) / .4)); note(g, "Schematic")
     elif i == 4: bench(g, t); g.c.drawPaint(K(Color=col("#05070c", .4))); board(g, t, CX, 490, 1.28, 1, False, ease((s - .6) / .8), True); note(g, "Schematic")
     elif i == 5:
         g.back(t=t); q = ease((s - d * .5) / .5); die(g, 300, 260, 400, 400, t, 41, 7, .8); lab(g, "Simple", 500, 700, 76, kind="serif"); g.arrow(780, 460, 1080, 460, GOLD, 14, q); g.rr(1180, 330, 440, 260, 20, None, edge="#dfe6f0", ew=10); g.rr(1620, 410, 34, 100, 8, "#dfe6f0"); g.rr(1200, 350, 400, 220, 10, "#3fc06a", a=q); lab(g, "Low power", 1400, 700, 76, "#a8f0b8", kind="serif", a=q); note(g)
