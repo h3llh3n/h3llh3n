@@ -194,6 +194,8 @@ class Film:
         if not st:
             return
         n, short = len(st["names"]), self.kind == "short"
+        if "title" in s and t < 4.1:  # 장 제목 카드가 사라진 뒤에 나온다
+            return
         now = max([i for i, a in enumerate(st["at"]) if t >= at(s, a)], default=-1)
         w = (self.W - 160 - (n - 1) * 16) / n if short else 250
         x0, y = (80, 250) if short else ((self.W - n * w - (n - 1) * 16) / 2, 60)
