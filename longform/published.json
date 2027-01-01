@@ -62,8 +62,15 @@
     "publish_at": "2027-01-01T07:00:00Z"
   },
   "sequoyah": {
-    "status": "uploading",
-    "at": "2027-01-01T19:21:06+00:00",
+    "status": "published",
+    "video_id": "TlJkrDIHit0",
+    "privacy": "private",
+    "captions": "pending",
+    "srt": {
+      "TlJkrDIHit0": "captions/sequoyah"
+    },
+    "thumbnail": "ok",
+    "at": "2027-01-01T19:21:48+00:00",
     "publish_at": "2027-01-02T07:00:00Z"
   }
 }
