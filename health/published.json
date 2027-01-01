@@ -21,7 +21,7 @@
     "short": "K53fJiFYNak",
     "status": "published",
     "thumbnail": "403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n        \"domain\": \"you",
-    "captions": "pending",
+    "captions": "ok",
     "srt": {
       "baufnTClCpY": "captions/knee_oa-long",
       "K53fJiFYNak": "captions/knee_oa-short"
