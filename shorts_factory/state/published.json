@@ -72,8 +72,14 @@
     }
   },
   "010-analects-1-16": {
-    "status": "uploading",
-    "at": "2027-01-02T17:30:29+00:00",
-    "publish_at": "2027-01-03T07:00:00Z"
+    "status": "published",
+    "at": "2027-01-02T17:30:42+00:00",
+    "video_id": "dANf-nfN5nc",
+    "privacy": "private",
+    "publish_at": "2027-01-03T07:00:00Z",
+    "captions": "pending",
+    "srt": {
+      "dANf-nfN5nc": "captions/010-analects-1-16"
+    }
   }
 }
