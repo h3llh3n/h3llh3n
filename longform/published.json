@@ -74,8 +74,15 @@
     "publish_at": "2027-01-02T07:00:00Z"
   },
   "semmelweis": {
-    "status": "uploading",
-    "at": "2027-01-02T17:46:18+00:00",
+    "status": "published",
+    "video_id": "CNpkt5Y_cmo",
+    "privacy": "private",
+    "captions": "pending",
+    "srt": {
+      "CNpkt5Y_cmo": "captions/semmelweis"
+    },
+    "thumbnail": "ok",
+    "at": "2027-01-02T17:46:53+00:00",
     "publish_at": "2027-01-03T07:00:00Z"
   }
 }
